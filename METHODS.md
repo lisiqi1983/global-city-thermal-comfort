@@ -1,0 +1,55 @@
+# How the ranking is calculated
+
+## Population and location
+
+The population threshold is strictly greater than one million. The roster contains 439 UN World Urbanization Prospects 2025 urban centres and 250 mainland Chinese administrative jurisdictions. The latter group was selected from 333 prefecture-level units and four directly administered municipalities using the 2020 Seventh National Population Census. It includes resident urban populations across the entire jurisdiction. The location scored is the government seat's urban area. For Ili Kazakh Autonomous Prefecture, the qualifying population includes the directly administered part, Tacheng and Altay.
+
+The 2025 GHS-WUP urban-centre boundary and resident population grid define a fixed exposure footprint over the full study period. Global urban centres use the WUP polygon. For mainland seats the study used the nearest urban-centre polygon clipped to the administrative boundary if its distance to the seat was at most 6 km. Of the 250 included seats, 247 use this type of urban centre, two use contiguous town/suburban cells from GHS-SMOD and one uses a 3 km seat buffer. Each occupied 1 km population cell is assigned to the nearest 0.25° meteorological grid point. The resident population in each meteorological cell divided by the total in its footprint gives the published weight. Seat names, time zones and final weights are fixed in the release.
+
+## Weather and local time
+
+1. Read ECMWF ERA5 air temperature and dew point at 2 m and both horizontal wind components at 10 m. At each weather grid point, average the two endpoint readings of an hourly interval. Average the wind components before computing speed. Cap dew point at air temperature and use the ECMWF thermofeel saturation vapour pressure at that dew point to obtain vapour pressure in hPa.
+2. Use hourly NASA POWER/CERES diffuse, reflected and direct-normal shortwave irradiance, downwelling and upwelling longwave irradiance, and solar zenith angle. Compute absorbed flux on the native 1° grid using the expression below. The archive subsets store flux rounded to 0.1 W/m². Bilinearly interpolate the flux to the ERA5 grid, then convert it to mean radiant temperature.
+3. Evaluate the thermofeel UTCI approximation using air temperature, mean radiant temperature, vapour pressure and 10 m wind. Floor wind speed at 0.5 m/s. Include finite UTCI values with air temperature from −50 to 50 °C, wind at most 17 m/s, vapour pressure at most 50 hPa and radiant minus air temperature from −30 to 70 °C. Checking at the grid-hour level preserves local extremes before city aggregation.
+4. Convert each UTC interval start to its city’s IANA civil time zone, including daylight-saving changes. Count the fraction of the interval inside [07:00, 22:00). For example, a local interval from 06:45 to 07:45 contributes 0.75 hour. Assign the contribution to its local calendar month. Each city has 109,575 target hours over 2006–2025, including five leap days.
+
+Let solar elevation be $e=90-\min(z,90)$ degrees for zenith angle $z$. For a standing person the projected area factor is $f=0.308\cos(\pi e(0.998-e^2/50000)/180)$. With longwave fluxes $L_d,L_u$, diffuse and reflected shortwave fluxes $D,R$, and direct-normal irradiance $B$, the implementation uses
+
+$$F=0.5(L_d+L_u)+(0.7/0.97)[0.5(D+R)+fB], \qquad T_{mrt}=\left(\frac{F}{5.67\times10^{-8}}\right)^{1/4}.$$
+
+Equivalently, divide the interpolated flux in W/m² by the Stefan–Boltzmann constant used here, $5.67\times10^{-8}$ W m⁻² K⁻⁴, before taking the fourth root. The result is in kelvin. [Radiation implementation](pipeline/fetch_radiation.py) · [Grid interpolation](pipeline/weather_io.py) · [Hourly UTCI and scoring](pipeline/model.py)
+
+## Scoring an hour
+
+| UTCI (°C) | −40 | −27 | −13 | 9 | 26 | 32 | 38 | 46 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Points per hour | 3 | 2 | 1 | 0 | 0 | 1 | 2 | 3 |
+
+Interpolate between adjacent anchors. Below −40 °C, add one point per further 13 °C of cold. Above 46 °C, add one point per further 8 °C of heat. Both endpoints of the 9–26 °C band score zero. For example, an hour at 0 °C UTCI contributes 9/22 cold points, while an hour at 32 °C UTCI contributes one heat point. Rain is a separate descriptive indicator. Cold rain requires UTCI below 9 °C and hourly liquid precipitation of at least 0.1 mm, using total precipitation minus snowfall water equivalent at the interval end.
+
+## Scoring a city
+
+For grid cell $g$ and hour $t$, let $w_g$ denote the fixed share of the city population, $h_t$ the selected fraction of the local hour, $I_{gt}$ its valid-UTCI indicator and $p_{gt}$ the hourly cold or heat penalty. Each annualized component is
+
+$$S=5{,}475\;\frac{\sum_{g,t} w_g h_t I_{gt}p_{gt}}{\sum_{g,t} w_g h_t I_{gt}}.$$
+
+The scale is 365 days × 15 hours. Sum all monthly numerators and denominators before dividing. The total is the sum of the cold and heat components. Sort unrounded totals in ascending order and assign exact ties the minimum rank. The neutral fraction uses the valid exposure as its denominator. Coverage divides valid exposure by target exposure.
+
+## Rebuild from hourly archives
+
+The quick route in the README starts from the released monthly sums. The following slower route starts from public weather archives and the released city footprints. It reads the published grid weights, downloads matching ERA5 and radiation subsets into the local `cache/` directory, rebuilds the monthly table and checks the overall ranks.
+
+```sh
+python -m pip install -r pipeline/requirements.txt
+python pipeline/download.py annual
+python pipeline/download.py chunks
+python pipeline/download.py radiation
+python pipeline/rebuild_monthly.py --out recomputed-monthly.parquet
+python rank.py --monthly recomputed-monthly.parquet --check
+```
+
+The downloads span two decades. Run the stages sequentially. Finished archive subsets are reused on subsequent runs. The calculation includes UTC boundary hours from December 2005 and January 2026 so that the first and last local days are complete. Source providers maintain the online archive and may revise or rotate objects. The released monthly table fixes the inputs for reproducing the published rank independently of future upstream availability.
+
+## Interpretation
+
+UTCI incorporates temperature, humidity, wind and radiant exposure under its standard activity and clothing assumptions. A zero score here means the hour falls in the adopted no-thermal-stress interval. Individual preferences, altitude-related oxygen availability, indoor conditions, air pollution and street-level shade are outside the score. Coarse weather and radiation grids can miss topography, street geometry and urban microclimates. A small score difference between cities should be read alongside the components and exposure fractions. This release gives point estimates.

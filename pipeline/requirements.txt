@@ -1,0 +1,7 @@
+-r ../requirements.txt
+thermofeel==2.3.0
+omfiles==1.2.0
+filelock>=3
+requests>=2.31,<3
+numcodecs>=0.15,<0.18
+tzdata==2026.6

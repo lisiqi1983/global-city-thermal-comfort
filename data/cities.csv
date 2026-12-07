@@ -1,0 +1,690 @@
+city_id,city,country_or_area,iso3,province,climate_area,footprint,timezone,weather_cell_count,eligibility_basis,population_year,eligibility_reference
+33,Dakar,Senegal,SEN,,Dakar,wup_urban_centre,Africa/Dakar,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+34,Serrekunda,Gambia,GMB,,Serrekunda,wup_urban_centre,Africa/Banjul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+41,Freetown,Sierra Leone,SLE,,Freetown,wup_urban_centre,Africa/Freetown,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+44,Monrovia,Liberia,LBR,,Monrovia,wup_urban_centre,Africa/Monrovia,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+61,Turin,Italy,ITA,,Turin,wup_urban_centre,Europe/Rome,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+76,Pointe-Noire,Congo,COG,,Pointe-Noire,wup_urban_centre,Africa/Brazzaville,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+100,Sofia,Bulgaria,BGR,,Sofia,wup_urban_centre,Europe/Sofia,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+116,Maputo,Mozambique,MOZ,,Maputo,wup_urban_centre,Africa/Maputo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+140,Manama,Bahrain,BHR,,Manama,wup_urban_centre,Asia/Bahrain,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+141,Doha,Qatar,QAT,,Doha,wup_urban_centre,Asia/Qatar,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+165,Singapore,Singapore,SGP,,Singapore,wup_urban_centre,Asia/Singapore,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+197,La Paz,Bolivia (Plurinational State of),BOL,,La Paz,wup_urban_centre,America/La_Paz,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+198,Mendoza,Argentina,ARG,,Mendoza,wup_urban_centre,America/Argentina/Mendoza,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+202,Asunción,Paraguay,PRY,,Asunción,wup_urban_centre,America/Asuncion,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+207,Nouakchott,Mauritania,MRT,,Nouakchott,wup_urban_centre,Africa/Nouakchott,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+217,Lisbon,Portugal,PRT,,Lisbon,wup_urban_centre,Europe/Lisbon,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+275,Alexandria,Egypt,EGY,,Alexandria,wup_urban_centre,Africa/Cairo,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+279,Bujumbura,Burundi,BDI,,Bujumbura,wup_urban_centre,Africa/Bujumbura,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+305,Kuwait City,Kuwait,KWT,,Kuwait City,wup_urban_centre,Asia/Kuwait,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+309,Abu Dhabi,United Arab Emirates,ARE,,Abu Dhabi,wup_urban_centre,Asia/Dubai,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+320,Ulaanbaatar,Mongolia,MNG,,Ulaanbaatar,wup_urban_centre,Asia/Ulaanbaatar,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+330,Perth,Australia,AUS,,Perth,wup_urban_centre,Australia/Perth,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+332,Seoul,Republic of Korea,KOR,,Seoul,wup_urban_centre,Asia/Seoul,12,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+334,Sapporo,Japan,JPN,,Sapporo,wup_urban_centre,Asia/Tokyo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+341,Vancouver,Canada,CAN,,Vancouver,wup_urban_centre,America/Vancouver,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+345,Managua,Nicaragua,NIC,,Managua,wup_urban_centre,America/Managua,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+346,San José,Costa Rica,CRI,,San José,wup_urban_centre,America/Costa_Rica,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+350,Havana,Cuba,CUB,,Havana,wup_urban_centre,America/Havana,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+374,Bamako,Mali,MLI,,Bamako,wup_urban_centre,Africa/Bamako,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+377,Dublin,Ireland,IRL,,Dublin,wup_urban_centre,Europe/Dublin,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+378,Bobo-Dioulasso,Burkina Faso,BFA,,Bobo-Dioulasso,wup_urban_centre,Africa/Ouagadougou,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+387,Rotterdam,Netherlands,NLD,,Rotterdam,wup_urban_centre,Europe/Amsterdam,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+400,Tripoli,Libya,LBY,,Tripoli,wup_urban_centre,Africa/Tripoli,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+407,N'Djaména,Chad,TCD,,N'Djaména,wup_urban_centre,Africa/Ndjamena,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+413,Cape Town,South Africa,ZAF,,Cape Town,wup_urban_centre,Africa/Johannesburg,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+438,Gaza,State of Palestine,PSE,,Gaza,wup_urban_centre,Asia/Gaza,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+439,Tel Aviv,Israel,ISR,,Tel Aviv,wup_urban_centre,Asia/Jerusalem,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+441,Beirut,Lebanon,LBN,,Beirut,wup_urban_centre,Asia/Beirut,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+451,Yerevan,Armenia,ARM,,Yerevan,wup_urban_centre,Asia/Yerevan,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+488,Tijuana,Mexico,MEX,,Tijuana,wup_urban_centre,America/Tijuana,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+492,San Pedro Sula,Honduras,HND,,San Pedro Sula,wup_urban_centre,America/Tegucigalpa,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+530,Niamey,Niger,NER,,Niamey,wup_urban_centre,Africa/Niamey,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+542,Prague,Czechia,CZE,,Prague,wup_urban_centre,Europe/Prague,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+546,Cabinda,Angola,AGO,,Cabinda,wup_urban_centre,Africa/Luanda,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+554,Brazzaville,Congo,COG,,Brazzaville,wup_urban_centre,Africa/Brazzaville,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+555,Helsinki,Finland,FIN,,Helsinki,wup_urban_centre,Europe/Helsinki,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+556,Belgrade,Serbia,SRB,,Belgrade,wup_urban_centre,Europe/Belgrade,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+564,Bangui,Central African Republic,CAF,,Bangui,wup_urban_centre,Africa/Bangui,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+568,Saint Petersburg,Russian Federation,RUS,,Saint Petersburg,wup_urban_centre,Europe/Moscow,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+580,Kigali,Rwanda,RWA,,Kigali,wup_urban_centre,Africa/Kigali,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+615,Sri Jayawardenepura Kotte - Colombo,Sri Lanka,LKA,,Sri Jayawardenepura Kotte - Colombo,wup_urban_centre,Asia/Colombo,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+640,Panama City,Panama,PAN,,Panama City,wup_urban_centre,America/Panama,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+648,Cochabamba,Bolivia (Plurinational State of),BOL,,Cochabamba,wup_urban_centre,America/La_Paz,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+652,Montevideo,Uruguay,URY,,Montevideo,wup_urban_centre,America/Montevideo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+655,Coyah (Conakry),Guinea,GIN,,Coyah (Conakry),wup_urban_centre,Africa/Conakry,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+675,Essen,Germany,DEU,,Essen,wup_urban_centre,Europe/Berlin,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+680,Copenhagen,Denmark,DNK,,Copenhagen,wup_urban_centre,Europe/Copenhagen,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+704,Minsk,Belarus,BLR,,Minsk,wup_urban_centre,Europe/Minsk,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+728,Medina,Saudi Arabia,SAU,,Medina,wup_urban_centre,Asia/Riyadh,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+742,Herat,Afghanistan,AFG,,Herat,wup_urban_centre,Asia/Kabul,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+772,Guayaquil,Ecuador,ECU,,Guayaquil,wup_urban_centre,America/Guayaquil,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+801,Lomé,Togo,TGO,,Lomé,wup_urban_centre,Africa/Lome,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+813,Douala,Cameroon,CMR,,Douala,wup_urban_centre,Africa/Douala,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+833,Athens,Greece,GRC,,Athens,wup_urban_centre,Europe/Athens,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+850,Amman,Jordan,JOR,,Amman,wup_urban_centre,Asia/Amman,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+865,Dubai,United Arab Emirates,ARE,,Dubai,wup_urban_centre,Asia/Dubai,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+884,Fukuoka,Japan,JPN,,Fukuoka,wup_urban_centre,Asia/Tokyo,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+893,San Salvador,El Salvador,SLV,,San Salvador,wup_urban_centre,America/El_Salvador,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+899,Cali,Colombia,COL,,Cali,wup_urban_centre,America/Bogota,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+922,Oran,Algeria,DZA,,Oran,wup_urban_centre,Africa/Algiers,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+939,Luanda,Angola,AGO,,Luanda,wup_urban_centre,Africa/Luanda,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+942,Budapest,Hungary,HUN,,Budapest,wup_urban_centre,Europe/Budapest,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+987,Bishkek,Kyrgyzstan,KGZ,,Bishkek,wup_urban_centre,Asia/Bishkek,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1001,Kitakyushu,Japan,JPN,,Kitakyushu,wup_urban_centre,Asia/Tokyo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1005,Auckland,New Zealand,NZL,,Auckland,wup_urban_centre,Pacific/Auckland,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1054,Vienna,Austria,AUT,,Vienna,wup_urban_centre,Europe/Vienna,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1069,Izmir,Türkiye,TUR,,Izmir,wup_urban_centre,Europe/Istanbul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1086,Jeddah,Saudi Arabia,SAU,,Jeddah,wup_urban_centre,Asia/Riyadh,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1095,Ashgabat,Turkmenistan,TKM,,Ashgabat,wup_urban_centre,Asia/Ashgabat,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1101,Quetta,Pakistan,PAK,,Quetta,wup_urban_centre,Asia/Karachi,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1126,Calgary,Canada,CAN,,Calgary,wup_urban_centre,America/Edmonton,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1132,Maracaibo,Venezuela (Bolivarian Republic of),VEN,,Maracaibo,wup_urban_centre,America/Caracas,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1157,Brussels,Belgium,BEL,,Brussels,wup_urban_centre,Europe/Brussels,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1160,Cologne,Germany,DEU,,Cologne,wup_urban_centre,Europe/Berlin,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1169,Lubango,Angola,AGO,,Lubango,wup_urban_centre,Africa/Luanda,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1212,Dushanbe,Tajikistan,TJK,,Dushanbe,wup_urban_centre,Asia/Dushanbe,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1225,Phnom Penh,Cambodia,KHM,,Phnom Penh,wup_urban_centre,Asia/Phnom_Penh,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1233,San Francisco,United States of America,USA,,San Francisco,wup_urban_centre,America/Los_Angeles,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1260,Sekondi-Takoradi,Ghana,GHA,,Sekondi-Takoradi,wup_urban_centre,Africa/Accra,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1265,Lagos,Nigeria,NGA,,Lagos,wup_urban_centre,Africa/Lagos,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1343,Tegucigalpa,Honduras,HND,,Tegucigalpa,wup_urban_centre,America/Tegucigalpa,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1351,Port-au-Prince,Haiti,HTI,,Port-au-Prince,wup_urban_centre,America/Port-au-Prince,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1354,Santa Cruz de la Sierra,Bolivia (Plurinational State of),BOL,,Santa Cruz de la Sierra,wup_urban_centre,America/La_Paz,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1356,Manaus,Brazil,BRA,,Manaus,wup_urban_centre,America/Manaus,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1378,Tunis,Tunisia,TUN,,Tunis,wup_urban_centre,Africa/Tunis,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1398,Harare,Zimbabwe,ZWE,,Harare,wup_urban_centre,Africa/Harare,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1402,East Jerusalem,State of Palestine,PSE,,East Jerusalem,wup_urban_centre,Asia/Hebron,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1404,Damascus,Syrian Arab Republic,SYR,,Damascus,wup_urban_centre,Asia/Damascus,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1410,Mosul,Iraq,IRQ,,Mosul,wup_urban_centre,Asia/Baghdad,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1412,Tabriz,Iran (Islamic Republic of),IRN,,Tabriz,wup_urban_centre,Asia/Tehran,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1455,Santo Domingo,Dominican Republic,DOM,,Santo Domingo,wup_urban_centre,America/Santo_Domingo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1468,Kumasi,Ghana,GHA,,Kumasi,wup_urban_centre,Africa/Accra,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1498,Lusaka,Zambia,ZMB,,Lusaka,wup_urban_centre,Africa/Lusaka,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1513,Mecca,Saudi Arabia,SAU,,Mecca,wup_urban_centre,Asia/Riyadh,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1542,Oakland,United States of America,USA,,Oakland,wup_urban_centre,America/Los_Angeles,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1601,Aleppo,Syrian Arab Republic,SYR,,Aleppo,wup_urban_centre,Asia/Damascus,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1629,Kuala Lumpur,Malaysia,MYS,,Kuala Lumpur,wup_urban_centre,Asia/Kuala_Lumpur,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1634,Melbourne,Australia,AUS,,Melbourne,wup_urban_centre,Australia/Melbourne,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1672,Stockholm,Sweden,SWE,,Stockholm,wup_urban_centre,Europe/Stockholm,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1705,Astana,Kazakhstan,KAZ,,Astana,wup_urban_centre,Asia/Almaty,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1712,Kathmandu,Nepal,NPL,,Kathmandu,wup_urban_centre,Asia/Kathmandu,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1725,Los Angeles,United States of America,USA,,Los Angeles,wup_urban_centre,America/Los_Angeles,19,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1742,Marrakesh,Morocco,MAR,,Marrakesh,wup_urban_centre,Africa/Casablanca,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1748,Ouagadougou,Burkina Faso,BFA,,Ouagadougou,wup_urban_centre,Africa/Ouagadougou,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1752,Cotonou,Benin,BEN,,Cotonou,wup_urban_centre,Africa/Porto-Novo,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1754,Amsterdam,Netherlands,NLD,,Amsterdam,wup_urban_centre,Europe/Amsterdam,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1806,Medan,Indonesia,IDN,,Medan,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1829,Touba,Senegal,SEN,,Touba,wup_urban_centre,Africa/Dakar,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1848,Milan,Italy,ITA,,Milan,wup_urban_centre,Europe/Rome,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1854,Kinshasa,Democratic Republic of the Congo,COD,,Kinshasa,wup_urban_centre,Africa/Kinshasa,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1866,Kampala,Uganda,UGA,,Kampala,wup_urban_centre,Africa/Kampala,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1960,Hargeisa,Somalia,SOM,,Hargeisa,wup_urban_centre,Africa/Mogadishu,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1961,Antananarivo,Madagascar,MDG,,Antananarivo,wup_urban_centre,Indian/Antananarivo,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1967,Srinagar,India,IND,,Srinagar,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1975,Hanoi,Viet Nam,VNM,,Hanoi,wup_urban_centre,Asia/Bangkok,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+1987,Lima,Peru,PER,,Lima,wup_urban_centre,America/Lima,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2033,Nairobi,Kenya,KEN,,Nairobi,wup_urban_centre,Africa/Nairobi,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2059,Angeles,Philippines,PHL,,Angeles,wup_urban_centre,Asia/Manila,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2063,Guatemala City,Guatemala,GTM,,Guatemala City,wup_urban_centre,America/Guatemala,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2076,Casablanca,Morocco,MAR,,Casablanca,wup_urban_centre,Africa/Casablanca,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2139,Sydney,Australia,AUS,,Sydney,wup_urban_centre,Australia/Sydney,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2178,Kyiv,Ukraine,UKR,,Kyiv,wup_urban_centre,Europe/Kyiv,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2214,Daejeon,Republic of Korea,KOR,,Daejeon,wup_urban_centre,Asia/Seoul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2236,Liverpool,United Kingdom,GBR,,Liverpool,wup_urban_centre,Europe/London,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2286,Bangkok,Thailand,THA,,Bangkok,wup_urban_centre,Asia/Bangkok,12,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2295,San Diego,United States of America,USA,,San Diego,wup_urban_centre,America/Los_Angeles,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2324,Yaoundé,Cameroon,CMR,,Yaoundé,wup_urban_centre,Africa/Douala,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2329,Bucharest,Romania,ROU,,Bucharest,wup_urban_centre,Europe/Bucharest,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2345,Erbil,Iraq,IRQ,,Erbil,wup_urban_centre,Asia/Baghdad,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2348,Baku,Azerbaijan,AZE,,Baku,wup_urban_centre,Asia/Baku,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2354,Shymkent,Kazakhstan,KAZ,,Shymkent,wup_urban_centre,Asia/Almaty,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2369,Manila,Philippines,PHL,,Manila,wup_urban_centre,Asia/Manila,13,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2380,Santiago,Chile,CHL,,Santiago,wup_urban_centre,America/Santiago,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2381,Cordoba,Argentina,ARG,,Cordoba,wup_urban_centre,America/Argentina/Cordoba,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2485,Moscow,Russian Federation,RUS,,Moscow,wup_urban_centre,Europe/Moscow,10,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2524,Quito,Ecuador,ECU,,Quito,wup_urban_centre,America/Guayaquil,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2525,Medellín,Colombia,COL,,Medellín,wup_urban_centre,America/Bogota,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2578,Karachi,Pakistan,PAK,,Karachi,wup_urban_centre,Asia/Karachi,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2591,Brisbane,Australia,AUS,,Brisbane,wup_urban_centre,Australia/Brisbane,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2626,Istanbul,Türkiye,TUR,,Istanbul,wup_urban_centre,Europe/Istanbul,9,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2656,Gwangju,Republic of Korea,KOR,,Gwangju,wup_urban_centre,Asia/Seoul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2739,Rabat,Morocco,MAR,,Rabat,wup_urban_centre,Africa/Casablanca,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2835,Kirkuk,Iraq,IRQ,,Kirkuk,wup_urban_centre,Asia/Baghdad,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2915,Daegu,Republic of Korea,KOR,,Daegu,wup_urban_centre,Asia/Seoul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2925,Toronto,Canada,CAN,,Toronto,wup_urban_centre,America/Toronto,9,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2961,Riyadh,Saudi Arabia,SAU,,Riyadh,wup_urban_centre,Asia/Riyadh,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2965,Almaty,Kazakhstan,KAZ,,Almaty,wup_urban_centre,Asia/Almaty,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2974,Johor Bahru,Malaysia,MYS,,Johor Bahru,wup_urban_centre,Asia/Kuala_Lumpur,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2994,Paris,France,FRA,,Paris,wup_urban_centre,Europe/Paris,10,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+2996,Ibadan,Nigeria,NGA,,Ibadan,wup_urban_centre,Africa/Lagos,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3037,Hiroshima,Japan,JPN,,Hiroshima,wup_urban_centre,Asia/Tokyo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3043,Valencia,Venezuela (Bolivarian Republic of),VEN,,Valencia,wup_urban_centre,America/Caracas,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3077,Mombasa,Kenya,KEN,,Mombasa,wup_urban_centre,Africa/Nairobi,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3082,Tashkent,Uzbekistan,UZB,,Tashkent,wup_urban_centre,Asia/Tashkent,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3089,Mandalay,Myanmar,MMR,,Mandalay,wup_urban_centre,Asia/Yangon,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3099,Guadalajara,Mexico,MEX,,Guadalajara,wup_urban_centre,America/Mexico_City,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3124,Bursa,Türkiye,TUR,,Bursa,wup_urban_centre,Europe/Istanbul,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3197,Mogadishu,Somalia,SOM,,Mogadishu,wup_urban_centre,Africa/Mogadishu,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3215,Cartagena,Colombia,COL,,Cartagena,wup_urban_centre,America/Bogota,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3262,Padang,Indonesia,IDN,,Padang,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3298,Tanta,Egypt,EGY,,Tanta,wup_urban_centre,Africa/Cairo,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3303,Baghdad,Iraq,IRQ,,Baghdad,wup_urban_centre,Asia/Baghdad,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3336,Accra,Ghana,GHA,,Accra,wup_urban_centre,Africa/Accra,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3388,Manchester,United Kingdom,GBR,,Manchester,wup_urban_centre,Europe/London,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3439,Abidjan,Côte d'Ivoire,CIV,,Abidjan,wup_urban_centre,Africa/Abidjan,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3440,Madrid,Spain,ESP,,Madrid,wup_urban_centre,Europe/Madrid,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3444,Algiers,Algeria,DZA,,Algiers,wup_urban_centre,Africa/Algiers,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3462,Karbala,Iraq,IRQ,,Karbala,wup_urban_centre,Asia/Baghdad,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3520,Dammam,Saudi Arabia,SAU,,Dammam,wup_urban_centre,Asia/Riyadh,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3566,Dar es Salaam,United Republic of Tanzania,TZA,,Dar es Salaam,wup_urban_centre,Africa/Dar_es_Salaam,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3577,Jammu,India,IND,,Jammu,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3595,Rosario,Argentina,ARG,,Rosario,wup_urban_centre,America/Argentina/Cordoba,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3645,Montreal,Canada,CAN,,Montreal,wup_urban_centre,America/Toronto,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3660,Warsaw,Poland,POL,,Warsaw,wup_urban_centre,Europe/Warsaw,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3662,Tshikapa,Democratic Republic of the Congo,COD,,Tshikapa,wup_urban_centre,Africa/Lubumbashi,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3664,Johannesburg,South Africa,ZAF,,Johannesburg,wup_urban_centre,Africa/Johannesburg,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3737,Pyongyang,Dem. People's Republic of Korea,PRK,,Pyongyang,wup_urban_centre,Asia/Pyongyang,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3782,Pekanbaru,Indonesia,IDN,,Pekanbaru,wup_urban_centre,Asia/Jakarta,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3791,Caracas,Venezuela (Bolivarian Republic of),VEN,,Caracas,wup_urban_centre,America/Caracas,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3861,Al Hillah,Iraq,IRQ,,Al Hillah,wup_urban_centre,Asia/Baghdad,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3878,Busan,Republic of Korea,KOR,,Busan,wup_urban_centre,Asia/Seoul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3883,Bogotá,Colombia,COL,,Bogotá,wup_urban_centre,America/Bogota,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3888,Tangier,Morocco,MAR,,Tangier,wup_urban_centre,Africa/Casablanca,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3928,Barranquilla,Colombia,COL,,Barranquilla,wup_urban_centre,America/Bogota,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3966,Hải Phòng,Viet Nam,VNM,,Hải Phòng,wup_urban_centre,Asia/Bangkok,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3979,Birmingham,United Kingdom,GBR,,Birmingham,wup_urban_centre,Europe/London,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3991,Kharkiv,Ukraine,UKR,,Kharkiv,wup_urban_centre,Europe/Kyiv,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+3993,El Mahalla El Kubra,Egypt,EGY,,El Mahalla El Kubra,wup_urban_centre,Africa/Cairo,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4003,Rajkot,India,IND,,Rajkot,wup_urban_centre,Asia/Kolkata,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4039,Al-Najaf,Iraq,IRQ,,Al-Najaf,wup_urban_centre,Asia/Baghdad,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4068,Lyon,France,FRA,,Lyon,wup_urban_centre,Europe/Paris,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4156,Rome,Italy,ITA,,Rome,wup_urban_centre,Europe/Rome,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4203,Klipgat,South Africa,ZAF,,Klipgat,wup_urban_centre,Africa/Johannesburg,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4225,Sacramento,United States of America,USA,,Sacramento,wup_urban_centre,America/Los_Angeles,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4244,Pretoria,South Africa,ZAF,,Pretoria,wup_urban_centre,Africa/Johannesburg,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4278,Hamburg,Germany,DEU,,Hamburg,wup_urban_centre,Europe/Berlin,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4325,Khartoum,Sudan,SDN,,Khartoum,wup_urban_centre,Africa/Khartoum,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4328,Sana'a,Yemen,YEM,,Sana'a,wup_urban_centre,Asia/Aden,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4352,Ilorin,Nigeria,NGA,,Ilorin,wup_urban_centre,Africa/Lagos,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4398,Banha,Egypt,EGY,,Banha,wup_urban_centre,Africa/Cairo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4408,Peshawar,Pakistan,PAK,,Peshawar,wup_urban_centre,Asia/Karachi,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4424,Fez,Morocco,MAR,,Fez,wup_urban_centre,Africa/Casablanca,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4425,Leeds,United Kingdom,GBR,,Leeds,wup_urban_centre,Europe/London,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4433,Tembisa,South Africa,ZAF,,Tembisa,wup_urban_centre,Africa/Johannesburg,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4435,Cairo,Egypt,EGY,,Cairo,wup_urban_centre,Africa/Cairo,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4441,Ta'izz,Yemen,YEM,,Ta'izz,wup_urban_centre,Asia/Aden,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4456,León,Mexico,MEX,,León,wup_urban_centre,America/Mexico_City,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4459,Buenos Aires,Argentina,ARG,,Buenos Aires,wup_urban_centre,America/Argentina/Buenos_Aires,11,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4483,Amritsar,India,IND,,Amritsar,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4490,Osaka,Japan,JPN,,Osaka,wup_urban_centre,Asia/Tokyo,12,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4497,Belém,Brazil,BRA,,Belém,wup_urban_centre,America/Belem,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4508,Antalya,Türkiye,TUR,,Antalya,wup_urban_centre,Europe/Istanbul,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4574,Valencia,Spain,ESP,,Valencia,wup_urban_centre,Europe/Madrid,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4580,Kananga,Democratic Republic of the Congo,COD,,Kananga,wup_urban_centre,Africa/Lubumbashi,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4601,Naha,Japan,JPN,,Naha,wup_urban_centre,Asia/Tokyo,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4622,Nizhny Novgorod,Russian Federation,RUS,,Nizhny Novgorod,wup_urban_centre,Europe/Moscow,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4627,Ahwaz,Iran (Islamic Republic of),IRN,,Ahwaz,wup_urban_centre,Asia/Tehran,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4703,Kabul,Afghanistan,AFG,,Kabul,wup_urban_centre,Asia/Kabul,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4714,Las Vegas,United States of America,USA,,Las Vegas,wup_urban_centre,America/Los_Angeles,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4715,Torreón,Mexico,MEX,,Torreón,wup_urban_centre,America/Monterrey,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4726,Naples,Italy,ITA,,Naples,wup_urban_centre,Europe/Rome,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4837,Sincan,Türkiye,TUR,,Sincan,wup_urban_centre,Europe/Istanbul,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4858,Phoenix,United States of America,USA,,Phoenix,wup_urban_centre,America/Phoenix,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4862,Goiânia,Brazil,BRA,,Goiânia,wup_urban_centre,America/Sao_Paulo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4923,Batam City,Indonesia,IDN,,Batam City,wup_urban_centre,Asia/Jakarta,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4924,Cần Thơ,Viet Nam,VNM,,Cần Thơ,wup_urban_centre,Asia/Ho_Chi_Minh,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4941,Ankara,Türkiye,TUR,,Ankara,wup_urban_centre,Europe/Istanbul,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+4997,Mesa,United States of America,USA,,Mesa,wup_urban_centre,America/Phoenix,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5012,Rostov-on-Don,Russian Federation,RUS,,Rostov-on-Don,wup_urban_centre,Europe/Moscow,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5062,Cebu City,Philippines,PHL,,Cebu City,wup_urban_centre,Asia/Manila,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5068,Barcelona,Spain,ESP,,Barcelona,wup_urban_centre,Europe/Madrid,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5114,Karaj,Iran (Islamic Republic of),IRN,,Karaj,wup_urban_centre,Asia/Tehran,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5157,Portland,United States of America,USA,,Portland,wup_urban_centre,America/Los_Angeles,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5182,Palembang,Indonesia,IDN,,Palembang,wup_urban_centre,Asia/Jakarta,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5188,Ciudad Juárez,Mexico,MEX,,Ciudad Juárez,wup_urban_centre,America/Ciudad_Juarez,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5196,Kasaï-Oriental,Democratic Republic of the Congo,COD,,Kasaï-Oriental,wup_urban_centre,Africa/Lubumbashi,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5227,Durban,South Africa,ZAF,,Durban,wup_urban_centre,Africa/Johannesburg,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5245,Nagoya,Japan,JPN,,Nagoya,wup_urban_centre,Asia/Tokyo,11,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5248,Toluca,Mexico,MEX,,Toluca,wup_urban_centre,America/Mexico_City,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5256,El Mansura,Egypt,EGY,,El Mansura,wup_urban_centre,Africa/Cairo,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5262,Basra,Iraq,IRQ,,Basra,wup_urban_centre,Asia/Baghdad,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5264,Tehran,Iran (Islamic Republic of),IRN,,Tehran,wup_urban_centre,Asia/Tehran,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5337,Munich,Germany,DEU,,Munich,wup_urban_centre,Europe/Berlin,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5386,Seattle,United States of America,USA,,Seattle,wup_urban_centre,America/Los_Angeles,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5407,Bandar Lampung,Indonesia,IDN,,Bandar Lampung,wup_urban_centre,Asia/Jakarta,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5433,Yangon,Myanmar,MMR,,Yangon,wup_urban_centre,Asia/Yangon,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5435,Ho Chi Minh City,Viet Nam,VNM,,Ho Chi Minh City,wup_urban_centre,Asia/Ho_Chi_Minh,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5439,Mexico City,Mexico,MEX,,Mexico City,wup_urban_centre,America/Mexico_City,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5483,Mardan,Pakistan,PAK,,Mardan,wup_urban_centre,Asia/Karachi,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5489,Đà Nẵng,Viet Nam,VNM,,Đà Nẵng,wup_urban_centre,Asia/Ho_Chi_Minh,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5536,Jodhpur,India,IND,,Jodhpur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5560,Mingora,Pakistan,PAK,,Mingora,wup_urban_centre,Asia/Karachi,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5576,Berlin,Germany,DEU,,Berlin,wup_urban_centre,Europe/Berlin,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5590,Jakarta,Indonesia,IDN,,Jakarta,wup_urban_centre,Asia/Jakarta,25,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5593,Sendai,Japan,JPN,,Sendai,wup_urban_centre,Asia/Tokyo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5822,Hyderabad,Pakistan,PAK,,Hyderabad,wup_urban_centre,Asia/Karachi,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5833,Brasília,Brazil,BRA,,Brasília,wup_urban_centre,America/Sao_Paulo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5852,Davao City,Philippines,PHL,,Davao City,wup_urban_centre,Asia/Manila,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5884,Isfahan,Iran (Islamic Republic of),IRN,,Isfahan,wup_urban_centre,Asia/Tehran,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5907,Jalandhar,India,IND,,Jalandhar,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5915,Puebla,Mexico,MEX,,Puebla,wup_urban_centre,America/Mexico_City,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5923,Kazan,Russian Federation,RUS,,Kazan,wup_urban_centre,Europe/Moscow,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5938,London,United Kingdom,GBR,,London,wup_urban_centre,Europe/London,10,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5956,San Antonio,United States of America,USA,,San Antonio,wup_urban_centre,America/Chicago,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5991,Bandung,Indonesia,IDN,,Bandung,wup_urban_centre,Asia/Jakarta,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+5995,Porto Alegre,Brazil,BRA,,Porto Alegre,wup_urban_centre,America/Sao_Paulo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6006,Khulna,Bangladesh,BGD,,Khulna,wup_urban_centre,Asia/Dhaka,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6030,Tokyo,Japan,JPN,,Tokyo,wup_urban_centre,Asia/Tokyo,20,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6032,Denver,United States of America,USA,,Denver,wup_urban_centre,America/Denver,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6037,Al Zaqaziq,Egypt,EGY,,Al Zaqaziq,wup_urban_centre,Africa/Cairo,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6051,Austin,United States of America,USA,,Austin,wup_urban_centre,America/Chicago,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6086,Tarogong,Indonesia,IDN,,Tarogong,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6158,Savar,Bangladesh,BGD,,Savar,wup_urban_centre,Asia/Dhaka,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6186,Benin City,Nigeria,NGA,,Benin City,wup_urban_centre,Africa/Lagos,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6218,Monterrey,Mexico,MEX,,Monterrey,wup_urban_centre,America/Monterrey,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6234,Tasikmalaya,Indonesia,IDN,,Tasikmalaya,wup_urban_centre,Asia/Jakarta,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6237,Houston,United States of America,USA,,Houston,wup_urban_centre,America/Chicago,10,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6249,Dhaka,Bangladesh,BGD,,Dhaka,wup_urban_centre,Asia/Dhaka,26,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6276,Warri,Nigeria,NGA,,Warri,wup_urban_centre,Africa/Lagos,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6315,Gaziantep,Türkiye,TUR,,Gaziantep,wup_urban_centre,Europe/Istanbul,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6353,Addis Ababa,Ethiopia,ETH,,Addis Ababa,wup_urban_centre,Africa/Addis_Ababa,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6408,Ahmedabad,India,IND,,Ahmedabad,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6425,Kishoreganj,Bangladesh,BGD,,Kishoreganj,wup_urban_centre,Asia/Dhaka,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6427,Cirebon,Indonesia,IDN,,Cirebon,wup_urban_centre,Asia/Jakarta,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6446,Curitiba,Brazil,BRA,,Curitiba,wup_urban_centre,America/Sao_Paulo,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6504,Ludhiana,India,IND,,Ludhiana,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6577,Lubumbashi,Democratic Republic of the Congo,COD,,Lubumbashi,wup_urban_centre,Africa/Lubumbashi,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6620,Dallas,United States of America,USA,,Dallas,wup_urban_centre,America/Chicago,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6648,Slawi,Indonesia,IDN,,Slawi,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6703,Sarvestan,Iran (Islamic Republic of),IRN,,Sarvestan,wup_urban_centre,Asia/Tehran,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6708,Purwokerto,Indonesia,IDN,,Purwokerto,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6712,Otite,Nigeria,NGA,,Otite,wup_urban_centre,Africa/Lagos,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6721,Brahmanbaria,Bangladesh,BGD,,Brahmanbaria,wup_urban_centre,Asia/Dhaka,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+6909,Asyut,Egypt,EGY,,Asyut,wup_urban_centre,Africa/Cairo,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7017,Islāmābād,Pakistan,PAK,,Islāmābād,wup_urban_centre,Asia/Karachi,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7035,Yogyakarta,Indonesia,IDN,,Yogyakarta,wup_urban_centre,Asia/Jakarta,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7063,Semarang,Indonesia,IDN,,Semarang,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7072,Mashhad,Iran (Islamic Republic of),IRN,,Mashhad,wup_urban_centre,Asia/Tehran,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7121,Campinas,Brazil,BRA,,Campinas,wup_urban_centre,America/Sao_Paulo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7152,Yekaterinburg,Russian Federation,RUS,,Yekaterinburg,wup_urban_centre,Asia/Yekaterinburg,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7158,Surakarta,Indonesia,IDN,,Surakarta,wup_urban_centre,Asia/Jakarta,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7167,Multan,Pakistan,PAK,,Multan,wup_urban_centre,Asia/Karachi,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7221,Sylhet,Bangladesh,BGD,,Sylhet,wup_urban_centre,Asia/Dhaka,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7228,Suhaj,Egypt,EGY,,Suhaj,wup_urban_centre,Africa/Cairo,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7233,Surat,India,IND,,Surat,wup_urban_centre,Asia/Kolkata,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7289,Miami,United States of America,USA,,Miami,wup_urban_centre,America/New_York,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7302,Minneapolis [Saint Paul],United States of America,USA,,Minneapolis [Saint Paul],wup_urban_centre,America/Chicago,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7303,São Paulo,Brazil,BRA,,São Paulo,wup_urban_centre,America/Sao_Paulo,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7330,Onitsha,Nigeria,NGA,,Onitsha,wup_urban_centre,Africa/Lagos,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7337,Vadodara,India,IND,,Vadodara,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7349,Sargodha,Pakistan,PAK,,Sargodha,wup_urban_centre,Asia/Karachi,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7369,Owerri,Nigeria,NGA,,Owerri,wup_urban_centre,Africa/Lagos,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7380,Fort Lauderdale,United States of America,USA,,Fort Lauderdale,wup_urban_centre,America/New_York,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7397,Luxor,Egypt,EGY,,Luxor,wup_urban_centre,Africa/Cairo,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7409,Beni,Democratic Republic of the Congo,COD,,Beni,wup_urban_centre,Africa/Lubumbashi,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7420,São Luís,Brazil,BRA,,São Luís,wup_urban_centre,America/Fortaleza,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7434,Port Harcourt,Nigeria,NGA,,Port Harcourt,wup_urban_centre,Africa/Lagos,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7476,Chandigarh,India,IND,,Chandigarh,wup_urban_centre,Asia/Kolkata,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7486,Novosibirsk,Russian Federation,RUS,,Novosibirsk,wup_urban_centre,Asia/Novosibirsk,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7505,Santos,Brazil,BRA,,Santos,wup_urban_centre,America/Sao_Paulo,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7537,Chattogram,Bangladesh,BGD,,Chattogram,wup_urban_centre,Asia/Dhaka,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7621,Kutubdia,Bangladesh,BGD,,Kutubdia,wup_urban_centre,Asia/Dhaka,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7656,Aboh,Nigeria,NGA,,Aboh,wup_urban_centre,Africa/Lagos,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7704,Abuja,Nigeria,NGA,,Abuja,wup_urban_centre,Africa/Lagos,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7724,Faisalabad,Pakistan,PAK,,Faisalabad,wup_urban_centre,Asia/Karachi,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7728,Surabaya,Indonesia,IDN,,Surabaya,wup_urban_centre,Asia/Jakarta,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7737,Malang,Indonesia,IDN,,Malang,wup_urban_centre,Asia/Jakarta,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7747,Chicago,United States of America,USA,,Chicago,wup_urban_centre,America/Chicago,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7749,Kaduna,Nigeria,NGA,,Kaduna,wup_urban_centre,Africa/Lagos,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7785,Aba,Nigeria,NGA,,Aba,wup_urban_centre,Africa/Lagos,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7802,Belo Horizonte,Brazil,BRA,,Belo Horizonte,wup_urban_centre,America/Sao_Paulo,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7915,Enugu,Nigeria,NGA,,Enugu,wup_urban_centre,Africa/Lagos,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7917,Vasai-Virar,India,IND,,Vasai-Virar,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7935,Rio de Janeiro,Brazil,BRA,,Rio de Janeiro,wup_urban_centre,America/Sao_Paulo,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+7945,Mumbai,India,IND,,Mumbai,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8021,Lahore,Pakistan,PAK,,Lahore,wup_urban_centre,Asia/Karachi,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8026,Sao Goncalo,Brazil,BRA,,Sao Goncalo,wup_urban_centre,America/Sao_Paulo,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8038,Denpasar,Indonesia,IDN,,Denpasar,wup_urban_centre,Asia/Makassar,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8042,Gujranwala,Pakistan,PAK,,Gujranwala,wup_urban_centre,Asia/Karachi,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8064,Jaipur,India,IND,,Jaipur,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8120,Kalyan-Dombivli,India,IND,,Kalyan-Dombivli,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8123,"Washington, D.C.",United States of America,USA,,"Washington, D.C.",wup_urban_centre,America/New_York,8,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8126,Sialkot,Pakistan,PAK,,Sialkot,wup_urban_centre,Asia/Karachi,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8172,Baltimore,United States of America,USA,,Baltimore,wup_urban_centre,America/New_York,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8199,Samarinda,Indonesia,IDN,,Samarinda,wup_urban_centre,Asia/Makassar,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8223,Uyo,Nigeria,NGA,,Uyo,wup_urban_centre,Africa/Lagos,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8229,Vitória,Brazil,BRA,,Vitória,wup_urban_centre,America/Sao_Paulo,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8270,Philadelphia,United States of America,USA,,Philadelphia,wup_urban_centre,America/New_York,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8285,Fortaleza,Brazil,BRA,,Fortaleza,wup_urban_centre,America/Fortaleza,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8297,Makassar,Indonesia,IDN,,Makassar,wup_urban_centre,Asia/Makassar,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8354,New York City,United States of America,USA,,New York City,wup_urban_centre,America/New_York,14,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8364,New Delhi,India,IND,,New Delhi,wup_urban_centre,Asia/Kolkata,11,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8374,Salvador,Brazil,BRA,,Salvador,wup_urban_centre,America/Bahia,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8376,Saharanpur,India,IND,,Saharanpur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8394,Nashik,India,IND,,Nashik,wup_urban_centre,Asia/Kolkata,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8435,Kano,Nigeria,NGA,,Kano,wup_urban_centre,Africa/Lagos,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8493,Boston,United States of America,USA,,Boston,wup_urban_centre,America/New_York,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8494,Maceió,Brazil,BRA,,Maceió,wup_urban_centre,America/Maceio,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8506,Natal,Brazil,BRA,,Natal,wup_urban_centre,America/Fortaleza,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8508,Dehradun,India,IND,,Dehradun,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8535,Recife,Brazil,BRA,,Recife,wup_urban_centre,America/Recife,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8550,João Pessoa,Brazil,BRA,,João Pessoa,wup_urban_centre,America/Fortaleza,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8604,Kota,India,IND,,Kota,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8616,Pune,India,IND,,Pune,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8652,Meerut,India,IND,,Meerut,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8846,Maiduguri,Nigeria,NGA,,Maiduguri,wup_urban_centre,Africa/Lagos,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8886,Indore,India,IND,,Indore,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8935,Aligarh,India,IND,,Aligarh,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8971,Agra,India,IND,,Agra,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8979,Moradabad,India,IND,,Moradabad,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+8983,Chhatrapati Sambhajinagar,India,IND,,Chhatrapati Sambhajinagar,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9121,Gwalior,India,IND,,Gwalior,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9183,Bareilly,India,IND,,Bareilly,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9213,Bhopal,India,IND,,Bhopal,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9287,Solapur,India,IND,,Solapur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9497,Thalassery,India,IND,,Thalassery,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9587,Kozhikode,India,IND,,Kozhikode,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9603,Kanpur,India,IND,,Kanpur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9663,Ponnani,India,IND,,Ponnani,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9717,Lucknow,India,IND,,Lucknow,wup_urban_centre,Asia/Kolkata,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9737,Thrissur,India,IND,,Thrissur,wup_urban_centre,Asia/Kolkata,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9765,Kochi,India,IND,,Kochi,wup_urban_centre,Asia/Kolkata,9,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9769,Mysuru,India,IND,,Mysuru,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9793,Nagpur,India,IND,,Nagpur,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9847,Kollam,India,IND,,Kollam,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9851,Jabalpur,India,IND,,Jabalpur,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9857,Kottayam,India,IND,,Kottayam,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9895,Coimbatore,India,IND,,Coimbatore,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9913,Hyderabad,India,IND,,Hyderabad,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+9949,Bengaluru,India,IND,,Bengaluru,wup_urban_centre,Asia/Kolkata,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10013,Thiruvananthapuram,India,IND,,Thiruvananthapuram,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10021,Tiruppur,India,IND,,Tiruppur,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10119,Prayagraj,India,IND,,Prayagraj,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10215,Salem,India,IND,,Salem,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10281,Gyanpur,India,IND,,Gyanpur,wup_urban_centre,Asia/Kolkata,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10301,Madurai,India,IND,,Madurai,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10399,Gorakhpur,India,IND,,Gorakhpur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10415,Tiruchirappalli,India,IND,,Tiruchirappalli,wup_urban_centre,Asia/Kolkata,1,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10435,Durg,India,IND,,Durg,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10447,Varanasi,India,IND,,Varanasi,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10523,Raipur,India,IND,,Raipur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10677,Vijayawada,India,IND,,Vijayawada,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10747,Chennai,India,IND,,Chennai,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10755,Barharia,India,IND,,Barharia,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10789,Maharajganj,India,IND,,Maharajganj,wup_urban_centre,Asia/Kolkata,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10889,Dighwara,India,IND,,Dighwara,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+10971,Mehsi,India,IND,,Mehsi,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11027,Hajipur,India,IND,,Hajipur,wup_urban_centre,Asia/Kolkata,15,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11039,Patna,India,IND,,Patna,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11221,Bibhutpur,India,IND,,Bibhutpur,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11255,Visakhapatnam,India,IND,,Visakhapatnam,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11269,Begusarai,India,IND,,Begusarai,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11291,Ranchi,India,IND,,Ranchi,wup_urban_centre,Asia/Kolkata,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11445,Dhanbad,India,IND,,Dhanbad,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11460,Macau - Zhuhai,"China, Macao SAR",MAC,,Macau - Zhuhai,wup_urban_centre,Asia/Shanghai,5,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11483,Jamshedpur,India,IND,,Jamshedpur,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11531,Asansol,India,IND,,Asansol,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11540,Tuen Mun,"China, Hong Kong SAR",HKG,,Tuen Mun,wup_urban_centre,Asia/Hong_Kong,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11566,Tamar (Hong Kong),"China, Hong Kong SAR",HKG,,Tamar (Hong Kong),wup_urban_centre,Asia/Hong_Kong,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11573,Bhubaneshwar,India,IND,,Bhubaneshwar,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11609,Malda,India,IND,,Malda,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11633,Dhulian,India,IND,,Dhulian,wup_urban_centre,Asia/Kolkata,3,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11733,Berhampore,India,IND,,Berhampore,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11755,Tamluk,India,IND,,Tamluk,wup_urban_centre,Asia/Kolkata,6,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11821,Kolkata,India,IND,,Kolkata,wup_urban_centre,Asia/Kolkata,12,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+11949,Guwahati,India,IND,,Guwahati,wup_urban_centre,Asia/Kolkata,2,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+12126,Taichung,"China, Taiwan Province of China",TWN,,Taichung,wup_urban_centre,Asia/Taipei,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+12128,Taipei,"China, Taiwan Province of China",TWN,,Taipei,wup_urban_centre,Asia/Taipei,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+12135,Kaohsiung,"China, Taiwan Province of China",TWN,,Kaohsiung,wup_urban_centre,Asia/Taipei,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
+110000,Beijing,China,CHN,Beijing,"Tongzhou, Beijing",seat_urban_centre,Asia/Shanghai,10,administrative_urban_residents,2020,https://chinacensus.org/zh/census/beijing-1088/
+120000,Tianjin,China,CHN,Tianjin,Tianjin,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tianjin-1094/
+130100,Shijiazhuang,China,CHN,Hebei,Shijiazhuang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shijiazhuang-1983/
+130200,Tangshan,China,CHN,Hebei,Tangshan,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tangshan-2045/
+130300,Qinhuangdao,China,CHN,Hebei,Qinhuangdao,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qinhuangdao-1989/
+130400,Handan,China,CHN,Hebei,Handan,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/handan-1995/
+130500,Xingtai,China,CHN,Hebei,Xingtai,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xingtai-2003/
+130600,Baoding,China,CHN,Hebei,Baoding,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/baoding-2009/
+130700,Zhangjiakou,China,CHN,Hebei,Zhangjiakou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhangjiakou-2015/
+130800,Chengde,China,CHN,Hebei,Chengde,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chengde-2021/
+130900,Cangzhou,China,CHN,Hebei,Cangzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/cangzhou-2027/
+131000,Langfang,China,CHN,Hebei,Langfang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/langfang-2033/
+131100,Hengshui,China,CHN,Hebei,Hengshui,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hengshui-2039/
+140100,Taiyuan,China,CHN,Shanxi,Taiyuan,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/taiyuan-306/
+140200,Datong,China,CHN,Shanxi,Datong,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/datong-941/
+140400,Changzhi,China,CHN,Shanxi,Changzhi,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/changzhi-916/
+140500,Jincheng,China,CHN,Shanxi,Jincheng,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jincheng-922/
+140700,Jinzhong,China,CHN,Shanxi,Jinzhong,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jinzhong-910/
+140800,Yuncheng,China,CHN,Shanxi,Yuncheng,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yuncheng-934/
+140900,Xinzhou,China,CHN,Shanxi,Xinzhou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xinzhou-896/
+141000,Linfen,China,CHN,Shanxi,Linfen,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/linfen-928/
+141100,Lüliang,China,CHN,Shanxi,Lüliang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/lvliang-903/
+150100,Hohhot,China,CHN,Inner Mongolia,Hohhot,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hohhot-1619/
+150200,Baotou,China,CHN,Inner Mongolia,Baotou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/baotou-1626/
+150400,Chifeng,China,CHN,Inner Mongolia,Chifeng,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chifeng-1640/
+150500,Tongliao,China,CHN,Inner Mongolia,Tongliao,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tongliao-1646/
+150600,Ordos,China,CHN,Inner Mongolia,Ordos,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ordos-1652/
+150700,Hulunbuir,China,CHN,Inner Mongolia,Hulunbuir,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hulunbuir-1658/
+150900,Ulanqab,China,CHN,Inner Mongolia,Ulanqab,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ulanqab-1670/
+210100,Shenyang,China,CHN,Liaoning,Shenyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shenyang-1540/
+210200,Dalian,China,CHN,Liaoning,Dalian,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dalian-1546/
+210300,Anshan,China,CHN,Liaoning,Anshan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/anshan-1552/
+210400,Fushun,China,CHN,Liaoning,Fushun,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/fushun-1559/
+210500,Benxi,China,CHN,Liaoning,Benxi,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/benxi-1565/
+210600,Dandong,China,CHN,Liaoning,Dandong,seat_town_and_suburbs,Asia/Shanghai,7,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dandong-1571/
+210700,Jinzhou,China,CHN,Liaoning,Jinzhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jinzhou-1577/
+210800,Yingkou,China,CHN,Liaoning,Yingkou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yingkou-1583/
+210900,Fuxin,China,CHN,Liaoning,Fuxin,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/fuxin-1589/
+211000,Liaoyang,China,CHN,Liaoning,Liaoyang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/liaoyang-9877/
+211100,Panjin,China,CHN,Liaoning,Panjin,seat_3km_buffer,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/panjin-1595/
+211200,Tieling,China,CHN,Liaoning,Tieling,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tieling-1601/
+211300,Chaoyang,China,CHN,Liaoning,Chaoyang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhaoyang-1607/
+211400,Huludao,China,CHN,Liaoning,Huludao,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huludao-1613/
+220100,Changchun,China,CHN,Jilin,Changchun,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/changchun-2252/
+220200,Jilin,China,CHN,Jilin,Jilin,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jilin-2259/
+220500,Tonghua,China,CHN,Jilin,Tonghua,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tonghua-2278/
+220700,Songyuan,China,CHN,Jilin,Songyuan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/songyuan-2296/
+222400,Yanbian Korean Autonomous Prefecture,China,CHN,Jilin,Yanji,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yanbian-2302/
+230100,Harbin,China,CHN,Heilongjiang,Harbin,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/harbin-2394/
+230200,Qiqihar,China,CHN,Heilongjiang,Qiqihar,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qiqihar-2400/
+230300,Jixi,China,CHN,Heilongjiang,Jixi,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jixi-2431/
+230600,Daqing,China,CHN,Heilongjiang,Daqing,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/daqing-2419/
+230800,Jiamusi,China,CHN,Heilongjiang,Jiamusi,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jiamusi-2413/
+231000,Mudanjiang,China,CHN,Heilongjiang,Mudanjiang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/mudanjiang-2407/
+231200,Suihua,China,CHN,Heilongjiang,Suihua,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/suihua-2449/
+310000,Shanghai,China,CHN,Shanghai,Shanghai,seat_urban_centre,Asia/Shanghai,10,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shanghai-1082/
+320100,Nanjing,China,CHN,Jiangsu,Nanjing,seat_urban_centre,Asia/Shanghai,7,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nanjing-533/
+320200,Wuxi,China,CHN,Jiangsu,Wuxi,seat_urban_centre,Asia/Shanghai,6,administrative_urban_residents,2020,https://chinacensus.org/zh/census/wuxi-539/
+320300,Xuzhou,China,CHN,Jiangsu,Xuzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xuzhou-545/
+320400,Changzhou,China,CHN,Jiangsu,Changzhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/changzhou-551/
+320500,Suzhou,China,CHN,Jiangsu,Suzhou,seat_urban_centre,Asia/Shanghai,8,administrative_urban_residents,2020,https://chinacensus.org/zh/census/suzhou-557/
+320600,Nantong,China,CHN,Jiangsu,Nantong,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nantong-563/
+320700,Lianyungang,China,CHN,Jiangsu,Lianyungang,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/lianyungang-570/
+320800,Huai'an,China,CHN,Jiangsu,Huai'an,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huaian-576/
+320900,Yancheng,China,CHN,Jiangsu,Yancheng,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yancheng-582/
+321000,Yangzhou,China,CHN,Jiangsu,Yangzhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yangzhou-588/
+321100,Zhenjiang,China,CHN,Jiangsu,Zhenjiang,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhenjiang-594/
+321200,Taizhou,China,CHN,Jiangsu,Taizhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/taizhou-600/
+321300,Suqian,China,CHN,Jiangsu,Suqian,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/suqian-606/
+330100,Hangzhou,China,CHN,Zhejiang,Hangzhou,seat_urban_centre,Asia/Shanghai,7,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hangzhou-1188/
+330200,Ningbo,China,CHN,Zhejiang,Ningbo,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ningbo-1194/
+330300,Wenzhou,China,CHN,Zhejiang,Wenzhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/wenzhou-1200/
+330400,Jiaxing,China,CHN,Zhejiang,Jiaxing,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jiaxing-1218/
+330500,Huzhou,China,CHN,Zhejiang,Huzhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huzhou-1212/
+330600,Shaoxing,China,CHN,Zhejiang,Shaoxing,seat_urban_centre,Asia/Shanghai,6,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shaoxing-1206/
+330700,Jinhua,China,CHN,Zhejiang,Jinhua,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jinhua-1224/
+330800,Quzhou,China,CHN,Zhejiang,Quzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/quzhou-1230/
+331000,Taizhou,China,CHN,Zhejiang,Taizhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/taizhou-1236/
+331100,Lishui,China,CHN,Zhejiang,Lishui,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/lishui-1243/
+340100,Hefei,China,CHN,Anhui,Hefei,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hefei-698/
+340200,Wuhu,China,CHN,Anhui,Wuhu,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/wuhu-705/
+340300,Bengbu,China,CHN,Anhui,Bengbu,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/bengbu-711/
+340400,Huainan,China,CHN,Anhui,Huainan,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huainan-718/
+340500,Ma'anshan,China,CHN,Anhui,Ma'anshan,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/maanshan-725/
+340600,Huaibei,China,CHN,Anhui,Huaibei,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huaibei-731/
+340800,Anqing,China,CHN,Anhui,Anqing,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/anqing-746/
+341100,Chuzhou,China,CHN,Anhui,Chuzhou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chuzhou-770/
+341200,Fuyang,China,CHN,Anhui,Fuyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/fuyang-758/
+341300,Suzhou,China,CHN,Anhui,Suzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/suzhou-764/
+341500,Lu'an,China,CHN,Anhui,Lu'an,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/luan-776/
+341600,Bozhou,China,CHN,Anhui,Bozhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/bozhou-795/
+341800,Xuancheng,China,CHN,Anhui,Xuancheng,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xuancheng-782/
+350100,Fuzhou,China,CHN,Fujian,Fuzhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/fuzhou-1393/
+350200,Xiamen,China,CHN,Fujian,Xiamen,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xiamen-1399/
+350300,Putian,China,CHN,Fujian,Putian,seat_urban_centre,Asia/Shanghai,6,administrative_urban_residents,2020,https://chinacensus.org/zh/census/putian-1424/
+350400,Sanming,China,CHN,Fujian,Sanming,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/sanming-1417/
+350500,Quanzhou,China,CHN,Fujian,Quanzhou,seat_urban_centre,Asia/Shanghai,6,administrative_urban_residents,2020,https://chinacensus.org/zh/census/quanzhou-1411/
+350600,Zhangzhou,China,CHN,Fujian,Zhangzhou,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhangzhou-1405/
+350700,Nanping,China,CHN,Fujian,Nanping,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nanping-1430/
+350800,Longyan,China,CHN,Fujian,Longyan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/longyan-1436/
+350900,Ningde,China,CHN,Fujian,Ningde,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ningde-1443/
+360100,Nanchang,China,CHN,Jiangxi,Nanchang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nanchang-1258/
+360200,Jingdezhen,China,CHN,Jiangxi,Jingdezhen,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jingdezhen-1303/
+360300,Pingxiang,China,CHN,Jiangxi,Pingxiang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/pingxiang-1310/
+360400,Jiujiang,China,CHN,Jiangxi,Jiujiang,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jiujiang-1264/
+360700,Ganzhou,China,CHN,Jiangxi,Ganzhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ganzhou-1296/
+360800,Ji'an,China,CHN,Jiangxi,Ji'an,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jian-1290/
+360900,Yichun,China,CHN,Jiangxi,Yichun,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yichun-1284/
+361000,Fuzhou,China,CHN,Jiangxi,Fuzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/fuzhou-1278/
+361100,Shangrao,China,CHN,Jiangxi,Shangrao,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shangrao-1272/
+370100,Jinan,China,CHN,Shandong,Jinan,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jinan-319/
+370200,Qingdao,China,CHN,Shandong,Qingdao,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qingdao-325/
+370300,Zibo,China,CHN,Shandong,Zibo,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zibo-335/
+370400,Zaozhuang,China,CHN,Shandong,Zaozhuang,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zaozhuang-341/
+370500,Dongying,China,CHN,Shandong,Dongying,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dongying-347/
+370600,Yantai,China,CHN,Shandong,Yantai,seat_town_and_suburbs,Asia/Shanghai,8,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yantai-353/
+370700,Weifang,China,CHN,Shandong,Weifang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/weifang-359/
+370800,Jining,China,CHN,Shandong,Jining,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jining-365/
+370900,Tai'an,China,CHN,Shandong,Tai'an,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/taian-373/
+371000,Weihai,China,CHN,Shandong,Weihai,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/weihai-379/
+371100,Rizhao,China,CHN,Shandong,Rizhao,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/rizhao-385/
+371300,Linyi,China,CHN,Shandong,Linyi,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/linyi-410/
+371400,Dezhou,China,CHN,Shandong,Dezhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dezhou-397/
+371500,Liaocheng,China,CHN,Shandong,Liaocheng,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/liaocheng-403/
+371600,Binzhou,China,CHN,Shandong,Binzhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/binzhou-391/
+371700,Heze,China,CHN,Shandong,Heze,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/heze-418/
+410100,Zhengzhou,China,CHN,Henan,Zhengzhou,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhengzhou-424/
+410200,Kaifeng,China,CHN,Henan,Kaifeng,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/kaifeng-431/
+410300,Luoyang,China,CHN,Henan,Luoyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/luoyang-882/
+410400,Pingdingshan,China,CHN,Henan,Pingdingshan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/pingdingshan-438/
+410500,Anyang,China,CHN,Henan,Anyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/anyang-444/
+410700,Xinxiang,China,CHN,Henan,Xinxiang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xinxiang-457/
+410800,Jiaozuo,China,CHN,Henan,Jiaozuo,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jiaozuo-463/
+410900,Puyang,China,CHN,Henan,Puyang,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/puyang-469/
+411000,Xuchang,China,CHN,Henan,Xuchang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xuchang-475/
+411100,Luohe,China,CHN,Henan,Luohe,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tahe-482/
+411200,Sanmenxia,China,CHN,Henan,Sanmenxia,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/sanmenxia-488/
+411300,Nanyang,China,CHN,Henan,Nanyang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nanyang-513/
+411400,Shangqiu,China,CHN,Henan,Shangqiu,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shangqiu-494/
+411500,Xinyang,China,CHN,Henan,Xinyang,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xinyang-519/
+411600,Zhoukou,China,CHN,Henan,Zhoukou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhoukou-501/
+411700,Zhumadian,China,CHN,Henan,Zhumadian,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhumadian-507/
+420100,Wuhan,China,CHN,Hubei,Wuhan,seat_urban_centre,Asia/Shanghai,6,administrative_urban_residents,2020,https://chinacensus.org/zh/census/wuhan-801/
+420200,Huangshi,China,CHN,Hubei,Huangshi,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huangshi-807/
+420300,Shiyan,China,CHN,Hubei,Shiyan,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shiyan-813/
+420500,Yichang,China,CHN,Hubei,Yichang,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yichang-819/
+420600,Xiangyang,China,CHN,Hubei,Xiangyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xiangyang-825/
+420800,Jingmen,China,CHN,Hubei,Jingmen,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jingmen-838/
+420900,Xiaogan,China,CHN,Hubei,Xiaogan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xiaogan-845/
+421000,Jingzhou,China,CHN,Hubei,Jingzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jingzhou-851/
+421100,Huanggang,China,CHN,Hubei,Huanggang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huanggang-857/
+421200,Xianning,China,CHN,Hubei,Xianning,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xianning-863/
+421300,Suizhou,China,CHN,Hubei,Suizhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/suizhou-869/
+422800,Enshi Tujia and Miao Autonomous Prefecture,China,CHN,Hubei,Enshi,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/enshi-875/
+430100,Changsha,China,CHN,Hunan,Changsha,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/changsha-612/
+430200,Zhuzhou,China,CHN,Hunan,Zhuzhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhuzhou-672/
+430300,Xiangtan,China,CHN,Hunan,Xiangtan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xiangtan-678/
+430400,Hengyang,China,CHN,Hunan,Hengyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hengyang-624/
+430500,Shaoyang,China,CHN,Hunan,Shaoyang,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shaoyang-618/
+430600,Yueyang,China,CHN,Hunan,Yueyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yueyang-636/
+430700,Changde,China,CHN,Hunan,Changde,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/changde-630/
+430900,Yiyang,China,CHN,Hunan,Yiyang,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yiyang-666/
+431000,Chenzhou,China,CHN,Hunan,Chenzhou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chenzhou-654/
+431100,Yongzhou,China,CHN,Hunan,Yongzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yongzhou-642/
+431200,Huaihua,China,CHN,Hunan,Huaihua,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huaihua-648/
+431300,Loudi,China,CHN,Hunan,Loudi,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/loudi-660/
+433100,Xiangxi Tujia and Miao Autonomous Prefecture,China,CHN,Hunan,Jishou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xiangxi-685/
+440100,Guangzhou,China,CHN,Guangdong,Guangzhou,seat_urban_centre,Asia/Shanghai,9,administrative_urban_residents,2020,https://chinacensus.org/zh/census/guangzhou-1701/
+440200,Shaoguan,China,CHN,Guangdong,Shaoguan,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shaoguan-1735/
+440300,Shenzhen,China,CHN,Guangdong,Shenzhen,seat_urban_centre,Asia/Shanghai,7,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shenzhen-1707/
+440400,Zhuhai,China,CHN,Guangdong,Zhuhai,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhuhai-1716/
+440500,Shantou,China,CHN,Guangdong,Shantou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shantou-1722/
+440600,Foshan,China,CHN,Guangdong,Foshan,seat_urban_centre,Asia/Shanghai,6,administrative_urban_residents,2020,https://chinacensus.org/zh/census/foshan-1728/
+440700,Jiangmen,China,CHN,Guangdong,Jiangmen,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jiangmen-1753/
+440800,Zhanjiang,China,CHN,Guangdong,Zhanjiang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhanjiang-1741/
+440900,Maoming,China,CHN,Guangdong,Maoming,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/maoming-1760/
+441200,Zhaoqing,China,CHN,Guangdong,Zhaoqing,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhaoqing-1747/
+441300,Huizhou,China,CHN,Guangdong,Huizhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/huizhou-1766/
+441400,Meizhou,China,CHN,Guangdong,Meizhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/meizhou-1772/
+441500,Shanwei,China,CHN,Guangdong,Shanwei,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shanwei-1779/
+441600,Heyuan,China,CHN,Guangdong,Heyuan,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/heyuan-1789/
+441700,Yangjiang,China,CHN,Guangdong,Yangjiang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yangjiang-1694/
+441800,Qingyuan,China,CHN,Guangdong,Qingyuan,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qingyuan-1795/
+441900,Dongguan,China,CHN,Guangdong,Dongguan,seat_urban_centre,Asia/Shanghai,7,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dongguan-1801/
+442000,Zhongshan,China,CHN,Guangdong,Zhongshan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhongshan-1809/
+445100,Chaozhou,China,CHN,Guangdong,Chaozhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chaozhou-1816/
+445200,Jieyang,China,CHN,Guangdong,Jieyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/jieyang-1824/
+445300,Yunfu,China,CHN,Guangdong,Yunfu,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yunfu-1837/
+450100,Nanning,China,CHN,Guangxi,Nanning,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nanning-2308/
+450200,Liuzhou,China,CHN,Guangxi,Liuzhou,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/liuzhou-2314/
+450300,Guilin,China,CHN,Guangxi,Guilin,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/guilin-2320/
+450400,Wuzhou,China,CHN,Guangxi,Wuzhou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/wuzhou-2326/
+450700,Qinzhou,China,CHN,Guangxi,Qinzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qinzhou-2338/
+450800,Guigang,China,CHN,Guangxi,Guigang,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/guigang-2344/
+450900,Yulin,China,CHN,Guangxi,Yulin,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yulin-2350/
+451000,Baise,China,CHN,Guangxi,Baise,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/baise-2387/
+451200,Hechi,China,CHN,Guangxi,Hechi,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hechi-2363/
+451300,Laibin,China,CHN,Guangxi,Laibin,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/laibin-2369/
+460100,Haikou,China,CHN,Hainan,Haikou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/haikou-2082/
+500000,Chongqing,China,CHN,Chongqing,Chongqing,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chongqing-1053/
+510100,Chengdu,China,CHN,Sichuan,Chengdu,seat_urban_centre,Asia/Shanghai,7,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chengdu-1844/
+510300,Zigong,China,CHN,Sichuan,Zigong,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zigong-1856/
+510500,Luzhou,China,CHN,Sichuan,Luzhou,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/luzhou-1869/
+510600,Deyang,China,CHN,Sichuan,Deyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/deyang-1875/
+510700,Mianyang,China,CHN,Sichuan,Mianyang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/mianyang-1850/
+510800,Guangyuan,China,CHN,Sichuan,Guangyuan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/guangyuan-1882/
+510900,Suining,China,CHN,Sichuan,Suining,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/suining-1889/
+511000,Neijiang,China,CHN,Sichuan,Neijiang,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/neijiang-1895/
+511100,Leshan,China,CHN,Sichuan,Leshan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/leshan-1901/
+511300,Nanchong,China,CHN,Sichuan,Nanchong,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/nanchong-1923/
+511400,Meishan,China,CHN,Sichuan,Meishan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/meishan-1976/
+511500,Yibin,China,CHN,Sichuan,Yibin,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yibin-1915/
+511600,Guang'an,China,CHN,Sichuan,Guang'an,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/guangan-1963/
+511700,Dazhou,China,CHN,Sichuan,Dazhou,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dazhou-1929/
+511900,Bazhong,China,CHN,Sichuan,Bazhong,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/bazhong-1970/
+513400,Liangshan Yi Autonomous Prefecture,China,CHN,Sichuan,Xichang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/liangshanyi-1957/
+520100,Guiyang,China,CHN,Guizhou,Guiyang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/guiyang-1132/
+520200,Liupanshui,China,CHN,Guizhou,Liupanshui,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/liupanshui-1145/
+520300,Zunyi,China,CHN,Guizhou,Zunyi,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zunyi-1138/
+520400,Anshun,China,CHN,Guizhou,Anshun,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/anshun-1151/
+520500,Bijie,China,CHN,Guizhou,Bijie,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/bijie-1157/
+520600,Tongren,China,CHN,Guizhou,Tongren,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tongren-1163/
+522300,Qianxinan Bouyei and Miao Autonomous Prefecture,China,CHN,Guizhou,Xingyi,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qianxinan-1181/
+522600,Qiandongnan Miao and Dong Autonomous Prefecture,China,CHN,Guizhou,Kaili,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qiandongnan-1169/
+522700,Qiannan Bouyei and Miao Autonomous Prefecture,China,CHN,Guizhou,Duyun,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qiannan-1175/
+530100,Kunming,China,CHN,Yunnan,"Chenggong, Kunming",seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/kunming-2103/
+530300,Qujing,China,CHN,Yunnan,"Qilin, Qujing",seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qujing-2197/
+530400,Yuxi,China,CHN,Yunnan,Yuxi,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yuxi-2109/
+530600,Zhaotong,China,CHN,Yunnan,Zhaotong,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhaotong-2115/
+532300,Chuxiong Yi Autonomous Prefecture,China,CHN,Yunnan,Chuxiong,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chuxiong-2164/
+532500,Honghe Hani and Yi Autonomous Prefecture,China,CHN,Yunnan,Mengzi,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/honghe-2170/
+532600,Wenshan Zhuang and Miao Autonomous Prefecture,China,CHN,Yunnan,Wenshan,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/wenshan-2178/
+532900,Dali Bai Autonomous Prefecture,China,CHN,Yunnan,"Xiaguan, Dali",seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/dali-2158/
+610100,Xi'an,China,CHN,Shaanxi,Xi'an,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xian-1329/
+610300,Baoji,China,CHN,Shaanxi,Baoji,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/baoji-1335/
+610400,Xianyang,China,CHN,Shaanxi,Xianyang,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xianyang-1342/
+610500,Weinan,China,CHN,Shaanxi,Weinan,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/weinan-1348/
+610600,Yan'an,China,CHN,Shaanxi,Yan'an,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yanan-1362/
+610700,Hanzhong,China,CHN,Shaanxi,Hanzhong,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/hanzhong-1381/
+610800,Yulin,China,CHN,Shaanxi,Yulin,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yulin-1368/
+610900,Ankang,China,CHN,Shaanxi,Ankang,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ankang-1375/
+620100,Lanzhou,China,CHN,Gansu,Lanzhou,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/lanzhou-1449/
+620500,Tianshui,China,CHN,Gansu,Tianshui,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tianshui-1474/
+630100,Xining,China,CHN,Qinghai,Xining,seat_urban_centre,Asia/Shanghai,3,administrative_urban_residents,2020,https://chinacensus.org/zh/census/xining-2203/
+640100,Yinchuan,China,CHN,Ningxia,Yinchuan,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yinchuan-2051/
+650100,Ürümqi,China,CHN,Xinjiang,Ürümqi,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/urumqi-2468/
+652300,Changji Hui Autonomous Prefecture,China,CHN,Xinjiang,Changji,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/changji-2506/
+652900,Aksu Prefecture,China,CHN,Xinjiang,Aksu,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/aksu-2487/
+653100,Kashgar Prefecture,China,CHN,Xinjiang,Kashgar,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/kashgar-2493/
+654000,Ili Kazakh Autonomous Prefecture,China,CHN,Xinjiang,Yining,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/ili-2531/ | https://chinacensus.org/zh/census/tacheng-2549/ | https://chinacensus.org/zh/census/altay-2537/
