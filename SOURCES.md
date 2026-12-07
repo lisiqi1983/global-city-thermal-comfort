@@ -15,6 +15,18 @@ Modified Copernicus Climate Change Service information, retrieved in 2026. Neith
 
 The UN geographic designations identify data records. The rankings and interpretations are the work of this project.
 
+## Mainland administrative inputs
+
+The mainland footprint workflow located government seats using administrative references, including coordinates attributed by cn-pcas-geo to Amap. It also used Amap administrative boundaries distributed through Alibaba Cloud DataV GeoAtlas to clip candidate urban areas and select the final footprint. Alibaba Cloud describes the GeoAtlas data as available for learning and exchange. The maintainers have not established a separate commercial reuse permission for these administrative inputs. The published values are population weights and aggregate exposure statistics; the original boundaries and seat coordinate files are held by the providers. The project's licence covers the contributors' own rights only.
+
+[DataV usage notice](https://help.aliyun.com/zh/datav/datav-7-0/user-guide/datav-geoatlas-widgets/) · [cn-pcas-geo source statement](https://github.com/simonkuang/cn-pcas-geo) · [Licence scope](LICENSE-DATA.md)
+
+## Time zone assignments
+
+The international roster's IANA time zone identifiers were assigned by point lookup with timezonefinder 9.2.0 and timezonefinder-data 4.2026.6. Time zone boundary data are derived from timezone-boundary-builder and © OpenStreetMap contributors, licensed under the Open Database License (ODbL) 1.0. The software is MIT-licensed. The published roster contains the resulting zone identifiers. The time zone boundary polygons are available from their providers. Mainland rows use Asia/Shanghai.
+
+[timezonefinder licences](https://github.com/jannikmi/timezonefinder#license) · [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) · [OpenStreetMap attribution and licence](https://www.openstreetmap.org/copyright)
+
 ## Scientific references
 
 - Bröde et al. (2012). Deriving the operational procedure for the Universal Thermal Climate Index (UTCI). [International Journal of Biometeorology](https://doi.org/10.1007/s00484-011-0454-1)
@@ -24,4 +36,4 @@ The UN geographic designations identify data records. The rankings and interpret
 
 ## How to credit a reuse
 
-For a chart based on this release, a suitable credit is: “Source: Global City Thermal Comfort contributors, v1.0.0 (2026), CC BY 4.0. Weather: Copernicus C3S/ECMWF via Open-Meteo and NASA POWER/CERES. Population and footprints: UN DESA, EC-JRC/GHSL and China's Seventh National Population Census.” Link to the repository and the licence and indicate your changes, for example, “Selected ten cities and rounded to one decimal.” Preserve the relevant provider notices when using third-party fields or their source datasets.
+For a chart based on this release, a suitable credit is: “Source: Global City Thermal Comfort contributors, v1.1.0 (2026), CC BY 4.0. Weather: Copernicus C3S/ECMWF via Open-Meteo and NASA POWER/CERES. Population and footprints: UN DESA, EC-JRC/GHSL and China's Seventh National Population Census.” Link to the repository and the licence and indicate your changes, for example, “Selected ten cities and rounded to one decimal.” Preserve the relevant provider notices when using third-party fields or their source datasets.

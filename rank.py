@@ -51,20 +51,26 @@ def rebuild(monthly, cities):
         monthly.valid_hours <= 0
     ).any():
         raise ValueError("Invalid monthly coverage.")
-    sums = monthly.groupby("city_id")[COUNTS].sum()
+    sums = monthly.groupby("city_id")[COUNTS].sum().astype("float64")
     result = pd.DataFrame(index=sums.index)
     result["cold_penalty"] = ANNUAL_HOURS * sums.cold_sum / sums.valid_hours
     result["heat_penalty"] = ANNUAL_HOURS * sums.heat_sum / sums.valid_hours
     result["annual_penalty"] = result.cold_penalty + result.heat_penalty
+    # Average the unbounded hourly penalties first. Only the city score has a floor.
+    mean_penalty = result.annual_penalty / ANNUAL_HOURS
+    result["comfort_score"] = (100 * (1 - mean_penalty / 3)).clip(lower=0)
     result["neutral_fraction"] = sums.comfortable_hours / sums.valid_hours
     result["cold_fraction"] = sums.cool_hours / sums.valid_hours
     result["heat_fraction"] = sums.warm_hours / sums.valid_hours
     result["coverage"] = sums.valid_hours / sums.target_hours
-    result["rank"] = result.annual_penalty.rank(method="min").astype(int)
+    result["rank"] = (
+        result.comfort_score.rank(ascending=False, method="min").astype(int)
+    )
     result = cities[METADATA].merge(result, on="city_id", validate="one_to_one")
     columns = [
         "rank",
         *METADATA,
+        "comfort_score",
         "annual_penalty",
         "cold_penalty",
         "heat_penalty",
@@ -113,5 +119,5 @@ if __name__ == "__main__":
         ranking.to_csv(args.out, index=False)
     if not args.check and not args.out:
         print(
-            ranking[["rank", "city", "annual_penalty"]].head(10).to_string(index=False)
+            ranking[["rank", "city", "comfort_score"]].head(10).to_string(index=False)
         )

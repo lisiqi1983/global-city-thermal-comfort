@@ -6,7 +6,8 @@ All four files join on the integer `city_id`. The release uses UN city identifie
 
 | Field | Meaning |
 | --- | --- |
-| rank | Position among all 689 entries, lowest annual penalty first |
+| rank | Position among all 689 entries, highest unrounded comfort score first. Equal scores share the minimum rank. |
+| comfort_score | Outdoor thermal comfort on a 0–100 scale. Average signed hourly scores over valid population-weighted activity hours, then apply a floor of zero to the city result. |
 | city_id, city | Stable release key and English display name or romanized proper name |
 | country_or_area, iso3 | Country or area name and three-letter code as used for the roster |
 | province | First-level administrative area for mainland entries, otherwise empty |

@@ -23,9 +23,14 @@ Equivalently, divide the interpolated flux in W/m² by the Stefan–Boltzmann co
 
 | UTCI (°C) | −40 | −27 | −13 | 9 | 26 | 32 | 38 | 46 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Points per hour | 3 | 2 | 1 | 0 | 0 | 1 | 2 | 3 |
+| Penalty per hour | 3 | 2 | 1 | 0 | 0 | 1 | 2 | 3 |
+| Comfort points per hour (rounded here) | 0 | 33.33 | 66.67 | 100 | 100 | 66.67 | 33.33 | 0 |
 
-Interpolate between adjacent anchors. Below −40 °C, add one point per further 13 °C of cold. Above 46 °C, add one point per further 8 °C of heat. Both endpoints of the 9–26 °C band score zero. For example, an hour at 0 °C UTCI contributes 9/22 cold points, while an hour at 32 °C UTCI contributes one heat point. Rain is a separate descriptive indicator. Cold rain requires UTCI below 9 °C and hourly liquid precipitation of at least 0.1 mm, using total precipitation minus snowfall water equivalent at the interval end.
+Interpolate the penalty between adjacent anchors. Below −40 °C, add one penalty point per further 13 °C of cold. Above 46 °C, add one penalty point per further 8 °C of heat. Both endpoints of the 9–26 °C band carry zero penalty. An hour at 0 °C UTCI contributes 9/22 cold penalty points, while an hour at 32 °C UTCI contributes one heat penalty point.
+
+For an hourly penalty $p$, hourly comfort is $100(1-p/3)$. At 54 °C UTCI the penalty is 4 and the hour earns −33⅓ comfort points. With equal exposure to 20 °C and 54 °C, the mean is 33⅓ points. Negative hourly scores carry through the aggregation.
+
+Rain is a separate descriptive indicator. Cold rain requires UTCI below 9 °C and hourly liquid precipitation of at least 0.1 mm, using total precipitation minus snowfall water equivalent at the interval end.
 
 ## Scoring a city
 
@@ -33,7 +38,11 @@ For grid cell $g$ and hour $t$, let $w_g$ denote the fixed share of the city pop
 
 $$S=5{,}475\;\frac{\sum_{g,t} w_g h_t I_{gt}p_{gt}}{\sum_{g,t} w_g h_t I_{gt}}.$$
 
-The scale is 365 days × 15 hours. Sum all monthly numerators and denominators before dividing. The total is the sum of the cold and heat components. Sort unrounded totals in ascending order and assign exact ties the minimum rank. The neutral fraction uses the valid exposure as its denominator. Coverage divides valid exposure by target exposure.
+The scale is 365 days × 15 hours. Sum all monthly numerators and denominators before dividing. Let $P$ be the sum of the annualized cold and heat penalties. Averaging the signed hourly comfort scores and flooring the final result gives
+
+$$C=\max\left(0,\ 100\left[1-\frac{P}{16{,}425}\right]\right).$$
+
+The denominator is 5,475 hours × 3 penalty points per hour. A city earns 100 when all its valid exposure falls within 9–26 °C and zero when its mean penalty reaches or exceeds 3. Sort the unrounded city scores in descending order and assign exact ties the minimum rank. The neutral fraction uses valid exposure as its denominator. Coverage divides valid exposure by target exposure.
 
 ## Rebuild from hourly archives
 
@@ -52,4 +61,4 @@ The downloads span two decades. Run the stages sequentially. Finished archive su
 
 ## Interpretation
 
-UTCI incorporates temperature, humidity, wind and radiant exposure under its standard activity and clothing assumptions. A zero score here means the hour falls in the adopted no-thermal-stress interval. Individual preferences, altitude-related oxygen availability, indoor conditions, air pollution and street-level shade are outside the score. Coarse weather and radiation grids can miss topography, street geometry and urban microclimates. A small score difference between cities should be read alongside the components and exposure fractions. This release gives point estimates.
+UTCI incorporates temperature, humidity, wind and radiant exposure under its standard activity and clothing assumptions. The neutral fraction reports how often UTCI was in the no-thermal-stress band. The comfort score also reflects how far conditions lay outside that band. Individual preferences, altitude-related oxygen availability, indoor conditions, air pollution and street-level shade are outside the score. Coarse weather and radiation grids can miss topography, street geometry and urban microclimates. A small score difference between cities should be read alongside the components and exposure fractions. This release gives point estimates.
