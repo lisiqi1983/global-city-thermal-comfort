@@ -10,6 +10,7 @@ from pathlib import Path
 LOCALE_DIR = Path(__file__).resolve().parent / "locales"
 LOCALES = json.loads((LOCALE_DIR / "languages.json").read_text(encoding="utf-8"))
 DEFAULT_LOCALE = "en"
+CITY_CATALOG_EDITION = "v1.4.5"
 PLACEHOLDER = re.compile(r"\{([a-zA-Z_][a-zA-Z_0-9]*)\}")
 
 
@@ -102,7 +103,7 @@ def city_messages(code):
 
 
 def build_city_catalogs():
-    directory = LOCALE_DIR / "city" / "v1.4.4"
+    directory = LOCALE_DIR / "city" / CITY_CATALOG_EDITION
     directory.mkdir(parents=True, exist_ok=True)
     for code in LOCALES:
         catalog = json.dumps(city_messages(code), ensure_ascii=False, separators=(",", ":"))

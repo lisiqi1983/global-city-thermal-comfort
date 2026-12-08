@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-locale-fallback="" data-root="./" dir="ltr" lang="en">
+<html data-city-catalog="site/locales/city/v1.4.5/en.json" data-locale-fallback="" data-root="./" dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -159,15 +159,12 @@ summary::-webkit-details-marker {display:none}
 .hero {display:grid;grid-template-columns:1fr 1.08fr;gap:4%;align-items:center}
 .hero>div,.intro>* {min-width:0}
 .hero .period,.intro .period {display:flex;align-items:center;gap:.48em;color:#f2cf86;font-weight:650;font-size:.83rem;letter-spacing:.03em;margin:0 0 14px}
-.period::before {content:"";display:inline-block;width:24px;height:2px;background:currentColor}
 .period span {color:#b5c4ae;padding:0}
 .hero h1,.intro h1 {font-size:clamp(2.35rem,3.9vw,3.75rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
 :lang(zh-Hans) .hero h1,:lang(zh-Hans) .intro h1 {font-family:var(--serif);line-height:1.16;font-weight:650;letter-spacing:.015em}
 .hero .lead,.intro .lead {margin-top:13px;color:#deeadc;font-size:.98rem;max-width:63ch;line-height:1.65}
 .hero-actions {display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
-.main-action,.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
-.main-action {background:var(--gold);color:#213e33;border-radius:7px;padding:8px 15px}
-.main-action::after {content:"↓"}.main-action:hover {background:#ffe3a8}
+.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
 .second-action,.resources summary {color:#f5f5e9}.second-action {text-decoration:underline;text-underline-offset:4px}
 .resources .links {right:auto;left:0;min-width:min(310px,80vw);margin:0}
 .map-panel {min-width:0}.map-panel summary {display:none}
@@ -183,7 +180,10 @@ body[data-page="night"] .intro {background:radial-gradient(ellipse at 100% 0,#32
 .sectionhead {align-items:center;margin:0 0 15px}
 .section h2,.distribution h2 {color:var(--ink);font-family:var(--serif);font-weight:550;font-size:clamp(1.55rem,2.45vw,2.3rem);letter-spacing:-.035em}
 :lang(zh-Hans) .section h2 {font-weight:650;letter-spacing:.005em}
-.sectionhead>a,.links a {color:var(--green)}
+.sectionhead>a,.links a,.comparison-heading .resources summary {color:var(--green)}
+.comparison-heading {position:relative}
+.comparison-heading .resources {position:static}
+.comparison-heading .resources .links {inset-inline-start:auto;inset-inline-end:0}
 .filters,.section .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-items:end;gap:10px 13px;margin-top:14px}
 .filters label,.section .filters label {width:100%;min-width:0;font-weight:650;font-size:.8rem}
 .filters label:has(input[type="search"]) {grid-column:span 1}
@@ -271,7 +271,8 @@ footer {margin-top:26px;background:var(--pine)}
   .hero .period,.intro .period {margin-bottom:8px;font-size:.74rem}
   .hero .lead,.intro .lead {font-size:.88rem;line-height:1.45;margin-top:9px}
   .hero-actions {gap:9px 16px;margin-top:12px}
-  .main-action,.second-action,.resources summary {font-size:.8rem;min-height:34px}
+  body[data-page="night"] .filters label:has(#query) {grid-column:1/-1}
+  .second-action,.resources summary {font-size:.8rem;min-height:34px}
   .map-panel {margin-top:8px}
   .map-panel summary {display:flex;align-items:center;gap:6px;color:#d7e3ce;font-size:.75rem;min-height:28px}
   .map-panel figure {max-width:440px}
@@ -320,7 +321,11 @@ footer {margin-top:26px;background:var(--pine)}
 }
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
 
-html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country","q","page","layout"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"City counts by 10-point score interval.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Qualifying entries: {n}","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Nighttime outdoor comfort","chart.nightHeadline":"Where are nights most comfortable?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area"}</script><script defer="" src="site/bundles/shared.js?v=935909a1efbf"></script><script defer="" src="site/bundles/annual.js?v=7acfe0d681a0"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" rel="canonical"/>
+@media(max-width:400px) {
+  .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
+}
+
+html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country","q","page","layout"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"City counts by 10-point score interval.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Qualifying entries: {n}","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Nighttime outdoor comfort","chart.nightHeadline":"Where are nights most comfortable?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area"}</script><script defer="" src="site/bundles/shared.js?v=a117951bb967"></script><script defer="" src="site/bundles/annual.js?v=7acfe0d681a0"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/" hreflang="zh-Hans" rel="alternate"/>
@@ -348,8 +353,8 @@ html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["cou
 <section aria-labelledby="title" class="hero">
 <div><p class="period">2006–2025 <span> / </span> 07:00–22:00 local time</p>
 <h1 id="title">Outdoor thermal comfort<br/>in million-plus cities</h1>
-<p class="lead">Compare 689 urban areas across 128 countries and areas. The score reflects how often people may encounter heat or cold outdoors and how intense those conditions are.</p>
-<div class="hero-actions"><a class="main-action" href="#rankings">Browse rankings</a><a class="second-action" href="#charts">Download charts</a></div></div>
+<p class="lead">Quito, Bogotá and Lima lead the annual ranking. Across 689 urban areas in 128 countries and areas, the score accounts for how often it gets too cold or too hot outdoors and by how much.</p>
+<div class="hero-actions"><a class="second-action" href="#charts">Download charts</a></div></div>
 <details class="map-panel" open=""><summary>Sample coverage</summary><figure><img alt="World map of the urban areas in this study. Dots mark their weighted weather-grid locations." data-src="site/coverage-map.png" fetchpriority="low" height="485" loading="lazy" width="1080"/><figcaption>Urban areas studied</figcaption></figure></details></section>
 <noscript><p>This interactive view needs JavaScript. <a href="figures/rankings/global/complete.png">View the full global chart</a> or <a href="data/ranking.csv">download the rankings CSV</a>.</p></noscript>
 <p class="error" hidden="" id="error" role="alert">Could not load the ranking. <a href="./">Reload the page</a> or <a href="data/ranking.csv">open the published CSV</a>.</p>

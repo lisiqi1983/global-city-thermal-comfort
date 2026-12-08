@@ -1,42 +1,44 @@
 # Global City Thermal Comfort
 
-Explore the annual, monthly, seasonal and nighttime rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comfort/), [Spanish](https://lisiqi1983.github.io/global-city-thermal-comfort/es/) or [Simplified Chinese](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/). Each language uses the same published city IDs and scores.
+Live rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comfort/), [Spanish](https://lisiqi1983.github.io/global-city-thermal-comfort/es/) and [Simplified Chinese](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/) · [All 689 scores (CSV)](data/ranking.csv) · [Method](METHODS.md) · [Sources and reuse](SOURCES.md)
 
-[Spanish feature: Quito, Bogotá and Lima through the seasons](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
+Quito leads the annual ranking with **99.73 out of 100**, followed by Bogotá (98.69) and Lima (98.44). The study covers 689 urban areas in **128 countries and areas**. It uses hourly weather from **2006 through 2025**, between **07:00 and 22:00 local time**.
 
-Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor thermal comfort, followed by Bogotá (98.69) and Lima (98.44). The study covers **128 countries and areas**, using hourly weather during **07:00–22:00 local time** from **2006 through 2025**.
+[Spanish feature: Quito, Bogotá and Lima through the seasons](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/) · [Download the versioned CSV (v1.1.0)](https://raw.githubusercontent.com/lisiqi1983/global-city-thermal-comfort/v1.1.0/data/ranking.csv) · [Full-size ranking graphic](figures/top-10.png) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
 
-[Browse all 689 scores](data/ranking.csv) · [Download the versioned CSV](https://raw.githubusercontent.com/lisiqi1983/global-city-thermal-comfort/v1.1.0/data/ranking.csv) · [Full-size ranking graphic](figures/top-10.png) · [Method](METHODS.md) · [Sources and reuse](SOURCES.md)
-
-**Million-plus city charts** · [Full global poster](figures/rankings/global/complete.png) · [English gallery](figures/rankings/README.md) · [Local-language gallery for all 128 countries and areas](figures/local/README.md). Country and area charts show local and global ranks side by side. The graphics use the v1.1.0 scores. [English PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.1/million-plus-city-charts.zip) · [Local-language PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.2/local-language-city-charts.zip)
+**Million-plus city charts** · [Full global poster](figures/rankings/global/complete.png) · [English gallery](figures/rankings/README.md) · [Local-language gallery for all 128 countries and areas](figures/local/README.md) · [English PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.1/million-plus-city-charts.zip) · [Local-language PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.2/local-language-city-charts.zip). These static sheets use the v1.1.0 annual scores, and country or area charts place local and global ranks side by side.
 
 ![Global top ten for outdoor thermal comfort, with city scores and shares of hours in the no-thermal-stress band. Quito, Bogotá and Lima lead.](figures/top-10.png)
 
 ## Illustrated ranking charts
 
-The explorer opens in **Visual ranking** view. Each city has a score and a proportional bar for cold, comfort-band and hot exposure hours. The figures update with the selected period, country and scoring profile. On a phone the bar sits below the city and score. Use **Data table** for the full metrics or **Chart this page of results** for the downloadable PNG. Country or area selections show both ranks. The v1.4.4 graphic edition uses a light hatched blue for cold hours and a solid dark green for the comfort band. Select a city to see its day and night scores, monthly pattern and local seasons. [Download edition graphics](figures/editions/v1.4.4/README.md).
+The bar beside each score shows how often conditions were cold, comfortable or hot during the selected hours. Light blue hatching marks cold hours and solid dark green marks the comfort band. Select a country or area to see both the local and global ranks.
+
+Select a city to see how its daytime and nighttime scores change over the year. **Data table** shows the figures behind the bars. **Chart this page of results** saves the current selection as a PNG. [Download the v1.4.4 graphics](figures/editions/v1.4.4/README.md).
 
 ## Calendar-month rankings
 
-[Explore all twelve months](https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html) · [8,268 city-month rankings (CSV)](data/calendar_rankings.csv) · [Method](METHODS.md#calendar-month-rankings)
+[All twelve months](https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html) · [8,268 city-month rankings (CSV)](data/calendar_rankings.csv) · [Method](METHODS.md#calendar-month-rankings)
 
-In the March ranking, Yuxi is second among 689 urban areas. Lima leads in June through September. Select a city on the monthly page to inspect its twelve scores and positions. Each month pools twenty years of valid activity hours; the annual ranking and its underlying data retain their published values.
+Lima leads the monthly rankings from June through September. In February, 52.1% of its daytime hours fall in the comfort band. By June that share reaches 94.4%. Each monthly ranking pools the same calendar month over twenty years, using the 07:00–22:00 local window for all 689 urban areas.
 
 ## Winter warmth and summer coolness
 
-[Explore the seasonal rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html) · [Default profile CSV](data/seasonal/preference-2.csv) · [All five profiles](data/seasonal/) · [Recalculation inputs](data/seasonal_inputs.parquet) · [Method](METHODS.md#seasonal-preference-rankings)
+[Seasonal rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html) · [Default profile CSV](data/seasonal/preference-2.csv) · [All five profiles](data/seasonal/) · [Recalculation inputs](data/seasonal_inputs.parquet) · [Method](METHODS.md#seasonal-preference-rankings)
 
-Each city is assessed in its own coldest or hottest consecutive three months. The default project preference gives double weight to cold below 18°C UTCI for winter warmth, or heat above 23°C UTCI for summer coolness. Bogotá leads the winter-warmth ranking in its May–July cold season. Dublin leads the summer-coolness ranking in June–August. To compare trips at the same time of year, choose a calendar month. Each profile CSV includes both comparisons for all 689 urban areas.
+Bogotá leads the winter warmth ranking for May–July, its coldest three months. Dublin leads the summer coolness ranking for June–August, its warmest three. Each city gets its own three-month window. For a trip in July, for example, select July on the seasonal page to compare every city in that month. The default winter score doubles the penalty below 18 °C UTCI. The summer score doubles it above 23 °C UTCI.
 
 ## Nighttime outdoor thermal comfort
 
-Which cities have mild evenings for a walk or an outdoor meal? The nighttime edition covers **20:00 to 02:00 local time**. Cali (Colombia) and Beni (Democratic Republic of the Congo) share first place for the year. All their valid population-weighted exposure fell in the 9–26°C UTCI band.
+[Night rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/night.html) · [Standard comparisons (CSV)](data/night_rankings.csv) · [Monthly night inputs (CSV)](data/night_inputs.csv) · [Method and custom exports](METHODS.md#nighttime-outdoor-thermal-comfort)
 
-Compare the full year, any month, or each city's coldest or warmest three consecutive months at night. Choose a start and end month for a holiday or trip, including a range that crosses December. The 128 country and area filters show the selected group's size and both ranks. [Night rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/night.html) · [Standard comparisons (CSV)](data/night_rankings.csv) · [Monthly night inputs (CSV)](data/night_inputs.csv) · [Method and custom exports](METHODS.md#nighttime-outdoor-thermal-comfort)
+Cali (Colombia) and Beni (Democratic Republic of the Congo) share first place for the year. All their valid population-weighted exposure from **20:00 to 02:00 the next day, local time**, fell in the 9–26 °C UTCI comfort band. You can also compare a single month, each city's coldest or warmest three consecutive months, or a trip of your own, such as December–February.
 
 ## Reading the score
 
-An hour within **9–26 °C UTCI** earns 100 points. Hourly scores reach zero at −40 °C and 46 °C and turn negative beyond those anchors. The city score is the average over valid hours, weighted by population and local activity time, with a minimum of zero applied after averaging. Higher scores indicate greater overall thermal comfort. Quito's score is **99.73 points** and its share of valid hours in the no-thermal-stress band is **94.2%**. The CSV gives both measures alongside the annual cold and heat penalties.
+The Universal Thermal Climate Index (UTCI) combines air temperature, humidity, wind and radiation. An hour at **9–26 °C UTCI** earns 100 points. The hourly score falls to zero at −40 °C and 46 °C and turns negative beyond those temperatures. The city score averages valid hours, weighted by population and local activity time. The minimum city score is zero.
+
+Quito scores **99.73 points** with **94.2%** of its valid daytime hours in the comfort band. Hours just outside the band can still earn nearly 100 points. The distinction affects the order of cities. Lisbon ranks **9th** by score and **17th** by its share of hours in the band. The annual CSV includes both measures and the cold and heat penalties.
 
 [Version 1.0.0](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.0.0) presents the ranking by annual penalty. Version 1.1.0 expresses the same exposure on a fixed 0–100 city scale. All 689 rank positions match across these two editions. The stress thresholds come from UTCI research. The point scale and city ranking are this project's choices.
 
@@ -70,7 +72,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.4.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.4) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.5.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.5) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 

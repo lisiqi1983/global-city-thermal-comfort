@@ -122,7 +122,7 @@ const explorerUI = (() => {
   let cityTextRequest;
   function cityText() {
     if (!cityTextRequest) {
-      cityTextRequest = fetch(asset("site/locales/city/v1.4.4/"+locale+".json")).then(response => {
+      cityTextRequest = fetch(asset(document.documentElement.dataset.cityCatalog)).then(response => {
         if (!response.ok) throw Error("City text unavailable");
         return response.json();
       }).catch(error => { cityTextRequest = null; throw error; });

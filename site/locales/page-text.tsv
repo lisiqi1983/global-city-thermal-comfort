@@ -10,7 +10,7 @@ nav.seasonal	Seasonal	Estacional	避寒避暑榜
 annual.hours	07:00–22:00 local time	07:00–22:00, hora local	当地时间 07:00–22:00
 annual.headingFirst	Outdoor thermal comfort	Confort térmico al aire libre	百万人口城市
 annual.headingSecond	in million-plus cities	en ciudades de más de un millón de habitantes	户外热舒适度全年榜
-annual.lead	Compare 689 urban areas across 128 countries and areas. The score reflects how often people may encounter heat or cold outdoors and how intense those conditions are.	Compara 689 áreas urbanas de 128 países y territorios. La puntuación refleja con qué frecuencia se experimenta frío o calor al aire libre y con qué intensidad.	比较 128 个国家和地区的 689 个城市地区。分数同时反映在户外遇到冷、热的频率以及程度。
+annual.lead	Quito, Bogotá and Lima lead the annual ranking. Across 689 urban areas in 128 countries and areas, the score accounts for how often it gets too cold or too hot outdoors and by how much.	Quito, Bogotá y Lima encabezan la clasificación anual. La puntuación de las 689 áreas urbanas de 128 países y territorios depende de cuánto se apartan del intervalo de confort y con qué frecuencia.	全年榜前三名是基多、波哥大和利马。榜单覆盖 128 个国家和地区的 689 个城市地区。偏冷、偏热的时间越长，或偏离舒适区越远，得分就越低。
 annual.distribution	Worldwide score distribution	Distribución mundial de las puntuaciones	全球分数分布
 annual.binNote	City counts by 10-point score interval.	Número de áreas urbanas por tramo de 10 puntos.	每 10 分一个区间，显示落入该区间的城市地区数。
 common.needsJs	This interactive view needs JavaScript.	Esta vista interactiva requiere JavaScript.	此交互榜单需要启用 JavaScript。
@@ -34,7 +34,7 @@ night.title	Nighttime outdoor thermal comfort · Global City Thermal Comfort	Con
 night.description	Compare outdoor thermal comfort from 8 pm to 2 am in 689 urban areas, for the year, a month, a trip or each city's coldest and warmest nights.	Compara el confort térmico al aire libre de 20:00 a 02:00 en 689 áreas urbanas durante todo el año, un mes, un viaje o la estación fría o cálida de cada ciudad.	比较 689 个城市地区从晚 8 点到次日凌晨 2 点的户外冷热，可查全年、单月、自选出行月份或各地冷暖季。
 night.hours	2006–2025 · 20:00–02:00 local time	2006–2025 · 20:00–02:00, hora local	2006–2025 年 · 当地 20:00 至次日 02:00
 night.skip	Skip to night rankings	Ir a la clasificación nocturna	跳至夜间榜单
-night.lead	Where are evenings mild enough for a walk or an outdoor meal? Compare how often, and how far, conditions stray from the UTCI no-thermal-stress band between 8 pm and 2 am.	¿Dónde son suaves las noches para pasear o cenar al aire libre? Compara con qué frecuencia y en qué medida el índice UTCI se aleja del intervalo sin estrés térmico entre las 20:00 y las 02:00.	想在晚饭后散步，或坐在户外吃宵夜？这张榜比较晚 8 点至次日凌晨 2 点各地偏冷、偏热的时长和程度。
+night.lead	Cali in Colombia and Beni in the Democratic Republic of the Congo share first place for the year. In both cities, all the valid nighttime exposure counted in the ranking fell within the 9–26 °C UTCI comfort band.	Cali (Colombia) y Beni (República Democrática del Congo) comparten el primer puesto anual. En ambas ciudades, el 100 % de las horas nocturnas válidas, ponderadas por población, quedó en el intervalo de confort de 9 a 26 °C UTCI.	哥伦比亚的卡利和刚果（金）的贝尼并列全年夜间榜第一。两地计入排名的有效夜间时段，按人口加权后，100% 都在 9–26 °C 的 UTCI 舒适区。
 night.download	Download annual, monthly and local-season rankings	Descargar las clasificaciones anuales, mensuales y por estación local	下载全年、逐月和当地冷暖季排名
 night.inputs	Download night exposure inputs	Descargar los datos para reproducir el cálculo nocturno	下载夜间复算数据
 night.citation	Cite this edition · v1.4.0	Citar esta edición · v1.4.0	引用本版 · v1.4.0
@@ -93,7 +93,7 @@ monthly.title	Calendar-month rankings · Global City Thermal Comfort	Clasificaci
 monthly.skip	Skip to monthly rankings	Ir a la clasificación mensual	跳至逐月排名
 common.dayWindow	2006–2025 · 07:00–22:00 local time	2006–2025 · 07:00–22:00, hora local	2006–2025 年 · 当地时间 07:00–22:00
 monthly.heading	Calendar-month rankings	Clasificación por mes	逐月热舒适度排名
-monthly.lead	Where is outdoor thermal stress mildest in March? Compare 689 urban areas during the same month, pooling twenty years of local activity hours.	¿Dónde es más suave el clima al aire libre en marzo? Compara las 689 áreas urbanas en un mismo mes con las horas de actividad local de veinte años.	例如，哪些城市的三月户外体感最舒适？选择月份，比较 689 个城市地区在二十年里该月的当地活动时段。
+monthly.lead	Chongqing ranks 20th worldwide in February. Although 36.0% of its daytime hours fall below the comfort band, cold costs it only 1.81 points. Choose a month to compare all 689 urban areas.	Chongqing ocupa el puesto 20 del mundo en febrero. Aunque el 36,0 % de sus horas diurnas queda por debajo del intervalo de confort, el frío le resta solo 1,81 puntos. Elige un mes para comparar las 689 áreas urbanas.	重庆二月排全球第 20。虽然有 36.0% 的日间时段偏冷，低温却只扣了 1.81 分。选一个月，就能看 689 个城市地区在同一个月的排名。
 monthly.download	Download all 12 rankings (CSV)	Descargar las doce clasificaciones (CSV)	下载全部 12 个月的排名（CSV）
 monthly.citation	Cite this edition · v1.2.0	Citar esta edición · v1.2.0	引用此版本 · v1.2.0
 rankings.compare	Compare cities	Comparar ciudades	比较城市
@@ -115,7 +115,7 @@ seasonal.description	Compare outdoor thermal comfort during each city's own cold
 seasonal.title	Warm winters & cool summers · Global City Thermal Comfort	Inviernos suaves y veranos frescos · Global City Thermal Comfort	全球城市户外热舒适度 · 暖冬凉夏榜
 seasonal.skip	Skip to the seasonal rankings	Ir a la clasificación estacional	跳至暖冬凉夏排名
 seasonal.heading	Warm winters & cool summers	Inviernos suaves y veranos frescos	暖冬凉夏榜
-seasonal.lead	Which cities stay mild in their coldest months? Which offer relief in their hottest months? Each city uses its own climate calendar. For a trip in a specific month, switch the comparison period.	¿Dónde se está a gusto en los meses más fríos o más calurosos? Cada ciudad tiene su propio calendario climático. Para planificar un viaje, elige un mes concreto.	哪些城市冬季温和，哪些城市夏季凉爽？这里按各地自身的气候季节比较，也可以按出行月份筛选。
+seasonal.lead	Bogotá leads for winter warmth in May–July. Dublin leads for summer coolness in June–August. Each city is scored over its own coldest or warmest three months by default.	Bogotá encabeza la lista para evitar el frío entre mayo y julio. Dublín lidera la de veranos frescos entre junio y agosto. Por defecto, se usan los tres meses consecutivos más fríos o más cálidos de cada ciudad.	波哥大凭 5–7 月的表现排避寒榜第一，都柏林凭 6–8 月的表现排避暑榜第一。默认按每座城市自己最冷或最热的连续三个月来比。
 seasonal.download	Download selected profile (CSV)	Descargar el perfil seleccionado (CSV)	下载当前计分方案（CSV）
 seasonal.inputs	Seasonal inputs (Parquet)	Datos estacionales (Parquet)	季节统计输入（Parquet）
 seasonal.citation	Cite this edition · v1.3.0	Citar esta edición · v1.3.0	引用此版本 · v1.3.0

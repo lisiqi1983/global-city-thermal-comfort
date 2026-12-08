@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-locale-fallback="" data-root="./" dir="ltr" lang="en">
+<html data-city-catalog="site/locales/city/v1.4.5/en.json" data-locale-fallback="" data-root="./" dir="ltr" lang="en">
 <head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Compare outdoor thermal comfort during each city's own coldest or hottest three months, or during a chosen travel month." name="description"/>
 <title>Warm winters &amp; cool summers · Global City Thermal Comfort</title>
@@ -170,15 +170,12 @@ summary::-webkit-details-marker {display:none}
 .hero {display:grid;grid-template-columns:1fr 1.08fr;gap:4%;align-items:center}
 .hero>div,.intro>* {min-width:0}
 .hero .period,.intro .period {display:flex;align-items:center;gap:.48em;color:#f2cf86;font-weight:650;font-size:.83rem;letter-spacing:.03em;margin:0 0 14px}
-.period::before {content:"";display:inline-block;width:24px;height:2px;background:currentColor}
 .period span {color:#b5c4ae;padding:0}
 .hero h1,.intro h1 {font-size:clamp(2.35rem,3.9vw,3.75rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
 :lang(zh-Hans) .hero h1,:lang(zh-Hans) .intro h1 {font-family:var(--serif);line-height:1.16;font-weight:650;letter-spacing:.015em}
 .hero .lead,.intro .lead {margin-top:13px;color:#deeadc;font-size:.98rem;max-width:63ch;line-height:1.65}
 .hero-actions {display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
-.main-action,.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
-.main-action {background:var(--gold);color:#213e33;border-radius:7px;padding:8px 15px}
-.main-action::after {content:"↓"}.main-action:hover {background:#ffe3a8}
+.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
 .second-action,.resources summary {color:#f5f5e9}.second-action {text-decoration:underline;text-underline-offset:4px}
 .resources .links {right:auto;left:0;min-width:min(310px,80vw);margin:0}
 .map-panel {min-width:0}.map-panel summary {display:none}
@@ -194,7 +191,10 @@ body[data-page="night"] .intro {background:radial-gradient(ellipse at 100% 0,#32
 .sectionhead {align-items:center;margin:0 0 15px}
 .section h2,.distribution h2 {color:var(--ink);font-family:var(--serif);font-weight:550;font-size:clamp(1.55rem,2.45vw,2.3rem);letter-spacing:-.035em}
 :lang(zh-Hans) .section h2 {font-weight:650;letter-spacing:.005em}
-.sectionhead>a,.links a {color:var(--green)}
+.sectionhead>a,.links a,.comparison-heading .resources summary {color:var(--green)}
+.comparison-heading {position:relative}
+.comparison-heading .resources {position:static}
+.comparison-heading .resources .links {inset-inline-start:auto;inset-inline-end:0}
 .filters,.section .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-items:end;gap:10px 13px;margin-top:14px}
 .filters label,.section .filters label {width:100%;min-width:0;font-weight:650;font-size:.8rem}
 .filters label:has(input[type="search"]) {grid-column:span 1}
@@ -282,7 +282,8 @@ footer {margin-top:26px;background:var(--pine)}
   .hero .period,.intro .period {margin-bottom:8px;font-size:.74rem}
   .hero .lead,.intro .lead {font-size:.88rem;line-height:1.45;margin-top:9px}
   .hero-actions {gap:9px 16px;margin-top:12px}
-  .main-action,.second-action,.resources summary {font-size:.8rem;min-height:34px}
+  body[data-page="night"] .filters label:has(#query) {grid-column:1/-1}
+  .second-action,.resources summary {font-size:.8rem;min-height:34px}
   .map-panel {margin-top:8px}
   .map-panel summary {display:flex;align-items:center;gap:6px;color:#d7e3ce;font-size:.75rem;min-height:28px}
   .map-panel figure {max-width:440px}
@@ -330,7 +331,11 @@ footer {margin-top:26px;background:var(--pine)}
   .sections-nav a {padding-inline:7px}.resources .links {position:static}
 }
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
-</style><script>if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="site/rank-data/v1.4.4/seasonal/preference-2/winter_warmth/local_quarter.csv";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"City counts by 10-point score interval.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Qualifying entries: {n}","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Nighttime outdoor comfort","chart.nightHeadline":"Where are nights most comfortable?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area"}</script><script defer="" src="site/bundles/shared.js?v=935909a1efbf"></script><script defer="" src="site/bundles/seasonal.js?v=839584b39526"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" rel="canonical"/>
+
+@media(max-width:400px) {
+  .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
+}
+</style><script>if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="site/rank-data/v1.4.4/seasonal/preference-2/winter_warmth/local_quarter.csv";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"City counts by 10-point score interval.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Qualifying entries: {n}","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Nighttime outdoor comfort","chart.nightHeadline":"Where are nights most comfortable?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area"}</script><script defer="" src="site/bundles/shared.js?v=a117951bb967"></script><script defer="" src="site/bundles/seasonal.js?v=839584b39526"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/seasonal.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" hreflang="zh-Hans" rel="alternate"/>
@@ -355,9 +360,9 @@ footer {margin-top:26px;background:var(--pine)}
 <header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation" class="sections-nav"><a href="./">Annual</a> <a href="monthly.html">Monthly</a> <a aria-current="page" href="seasonal.html">Seasonal</a> <a href="night.html">At night</a> <a href="method.html">Method</a></nav><details class="language-menu"><summary aria-label="Language · English">English</summary><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" dir="ltr" href="seasonal.html" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="es/seasonal.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" dir="ltr" href="zh-hans/seasonal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 · 07:00–22:00 local time</p><h1>Warm winters &amp; cool summers</h1>
-<p class="lead">Which cities stay mild in their coldest months? Which offer relief in their hottest months? Each city uses its own climate calendar. For a trip in a specific month, switch the comparison period.</p>
-<div class="hero-actions"><a class="main-action" href="#results">Compare the cities</a><details class="resources"><summary>Data and citation</summary><p class="links"><a download="" href="data/seasonal/preference-2.csv" id="download">Download selected profile (CSV)</a><a download="" href="data/seasonal_inputs.parquet">Seasonal inputs (Parquet)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">Cite this edition · v1.3.0</a></p></details></div></section>
-<section class="section" id="results"><h2>Compare cities</h2>
+<p class="lead">Bogotá leads for winter warmth in May–July. Dublin leads for summer coolness in June–August. Each city is scored over its own coldest or warmest three months by default.</p>
+</section>
+<section class="section" id="results"><div class="sectionhead comparison-heading"><h2>Compare cities</h2><details class="resources"><summary>Data and citation</summary><p class="links"><a download="" href="data/seasonal/preference-2.csv" id="download">Download selected profile (CSV)</a><a download="" href="data/seasonal_inputs.parquet">Seasonal inputs (Parquet)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">Cite this edition · v1.3.0</a></p></details></div>
 <div class="filters"><label>Preference<select id="aim"><option value="winter_warmth">Winter warmth</option><option value="summer_coolness">Summer coolness</option></select></label>
 <label>Comparison period<select id="period"></select></label><label>Scoring profile<select id="profile"><option value="preference-2">Seasonal comfort band · 2×</option><option value="preference-1.5">Seasonal comfort band · 1.5×</option><option value="preference-3">Seasonal comfort band · 3×</option><option value="weighted-2">Original band · 2×</option><option value="baseline">Original score · 1×</option></select></label>
 <label>Country or area<select disabled="" id="country"><option value="">Worldwide</option></select></label>
