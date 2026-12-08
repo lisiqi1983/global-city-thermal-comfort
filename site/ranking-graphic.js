@@ -165,7 +165,7 @@ const rankingGraphic = (() => {
     label(rankX,legendY,local?text("Local","Local","组内"):text("Rank","Puesto","名次"),small,colors.muted,600);
     label(nameX,legendY,text("City / area","Ciudad / área","城市／地区"),small,colors.muted,600);
     label(scoreX,legendY,text("Score / 100","Puntos / 100","得分／100"),small,colors.muted,600,"right");
-    const names=[text("Cold","Frío","偏冷"),text("Comfort band","Confort","舒适区内"),text("Hot","Calor","偏热")];
+    const names=[text("Cold","Frío","偏冷"),text("Comfort band","Confort","舒适区"),text("Hot","Calor","偏热")];
     const palette=[colors.cold,colors.middle,colors.hot];
     function keyedValue(i, y, value, size, weight) {
       font(size,weight);

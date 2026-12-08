@@ -48,7 +48,7 @@ def check(browser, base):
             page.goto(base + folder + route + "#ranking-graphic", timeout=90000)
             canvas = page.locator("#ranking-graphic canvas[aria-label]")
             canvas.wait_for(timeout=60000)
-            assert {"en":"Comfort band", "es":"Confort", "zh-hans":"舒适区内"}[language] in capture(page)
+            assert {"en":"Comfort band", "es":"Confort", "zh-hans":"舒适区"}[language] in capture(page)
             assert flag_count(page) == 20
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert canvas.evaluate("c => c.width === 1080 && c.height > 2000")
