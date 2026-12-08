@@ -22,6 +22,14 @@ def capture(page):
         return labels;
     }""")
 
+def flag_count(page):
+    return page.evaluate("""() => {
+        const canvas=document.createElement('canvas'), ctx=canvas.getContext('2d');
+        let count=0; ctx.drawImage=()=>count++;
+        rankingGraphic.paint(canvas);
+        return count;
+    }""")
+
 
 def csv_rows(file):
     with (ROOT / "data" / file).open(encoding="utf8", newline="") as stream:
@@ -40,6 +48,8 @@ def check(browser, base):
             page.goto(base + folder + route + "#ranking-graphic", timeout=90000)
             canvas = page.locator("#ranking-graphic canvas[aria-label]")
             canvas.wait_for(timeout=60000)
+            assert {"en":"Comfort band", "es":"Confort", "zh-hans":"舒适区"}[language] in capture(page)
+            assert flag_count(page) == 20
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             assert canvas.evaluate("c => c.width === 1080 && c.height > 2000")
             if name == "annual":
@@ -56,6 +66,7 @@ def check(browser, base):
                 labels = capture(page)
                 assert "8" in labels and any(x.endswith(" "+chongqing["rank"]) for x in labels)
                 assert any("250" in x and "689" in x for x in labels)
+                assert flag_count(page) == 1
                 with page.expect_download() as download:
                     page.locator("#ranking-graphic button").click()
                 exported = Path(download.value.path()).read_bytes()
@@ -66,6 +77,15 @@ def check(browser, base):
             if name in ("seasonal","summer"):
                 limits = "18–26" if name == "seasonal" else "9–23"
                 assert any(limits in s for s in capture(page))
+                page.locator("#country").select_option("CHN")
+                assert flag_count(page) == 1
+                if name=="summer" and language=="zh-hans":
+                    assert any("青海" in s for s in capture(page))
+                page.locator("#profile").select_option("baseline")
+                page.locator("#rows tr").first.wait_for(timeout=60000)
+                assert any("9–26" in s for s in capture(page))
+                page.locator("#country").select_option("MAC")
+                assert page.locator("#rows tr").count() == 1 and flag_count(page) == 0
             if name == "night":
                 labels = capture(page)
                 assert labels.count("=1") == 2
