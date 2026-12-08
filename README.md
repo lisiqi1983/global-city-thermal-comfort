@@ -1,6 +1,6 @@
 # Global City Thermal Comfort
 
-[Explore the interactive rankings and chart library](https://lisiqi1983.github.io/global-city-thermal-comfort/)
+Explore the annual, calendar-month and seasonal rankings and their scoring method in [English](https://lisiqi1983.github.io/global-city-thermal-comfort/), [Spanish](https://lisiqi1983.github.io/global-city-thermal-comfort/es/) or [Simplified Chinese](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/). Each language uses the same published city IDs and scores.
 
 [Spanish feature: Quito, Bogotá and Lima through the seasons](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
 

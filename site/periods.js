@@ -1,10 +1,12 @@
 "use strict";
 const field = id => document.getElementById(id);
-const months = Array.from({length: 12}, (_, i) => new Intl.DateTimeFormat("en", {month: "long", timeZone: "UTC"}).format(new Date(Date.UTC(2000, i, 1))));
-const pct = n => (Number(n) * 100).toFixed(1) + "%";
-const points = n => Number(n).toFixed(2);
-const searchKey = s => s.normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase();
-const locationKey = r => searchKey([r.city, r.country_or_area, r.province, r.climate_area].join(" "));
+function monthNames(style) {
+  const format = new Intl.DateTimeFormat(locale, {month:style, timeZone:"UTC"});
+  return Array.from({length:12}, (_, i) => format.format(new Date(Date.UTC(2000, i, 1))));
+}
+const months = monthNames("long"), shortMonths = monthNames("short");
+const pct = percent;
+const points = n => decimal(n, 2);
 function node(tag, text) {
   const el = document.createElement(tag);
   el.textContent = text;
@@ -22,20 +24,28 @@ function fillTableRow(cells) {
 }
 function cityLabel(row, select) {
   const box = document.createElement("div");
-  const name = node(select ? "button" : "b", row.city);
+  const name = node(select ? "button" : "b", cityName(row));
   if (select) { name.className = "city-link"; name.onclick = select; }
   box.append(name);
-  if (row.climate_area && row.climate_area !== row.city) box.append(node("small", row.climate_area));
+  if (row.climate_area && row.climate_area !== row.city) box.append(node("small", areaName(row)));
   return box;
 }
 function paginate(getRows, makeRow) {
-  let page = 0;
+  let page = Math.max(0, (parseInt(new URLSearchParams(location.search).get("page"), 10) || 1) - 1);
   function render(reset = true) {
     if (reset) page = 0;
     const rows = getRows();
+    page = Math.min(page, Math.max(0, Math.ceil(rows.length/20)-1));
     const start = page * 20;
-    field("rows").replaceChildren(...rows.slice(start,start+20).map(makeRow));
-    field("summary").textContent = rows.length ? (start+1) + "–" + Math.min(start+20, rows.length) + " of " + rows.length + " matching urban areas" : "No matching urban areas.";
+    field("rows").replaceChildren(...rows.slice(start,start+20).map(row => {
+      const element = makeRow(row);
+      element.dataset.cityId = row.city_id;
+      return element;
+    }));
+    field("summary").textContent = rows.length ? tr("range", {first:start+1, last:Math.min(start+20,rows.length), total:rows.length}) : tr("empty");
+    const url = new URL(location.href);
+    if (page) url.searchParams.set("page", page+1); else url.searchParams.delete("page");
+    saveState(url);
     field("prev").disabled = page === 0;
     field("next").disabled = start+20 >= rows.length;
   }
@@ -44,5 +54,5 @@ function paginate(getRows, makeRow) {
   return render;
 }
 function showError() {
-  field("summary").textContent = "The ranking could not be loaded. Reload the page or use the CSV download above.";
+  field("summary").textContent = tr("error");
 }

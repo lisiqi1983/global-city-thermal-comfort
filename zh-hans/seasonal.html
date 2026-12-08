@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="比较各城市最冷或最热三个月的户外体感，也可选择一个出行月份。" name="description"/>
+<title>全球城市户外热舒适度 · 暖冬凉夏榜</title>
+<link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=739035daef"></script><script defer="" src="../site/seasonal.js?v=4b563f337b"></script>
+
+<link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" rel="canonical"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="en" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/seasonal.html" hreflang="es" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Global City Thermal Comfort" property="og:site_name"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" property="og:url"/>
+<meta content="全球城市户外热舒适度 · 暖冬凉夏榜" property="og:title"/>
+<meta content="比较各城市最冷或最热三个月的户外体感，也可选择一个出行月份。" property="og:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/zh-hans-seasonal.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="分享图 · 全球城市户外热舒适度 · 暖冬凉夏榜" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="全球城市户外热舒适度 · 暖冬凉夏榜" name="twitter:title"/>
+<meta content="比较各城市最冷或最热三个月的户外体感，也可选择一个出行月份。" name="twitter:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/zh-hans-seasonal.png" name="twitter:image"/>
+<meta content="分享图 · 全球城市户外热舒适度 · 暖冬凉夏榜" name="twitter:image:alt"/></head>
+<body><a class="skip" href="#results">跳至暖冬凉夏排名</a>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="主导航"><a href="./">全年榜</a> <a href="monthly.html">逐月榜</a> <a aria-current="page" href="seasonal.html">暖冬凉夏榜</a> <a href="method.html">评分方法</a></nav><nav aria-label="切换语言" class="languages"><a data-language="en" href="../seasonal.html" hreflang="en" lang="en">English</a> <a data-language="es" href="../es/seasonal.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" href="../zh-hans/seasonal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><p class="period">2006–2025 年 · 当地时间 07:00–22:00</p><h1>暖冬凉夏榜</h1>
+<p class="lead">哪些城市冬季温和，哪些城市夏季凉爽？这里按各地自身的气候季节比较，也可以按出行月份筛选。</p>
+<p class="links"><a download="" href="../data/seasonal/preference-2.csv" id="download">下载当前计分方案（CSV）</a><a download="" href="../data/seasonal_inputs.parquet">季节统计输入（Parquet）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">引用此版本 · v1.3.0</a></p></section>
+<section class="section" id="results"><h2>比较城市</h2>
+<div class="filters"><label>体感偏好<select id="aim"><option value="winter_warmth">冬季温暖</option><option value="summer_coolness">夏季凉爽</option></select></label>
+<label>比较时段<select id="period"></select></label><label>计分方案<select id="profile"><option value="preference-2">季节目标区间 · 2 倍</option><option value="preference-1.5">季节目标区间 · 1.5 倍</option><option value="preference-3">季节目标区间 · 3 倍</option><option value="weighted-2">原始区间 · 2 倍</option><option value="baseline">原始计分 · 1 倍</option></select></label>
+<label>比较范围<select id="scope"><option value="global">全球（689）</option><option value="mainland">中国内地（250）</option></select></label>
+<label>城市、政府驻地或国家<input id="query" placeholder="搜索城市或地区" type="search"/></label></div>
+<p class="explain" id="formula"></p><p aria-live="polite" id="summary">正在加载排名…</p>
+<div class="tablebox"><table><thead><tr><th>全球排名</th><th hidden="" id="local-head">内地排名</th><th>城市 / 体感评估区</th><th>计分月份</th><th>得分 / 100</th><th>国家或地区</th><th>平均气温</th><th>偏冷扣分</th><th>偏热扣分</th><th>目标区间小时占比</th><th>季节温差</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span>冷热扣分以百分制中的分值表示。</span><div><button disabled="" id="prev">上一页</button> <button disabled="" id="next">下一页</button></div></div></section>
+<section class="section"><h2>如何选定当地冬夏</h2>
+<p class="explain">每座城市比较 12 个可能的连续三个月时段，包括跨年的时段。依据按人口和时长加权的 2 米平均气温，选出最冷或最热的三个月，再用考虑湿度、风和辐射的 UTCI 计算体感得分。季节温差指最热与最冷两个时段的平均气温之差。</p>
+<p class="explain">默认暖冬目标为 18–26 °C UTCI，偏冷扣分加倍。默认凉夏目标为 9–23 °C UTCI，偏热扣分加倍。这些区间和权重是项目设定的偏好。可另选原始的 9–26 °C 区间或其他权重，分别查看综合得分和目标区间小时占比。</p>
+<p class="links"><a href="method.html#seasonal">完整方法与复算</a></p></section></main>
+<footer><div class="wrap">Global City Thermal Comfort contributors · 暖冬凉夏榜 v1.3.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body></html>

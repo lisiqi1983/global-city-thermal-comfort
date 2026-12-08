@@ -29,6 +29,8 @@ The international roster's IANA time zone identifiers were assigned by point loo
 
 ## Local-language charts
 
+The multilingual Pages site uses the same city IDs, rankings and exposure tables in all three languages. Country display names and matched time-zone city labels in the search index use Unicode CLDR through Babel with ISO country codes from pycountry. Additional local spellings are drawn from the chart register and the project's editorial city-name table. The index preserves the published spelling as a search term. [Unicode data licence](licenses/Unicode-3.0.txt) · [Editorial city names](site/locales/city-labels.tsv)
+
 The v1.1.2 gallery uses Unicode CLDR territory display names exposed by Babel 2.19.0 and locale-specific number formatting in Chromium. The underlying city identifiers, geographic footprint and scores come from the versioned study data. Chart headings, publication-language selections and local city spellings are editorial. Mainland Chinese names are joined to the study's Chinese-language register by city ID. Original study spellings are provided as secondary labels where applicable.
 
 [Unicode CLDR](https://cldr.unicode.org/) · [Unicode data licence](licenses/Unicode-3.0.txt) · [Local-language gallery](figures/local/README.md)

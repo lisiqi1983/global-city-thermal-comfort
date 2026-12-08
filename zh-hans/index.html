@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#183e37" name="theme-color"/>
+<meta content="用 2006–2025 年逐小时气象数据，比较 128 个国家和地区的 689 个城市地区的户外热舒适度。" name="description"/>
+<title>全球城市户外热舒适度 · 全年榜</title>
+<link href="../site/site.css" rel="stylesheet"/>
+<!-- Update the script's Git blob ID when its contents change. -->
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script>
+<script defer="" src="../site/site.js?v=2bfb099f75"></script>
+
+<link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/" rel="canonical"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" hreflang="en" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/" hreflang="es" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Global City Thermal Comfort" property="og:site_name"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/" property="og:url"/>
+<meta content="全球城市户外热舒适度 · 全年榜" property="og:title"/>
+<meta content="用 2006–2025 年逐小时气象数据，比较 128 个国家和地区的 689 个城市地区的户外热舒适度。" property="og:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/zh-hans-annual.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="分享图 · 全球城市户外热舒适度 · 全年榜" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="全球城市户外热舒适度 · 全年榜" name="twitter:title"/>
+<meta content="用 2006–2025 年逐小时气象数据，比较 128 个国家和地区的 689 个城市地区的户外热舒适度。" name="twitter:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/zh-hans-annual.png" name="twitter:image"/>
+<meta content="分享图 · 全球城市户外热舒适度 · 全年榜" name="twitter:image:alt"/></head>
+<body>
+<a class="skip" href="#rankings">跳至排名</a>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="主导航"><a aria-current="page" href="./">全年榜</a> <a href="#charts">图表</a> <a href="monthly.html">逐月榜</a> <a href="seasonal.html">暖冬凉夏榜</a> <a href="method.html">评分方法</a></nav><nav aria-label="切换语言" class="languages"><a data-language="en" href="../" hreflang="en" lang="en">English</a> <a data-language="es" href="../es/" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main class="wrap">
+<section aria-labelledby="title" class="hero">
+<div><p class="period">2006–2025 <span> / </span> 当地时间 07:00–22:00</p>
+<h1 id="title">百万人口城市<br/>户外热舒适度全年榜</h1>
+<p class="lead">比较 128 个国家和地区的 689 个城市地区。分数同时反映在户外遇到冷、热的频率以及程度。</p>
+</div>
+<div class="distribution" id="distribution">
+<h2>全球分数分布</h2>
+<div aria-label="城市得分分布" id="bins"></div>
+<p class="distnote" id="bin-note">每 10 分一个区间，显示落入该区间的城市地区数。</p>
+</div>
+</section>
+<noscript><p>此交互榜单需要启用 JavaScript。 <a href="../figures/rankings/global/complete.png">查看全球完整排名图</a> 或 <a href="../data/ranking.csv">下载排名 CSV</a>。</p></noscript>
+<p class="error" hidden="" id="error" role="alert">排名加载失败。 <a href="./">重新加载页面</a> 或 <a href="../data/ranking.csv">打开已发布的 CSV</a>。</p>
+<section aria-labelledby="rank-title" class="section" id="rankings">
+<div class="sectionhead"><h2 id="rank-title">查找城市排名</h2><a download="global-city-thermal-comfort.csv" href="../data/ranking.csv">下载完整 CSV ↓</a></div>
+<div class="filters">
+<label>搜索城市或政府驻地<input autocomplete="off" id="search" placeholder="基多、昆明、大理…" type="search"/></label>
+<label>国家或地区<select id="country"><option value="">全球</option></select></label>
+<button class="plain" hidden="" id="reset" type="button">清除筛选</button>
+</div>
+<p aria-live="polite" class="muted" id="summary">正在加载排名…</p>
+<div class="tablebox"><table><caption class="sr">城市综合得分与有效时段中的无热应激小时占比</caption>
+<thead><tr><th scope="col">全球排名</th><th class="localcol" hidden="" scope="col">本地排名</th><th scope="col">城市或城区</th><th class="place" scope="col">国家或地区</th><th class="number" scope="col">得分 / 100</th><th class="number" scope="col">无热应激小时占比</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="pager"><span id="page-label"></span><div><button disabled="" id="prev" type="button">← 上一页</button> <button disabled="" id="next" type="button">下一页 →</button></div></div>
+</section>
+<section aria-labelledby="charts-title" class="section" id="charts">
+<div class="sectionhead"><h2 id="charts-title">下载排名图</h2></div>
+<div class="chart-layout"><div>
+<label>选择图表版本<select id="chart-country"><option value="">全球</option></select></label>
+<p class="chart-info" id="chart-info">可下载英文高清图和 128 个国家或地区的当地语言版。</p>
+<div class="links" id="chart-links"><a href="../figures/rankings/global/complete.png">全球排名长图（PNG）</a></div>
+<div id="chart-pages"></div>
+</div><figure><a href="../figures/top-10.png" id="preview-link"><img alt="全球户外热舒适度前十名" id="preview" loading="lazy" src="../figures/top-10.png"/></a><figcaption id="preview-label">全球前十 · 查看原图</figcaption></figure></div>
+</section>
+<section aria-labelledby="feature-title" class="section">
+<h2 id="feature-title">基多、波哥大和利马的四季</h2>
+<p class="lead">三座首都包揽全年榜前三。利马的无热应激小时占比从 2 月的 52.1% 升至 6 月的 94.4%。</p>
+<p class="links"><a href="../es/quito-bogota-lima/" hreflang="es">阅读西语专题 ↗</a></p>
+</section>
+<section aria-labelledby="method-title" class="section method" id="method">
+<h2 id="method-title">如何理解排名</h2><div class="method-grid">
+<article><h3>一个小时怎样得满分？</h3><p>通用热气候指数（UTCI）综合气温、湿度、风和辐射。在本项目的计分规则下，9–26 °C UTCI 的小时得 100 分。偏离区间越远，得分越低。</p></article>
+<article><h3>得分和小时占比有什么区别？</h3><p>综合分按人口和有效暴露时长加权。极端天气的小时得分可以为负，城市平均分最低为零。无热应激小时占比指有效暴露时间中处于 9–26 °C UTCI 的比例。</p></article>
+<article><h3>哪些城市入榜？</h3><p>439 个城市中心按联合国 2025 年估算，人口超过百万。中国内地 250 个地区按 2020 年人口普查的全辖区城镇常住人口筛选，体感取政府驻地城区。</p></article>
+</div>
+<p class="links"><a href="method.html">完整评分方法 ↗</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.1.2/SOURCES.md">数据来源与署名（英文）↗</a></p>
+</section>
+</main>
+<footer><div class="wrap"><strong>Global City Thermal Comfort contributors</strong><p>得分 v1.1.0 · 英文图表 v1.1.1 · 各地图表 v1.1.2 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><a href="https://github.com/lisiqi1983/global-city-thermal-comfort">查看 GitHub 项目 ↗</a></div></footer>
+</body></html>

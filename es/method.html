@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Cómo se calculan la puntuación anual, las clasificaciones mensuales y las preferencias estacionales a partir de las condiciones al aire libre de cada hora." name="description"/>
+<title>Cómo se calculan las puntuaciones · Global City Thermal Comfort</title><link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
+
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html" rel="canonical"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/method.html" hreflang="en" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html" hreflang="es" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/method.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Global City Thermal Comfort" property="og:site_name"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html" property="og:url"/>
+<meta content="Cómo se calculan las puntuaciones · Global City Thermal Comfort" property="og:title"/>
+<meta content="Cómo se calculan la puntuación anual, las clasificaciones mensuales y las preferencias estacionales a partir de las condiciones al aire libre de cada hora." property="og:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/es-method.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Gráfico para compartir · Cómo se calculan las puntuaciones · Global City Thermal Comfort" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Cómo se calculan las puntuaciones · Global City Thermal Comfort" name="twitter:title"/>
+<meta content="Cómo se calculan la puntuación anual, las clasificaciones mensuales y las preferencias estacionales a partir de las condiciones al aire libre de cada hora." name="twitter:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/es-method.png" name="twitter:image"/>
+<meta content="Gráfico para compartir · Cómo se calculan las puntuaciones · Global City Thermal Comfort" name="twitter:image:alt"/></head>
+<body><a class="skip" href="#method">Ir al método</a>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Navegación principal"><a href="./">Anual</a> <a href="monthly.html">Mensual</a> <a href="seasonal.html">Estacional</a> <a aria-current="page" href="method.html">Método</a></nav><nav aria-label="Idioma" class="languages"><a data-language="en" href="../method.html" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/method.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/method.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main class="wrap methodology" id="method"><section class="intro"><p class="period">2006–2025 · 07:00–22:00, hora local</p><h1>Cómo se calculan las puntuaciones</h1>
+<p class="lead">Comparamos las condiciones al aire libre durante las horas de actividad local. El Índice Universal de Clima Térmico (UTCI) combina temperatura del aire, humedad, viento y radiación en una temperatura equivalente. El proyecto convierte los valores horarios del índice en puntuaciones por ciudad.</p></section>
+<section class="section"><h2>¿Qué ciudades se incluyen?</h2><p>Se incluyen 439 centros urbanos con más de un millón de habitantes según la ONU en 2025. Para las 250 entradas de China continental, el umbral se aplica a la población urbana residente de toda la jurisdicción en el censo de 2020. Las condiciones se evalúan en el área urbana de la sede administrativa.</p></section>
+<section class="section" id="annual"><h2>De una hora a la puntuación anual</h2><p>Cada hora válida entre 9 y 26 °C UTCI recibe 100 puntos. Fuera de ese intervalo se interpola linealmente entre los valores de la tabla. Por debajo de −40 °C o por encima de 46 °C, la puntuación horaria puede ser negativa. El promedio de la ciudad pondera la población y la fracción de cada hora comprendida entre las 07:00 y las 22:00. Solo se aplica el mínimo de cero al resultado final de la ciudad.</p>
+<table><caption>Valores de referencia por hora (redondeados)</caption><thead><tr><th scope="col">UTCI (°C)</th><th scope="col">Puntos / 100</th></tr></thead><tbody>
+<tr><td>−40</td><td>0</td></tr><tr><td>−27</td><td>33,33</td></tr><tr><td>−13</td><td>66,67</td></tr><tr><td>9–26</td><td>100</td></tr><tr><td>32</td><td>66,67</td></tr><tr><td>38</td><td>33,33</td></tr><tr><td>46</td><td>0</td></tr></tbody></table>
+<p>Las velocidades del viento inferiores a 0,5 m/s se elevan a 0,5 m/s. Las horas válidas deben cumplir los límites de entrada del UTCI. El porcentaje sin estrés térmico divide la exposición válida dentro del intervalo entre toda la exposición válida. La cobertura indica qué proporción de la exposición prevista cuenta con una estimación válida.</p></section>
+<section class="section" id="monthly"><h2>Cómo se calcula la clasificación mensual</h2><p>Para junio, por ejemplo, se agrupan los veinte meses de junio de 2006 a 2025. Se puntúan las horas válidas de cada ciudad ponderadas por población y se comparan las ciudades en ese mismo mes. Se ordenan los resultados antes de redondearlos. Las ciudades empatadas comparten el mejor puesto del grupo.</p></section>
+<section class="section" id="seasonal"><h2>Cómo se evalúan los inviernos suaves y los veranos frescos</h2><p>En cada ciudad se comparan doce posibles trimestres consecutivos, incluidos los que cruzan el cambio de año. Se elige el más frío o el más cálido a partir de la temperatura media del aire a 2 metros, ponderada por población y tiempo. También se puede comparar un mismo mes del calendario entre ciudades.</p>
+<p>El objetivo invernal predeterminado es de 18 a 26 °C UTCI y se duplica la penalización por frío. En verano se usan de 9 a 23 °C UTCI y se duplica la penalización por calor. Estos intervalos y multiplicadores reflejan preferencias del estudio. La tabla estacional también ofrece el intervalo original y otros pesos.</p>
+<p class="formula">S = max(0, 100 × [1 − (aC + bH) / (3V)])</p><p>C y H son las penalizaciones acumuladas por frío y calor antes de aplicar los multiplicadores a y b. V es la exposición válida ponderada por población en el período elegido. Las puntuaciones anual y mensual usan el intervalo original y a = b = 1.</p></section>
+<section class="section"><h2>Datos e interpretación</h2><p>El análisis utiliza datos meteorológicos ERA5 de Copernicus/ECMWF y radiación de NASA POWER/CERES. Las medias de las celdas pueden pasar por alto la sombra en una calle o el relieve local. Las clasificaciones describen veinte años de clima; para un día concreto se requiere un pronóstico.</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.3.0/METHODS.md">Método técnico y reproducción (inglés)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.3.0/SOURCES.md">Fuentes y licencias (inglés)</a></p></section></main>
+<footer><div class="wrap">Global City Thermal Comfort contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer></body></html>

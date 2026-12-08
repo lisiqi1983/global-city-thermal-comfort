@@ -14,7 +14,7 @@ function add(parent, tag, text, cls) {
 
 function link(parent, text, path) {
   const node = add(parent, "a", text);
-  node.href = path;
+  node.href = asset(path);
   return node;
 }
 
@@ -37,7 +37,7 @@ function saveLocation() {
     if (value) url.searchParams.set(key, value);
     else url.searchParams.delete(key);
   }
-  history.replaceState(null, "", url);
+  saveState(url);
 }
 
 function drawHistogram() {
@@ -45,14 +45,14 @@ function drawHistogram() {
   for (const r of state.rows) counts[Math.min(9, Math.floor(r.score / 10))]++;
   const max = Math.max(...counts);
   const note = byId("bin-note");
-  const reset = () => { note.textContent = "City counts by 10-point score interval."; };
+  const reset = () => { note.textContent = tr("bins"); };
   for (let i = counts.length - 1; i >= 0; i--) {
     const count = counts[i];
     if (count === 0) continue;
     const low = i * 10;
     const high = low + 10;
-    const label = i === 9 ? "90–100 points" : low + " to under " + high + " points";
-    const message = label + " · " + count + " urban areas";
+    const label = i === 9 ? tr("lastBin") : tr("bin", {lo:low, hi:high});
+    const message = label + " · " + tr("counts", {n:count});
     const bar = add(byId("bins"), "button", undefined, "bin");
     bar.type = "button";
     bar.setAttribute("aria-label", message);
@@ -76,30 +76,32 @@ function drawTable() {
   const body = byId("rows");
   body.replaceChildren();
   for (const r of matches.slice((state.page - 1) * pageSize, state.page * pageSize)) {
-    const tr = add(body, "tr");
-    tr.dataset.cityId = r.city_id;
-    add(tr, "td", r.rank, "rank");
-    if (code) add(tr, "td", String(r.localRank), "rank");
-    const name = add(tr, "td");
-    add(name, "span", r.city, "city");
-    if (r.localName && r.localName !== r.city) add(name, "small", r.localName).dir = "auto";
+    const row = add(body, "tr");
+    row.dataset.cityId = r.city_id;
+    add(row, "td", r.rank, "rank");
+    if (code) add(row, "td", String(r.localRank), "rank");
+    const name = add(row, "td");
+    const display = cityName(r);
+    add(name, "span", display, "city");
+    const alternate = display !== r.city ? r.city : places.cities[r.city_id]?.local;
+    if (alternate && alternate !== display) add(name, "small", alternate).dir = "auto";
     if (r.iso3 === "CHN") {
-      add(name, "small", [r.province, r.climate_area !== r.city ? "Seat: " + r.climate_area : ""].filter(Boolean).join(" · "));
+      add(name, "small", [r.province, r.climate_area !== r.city ? tr("seat", {name:areaName(r)}) : ""].filter(Boolean).join(" · "));
     }
-    const mobile = add(name, "small", r.country_or_area, "mobile-country");
+    const mobile = add(name, "small", countryName(r), "mobile-country");
     mobile.style.display = "none";
-    add(tr, "td", r.country_or_area, "place countryname");
-    const score = add(add(tr, "td", undefined, "number"), "span", undefined, "score");
+    add(row, "td", countryName(r), "place countryname");
+    const score = add(add(row, "td", undefined, "number"), "span", undefined, "score");
     const track = add(score, "span", undefined, "track");
     track.setAttribute("aria-hidden", "true");
     add(track, "i").style.width = r.score + "%";
-    add(score, "b", r.score.toFixed(2));
-    add(tr, "td", (Number(r.neutral_fraction) * 100).toFixed(1) + "%", "number");
+    add(score, "b", decimal(r.score, 2));
+    add(row, "td", percent(r.neutral_fraction), "number");
   }
   byId("summary").textContent = total
-    ? total + (total === 1 ? " matching urban area" : " matching urban areas") + (code ? " · " + state.countries.get(code).name : " · Worldwide")
-    : "No matching cities. Try another spelling or clear the filters.";
-  byId("page-label").textContent = total ? "Page " + state.page + " of " + pages : "";
+    ? tr(total === 1 ? "matchOne" : "match", {n:total}) + " · " + (code ? state.countries.get(code).name : tr("worldwide"))
+    : tr("empty");
+  byId("page-label").textContent = total ? tr("page", {n:state.page,total:pages}) : "";
   byId("prev").disabled = state.page <= 1;
   byId("next").disabled = state.page >= pages;
   byId("reset").hidden = !code && !byId("search").value;
@@ -114,25 +116,25 @@ function drawCharts() {
   const englishFull = enPath + "complete.png";
   const base = byId("chart-links");
   base.replaceChildren();
-  link(base, code ? "Full English chart (PNG)" : "Global poster (PNG)", englishFull);
-  if (country) link(base, "Local edition (" + country.lang + ")", localPath + ".png");
-  else link(base, "Global top ten (PNG)", "figures/top-10.png");
+  link(base, tr(code ? "englishChart" : "poster"), englishFull);
+  if (country) link(base, tr("local") + " (" + country.lang + ")", localPath + ".png");
+  else link(base, tr("top") + " (PNG)", "figures/top-10.png");
   const count = country ? country.count : state.rows.length;
-  const displayName = country ? country.name : "Worldwide";
-  byId("chart-info").textContent = displayName + " · " + count + (count === 1 ? " qualifying entry" : " qualifying entries");
+  const displayName = country ? country.name : tr("worldwide");
+  byId("chart-info").textContent = displayName + " · " + tr("entries", {n:count});
   const preview = country ? localPath + (count > 40 ? "-01.png" : ".png") : "figures/top-10.png";
-  byId("preview").src = preview;
-  byId("preview").alt = country ? displayName + " local-language ranking chart" : "Global top ten outdoor thermal comfort scores";
-  byId("preview-link").href = preview;
-  byId("preview-label").textContent = (country ? "Local edition" + (count > 40 ? " · First page" : "") : "Global top ten") + " · Open full-size image";
+  byId("preview").src = asset(preview);
+  byId("preview").alt = country ? tr("chartAlt", {name:displayName}) : tr("top");
+  byId("preview-link").href = asset(preview);
+  byId("preview-label").textContent = (country ? tr("local") + (count > 40 ? " · " + tr("first") : "") : tr("top")) + " · " + tr("full");
   const holder = byId("chart-pages");
   holder.replaceChildren();
   if (count > 40) {
     const pages = add(holder, "details");
-    add(pages, "summary", "Charts by rank range");
+    add(pages, "summary", tr("chartRanges"));
     for (const edition of (country ? ["English", "Local edition"] : ["English"])) {
       const nav = add(pages, "div", undefined, "page-links");
-      add(nav, "span", edition);
+      add(nav, "span", tr(edition === "English" ? "english" : "local"));
       for (let first = 1, page = 1; first <= count; first += 40, page++) {
         const suffix = String(page).padStart(2, "0") + ".png";
         link(nav, first + "–" + Math.min(first+39, count), edition === "English" ? enPath + "page-" + suffix : localPath + "-" + suffix);
@@ -142,24 +144,21 @@ function drawCharts() {
 }
 
 async function start() {
-  const [ranking, editions, names] = await Promise.all([
-    load("data/ranking.csv", ","), load("figures/localization/editions.tsv", "\t"), load("figures/localization/city-names.tsv", "\t")
+  const [ranking, editions] = await Promise.all([
+    load("data/ranking.csv", ","), load("figures/localization/editions.tsv", "\t"), loadPlaces()
   ]);
   const langs = new Map(editions.map(r => [r.iso3, r.language]));
-  const alt = new Map(names.map(r => [r.city_id, r]));
   state.rows = ranking.sort((a,b) => Number(a.rank) - Number(b.rank));
   for (const r of state.rows) {
     r.score = Number(r.comfort_score);
-    const local = alt.get(r.city_id);
-    r.localName = local?.local_name || "";
-    r.searchText = folded([r.city, r.localName, local?.seat_note || "", r.climate_area, r.province, r.iso3, r.country_or_area].join(" "));
-    if (!state.countries.has(r.iso3)) state.countries.set(r.iso3, { name:r.country_or_area, count:0, lang:langs.get(r.iso3) });
+    r.searchText = searchablePlace(r);
+    if (!state.countries.has(r.iso3)) state.countries.set(r.iso3, { name:countryName(r), count:0, lang:langs.get(r.iso3) });
     const group = state.countries.get(r.iso3);
     group.count++;
     if (group.lastScore !== r.score) group.rank = group.count;
     r.localRank = group.rank; group.lastScore = r.score;
   }
-  for (const [code, g] of [...state.countries].sort((a,b) => a[1].name.localeCompare(b[1].name, "en"))) {
+  for (const [code, g] of [...state.countries].sort((a,b) => a[1].name.localeCompare(b[1].name, locale))) {
     for (const id of ["country", "chart-country"]) byId(id).add(new Option(g.name + " (" + g.count + ")", code));
   }
   for (const id of ["country", "chart-country"]) byId(id).addEventListener("change", () => {
@@ -179,6 +178,6 @@ async function start() {
 
 start().catch(error => {
   byId("error").hidden = false;
-  byId("summary").textContent = "Rankings unavailable.";
+  byId("summary").textContent = tr("error");
   console.error(error);
 });

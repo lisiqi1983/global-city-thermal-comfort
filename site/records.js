@@ -25,7 +25,7 @@ function records(text, separator) {
 }
 
 async function load(path, separator) {
-  const response = await fetch(path);
+  const response = await fetch(asset(path));
   if (!response.ok) throw Error("Unable to read " + path);
   return records(await response.text(), separator);
 }

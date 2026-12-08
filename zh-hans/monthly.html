@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="description"/>
+<title>全球城市户外热舒适度 · 逐月榜</title>
+<link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=739035daef"></script>
+<script defer="" src="../site/monthly.js?v=5b19da8013"></script>
+
+<link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" rel="canonical"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" hreflang="es" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Global City Thermal Comfort" property="og:site_name"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" property="og:url"/>
+<meta content="全球城市户外热舒适度 · 逐月榜" property="og:title"/>
+<meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" property="og:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/zh-hans-monthly.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="分享图 · 全球城市户外热舒适度 · 逐月榜" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="全球城市户外热舒适度 · 逐月榜" name="twitter:title"/>
+<meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="twitter:description"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/zh-hans-monthly.png" name="twitter:image"/>
+<meta content="分享图 · 全球城市户外热舒适度 · 逐月榜" name="twitter:image:alt"/></head>
+<body>
+<a class="skip" href="#results">跳至逐月排名</a>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="主导航"><a href="./">全年榜</a> <a aria-current="page" href="monthly.html">逐月榜</a> <a href="seasonal.html">暖冬凉夏榜</a> <a href="method.html">评分方法</a></nav><nav aria-label="切换语言" class="languages"><a data-language="en" href="../monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<main class="wrap">
+<section class="intro"><p class="period">2006–2025 年 · 当地时间 07:00–22:00</p><h1>逐月热舒适度排名</h1>
+<p class="lead">例如，哪些城市的三月户外体感最舒适？选择月份，比较 689 个城市地区在二十年里该月的当地活动时段。</p>
+<p class="links"><a download="" href="../data/calendar_rankings.csv">下载全部 12 个月的排名（CSV）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">引用此版本 · v1.2.0</a></p>
+</section>
+<section class="section" id="results"><h2>比较城市</h2>
+<div class="filters"><label>月份<select id="month"></select></label>
+<label>城市、政府驻地或国家<input id="query" placeholder="搜索城市或地区" type="search"/></label></div>
+<p aria-live="polite" id="summary">正在加载排名…</p>
+<div class="tablebox"><table><thead><tr><th>全球排名</th><th>城市 / 体感评估区</th><th>国家或地区</th><th>得分 / 100</th><th>无热应激小时占比</th><th>偏冷小时占比</th><th>偏热小时占比</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span>选择城市，查看全年各月表现。</span><div><button disabled="" id="prev">上一页</button> <button disabled="" id="next">下一页</button></div></div>
+</section>
+<section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>
+<section class="section"><h2>如何理解月榜</h2><p class="explain">得分反映 UTCI 低于 9 °C 或高于 26 °C 的频率与程度。无热应激小时占比按人口加权，以有效时段为分母。每个月汇总 2006–2025 年同月暴露后计分，未取整的分数完全相同则并列。</p>
+<p class="links"><a href="method.html#monthly">评分方法与复算</a></p></section>
+</main><footer><div class="wrap">Global City Thermal Comfort contributors · 逐月榜 v1.2.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body></html>

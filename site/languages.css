@@ -1,0 +1,23 @@
+.nav { flex-wrap:wrap; padding-block:.65rem; }
+.nav nav { flex-wrap:wrap; align-items:center; }
+.nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.32em; }
+.languages { gap:.2rem; }
+.languages a { padding:.18rem .4rem; border-radius:.25rem; font-size:.8rem; }
+.languages a[aria-current="true"] { color:var(--ink); background:var(--pale); }
+.methodology .section p { max-width:76ch; margin:1rem 0; }
+.methodology table { max-width:27rem; }
+.methodology caption { text-align:left; }
+.methodology .formula { font-size:clamp(.93rem,2.4vw,1.25rem); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.methodology h2 { max-width:35ch; }
+:lang(zh-Hans) h1, :lang(zh-Hans) h2 { line-height:1.22; }
+@media(max-width:760px) {
+  #results .tablebox { overflow-x:auto; }
+  #results table { min-width:40rem; }
+  #results table:has(#local-head) { min-width:64rem; }
+  #results th { white-space:nowrap; }
+  .nav { align-items:flex-start; gap:.4rem .75rem; }
+  .nav .languages { gap:.2rem; }
+  .nav nav a { overflow-wrap:anywhere; }
+  .nav .brand { flex-basis:100%; }
+  .nav { flex-direction:row; justify-content:flex-start; }
+}

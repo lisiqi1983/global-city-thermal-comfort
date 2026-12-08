@@ -14,6 +14,8 @@ A comment on an issue is enough to get started. For a code, data or chart change
 
 ## How changes enter a release
 
+For the public website, edit the English page and its Spanish and Simplified Chinese wording in `site/locales/page-text.tsv`, then run `python site/build_pages.py` with Beautiful Soup 4 installed. Dynamic labels live in `site/language.js`. If changing a city name, keep the release ID and rebuild the shared search index with `python site/build_places.py` (Babel and pycountry). To regenerate the twelve social graphics, run `python site/build_share.py` with Pillow and suitable Latin and Chinese fonts. Check the same city, period and score across languages and inspect the static sharing metadata before proposing a change.
+
 * **Report a correction.** Open an [issue](https://github.com/lisiqi1983/global-city-thermal-comfort/issues) with the edition, city ID or display name, the affected file or chart, and a public source or worked example. A maintainer can record feedback received outside GitHub. A local-language place name is welcome alongside an English explanation.
 * **Propose a change.** State the question, affected data, units and source terms. A pull request should include the smallest reproducible change and the checks you ran. Public documentation, code and data fields use English. Local-language charts use the same city IDs and results.
 * **Change a method.** Discuss the sample, threshold, time window, weighting, missing data and tie rule before changing a published table. Compare the effect across the full sample. A separately named comparison can be useful even when the annual score stays the same.
