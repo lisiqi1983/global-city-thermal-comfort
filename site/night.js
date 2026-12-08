@@ -38,6 +38,7 @@ async function showNights() {
     row.search = searchablePlace(row);
   }
   const roster = tables.get("annual"), qs = new URLSearchParams(location.search);
+  for (const table of tables.values()) rankingGraphic.markTies(table);
   const view = field("view"), country = field("country"), query = field("query");
   for (const [name, fallback] of [["month",1],["start",1],["end",2]]) {
     const select = field(name);

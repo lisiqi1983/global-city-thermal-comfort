@@ -6,7 +6,7 @@
 <meta content="Compara 689 áreas urbanas en cada mes del año con veinte años de datos de exposición térmica al aire libre." name="description"/>
 <title>Clasificación por mes · Global City Thermal Comfort</title>
 <link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=e6871d05c6"></script>
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/ranking-graphic.js?v=81ee15b53c"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=0e3cb0bbaa"></script>
 <script defer="" src="../site/monthly.js?v=2e1f81f4ae"></script>
 
 <link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" rel="canonical"/>
@@ -20,7 +20,7 @@
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" property="og:url"/>
 <meta content="Clasificación por mes · Global City Thermal Comfort" property="og:title"/>
 <meta content="Compara 689 áreas urbanas en cada mes del año con veinte años de datos de exposición térmica al aire libre." property="og:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/es-monthly.png" property="og:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/es-monthly.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -28,7 +28,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Clasificación por mes · Global City Thermal Comfort" name="twitter:title"/>
 <meta content="Compara 689 áreas urbanas en cada mes del año con veinte años de datos de exposición térmica al aire libre." name="twitter:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/es-monthly.png" name="twitter:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/es-monthly.png" name="twitter:image"/>
 <meta content="Gráfico para compartir · Clasificación por mes · Global City Thermal Comfort" name="twitter:image:alt"/></head>
 <body>
 <a class="skip" href="#results">Ir a la clasificación mensual</a>
@@ -43,7 +43,7 @@
 <label>País o territorio<select id="country"><option value="">Todo el mundo</option></select></label>
 <label>Ciudad, sede administrativa o país<input id="query" placeholder="Buscar una ciudad o un lugar" type="search"/></label></div>
 <p aria-live="polite" id="summary">Cargando la clasificación…</p>
-<div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="country-rank">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>País o territorio</th><th>Puntuación / 100</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details data-kind="monthly" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="country-rank">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>País o territorio</th><th>Puntuación / 100</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Selecciona una ciudad para ver sus doce meses.</span><div><button disabled="" id="prev">Anterior</button> <button disabled="" id="next">Siguiente</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

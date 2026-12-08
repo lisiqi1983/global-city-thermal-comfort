@@ -12,6 +12,10 @@ Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor th
 
 ![Global top ten for outdoor thermal comfort, with city scores and shares of hours in the no-thermal-stress band. Quito, Bogotá and Lima lead.](figures/top-10.png)
 
+## Illustrated ranking charts
+
+Use **Chart this page of results** above any ranking table to preview and download a PNG of the visible entries. Choose a country or area to include both group and global positions. The monthly, seasonal and night charts follow your selected dates and scoring profile. The portrait edition and compact share cards use the same scores and exposure fractions as the explorer. [Download the five featured charts in three languages](figures/editions/v1.4.1/README.md).
+
 ## Calendar-month rankings
 
 [Explore all twelve months](https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html) · [8,268 city-month rankings (CSV)](data/calendar_rankings.csv) · [Method](METHODS.md#calendar-month-rankings)
@@ -66,7 +70,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.0) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.1.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.1) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 

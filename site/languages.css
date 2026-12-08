@@ -1,5 +1,9 @@
 .nav { flex-wrap:wrap; padding-block:.65rem; }
 .nav nav { flex-wrap:wrap; align-items:center; }
+#ranking-graphic { margin:.8rem 0 1rem; border-block:1px solid var(--line); padding:.65rem 0; }
+#ranking-graphic summary { cursor:pointer; color:var(--green); font-weight:650; }
+#ranking-graphic button { margin:.75rem 0; }
+#ranking-graphic canvas { display:block; width:min(100%,650px); height:auto; }
 .nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.32em; }
 .languages { gap:.2rem; }
 .languages a { padding:.18rem .4rem; border-radius:.25rem; font-size:.8rem; }
