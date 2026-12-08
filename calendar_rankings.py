@@ -8,7 +8,7 @@ from rank import COUNTS, DATA, METADATA, validate_monthly
 
 def calendar_totals(monthly, cities):
     validate_monthly(monthly, cities)
-    by_month = monthly.assign(calendar_month=monthly.month.dt.month)
+    by_month = monthly.assign(calendar_month=monthly.month.dt.month.astype("int64"))
     return by_month.groupby(["city_id", "calendar_month"])[COUNTS].sum()
 
 
