@@ -57,3 +57,7 @@ The v1.4.0 night inputs were reconstructed from the hourly ERA5 and NASA POWER/C
 ## Geographic marks on ranking graphics
 
 The small flags on the v1.4.2 ranking graphics come from [flag-icons 7.6.0](https://github.com/lipis/flag-icons/tree/v7.6.0), copyright Panayiotis Lipiridis, distributed under its [MIT license](site/flags/v7.6.0/LICENSE.txt). They identify the existing country or area grouping. The atlas and its checksum-pinned builder are included in the repository. Province names come from the city roster and its [display translations](site/locales/provinces.tsv).
+
+## Website coverage map
+
+The annual explorer places each urban area at the population-weighted centre of its released weather-grid cells. The markers show study coverage. Land outlines come from the [Natural Earth 1:110m land dataset](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), which is [public domain](https://www.naturalearthdata.com/about/terms-of-use/). The [map build script](site/build_coverage_map.py) pins the outline revision and uses the Equal Earth projection.

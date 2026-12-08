@@ -15,10 +15,6 @@
 .methodology h2 { max-width:35ch; }
 :lang(zh-Hans) h1, :lang(zh-Hans) h2 { line-height:1.22; }
 @media(max-width:760px) {
-  #results .tablebox { overflow-x:auto; }
-  #results table { min-width:40rem; }
-  #results table:has(#local-head) { min-width:64rem; }
-  #results th { white-space:nowrap; }
   .nav { align-items:flex-start; gap:.4rem .75rem; }
   .nav .languages { gap:.2rem; }
   .nav nav a { overflow-wrap:anywhere; }

@@ -72,6 +72,7 @@ function paginate(getRows, makeRow) {
     }));
     rankingGraphic.refresh(visible, start, rows.length, Number(field("country").selectedOptions[0]?.dataset.count));
     field("summary").textContent = rows.length ? tr("range", {first:start+1, last:Math.min(start+20,rows.length), total:rows.length}) : tr("empty");
+    explorerUI.present(visible);
     const url = new URL(location.href);
     if (page) url.searchParams.set("page", page+1); else url.searchParams.delete("page");
     saveState(url);

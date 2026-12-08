@@ -81,6 +81,9 @@ def check(browser, base):
                 assert flag_count(page) == 1
                 if name=="summer" and language=="zh-hans":
                     assert any("青海" in s for s in capture(page))
+                options = page.locator(".advanced-switch")
+                if options.is_visible() and options.get_attribute("aria-expanded") == "false":
+                    options.click()
                 page.locator("#profile").select_option("baseline")
                 page.locator("#rows tr").first.wait_for(timeout=60000)
                 assert any("9–26" in s for s in capture(page))

@@ -37,6 +37,22 @@ const rankingGraphic = (() => {
     if (value < 1 && value*100 > 99.95) return ">"+fmt(99.9);
     return fmt(value*100);
   }
+  function fractions(row) {
+    return [Number(row.cold_fraction??row.below_target_fraction),
+      Number(row.neutral_fraction??row.target_fraction), Number(row.heat_fraction??row.above_target_fraction)];
+  }
+  function addPlaceFlag(element,row) {
+    const code=flagCode(row);
+    if(!code) return;
+    flagsReady.then(()=>{
+      const index=flags?.index.get(code);
+      if(index==null || !element.isConnected) return;
+      const icon=document.createElement("canvas"), {width,height,columns,image}=flags;
+      icon.width=width;icon.height=height;icon.className="place-flag";icon.setAttribute("aria-hidden","true");
+      icon.getContext("2d").drawImage(image,index%columns*width,Math.floor(index/columns)*height,width,height,0,0,width,height);
+      element.prepend(icon);
+    });
+  }
   function context() {
     const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
     let title, period, headline;
@@ -135,8 +151,7 @@ const rankingGraphic = (() => {
       if (info.localMonths) subtitle.push(rangeName(r.start_month,r.end_month));
       const metaWidth=cityWidth-(info.code?0:45);
       const city=wrapped(cityName(r),citySize,cityWidth,600), meta=wrapped(subtitle.join(" · "),metaSize,metaWidth,400);
-      return {r,city,meta,parts:[Number(r.cold_fraction??r.below_target_fraction),
-        Number(r.neutral_fraction??r.target_fraction),Number(r.heat_fraction??r.above_target_fraction)],
+      return {r,city,meta,parts:fractions(r),
         height:compact?74:Math.max(99,city.length*42+meta.length*29+25)};
     });
     const top=compact?245:386, footer=compact?81:168;
@@ -263,5 +278,5 @@ const rankingGraphic = (() => {
       previous=row;previousByCountry.set(row.iso3,row);
     }
   }
-  return {refresh,paint,markTies};
+  return {refresh,paint,markTies,fractions,formatPercent:pct,formatScore:score,addPlaceFlag};
 })();
