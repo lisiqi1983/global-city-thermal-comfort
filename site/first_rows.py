@@ -7,7 +7,7 @@ from babel import Locale
 from babel.numbers import format_decimal
 from bs4 import BeautifulSoup
 
-from i18n import fallback_chain
+from i18n import place_label
 
 
 def render(doc, root, lang, places, messages):
@@ -27,7 +27,7 @@ def render(doc, root, lang, places, messages):
         return number(fraction * 100, 1) + "%"
 
     def label(names, fallback):
-        return escape(next((names[code] for code in fallback_chain(lang) if names.get(code)), fallback))
+        return escape(place_label(names, lang, fallback))
 
     city_rows = []
     keys = [element.get_text() for element in doc.select(".exposure-key > span")]

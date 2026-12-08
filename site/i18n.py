@@ -27,6 +27,10 @@ def fallback_chain(code):
     return chain
 
 
+def place_label(labels, lang, published_name):
+    return next((labels[code] for code in fallback_chain(lang) if labels.get(code)), published_name)
+
+
 def validate_registry():
     if LOCALES[DEFAULT_LOCALE]["path"] != "":
         raise ValueError("The English root route must remain stable")
