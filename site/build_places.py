@@ -7,10 +7,11 @@ from pathlib import Path
 
 import pycountry
 from babel import Locale
+from i18n import DEFAULT_LOCALE, LOCALES
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-LANGUAGES = [Locale.parse(name) for name in ("en", "es", "zh_Hans")]
+LANGUAGES = {code: Locale.parse(code, sep="-") for code in LOCALES}
 
 
 def read(path, delimiter=","):
@@ -31,24 +32,34 @@ def main():
         iso, key, name = row["iso3"], row["city_id"], row["city"]
         alpha2 = pycountry.countries.get(alpha_3=iso).alpha_2
         if iso not in countries:
-            countries[iso] = [row["country_or_area"], *(lang.territories[alpha2] for lang in LANGUAGES[1:])]
+            countries[iso] = {code: row["country_or_area"] if code == DEFAULT_LOCALE else
+                              lang.territories.get(alpha2, row["country_or_area"]) for code, lang in LANGUAGES.items()}
         local = names.get(key, {})
         alternate = local.get("local_name", "")
         seat = re.sub(r"^驻地城区[：:]\s*", "", local.get("seat_note", ""))
-        translated = [name, name, name]
+        translated = {DEFAULT_LOCALE: name}
         zone = row["timezone"]
-        if folded(zone.split("/")[-1].replace("_", " ")) == folded(name):
-            for index in (1, 2):
-                translated[index] = LANGUAGES[index].time_zones.get(zone, {}).get("city", name)
-        if alternate and iso == "CHN":
-            translated[2] = alternate
-        if key in editorial:
-            translated[1:] = [editorial[key]["es"] or translated[1], editorial[key]["zh-Hans"] or translated[2]]
-        cities[key] = dict(names=translated, local=alternate, seat=seat)
-    provinces = {r["province"]: [r["province"], r["es"], r["zh-Hans"]]
+        same_zone_city = folded(zone.split("/")[-1].replace("_", " ")) == folded(name)
+        for code, lang in LANGUAGES.items():
+            if code == DEFAULT_LOCALE:
+                continue
+            label = editorial.get(key, {}).get(code)
+            if not label and code == "zh-Hans" and iso == "CHN":
+                label = alternate
+            if not label and same_zone_city:
+                label = lang.time_zones.get(zone, {}).get("city")
+            if label and label != name:
+                translated[code] = label
+        cities[key] = dict(names=translated)
+        if alternate:
+            cities[key]["local"] = alternate
+        if seat:
+            cities[key]["seats"] = {"zh-Hans": seat}
+    provinces = {r["province"]: {code: r["province"] if code == DEFAULT_LOCALE else r.get(code, "")
+                                  for code in LOCALES}
                  for r in read(HERE / "locales/provinces.tsv", "\t")}
     (HERE / "locales/places.json").write_text(json.dumps(dict(countries=countries, cities=cities, provinces=provinces),
-        ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

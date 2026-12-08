@@ -4,16 +4,15 @@
 const rankingGraphic = (() => {
   const panel = document.getElementById("ranking-graphic");
   const kind = panel.dataset.kind;
-  const text = (en, es, zh) => [en, es, zh][localeIndex];
   const el = id => document.getElementById(id);
   const pick = id => el(id).selectedOptions[0].textContent;
   const colors = {paper:"#f7f4ea", ink:"#16382f", muted:"#50655c", line:"#c8cfc1",
-    cold:"#47748e", middle:"#22745e", hot:"#b8522f", gold:"#ebc77d", light:"#fffdf7"};
+    cold:"#81b6e1", coldLine:"#47769b", middle:"#135746", hot:"#b8522f", gold:"#ebc77d", light:"#fffdf7"};
   const fonts = '"Segoe UI", "Noto Sans", "Microsoft YaHei", sans-serif';
   const serif = 'Georgia, "Noto Serif SC", "Songti SC", serif';
   const editions = {annual:"1.1.0",monthly:"1.2.0",seasonal:"1.3.0",night:"1.4.0"};
-  let flags;
-  const flagsReady = (async () => {
+  let flags, flagsTask, coldPattern;
+  async function loadFlagAtlas() {
     const response = await fetch(asset("site/flags/v7.6.0/atlas.json"));
     if (!response.ok) return;
     const {codes, width, height, columns, png} = await response.json();
@@ -22,7 +21,31 @@ const rankingGraphic = (() => {
     await image.decode();
     flags = {image, width, height, columns, index:new Map(codes.map((code,i)=>[code,i]))};
     document.documentElement.style.setProperty("--place-flag-sheet",'url("'+png+'")');
-  })().catch(() => {}); // Names remain available if the optional graphic asset is unavailable.
+  }
+  function loadFlagsAfterPaint() {
+    // The ranking text and bars can paint before the optional atlas competes for bandwidth.
+    if (!flagsTask) flagsTask = new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)))
+      .then(loadFlagAtlas).catch(() => {});
+    return flagsTask;
+  }
+  function coldFill(ctx) {
+    if (coldPattern) return coldPattern;
+    const tile = document.createElement("canvas");
+    tile.width = tile.height = 9;
+    const brush = tile.getContext("2d");
+    brush.fillStyle = colors.cold;
+    brush.fillRect(0, 0, 9, 9);
+    brush.strokeStyle = colors.coldLine;
+    brush.lineWidth = 1.5;
+    brush.beginPath();
+    for (const x of [-9, 0, 9]) {
+      brush.moveTo(x, 9);
+      brush.lineTo(x + 9, 0);
+    }
+    brush.stroke();
+    coldPattern = ctx.createPattern(tile, "repeat");
+    return coldPattern;
+  }
   // The WUP Macao–Zhuhai footprint spans both places. Retain its written statistical group.
   function flagCode(row) { return String(row.city_id)==="11460" ? "" : row.iso3; }
   let pageRows = [], first = 0, matches = 0, groupSize = 689;
@@ -45,43 +68,46 @@ const rankingGraphic = (() => {
   function addPlaceFlag(element,row) {
     const code=flagCode(row);
     if(!code) return;
-    flagsReady.then(()=>{
+    const icon=document.createElement("span");
+    icon.className="flag-slot";icon.setAttribute("aria-hidden","true");
+    element.prepend(icon);
+    loadFlagsAfterPaint().then(()=>{
       const index=flags?.index.get(code);
-      if(index==null || !element.isConnected) return;
-      const icon=document.createElement("span"), columns=flags.columns, rows=Math.ceil(flags.index.size/columns);
-      icon.className="place-flag";icon.setAttribute("aria-hidden","true");
+      if(!element.isConnected) return;
+      if(index==null) { icon.remove(); return; }
+      const columns=flags.columns, rows=Math.ceil(flags.index.size/columns);
       icon.style.backgroundSize=columns*100+"% "+rows*100+"%";
       icon.style.backgroundPosition=(index%columns)/(columns-1)*100+"% "+Math.floor(index/columns)/(rows-1)*100+"%";
-      element.prepend(icon);
+      icon.className="place-flag";
     });
   }
   function context() {
     const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
     let title, period, headline;
     if (kind === "annual") {
-      title = text("Annual outdoor comfort","Confort al aire libre","全年户外热舒适榜");
-      period = text("Full year","Todo el año","全年");
-      headline = text("Which cities feel mild year-round?","¿Dónde se está a gusto todo el año?","哪里全年户外更舒适？");
+      title = tr("chart.annualTitle");
+      period = tr("chart.fullYear");
+      headline = tr("chart.annualHeadline");
     } else if (kind === "monthly") {
-      title = text("Monthly outdoor comfort","Confort al aire libre por mes","逐月户外热舒适榜");
+      title = tr("chart.monthlyTitle");
       period = pick("month");
-      headline = text("Which cities feel mild in "+period+"?","¿Dónde es más suave el clima en "+period+"?",period+"，哪里户外更舒适？");
+      headline = tr("chart.monthlyHeadline", {period});
     } else if (seasonal) {
       title = pick("aim"); period = pick("period")+"  ·  "+pick("profile");
-      headline = el("aim").value==="winter_warmth" ? text("Where can you escape the cold?","¿Dónde encontrar un invierno suave?","哪里适合避寒？") :
-        text("Where can you escape the heat?","¿Dónde encontrar un verano fresco?","哪里适合避暑？");
+      headline = el("aim").value==="winter_warmth" ? tr("chart.winterHeadline") :
+        tr("chart.summerHeadline");
     } else {
-      title = text("Nighttime outdoor comfort","Confort nocturno al aire libre","夜间户外热舒适榜");
+      title = tr("chart.nightTitle");
       const mode = el("view").value;
       period = mode === "month" ? pick("month") : mode === "range" ? rangeName(el("start").value,el("end").value) : pick("view");
-      headline = text("Where are nights most comfortable?","¿Dónde son más suaves las noches?","哪里入夜后更舒适？");
+      headline = tr("chart.nightHeadline");
     }
     const code = el("country").value;
-    const scope = code ? countryName(sample) : text("Worldwide","Mundo","全球");
+    const scope = code ? countryName(sample) : tr("chart.worldwide");
     return {title,headline,period,scope,code,night,seasonal,
       limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : "9–26",
       localMonths:seasonal || (night && el("view").value.startsWith("local-")),
-      weights:seasonal ? text("Cold loss","Penalización por frío","低温扣分")+" ×"+sample.cold_weight+" / "+text("heat loss","por calor","高温扣分")+" ×"+sample.heat_weight : ""};
+      weights:seasonal ? tr("chart.coldLoss")+" ×"+sample.cold_weight+" / "+tr("chart.heatLoss")+" ×"+sample.heat_weight : ""};
   }
   function paint(canvas, compact=false) {
     if (!pageRows.length) return;
@@ -137,7 +163,7 @@ const rankingGraphic = (() => {
       for (const [i,fraction] of parts.entries()) {
         sum+=fraction;
         const right=i===2?w:Math.round(w*Math.max(0,Math.min(sum,1)));
-        box(x+left,y,right-left,h,[colors.cold,colors.middle,colors.hot][i]);left=right;
+        box(x+left,y,right-left,h,palette[i]);left=right;
       }
       ctx.restore();
     }
@@ -147,7 +173,7 @@ const rankingGraphic = (() => {
       if (r.province) {
         const municipality=["Beijing","Chongqing","Shanghai","Tianjin"].includes(r.province) && r.city===r.province;
         if (!municipality) subtitle.push(provinceName(r));
-        else if (info.code) subtitle.push(text("Municipality","Municipalidad","直辖市"));
+        else if (info.code) subtitle.push(tr("chart.municipality"));
       }
       if (r.iso3==="CHN" && r.climate_area!==r.city) subtitle.push(areaName(r));
       if (info.localMonths) subtitle.push(rangeName(r.start_month,r.end_month));
@@ -169,26 +195,29 @@ const rankingGraphic = (() => {
     label(edge+scopeOffset,scopeY,info.scope+"   /   "+info.period,compact?25:32,colors.gold,500,"left",width-245-scopeOffset);
     clock(end-(compact?59:73),compact?103:165,compact?40:59);
     const local=info.code!=="", rankX=edge, nameX=compact?144:148, scoreX=compact?707:669, barX=compact?761:710, bw=end-barX;
-    const countLabel=text("cities","ciudades","城");
-    const sample=local?info.scope+" "+groupSize+"  /  "+text("world","mundo","全球")+" 689":text("Worldwide","Mundo","全球")+" 689 "+countLabel;
+    const countLabel=tr("chart.cities");
+    const sample=local?info.scope+" "+groupSize+"  /  "+tr("chart.world")+" 689":tr("chart.worldwide")+" 689 "+countLabel;
     const listing=(first+1)+"–"+(first+rows.length)+" / "+matches;
-    const hours=info.night?text("20:00–02:00 next day","20:00–02:00 del día siguiente","当地 20:00 至次日 02:00"):
-      text("07:00–22:00 local","07:00–22:00 local","当地 07:00–22:00");
+    const hours=info.night?tr("chart.nightHours"):
+      tr("chart.dayHours");
     label(edge,header+(compact?23:32),sample+"    ·    "+hours,compact?21:25,colors.ink,600,"left",width-320);
     const query=(el("search")||el("query")).value.trim();
-    const entryLabel=query ? text("Matches ","Coincidencias ","匹配条目 ") : text("Entries ","Filas ","条目 ");
+    const entryLabel=(query ? tr("chart.matchesPrefix") : tr("chart.entriesPrefix"))+" ";
     label(end,header+(compact?23:32),entryLabel+listing,compact?20:24,colors.muted,450,"right",260);
     const legendY=top-(compact?21:27), small=compact?19:23;
-    label(rankX,legendY,local?text("Local","Local","组内"):text("Rank","Puesto","名次"),small,colors.muted,600);
-    label(nameX,legendY,text("City / area","Ciudad / área","城市／地区"),small,colors.muted,600);
-    label(scoreX,legendY,text("Score / 100","Puntos / 100","得分／100"),small,colors.muted,600,"right");
-    const names=[text("Cold","Frío","偏冷"),text("Comfort band","Confort","舒适区"),text("Hot","Calor","偏热")];
-    const palette=[colors.cold,colors.middle,colors.hot];
+    label(rankX,legendY,local?tr("chart.local"):tr("chart.rank"),small,colors.muted,600);
+    label(nameX,legendY,tr("chart.cityArea"),small,colors.muted,600);
+    label(scoreX,legendY,tr("chart.scoreOutOf100"),small,colors.muted,600,"right");
+    const names=[tr("chart.cold"),tr("chart.band"),tr("chart.hot")];
+    const palette=[coldFill(ctx),colors.middle,colors.hot];
     function keyedValue(i, y, value, size, weight) {
       font(size,weight);
       const labelWidth=Math.min(ctx.measureText(value).width,bw/3-18);
       const left=barX+bw*(i+.5)/3-(labelWidth+15)/2;
       box(left,y-5,9,10,palette[i]);
+      if (i===0) {
+        ctx.strokeStyle=colors.coldLine;ctx.lineWidth=1;ctx.strokeRect(left+.5,y-4.5,8,9);
+      }
       label(left+15,y,value,size,colors.ink,weight,"left",bw/3-18);
     }
     names.forEach((name,i)=>keyedValue(i,legendY,name,small,600));
@@ -201,7 +230,7 @@ const rankingGraphic = (() => {
       const localRank=r.country_rank??r.countryRank??r.localRank;
       const rank=(local?r.graphicLocalTie:r.graphicWorldTie)?"=":"";
       label(rankX,local?mid-8:mid,rank+(local?localRank:r.rank),compact?35:43,colors.ink,400,"left",78,serif);
-      if(local) label(rankX,mid+23,text("World ","Mund. ","全球 ")+(r.graphicWorldTie?"=":"")+r.rank,compact?18:20,colors.muted,500,"left",95);
+      if(local) label(rankX,mid+23,tr("chart.worldPrefix")+" "+(r.graphicWorldTie?"=":"")+r.rank,compact?18:20,colors.muted,500,"left",95);
       let cy=compact?mid-13:y+(height-(city.length*42+meta.length*29))/2+20;
       if(compact) {
         label(nameX,meta.length?cy:mid,cityName(r),citySize,colors.ink,650,"left",cityWidth);
@@ -225,11 +254,11 @@ const rankingGraphic = (() => {
       y+=height;
     }
     const fy=H-footer;box(0,fy,width,footer,"#e5eadd");
-    const valid=text("Share of valid hours","Horas válidas","有效小时占比");
-    const ruleText=text("Ranks use unrounded scores. = shared rank.","Puestos antes del redondeo. = empate.","按未舍入得分排名，= 表示并列。");
-    const bandType=info.seasonal ? text("Selected comfort band","Intervalo de confort elegido","本榜舒适区") :
-      text("No-stress band","Intervalo sin estrés térmico","无热应激区间");
-    const band=valid+"  ·  "+bandType+" "+info.limits+" °C"+text(" UTCI"," UTCI","（UTCI 体感温度）")+(info.weights?"  ·  "+info.weights:"");
+    const valid=tr("chart.validHours");
+    const ruleText=tr("chart.ties");
+    const bandType=info.seasonal ? tr("chart.selectedBand") :
+      tr("chart.noStressBand");
+    const band=valid+"  ·  "+bandType+" "+info.limits+" °C"+tr("chart.utci")+(info.weights?"  ·  "+info.weights:"");
     const credit="Global City Thermal Comfort contributors  ·  CC BY 4.0  ·  flag-icons (MIT)";
     if(!compact) {
       label(edge,fy+29,band,25,colors.ink,600,"left",width-2*edge);
@@ -241,7 +270,7 @@ const rankingGraphic = (() => {
       label(edge,fy+39,ruleText,18,colors.ink,450);
       label(edge,fy+63,credit,17,colors.muted);
     }
-    label(end,compact?fy+63:fy+139,text("Data","Datos","数据")+" v"+editions[kind]+"  /  "+text("Art","Gráfico","制图")+" v1.4.2",
+    label(end,compact?fy+63:fy+139,tr("chart.data")+" v"+editions[kind]+"  /  "+tr("chart.art")+" v1.4.4",
       compact?17:21,colors.muted,500,"right");
     canvas.setAttribute("aria-label",info.title+" · "+info.period+" · "+sample+" · "+listing);
   }
@@ -251,17 +280,25 @@ const rankingGraphic = (() => {
     panel.hidden=!rows.length;
     if(panel.open && rows.length) drawWhenReady();
   }
+  let awaitingFlags = false;
   async function drawWhenReady() {
-    await flagsReady;
-    if(panel.open && pageRows.length) paint(canvas);
+    if(!panel.open || !pageRows.length) return;
+    paint(canvas);
+    if (!flags && !canvas.dataset.flagsReady && !awaitingFlags) {
+      awaitingFlags = true;
+      await loadFlagsAfterPaint();
+      awaitingFlags = false;
+      if (panel.open && pageRows.length) paint(canvas);
+    }
+    if (!awaitingFlags) canvas.dataset.flagsReady = "true";
   }
   panel.addEventListener("toggle",drawWhenReady);
   if(location.hash==="#ranking-graphic") panel.open=true;
   panel.querySelector("button").addEventListener("click",async ()=>{
-    await flagsReady;
+    await loadFlagsAfterPaint();
     if (!pageRows.length) return;
     paint(canvas);
-    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,"v1.4.2"].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
+    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,"v1.4.4"].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
     canvas.toBlob(blob=>{
       if(!blob) return;
       const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download=filename+".png";a.click();

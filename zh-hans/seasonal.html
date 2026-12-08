@@ -1,13 +1,336 @@
 <!DOCTYPE html>
 
-<html lang="zh-Hans">
+<html data-locale-fallback="en" data-root="../" dir="ltr" lang="zh-Hans">
 <head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="比较各城市最冷或最热三个月的户外体感，也可选择一个出行月份。" name="description"/>
 <title>全球城市户外热舒适度 · 暖冬凉夏榜</title>
-<link href="../site/site.css?v=46228bdae2" rel="stylesheet"/><link href="../site/periods.css?v=0da3e8eaf4" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=a74034837b"></script><script defer="" src="../site/ranking-graphic.js?v=99b84dfcc7"></script><script defer="" src="../site/explorer.js?v=3aa7c28b45"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=b0041bb616"></script><script defer="" src="../site/seasonal.js?v=aa3f7988ea"></script>
+<style>:root {
+  color-scheme: light; --ink:#193b35; --green:#006858; --muted:#49635c; --rule:#cbd8cf;
+  --paper:#fcfbf6; --pale:#edf3ea; --serif:Georgia,"Times New Roman",serif;
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0}
+.wrap {width:min(1170px,92%); margin:0 auto}
+header,footer {background:#193e36; color:#f8fbf3}
+.nav {min-height:68px; display:flex; justify-content:space-between; align-items:center; gap:1rem}
+a {color:var(--green); text-underline-offset:.2em}
+.brand,nav a,footer a {color:inherit}
+.brand {display:flex; align-items:center; gap:10px; font-weight:720; text-decoration:none}
+.mark {display:flex; align-items:flex-end; height:24px; gap:3px}
+.mark i {width:4px; height:48%; background:#afe6c8}
+.mark i:nth-child(2) {height:76%}.mark i:nth-child(3) {height:100%}
+nav {display:flex;gap:1.45rem} nav a {font-size:.9rem;text-decoration:none} nav a:hover {text-decoration:underline}
+.hero {display:grid; grid-template-columns:1.35fr .85fr;gap:5%;align-items:center;padding:clamp(28px,5vw,76px) 0}
+.period {color:var(--green);font-weight:700;font-size:.85rem;margin:0 0 12px;letter-spacing:.035em}
+.period span {color:#91a991;padding:0 4px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2 {font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.034em}
+h1 {font-size:clamp(2.6rem,4.5vw,4.4rem)}
+.lead {margin-top:18px;max-width:65ch;color:var(--muted);font-size:1.02rem}
+.distribution {background:#e8efe5;border:1px solid #d3dfd1;border-radius:7px;padding:22px 24px 15px}
+.distribution h2 {font:650 1rem/1.3 system-ui,sans-serif;letter-spacing:0}
+#bins {height:124px;display:flex;align-items:flex-end;gap:3px;margin-top:8px}
+.bin {border:0;background:transparent;color:var(--muted);font:inherit;border-radius:0;padding:0;min-width:0;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:default}
+.bin .bar {height:var(--height);background:#378671;border-radius:2px 2px 0 0;width:100%}
+.bin .bound {border-top:1px solid #819c8e;text-align:left;font-size:.67rem;padding-top:3px}
+.bin:focus .bar,.bin:hover .bar {background:#194e41}
+.distnote {font-size:.77rem;color:var(--muted);margin-top:.35rem;min-height:1.25em}
+.section {padding:32px 0 42px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.sectionhead {display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section h2 {font-size:clamp(1.9rem,3vw,2.75rem)}
+.sectionhead>a,.links a,#chart-pages a {font-weight:600;font-size:.9rem}
+.filters {display:flex;gap:14px;align-items:flex-end}
+label {display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:620}
+.filters label {width:min(32%,340px)}
+input,select,button {font:inherit;color:var(--ink)}
+input,select {background:#fffefb;border:1px solid #9eafa4;border-radius:4px;padding:9px 12px;width:100%;min-height:43px;font-size:1rem}
+.muted,.pager,.chart-info,figcaption,.method p,footer p {color:var(--muted)}
+#summary {font-size:.88rem;margin:16px 0 9px}
+.tablebox {overflow:auto}
+table {width:100%;border-collapse:collapse;font-size:.95rem}
+th {text-align:left;font-size:.78rem;color:var(--muted);font-weight:650;border-bottom:2px solid var(--green);padding:9px 10px}
+td {padding:10px;border-bottom:1px solid #e0e7dc;vertical-align:middle}
+tbody tr:nth-child(odd) {background:#f0f4ec} tbody tr:hover {background:#e7f0e4}
+td:first-child {color:var(--green);font-weight:720}.city {font-weight:670}
+.countryname {color:var(--muted)} td small {display:block;color:var(--muted);font-size:.77rem}
+.number,.rank {font-variant-numeric:tabular-nums;white-space:nowrap}
+.number {text-align:right}
+.score {display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.track {display:inline-block;width:62px;height:6px;background:#ceded2;text-align:left}
+.track i {display:block;height:100%;background:#36836e}
+.score b {min-width:3em}
+.pager {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;font-size:.88rem}
+button {cursor:pointer;background:#fffefb;border:1px solid #9eafa4;border-radius:4px;padding:7px 12px}
+button:disabled {opacity:.45;cursor:default}button:hover:not(:disabled):not(.bin) {background:#e8f0e5}
+.plain {border:0;background:none;text-decoration:underline;color:var(--green)}
+.chart-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,36%);gap:6%;align-items:start}
+.chart-layout label {max-width:370px}
+.chart-info {margin:14px 0}
+.links {display:flex;gap:10px 20px;flex-wrap:wrap}
+#chart-pages details {margin-top:14px}summary {cursor:pointer;color:var(--green);font-weight:600}
+.page-links {margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 13px}
+figure {text-align:center}
+figure a {display:block;background:#e8efe5;border:1px solid var(--rule);border-radius:4px;padding:9px}
+figure img {display:block;width:100%;height:215px;object-fit:contain;object-position:top}
+figcaption {font-size:.77rem;margin-top:4px}
+.method-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin:22px 0}
+h3 {font-size:1rem}.method article p {margin-top:6px;font-size:.9rem}
+footer {padding:22px 0;font-size:.83rem} footer p {color:#d0e1d5;margin:3px 0}footer a{color:#dcf7dc}
+.error, noscript p {padding:14px;background:#fff2ce}
+:focus-visible {outline:3px solid #b45914;outline-offset:3px}
+.sr,.skip:not(:focus) {position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+.skip:focus {position:absolute;z-index:4;background:white;padding:8px}
+[hidden] {display:none!important}
+@media(max-width:760px) {
+  .hero {grid-template-columns:1fr;gap:22px}.distribution {max-width:100%;padding:14px 16px}#bins{height:82px}
+  .filters {flex-wrap:wrap}.filters label {width:auto;flex:1 1 155px}.track{display:none}
+  .method-grid {grid-template-columns:1fr;gap:16px}.chart-layout {grid-template-columns:1fr;gap:20px}figure {max-width:430px}
+  nav {gap:10px}.brand {font-size:.94rem;gap:6px}nav a{font-size:.8rem}
+}
+@media(max-width:510px) {
+  .nav {align-items:flex-start;flex-direction:column;justify-content:center;padding:11px 0;gap:4px}
+  h1 {font-size:2.45rem}.lead{font-size:.94rem}.sectionhead{align-items:start;flex-wrap:wrap}
+  th,td{padding:7px 4px}.place{display:none}table{font-size:.85rem}th{font-size:.7rem}.mobile-country{display:block!important}
+  .score b{min-width:0}.rank{width:36px}#reset{padding:3px}.filters{gap:8px}
+}
 
-<link href="../site/languages.css?v=d379db116c" rel="stylesheet"/><link href="../site/explorer.css?v=17d1f059db" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" rel="canonical"/>
+.intro {padding:44px 0 32px}
+.intro .links,.section .links {margin-top:15px}
+.section .filters {margin-top:18px;flex-wrap:wrap}
+.tablebox td {font-variant-numeric:tabular-nums}
+.tablebox td small {font-weight:400}
+.city-link {background:transparent;border:0;padding:0;text-align:left;font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+.calendar {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
+.calendar button {text-align:left}
+.calendar button[aria-pressed=true] {background:var(--green);color:white}
+.calendar span,.calendar strong {display:block}
+.calendar small {font-size:.76rem}
+.explain {max-width:80ch;margin-top:12px}
+nav {flex-wrap:wrap}
+@media(max-width:650px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr))}.section .filters label{width:min(100%,240px)}.intro{padding:28px 0 22px}}
+
+.nav { flex-wrap:wrap; padding-block:.65rem; }
+.nav nav { flex-wrap:wrap; align-items:center; }
+#ranking-graphic { margin:.8rem 0 1rem; border-block:1px solid var(--line); padding:.65rem 0; }
+#ranking-graphic summary { cursor:pointer; color:var(--green); font-weight:650; }
+#ranking-graphic button { margin:.75rem 0; }
+#ranking-graphic canvas { display:block; width:min(100%,650px); height:auto; }
+.nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.32em; }
+.languages { gap:.2rem; }
+.languages a { padding:.18rem .4rem; border-radius:.25rem; font-size:.8rem; }
+.languages a[aria-current="true"] { color:var(--ink); background:var(--pale); }
+.methodology .section p { max-width:76ch; margin:1rem 0; }
+.methodology table { max-width:27rem; }
+.methodology caption { text-align:left; }
+.methodology .formula { font-size:clamp(.93rem,2.4vw,1.25rem); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.methodology h2 { max-width:35ch; }
+:lang(zh-Hans) h1, :lang(zh-Hans) h2 { line-height:1.22; }
+@media(max-width:760px) {
+  .nav { align-items:flex-start; gap:.4rem .75rem; }
+  .nav .languages { gap:.2rem; }
+  .nav nav a { overflow-wrap:anywhere; }
+  .nav .brand { flex-basis:100%; }
+  .nav { flex-direction:row; justify-content:flex-start; }
+}
+
+:root {
+  --ink:#19372e; --green:#14654f; --muted:#4f655c; --rule:#d3d9cc;
+  --paper:#f6f5ee; --pale:#e5eee4; --pine:#163c31; --gold:#f1cf88;
+  --cold:#81b6e1; --cold-line:#47769b; --comfortable:#135746; --hot:#b8522f;
+  --serif:Georgia,"Noto Serif SC","Songti SC",serif;
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+.wrap {width:min(1240px,calc(100% - 64px))}
+header {color:var(--ink);background:#fdfdf7;border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.nav {min-height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:0}
+.brand {font-size:1rem;font-weight:720;letter-spacing:-.025em;justify-self:start}
+.mark {width:32px;height:32px;background:var(--pine);display:flex;align-items:center;justify-content:center;gap:2px;border-radius:50%}
+.mark i,.mark i:nth-child(2),.mark i:nth-child(3) {width:3px;border-radius:3px;background:#edcf8c;height:9px;transform:rotate(22deg)}
+.mark i:nth-child(2){height:17px}.mark i:nth-child(3){height:12px}
+.sections-nav {gap:3px;flex-wrap:nowrap}
+.sections-nav a,.language-menu summary {display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-weight:600}
+.sections-nav a {padding:0 12px;border-radius:24px;color:#425a50;white-space:nowrap}
+.sections-nav a[aria-current="page"] {background:var(--pine);color:white;text-decoration:none}
+.sections-nav a:hover:not([aria-current]) {background:var(--pale);text-decoration:none}
+.language-menu,.resources {position:relative}.language-menu {justify-self:end}
+.language-menu summary,.resources summary,.map-panel summary {list-style:none}
+summary::-webkit-details-marker {display:none}
+.language-menu summary {font-size:.85rem;gap:8px;color:var(--ink)}
+.language-menu summary::after,.resources summary::after,.map-panel summary::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px}
+.language-menu[open] summary::after,.resources[open] summary::after,.map-panel[open] summary::after {transform:rotate(225deg);margin-top:6px}
+.languages,.resources .links {position:absolute;top:calc(100% + 5px);right:0;z-index:6;display:grid;gap:2px;background:#fffef8;border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 12px 32px #173c2f23;min-width:125px}
+.languages a,.resources .links a {display:block;min-height:38px;padding:8px 11px;color:var(--ink);text-decoration:none}
+.languages a:hover,.resources .links a:hover {background:#edf3e9}
+.hero,.intro {
+  position:relative;isolation:isolate;border-radius:20px;background:#173e32;color:#fffdf1;
+  margin:24px 0 26px;padding:clamp(25px,3.3vw,48px);border:1px solid #274d40;
+  background-image:radial-gradient(ellipse at 85% 30%,#31594a 0,transparent 66%);
+}
+.hero {display:grid;grid-template-columns:1fr 1.08fr;gap:4%;align-items:center}
+.hero>div,.intro>* {min-width:0}
+.hero .period,.intro .period {display:flex;align-items:center;gap:.48em;color:#f2cf86;font-weight:650;font-size:.83rem;letter-spacing:.03em;margin:0 0 14px}
+.period::before {content:"";display:inline-block;width:24px;height:2px;background:currentColor}
+.period span {color:#b5c4ae;padding:0}
+.hero h1,.intro h1 {font-size:clamp(2.35rem,3.9vw,3.75rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+:lang(zh-Hans) .hero h1,:lang(zh-Hans) .intro h1 {font-family:var(--serif);line-height:1.16;font-weight:650;letter-spacing:.015em}
+.hero .lead,.intro .lead {margin-top:13px;color:#deeadc;font-size:.98rem;max-width:63ch;line-height:1.65}
+.hero-actions {display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
+.main-action,.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
+.main-action {background:var(--gold);color:#213e33;border-radius:7px;padding:8px 15px}
+.main-action::after {content:"↓"}.main-action:hover {background:#ffe3a8}
+.second-action,.resources summary {color:#f5f5e9}.second-action {text-decoration:underline;text-underline-offset:4px}
+.resources .links {right:auto;left:0;min-width:min(310px,80vw);margin:0}
+.map-panel {min-width:0}.map-panel summary {display:none}
+.map-panel figure {max-width:none;text-align:left;margin:0}
+.map-panel img {display:block;width:100%;height:auto}
+.map-panel figcaption {color:#d3dfcf;font-size:.78rem;letter-spacing:.02em;display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.map-panel figcaption::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.intro {padding-block:clamp(24px,3vw,40px)}
+.intro .lead {max-width:79ch}
+body[data-page="night"] .intro {background:radial-gradient(ellipse at 100% 0,#325153,transparent 70%),#172e31}
+.section {padding:28px 0 36px}
+#rankings,#results {padding:22px 25px 18px;border:1px solid var(--rule);border-radius:15px;background:#fffef8;margin-bottom:26px}
+.sectionhead {align-items:center;margin:0 0 15px}
+.section h2,.distribution h2 {color:var(--ink);font-family:var(--serif);font-weight:550;font-size:clamp(1.55rem,2.45vw,2.3rem);letter-spacing:-.035em}
+:lang(zh-Hans) .section h2 {font-weight:650;letter-spacing:.005em}
+.sectionhead>a,.links a {color:var(--green)}
+.filters,.section .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-items:end;gap:10px 13px;margin-top:14px}
+.filters label,.section .filters label {width:100%;min-width:0;font-weight:650;font-size:.8rem}
+.filters label:has(input[type="search"]) {grid-column:span 1}
+.filters input,.filters select,.chart-layout select {height:43px;border-radius:7px;background:#fffef9;border:1px solid #a8b8a9;font-size:.94rem;font-weight:500}
+.filters .plain {justify-self:start}
+.advanced-switch,.short-rank-label {display:none}
+#summary {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:13px 0 10px;color:var(--muted)}
+.scope-note {display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:600}
+#formula,.explain {color:var(--muted);font-size:.9rem}
+.view-tools {display:flex;align-items:center;flex-wrap:wrap;gap:9px 17px;margin:10px 0 13px}
+.view-switch {display:inline-flex;background:#eeefe7;border:1px solid #d7dbcf;border-radius:8px;padding:3px;gap:2px}
+.view-switch button {border:0;background:transparent;padding:4px 11px;min-height:32px;font-size:.82rem;border-radius:5px;color:var(--muted);font-weight:650}
+.view-switch button[aria-pressed="true"],.view-switch button[aria-pressed="true"]:hover {background:var(--pine);color:white}
+.exposure-key,.exposure-values {display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.exposure-key {gap:8px 13px;flex-wrap:wrap;font-size:.81rem;font-weight:600}
+.exposure-key small {color:var(--muted);font-weight:450;font-size:.77rem}
+.exposure-key>span,.exposure-values>span {display:inline-flex;align-items:center;gap:5px}
+.exposure-key>span::before,.exposure-values>span::before,.column-key>span::before {content:"";width:8px;height:8px;border-radius:2px;flex:none;background:var(--series)}
+.column-key {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 0}
+.column-key>span {display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+th[data-field="exposure"] small {font-size:.76rem;font-weight:450;margin-left:8px}
+@media(min-width:761px){.exposure-key {display:none}}
+.cold {--series:repeating-linear-gradient(135deg,var(--cold) 0 4px,var(--cold-line) 4px 5px)}
+.band {--series:var(--comfortable)}.hot {--series:var(--hot)}
+:is(.exposure-key,.column-key,.exposure-values)>.cold::before {box-shadow:inset 0 0 0 1px var(--cold-line)}
+#ranking-graphic {margin:0 0 0 auto;padding:0;border:0}
+#ranking-graphic summary {font-size:.83rem;padding:7px 0;min-height:34px}
+#ranking-graphic[open] {flex-basis:100%;padding:10px 0;border-top:1px solid var(--rule)}
+#ranking-graphic canvas {max-width:650px;margin:0 auto}
+.tablebox {border-radius:9px;border:1px solid var(--rule)}
+.ranking-table {border-collapse:separate;border-spacing:0}
+.ranking-table th {background:#e8eee4;color:#365347;border:0;border-bottom:1px solid #ccd7c9;font-size:.79rem}
+.ranking-table td,.ranking-table th {padding:10px 13px}
+.ranking-table td {border-bottom:1px solid #e0e4d9}
+.ranking-table tbody tr {background:#fffef7}.ranking-table tbody tr:nth-child(even){background:#f7f7ef}
+.ranking-table tbody tr:hover,.ranking-table tbody tr:focus-within {background:#ebf1e7}
+.ranking-table tr:last-child td {border-bottom:0}
+[data-layout="visual"] .ranking-table :is(th,td):not([data-field="world"],[data-field="local"],[data-field="city"],[data-field="score"],[data-field="exposure"]) {display:none}
+[data-layout="visual"] .raw-value,[data-layout="data"] .visual-value,[data-layout="data"] .place-meta,
+[data-layout="data"] [data-field="exposure"],[data-layout="data"] .exposure-key {display:none}
+[data-layout="visual"] .ranking-table td[data-field="city"] small {display:none!important}
+[data-layout="visual"] [data-field="world"],[data-layout="visual"] [data-field="local"] {width:7%;font-variant-numeric:tabular-nums}
+[data-layout="visual"] td[data-field="world"],[data-layout="visual"] td[data-field="local"] {font:550 1.24rem/1.1 var(--serif);color:var(--green)}
+[data-layout="visual"] td[data-field="city"] {min-width:10rem}
+[data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-weight:700;font-size:1.03rem}
+.place-meta {display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.flag-slot,.place-flag {display:inline-block;flex:none;width:19px;height:14px;vertical-align:-2px;margin-right:6px}
+.place-flag {background-image:var(--place-flag-sheet);background-repeat:no-repeat;box-shadow:0 0 0 1px #51645735}
+[data-layout="visual"] [data-field="score"] {text-align:right;width:13%;font-variant-numeric:tabular-nums}
+[data-layout="visual"] td[data-field="score"] {color:var(--ink);font-size:1.25rem;font-weight:740;white-space:nowrap}
+.precise-score {display:block;font-size:.72rem;color:var(--muted)}
+[data-layout="visual"] [data-field="exposure"] {width:42%;padding-left:clamp(18px,2.5vw,36px)}
+[data-layout="visual"].is-scoped td[data-field="world"] {color:var(--muted);font-size:1.05rem}
+@media(min-width:761px){[data-layout="visual"] th[data-field="world"]:lang(zh-Hans) {white-space:nowrap}}
+.exposure-bar {display:flex;overflow:hidden;height:11px;border-radius:8px;background:#e3e7dd}
+.exposure-bar>span {background:var(--series);flex-basis:0;min-width:0}
+.exposure-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:4px;font-size:.77rem;line-height:1.25;color:#3f5148}
+.exposure-values>span {justify-content:center}
+.value-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pager button,.calendar button,#ranking-graphic button,#download:not(a) {border-color:#a9b9a8;border-radius:6px;min-height:38px}
+.pager {margin-top:13px}
+.scroll-hint {display:none}
+.distribution {margin:24px 0;border:1px solid var(--rule);border-radius:14px;background:#eaf0e5;padding:20px 25px}
+.distribution h2 {font-size:1.5rem}
+.distribution #bins {max-width:650px;height:95px}
+.method-grid article {border-top:3px solid #b2c8b5;padding:16px 0 0}
+.methodology .section {max-width:880px;margin:auto}
+.methodology .formula {border-left:3px solid var(--green);padding:10px 14px;background:var(--pale)}
+footer {margin-top:26px;background:var(--pine)}
+:focus-visible {outline:3px solid #bd7317;outline-offset:3px}
+@media(max-width:1000px) {
+  .wrap {width:calc(100% - 38px)}.nav {gap:6px}.sections-nav a {padding-inline:8px}
+  .filters,.section .filters {grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+}
+@media(max-width:760px) {
+  .wrap {width:calc(100% - 24px)}
+  .nav {min-height:0;grid-template-columns:1fr auto;grid-template-areas:"brand language" "sections sections";justify-content:normal;gap:3px;padding:8px 0 6px}
+  .nav .brand {grid-area:brand;min-height:35px;font-size:.97rem}.mark {width:27px;height:27px}
+  .language-menu {grid-area:language}.language-menu summary {min-height:35px}
+  .sections-nav {grid-area:sections;display:flex;min-width:0;overflow-x:auto;flex-wrap:nowrap!important;gap:3px}
+  .sections-nav a {font-size:.82rem;min-height:34px;padding:4px 10px}
+  .hero,.intro {margin:12px 0 15px;border-radius:13px;padding:20px 19px}
+  .hero {display:block}
+  .hero h1,.intro h1 {font-size:clamp(1.95rem,7.7vw,2.75rem)}
+  .hero .period,.intro .period {margin-bottom:8px;font-size:.74rem}
+  .hero .lead,.intro .lead {font-size:.88rem;line-height:1.45;margin-top:9px}
+  .hero-actions {gap:9px 16px;margin-top:12px}
+  .main-action,.second-action,.resources summary {font-size:.8rem;min-height:34px}
+  .map-panel {margin-top:8px}
+  .map-panel summary {display:flex;align-items:center;gap:6px;color:#d7e3ce;font-size:.75rem;min-height:28px}
+  .map-panel figure {max-width:440px}
+  #rankings,#results {border-radius:10px;padding:13px 10px 12px}
+  .sectionhead {flex-wrap:wrap;margin-bottom:8px;gap:4px 8px}
+  .section h2 {font-size:1.43rem}.sectionhead>a {font-size:.76rem;white-space:nowrap}
+  .filters,.section .filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px;margin-top:8px}
+  .filters label,.section .filters label {width:100%;font-size:.74rem;gap:2px}
+  .filters input,.filters select {padding:5px 7px;min-height:38px;height:38px;font-size:.88rem}
+  .filters label:last-of-type:nth-of-type(odd) {grid-column:1/-1}
+  .filters:not(.advanced-open) .advanced-option {display:none}
+  .advanced-switch {display:inline-flex;align-items:center;justify-self:start;min-height:32px;border:0;background:transparent;padding:4px 0;color:var(--green);font-size:.78rem;font-weight:650;grid-column:1/-1}
+  .advanced-switch::after {content:"＋";margin-left:6px}.advanced-switch[aria-expanded="true"]::after {content:"−"}
+  #summary {font-size:.78rem;margin:9px 0 6px}
+  .view-tools {gap:5px 8px;margin:6px 0 9px;align-items:center}
+  .view-switch button {min-height:30px;padding:3px 8px;font-size:.76rem}
+  #ranking-graphic {order:1}.exposure-key {order:2;flex-basis:100%;gap:6px 10px;font-size:.73rem}
+  #ranking-graphic[open] {order:3}.exposure-key small {font-size:.7rem}
+  #results .ranking-table,.ranking-table {min-width:0}
+  [data-layout="visual"] .ranking-table,[data-layout="visual"] .ranking-table :is(thead,tbody) {display:block}
+  [data-layout="visual"] .ranking-table tr {display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;align-items:center;padding:7px 8px;column-gap:6px;border-bottom:1px solid #dce2d5}
+  [data-layout="visual"].is-scoped .ranking-table tr {grid-template-columns:2.5rem 2.5rem minmax(0,1fr) auto}
+  [data-layout="visual"] .ranking-table :is(td,th) {width:auto;min-width:0;padding:0;border:0}
+  [data-layout="visual"] .ranking-table th {white-space:normal!important;line-height:1.15;font-size:.7rem;overflow-wrap:anywhere}
+  [data-layout="visual"] .short-rank-label {display:inline}
+  [data-layout="visual"] .long-rank-label {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  [data-layout="visual"] .ranking-table thead tr {background:#e8eee4;min-height:30px}
+  [data-layout="visual"] .ranking-table th[data-field="exposure"] {display:none}
+  [data-layout="visual"] td[data-field="exposure"] {grid-column:2/-1;margin-top:5px}
+  [data-layout="visual"].is-scoped td[data-field="exposure"] {grid-column:2/-1}
+  [data-layout="visual"] td[data-field="city"] {min-width:0}
+  [data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-size:.94rem;overflow-wrap:anywhere}
+  [data-layout="visual"] td[data-field="score"] {font-size:1.06rem}
+  .place-meta {font-size:.73rem}.flag-slot,.place-flag {width:16px;height:12px}
+  .exposure-bar {height:8px}.exposure-values {margin-top:4px;font-size:.78rem}
+  .exposure-values>span {gap:3px}.exposure-values>span::before {width:6px;height:6px}
+  [data-layout="data"] #results .ranking-table {min-width:50rem}
+  [data-layout="data"] .tablebox {overflow:auto}
+  [data-layout="data"] .ranking-table td.place,[data-layout="data"] .ranking-table th.place {display:table-cell}
+  [data-layout="data"] .scroll-hint {display:block;font-size:.75rem;color:var(--muted);margin:5px 0}
+  .resources .links {left:auto;right:0}
+  .pager {font-size:.77rem}.pager button {min-height:35px}
+}
+@media(max-width:400px) {
+  .sections-nav a {padding-inline:7px}.resources .links {position:static}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+</style><script>if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../site/rank-data/v1.4.4/seasonal/preference-2/winter_warmth/local_quarter.csv";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一个区间，显示落入该区间的城市地区数。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"入榜地区数：{n}","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"夜间户外热舒适榜","chart.nightHeadline":"哪里入夜后更舒适？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区"}</script><script defer="" src="../site/bundles/shared.js?v=935909a1efbf"></script><script defer="" src="../site/bundles/seasonal.js?v=839584b39526"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/seasonal.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" hreflang="zh-Hans" rel="alternate"/>
@@ -18,7 +341,7 @@
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/seasonal.html" property="og:url"/>
 <meta content="全球城市户外热舒适度 · 暖冬凉夏榜" property="og:title"/>
 <meta content="比较各城市最冷或最热三个月的户外体感，也可选择一个出行月份。" property="og:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/zh-hans-seasonal.png" property="og:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.4/zh-hans-seasonal.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -26,10 +349,10 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="全球城市户外热舒适度 · 暖冬凉夏榜" name="twitter:title"/>
 <meta content="比较各城市最冷或最热三个月的户外体感，也可选择一个出行月份。" name="twitter:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/zh-hans-seasonal.png" name="twitter:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.4/zh-hans-seasonal.png" name="twitter:image"/>
 <meta content="分享图 · 全球城市户外热舒适度 · 暖冬凉夏榜" name="twitter:image:alt"/></head>
 <body data-page="seasonal"><a class="skip" href="#results">跳至暖冬凉夏排名</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>全球城市热舒适度</a><nav aria-label="主导航" class="sections-nav"><a href="./">全年榜</a> <a href="monthly.html">逐月榜</a> <a aria-current="page" href="seasonal.html">避寒避暑榜</a> <a href="night.html">夜间榜</a> <a href="method.html">评分方法</a></nav><details class="language-menu"><summary aria-label="切换语言 · 简体中文">简体中文</summary><nav aria-label="切换语言" class="languages"><a data-language="en" href="../seasonal.html" hreflang="en" lang="en">English</a> <a data-language="es" href="../es/seasonal.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" href="../zh-hans/seasonal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>全球城市热舒适度</a><nav aria-label="主导航" class="sections-nav"><a href="./">全年榜</a> <a href="monthly.html">逐月榜</a> <a aria-current="page" href="seasonal.html">避寒避暑榜</a> <a href="night.html">夜间榜</a> <a href="method.html">评分方法</a></nav><details class="language-menu"><summary aria-label="切换语言 · 简体中文">简体中文</summary><nav aria-label="切换语言" class="languages"><a data-language="en" dir="ltr" href="../seasonal.html" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="../es/seasonal.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" dir="ltr" href="../zh-hans/seasonal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 年 · 当地时间 07:00–22:00</p><h1>暖冬凉夏榜</h1>
 <p class="lead">哪些城市冬季温和，哪些城市夏季凉爽？这里按各地自身的气候季节比较，也可以按出行月份筛选。</p>

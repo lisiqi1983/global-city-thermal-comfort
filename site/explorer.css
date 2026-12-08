@@ -1,7 +1,7 @@
 :root {
   --ink:#19372e; --green:#14654f; --muted:#4f655c; --rule:#d3d9cc;
   --paper:#f6f5ee; --pale:#e5eee4; --pine:#163c31; --gold:#f1cf88;
-  --cold:#47748e; --comfortable:#22745e; --hot:#b8522f;
+  --cold:#81b6e1; --cold-line:#47769b; --comfortable:#135746; --hot:#b8522f;
   --serif:Georgia,"Noto Serif SC","Songti SC",serif;
   font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
 }
@@ -81,7 +81,9 @@ body[data-page="night"] .intro {background:radial-gradient(ellipse at 100% 0,#32
 .column-key>span {display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 th[data-field="exposure"] small {font-size:.76rem;font-weight:450;margin-left:8px}
 @media(min-width:761px){.exposure-key {display:none}}
-.cold {--series:var(--cold)}.band {--series:var(--comfortable)}.hot {--series:var(--hot)}
+.cold {--series:repeating-linear-gradient(135deg,var(--cold) 0 4px,var(--cold-line) 4px 5px)}
+.band {--series:var(--comfortable)}.hot {--series:var(--hot)}
+:is(.exposure-key,.column-key,.exposure-values)>.cold::before {box-shadow:inset 0 0 0 1px var(--cold-line)}
 #ranking-graphic {margin:0 0 0 auto;padding:0;border:0}
 #ranking-graphic summary {font-size:.83rem;padding:7px 0;min-height:34px}
 #ranking-graphic[open] {flex-basis:100%;padding:10px 0;border-top:1px solid var(--rule)}
@@ -103,7 +105,8 @@ th[data-field="exposure"] small {font-size:.76rem;font-weight:450;margin-left:8p
 [data-layout="visual"] td[data-field="city"] {min-width:10rem}
 [data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-weight:700;font-size:1.03rem}
 .place-meta {display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
-.place-flag {display:inline-block;flex:none;width:19px;height:14px;vertical-align:-2px;background-image:var(--place-flag-sheet);background-repeat:no-repeat;box-shadow:0 0 0 1px #51645735;margin-right:6px}
+.flag-slot,.place-flag {display:inline-block;flex:none;width:19px;height:14px;vertical-align:-2px;margin-right:6px}
+.place-flag {background-image:var(--place-flag-sheet);background-repeat:no-repeat;box-shadow:0 0 0 1px #51645735}
 [data-layout="visual"] [data-field="score"] {text-align:right;width:13%;font-variant-numeric:tabular-nums}
 [data-layout="visual"] td[data-field="score"] {color:var(--ink);font-size:1.25rem;font-weight:740;white-space:nowrap}
 .precise-score {display:block;font-size:.72rem;color:var(--muted)}
@@ -177,7 +180,7 @@ footer {margin-top:26px;background:var(--pine)}
   [data-layout="visual"] td[data-field="city"] {min-width:0}
   [data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-size:.94rem;overflow-wrap:anywhere}
   [data-layout="visual"] td[data-field="score"] {font-size:1.06rem}
-  .place-meta {font-size:.73rem}.place-flag {width:16px;height:12px}
+  .place-meta {font-size:.73rem}.flag-slot,.place-flag {width:16px;height:12px}
   .exposure-bar {height:8px}.exposure-values {margin-top:4px;font-size:.78rem}
   .exposure-values>span {gap:3px}.exposure-values>span::before {width:6px;height:6px}
   [data-layout="data"] #results .ranking-table {min-width:50rem}

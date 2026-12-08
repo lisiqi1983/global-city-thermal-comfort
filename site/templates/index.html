@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#183e37" name="theme-color"/>
+<meta content="{{msg:annual.description}}" name="description"/>
+<title>{{msg:annual.title}}</title>
+<!-- Update the script's Git blob ID when its contents change. -->
+</head>
+<body data-page="index">
+<a class="skip" href="#rankings">{{msg:annual.skip}}</a>
+<header></header>
+<main class="wrap">
+<section aria-labelledby="title" class="hero">
+<div><p class="period">2006–2025 <span> / </span> {{msg:annual.hours}}</p>
+<h1 id="title">{{msg:annual.headingFirst}}<br/>{{msg:annual.headingSecond}}</h1>
+<p class="lead">{{msg:annual.lead}}</p>
+<div class="hero-actions"><a class="main-action" href="#rankings">{{msg:annual.browse}}</a><a class="second-action" href="#charts">{{msg:annual.download}}</a></div></div>
+<details class="map-panel" open=""><summary>{{msg:annual.mapHeading}}</summary><figure><img alt="{{msg:annual.mapAlt}}" data-src="site/coverage-map.png" fetchpriority="low" height="485" loading="lazy" width="1080"/><figcaption>{{msg:annual.mapCaption}}</figcaption></figure></details></section>
+<noscript><p>{{msg:common.needsJs}} <a href="figures/rankings/global/complete.png">{{msg:annual.fullChart}}</a> {{msg:common.or}} <a href="data/ranking.csv">{{msg:annual.downloadCsv}}</a>{{msg:common.stop}}</p></noscript>
+<p class="error" hidden="" id="error" role="alert">{{msg:annual.error}} <a href="./">{{msg:common.reload}}</a> {{msg:common.or}} <a href="data/ranking.csv">{{msg:annual.openCsv}}</a>{{msg:common.stop}}</p>
+<section aria-labelledby="rank-title" class="section" id="rankings">
+<div class="sectionhead"><h2 id="rank-title">{{msg:annual.explore}}</h2><a download="global-city-thermal-comfort.csv" href="data/ranking.csv">{{msg:annual.fullCsv}}</a></div>
+<div class="filters">
+<label>{{msg:annual.findCity}}<input autocomplete="off" id="search" placeholder="{{msg:annual.searchHint}}" type="search"/></label>
+<label>{{msg:filters.country}}<select id="country"><option value="">{{msg:common.worldwide}}</option></select></label>
+<button class="plain" hidden="" id="reset" type="button">{{msg:filters.clear}}</button>
+</div>
+<p aria-live="polite" class="muted" id="summary">{{msg:rankings.loading}}</p>
+<div class="view-tools"><div aria-label="{{msg:view.label}}" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">{{msg:view.visual}}</button><button aria-pressed="false" data-view="data" type="button">{{msg:view.table}}</button></div><div class="exposure-key"><span class="cold">{{msg:view.cold}}</span><span class="band">{{msg:view.band}}</span><span class="hot">{{msg:view.hot}}</span></div></div><p class="scroll-hint">{{msg:view.scroll}}</p><div class="tablebox"><table class="ranking-table"><caption class="sr">{{msg:annual.caption}}</caption>
+<thead><tr><th data-field="world" scope="col">{{msg:rankings.globalRank}}</th><th class="localcol" data-field="local" hidden="" scope="col">{{msg:rankings.localRank}}</th><th data-field="city" scope="col">{{msg:rankings.urbanArea}}</th><th class="place" data-field="country" scope="col">{{msg:rankings.countryArea}}</th><th class="number" data-field="score" scope="col">{{msg:rankings.score}}</th><th class="number" data-field="band" scope="col">{{msg:rankings.comfortHours}}</th><th class="composition-col" data-field="exposure" scope="col">{{msg:view.validHours}}</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<div class="pager"><span id="page-label"></span><div><button disabled="" id="prev" type="button">{{msg:pager.previousArrow}}</button> <button disabled="" id="next" type="button">{{msg:pager.nextArrow}}</button></div></div>
+</section>
+<div class="distribution" id="distribution">
+<h2>{{msg:annual.distribution}}</h2>
+<div aria-label="{{msg:annual.histogramAlt}}" id="bins"></div>
+<p class="distnote" id="bin-note">{{msg:annual.binNote}}</p>
+</div><section aria-labelledby="charts-title" class="section" id="charts">
+<div class="sectionhead"><h2 id="charts-title">{{msg:downloads.title}}</h2></div>
+<div class="chart-layout"><div>
+<label>{{msg:downloads.edition}}<select id="chart-country"><option value="">{{msg:common.worldwide}}</option></select></label>
+<p class="chart-info" id="chart-info">{{msg:downloads.availability}}</p>
+<div class="links" id="chart-links"><a href="figures/rankings/global/complete.png">{{msg:downloads.poster}}</a></div>
+<div id="chart-pages"></div>
+</div><figure><a href="figures/top-10.png" id="preview-link"><img alt="{{msg:downloads.previewAlt}}" id="preview" loading="lazy"/></a><figcaption id="preview-label">{{msg:downloads.preview}}</figcaption></figure></div>
+</section>
+<section aria-labelledby="feature-title" class="section">
+<h2 id="feature-title">{{msg:annual.featureTitle}}</h2>
+<p class="lead">{{msg:annual.featureLead}}</p>
+<p class="links"><a href="es/quito-bogota-lima/" hreflang="es">{{msg:annual.featureLink}}</a></p>
+</section>
+<section aria-labelledby="method-title" class="section method" id="method">
+<h2 id="method-title">{{msg:annual.howToRead}}</h2><div class="method-grid">
+<article><h3>{{msg:annual.perfectScore}}</h3><p>{{msg:annual.perfectExplanation}}</p></article>
+<article><h3>{{msg:annual.metrics}}</h3><p>{{msg:annual.metricExplanation}}</p></article>
+<article><h3>{{msg:annual.eligibility}}</h3><p>{{msg:annual.eligibilityDetails}}</p></article>
+</div>
+<p class="links"><a href="method.html">{{msg:annual.methodLink}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.1.2/SOURCES.md">{{msg:common.sources}}</a></p>
+</section>
+</main>
+<footer><div class="wrap"><strong>{{msg:common.contributors}}</strong><p>{{msg:annual.credit}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p><a href="https://github.com/lisiqi1983/global-city-thermal-comfort">{{msg:common.github}}</a></div></footer>
+</body></html>

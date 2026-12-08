@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+
+<html><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="{{msg:method.description}}" name="description"/>
+<title>{{msg:method.title}}</title>
+</head>
+<body><a class="skip" href="#method">{{msg:method.skip}}</a>
+<header></header>
+<main class="wrap methodology" id="method"><section class="intro"><p class="period">{{msg:common.dayWindow}}</p><h1>{{msg:method.heading}}</h1>
+<p class="lead">{{msg:method.lead}}</p></section>
+<section class="section"><h2>{{msg:method.eligibility}}</h2><p>{{msg:method.eligibilityText}}</p></section>
+<section class="section" id="annual"><h2>{{msg:method.annual}}</h2><p>{{msg:method.annualText}}</p>
+<table><caption>{{msg:method.anchors}}</caption><thead><tr><th scope="col">UTCI (°C)</th><th scope="col">{{msg:method.points}}</th></tr></thead><tbody>
+<tr><td>−40</td><td>0</td></tr><tr><td>−27</td><td>{{msg:method.anchorOne}}</td></tr><tr><td>−13</td><td>{{msg:method.anchorTwo}}</td></tr><tr><td>9–26</td><td>100</td></tr><tr><td>32</td><td>{{msg:method.anchorTwo}}</td></tr><tr><td>38</td><td>{{msg:method.anchorOne}}</td></tr><tr><td>46</td><td>0</td></tr></tbody></table>
+<p>{{msg:method.coverageText}}</p></section>
+<section class="section" id="monthly"><h2>{{msg:method.monthly}}</h2><p>{{msg:method.monthlyText}}</p></section>
+<section class="section" id="seasonal"><h2>{{msg:method.seasonal}}</h2><p>{{msg:method.seasonalText}}</p>
+<p>{{msg:method.weightDefaults}}</p>
+<p class="formula">S = max(0, 100 × [1 − (aC + bH) / (3V)])</p><p>{{msg:method.penaltyInputs}}</p></section>
+<section class="section" id="night"><h2>{{msg:night.heading}}</h2><p>{{msg:night.chooseSeason}}</p><p class="links"><a href="night.html#method">{{msg:night.interpret}}</a></p></section>
+<section class="section"><h2>{{msg:method.interpret}}</h2><p>{{msg:method.interpretText}}</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.0/METHODS.md">{{msg:method.reproduce}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.0/SOURCES.md">{{msg:method.sources}}</a></p></section></main>
+<footer><div class="wrap">{{msg:method.credit}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer></body></html>

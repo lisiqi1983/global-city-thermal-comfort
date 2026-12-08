@@ -7,9 +7,10 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+from i18n import LOCALES
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = "v1.4.2"
+EDITION = "v1.4.4"
 PAGES = {
     "annual": "index.html",
     "monthly": "monthly.html?month=6",
@@ -30,10 +31,11 @@ def build(browser, base):
     for folder in (target, shares):
         folder.mkdir(exist_ok=True, parents=True)
     page = browser.new_page()
-    for lang, prefix in [("en",""), ("es","es/"), ("zh-hans","zh-hans/")]:
+    for language, settings in LOCALES.items():
+        lang, prefix = language.lower(), settings["path"]
         for kind, route in PAGES.items():
             page.goto(base + prefix + route + "#ranking-graphic")
-            page.locator("#ranking-graphic canvas[aria-label]").wait_for()
+            page.locator("#ranking-graphic canvas[data-flags-ready]").wait_for()
             page.evaluate("document.fonts.ready")
             for folder, compact in ((target, False), (shares, True)):
                 data = page.evaluate("""compact => {

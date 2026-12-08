@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="{{msg:monthly.description}}" name="description"/>
+<title>{{msg:monthly.title}}</title>
+</head>
+<body data-page="monthly">
+<a class="skip" href="#results">{{msg:monthly.skip}}</a>
+<header></header>
+<main class="wrap">
+<section class="intro"><p class="period">{{msg:common.dayWindow}}</p><h1>{{msg:monthly.heading}}</h1>
+<p class="lead">{{msg:monthly.lead}}</p>
+<div class="hero-actions"><a class="main-action" href="#results">{{msg:common.compare}}</a><details class="resources"><summary>{{msg:common.resources}}</summary><p class="links"><a download="" href="data/calendar_rankings.csv">{{msg:monthly.download}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">{{msg:monthly.citation}}</a></p></details></div></section>
+<section class="section" id="results"><h2>{{msg:rankings.compare}}</h2>
+<div class="filters"><label>{{msg:monthly.month}}<select id="month"></select></label>
+<label>{{msg:filters.country}}<select id="country"><option value="">{{msg:common.worldwide}}</option></select></label>
+<label>{{msg:filters.searchLabel}}<input id="query" placeholder="{{msg:filters.searchHint}}" type="search"/></label></div>
+<p aria-live="polite" id="summary">{{msg:rankings.loading}}</p>
+<div class="view-tools"><div aria-label="{{msg:view.label}}" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">{{msg:view.visual}}</button><button aria-pressed="false" data-view="data" type="button">{{msg:view.table}}</button></div><div class="exposure-key"><span class="cold">{{msg:view.cold}}</span><span class="band">{{msg:view.band}}</span><span class="hot">{{msg:view.hot}}</span></div></div><p class="scroll-hint">{{msg:view.scroll}}</p><div class="tablebox"><table class="ranking-table"><thead><tr><th data-field="world" scope="col">{{msg:rankings.globalRank}}</th><th data-field="local" hidden="" id="country-rank" scope="col">{{msg:rankings.countryRank}}</th><th data-field="city" scope="col">{{msg:rankings.climateArea}}</th><th data-field="country" scope="col">{{msg:filters.country}}</th><th data-field="score" scope="col">{{msg:rankings.score}}</th><th data-field="band" scope="col">{{msg:rankings.comfortHours}}</th><th data-field="cold" scope="col">{{msg:rankings.coldHours}}</th><th data-field="hot" scope="col">{{msg:rankings.hotHours}}</th><th class="composition-col" data-field="exposure" scope="col">{{msg:view.validHours}}</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span>{{msg:monthly.chooseCity}}</span><div><button disabled="" id="prev">{{msg:pager.previous}}</button> <button disabled="" id="next">{{msg:pager.next}}</button></div></div>
+</section>
+<section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>
+<section class="section"><h2>{{msg:monthly.interpret}}</h2><p class="explain">{{msg:monthly.interpretText}}</p>
+<p class="links"><a href="method.html#monthly">{{msg:common.reproduce}}</a></p></section>
+</main><footer><div class="wrap">{{msg:monthly.credit}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body></html>

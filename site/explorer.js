@@ -3,7 +3,6 @@
 const explorerUI = (() => {
   const body = document.body;
   const table = document.querySelector(".ranking-table");
-  const text = (en, es, zh) => [en, es, zh][localeIndex];
   const narrow = window.matchMedia("(max-width: 760px)");
   const map = document.querySelector(".map-panel");
   if (map) {
@@ -28,7 +27,7 @@ const explorerUI = (() => {
     const advanced=["period","profile"].map(id=>document.getElementById(id).closest("label"));
     for (const label of advanced) label.classList.add("advanced-option");
     switcher.type="button";switcher.className="advanced-switch";
-    switcher.textContent=text("Period and scoring options","Período y puntuación","时段与评分方案");
+    switcher.textContent=tr("chart.scoringOptions");
     switcher.setAttribute("aria-controls","period profile");
     switcher.setAttribute("aria-expanded","false");
     switcher.onclick=()=>{
@@ -55,7 +54,7 @@ const explorerUI = (() => {
   legend.append(limits);
   const categories=[...legend.querySelectorAll("span")].map(el=>el.textContent);
   const heading=table.querySelector('th[data-field="exposure"]');
-  for (const [key,short] of [["world",text("Global","Global","全球")],["local",text("Local","Local","组内")]]) {
+  for (const [key,short] of [["world",tr("chart.global")],["local",tr("chart.local")]]) {
     const th=table.querySelector('th[data-field="'+key+'"]');
     const full=span("long-rank-label",th.textContent), brief=span("short-rank-label",short);
     th.setAttribute("aria-label",th.textContent);
@@ -96,7 +95,119 @@ const explorerUI = (() => {
     cell.append(bar,values);
     return cell;
   }
+  // A hash identifies the city inside this exact ranking, page and set of filters.
+  // The details module and data are requested only when a reader opens a city.
+  const cityDialog = document.createElement("dialog");
+  cityDialog.className = "city-dialog";
+  cityDialog.setAttribute("aria-labelledby", "city-dialog-title");
+  document.body.append(cityDialog);
+  let cityLinks = new Map(), currentCity = "", returnFocus, cityGeneration = 0;
+  function hideCity() {
+    if (history.state?.cityDialog === location.hash) {
+      history.back();
+    } else {
+      const url = new URL(location.href);
+      url.hash = "";
+      saveState(url);
+      syncCity();
+    }
+  }
+  cityDialog.addEventListener("cancel", event => { event.preventDefault(); hideCity(); });
+  cityDialog.addEventListener("click", event => {
+    if (event.target !== cityDialog) return;
+    const rect = cityDialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) hideCity();
+  });
+  let cityTextRequest;
+  function cityText() {
+    if (!cityTextRequest) {
+      cityTextRequest = fetch(asset("site/locales/city/v1.4.4/"+locale+".json")).then(response => {
+        if (!response.ok) throw Error("City text unavailable");
+        return response.json();
+      }).catch(error => { cityTextRequest = null; throw error; });
+    }
+    return cityTextRequest;
+  }
+  function syncCity() {
+    const id = /^#city-(\d+)$/.exec(location.hash)?.[1];
+    const match = cityLinks.get(id);
+    if (!match) {
+      const previousId = currentCity;
+      currentCity = "";
+      cityGeneration++;
+      if (cityDialog.open) {
+        cityDialog.close();
+        requestAnimationFrame(() => (cityLinks.get(previousId)?.link || returnFocus)?.focus({preventScroll:true}));
+      }
+      return;
+    }
+    if (currentCity === id && cityDialog.open) return;
+    currentCity = id;
+    const generation = ++cityGeneration;
+    const {row, link} = match;
+    returnFocus = link;
+    const title = document.createElement("h2"), close = document.createElement("button");
+    title.id = "city-dialog-title";
+    title.textContent = cityName(row);
+    close.type = "button";
+    close.className = "city-close";
+    close.textContent = tr("cityClose");
+    close.onclick = hideCity;
+    const body = document.createElement("div");
+    body.setAttribute("aria-live","polite");
+    body.textContent = tr("cityLoading");
+    const heading = document.createElement("div");
+    heading.className = "city-modal-head";
+    heading.append(title, close);
+    cityDialog.replaceChildren(heading, body);
+    if (!cityDialog.open) cityDialog.showModal();
+    close.focus({preventScroll:true});
+    if (!document.querySelector("link[data-city-style]")) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=1.4.4");
+      css.dataset.cityStyle = ""; css.onerror = () => css.remove();
+      document.head.append(css);
+    }
+    const file = fetch(asset("site/city-data/v1.4.4/"+id+".json")).then(response => {
+      if (!response.ok) throw Error("City data unavailable");
+      return response.json();
+    });
+    Promise.all([import(asset("site/city-detail.js?v=1.4.4")), file, cityText()]).then(([detail, data, labels]) => {
+      if (generation !== cityGeneration) return;
+      detail.render(body, row, data, labels);
+    }).catch(() => {
+      if (generation !== cityGeneration) return;
+      const retry = document.createElement("button");
+      retry.textContent = tr("retry"); retry.type = "button";
+      retry.onclick = () => { currentCity = ""; syncCity(); };
+      body.textContent = tr("cityLoadError")+" ";
+      body.append(retry);
+    });
+  }
+  window.addEventListener("hashchange", syncCity);
+  function cityLink(cell, row) {
+    const old = cell.querySelector(".city,.city-link,b");
+    if (!old) return;
+    const link = document.createElement("a");
+    link.className = "city-link";
+    link.href = "#city-"+row.city_id;
+    link.textContent = cityName(row);
+    link.setAttribute("aria-haspopup","dialog");
+    link.setAttribute("aria-label",tr("cityOpen",{city:link.textContent}));
+    link.onclick = event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState({cityDialog:link.hash},"",link.hash);
+      updateLanguageLinks();
+      syncCity();
+    };
+    old.replaceWith(link);
+    cityLinks.set(String(row.city_id),{row,link});
+  }
+
   function present(rows) {
+    cityLinks = new Map();
     const scoped=!!document.getElementById("country").value;
     body.classList.toggle("is-scoped",scoped);
     const sample=rows[0];
@@ -117,6 +228,7 @@ const explorerUI = (() => {
         rawContents(fields[key]);
         fields[key].append(span("visual-value",(tied?"=":"")+rank));
       }
+      cityLink(fields.city,row);
       const meta=span("place-meta");
       const labels=scoped?[]:[countryName(row)];
       const province=provinceName(row);
@@ -137,9 +249,10 @@ const explorerUI = (() => {
       fields.score.append(score);
       tr.append(exposure(row));
     }
+    syncCity();
     if (scoped && sample) {
       const scope=span("scope-note",document.getElementById("country").selectedOptions[0].textContent+
-        " · "+text("Worldwide","Mundo","全球")+" 689");
+        " · "+tr("chart.worldwide")+" 689");
       document.getElementById("summary").append(scope);
       rankingGraphic.addPlaceFlag(scope,sample);
     }
