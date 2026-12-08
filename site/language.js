@@ -32,7 +32,7 @@ const messages = {
   rank: ["Global rank {n}", "Puesto mundial {n}", "全球第 {n} 名"],
   points: ["{n} points", "{n} puntos", "{n} 分"],
   quarter: ["Local three-month season", "Trimestre local", "当地连续三个月"],
-  formula: ["Target {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}", "Intervalo objetivo {lo}–{hi} °C UTCI · Penalización por frío ×{cold} · Por calor ×{heat}", "目标区间 {lo}–{hi} °C UTCI · 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}"]
+  formula: ["Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}", "Intervalo de confort de esta comparación: {lo}–{hi} °C UTCI · Penalización por frío ×{cold} · Por calor ×{heat}", "本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}"]
 };
 function tr(key, values = {}) {
   return messages[key][localeIndex].replace(/\{(\w+)\}/g, (_, name) => values[name]);
@@ -53,6 +53,7 @@ async function loadPlaces() {
   places = await response.json();
 }
 function countryName(row) { return places.countries[row.iso3]?.[localeIndex] || row.country_or_area; }
+function provinceName(row) { return places.provinces?.[row.province]?.[localeIndex] || row.province || ""; }
 function cityName(row) { return places.cities[row.city_id]?.names[localeIndex] || row.city; }
 function areaName(row) {
   if (row.climate_area === row.city) return cityName(row);
@@ -63,7 +64,7 @@ function searchablePlace(row) {
   if (!searchById.has(row.city_id)) {
     const place = places.cities[row.city_id];
     const names = [row.city, row.iso3, row.climate_area, row.province, row.country_or_area,
-      ...(places.countries[row.iso3] || []), ...(place?.names || []), place?.local, place?.seat];
+      ...(places.countries[row.iso3] || []), ...(places.provinces?.[row.province] || []), ...(place?.names || []), place?.local, place?.seat];
     searchById.set(row.city_id, fold(names.filter(Boolean).join(" ")));
   }
   return searchById.get(row.city_id);

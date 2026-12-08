@@ -5,7 +5,7 @@
 <meta content="Compara el confort térmico de cada ciudad en su trimestre más frío o más cálido, o en el mes que elijas." name="description"/>
 <title>Inviernos suaves y veranos frescos · Global City Thermal Comfort</title>
 <link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/ranking-graphic.js?v=81ee15b53c"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=0e3cb0bbaa"></script><script defer="" src="../site/seasonal.js?v=d7332867f5"></script>
+<script defer="" src="../site/language.js?v=ccc8906858"></script><script defer="" src="../site/ranking-graphic.js?v=30d5aecbdc"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=0e3cb0bbaa"></script><script defer="" src="../site/seasonal.js?v=d7332867f5"></script>
 
 <link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/seasonal.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="en" rel="alternate"/>
@@ -18,7 +18,7 @@
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/es/seasonal.html" property="og:url"/>
 <meta content="Inviernos suaves y veranos frescos · Global City Thermal Comfort" property="og:title"/>
 <meta content="Compara el confort térmico de cada ciudad en su trimestre más frío o más cálido, o en el mes que elijas." property="og:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/es-seasonal.png" property="og:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/es-seasonal.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -26,7 +26,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Inviernos suaves y veranos frescos · Global City Thermal Comfort" name="twitter:title"/>
 <meta content="Compara el confort térmico de cada ciudad en su trimestre más frío o más cálido, o en el mes que elijas." name="twitter:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/es-seasonal.png" name="twitter:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/es-seasonal.png" name="twitter:image"/>
 <meta content="Gráfico para compartir · Inviernos suaves y veranos frescos · Global City Thermal Comfort" name="twitter:image:alt"/></head>
 <body><a class="skip" href="#results">Ir a la clasificación estacional</a>
 <header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Navegación principal"><a href="./">Anual</a> <a href="monthly.html">Mensual</a> <a aria-current="page" href="seasonal.html">Estacional</a> <a href="night.html">De noche</a> <a href="method.html">Método</a></nav><nav aria-label="Idioma" class="languages"><a data-language="en" href="../seasonal.html" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/seasonal.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/seasonal.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
@@ -36,15 +36,15 @@
 <p class="links"><a download="" href="../data/seasonal/preference-2.csv" id="download">Descargar el perfil seleccionado (CSV)</a><a download="" href="../data/seasonal_inputs.parquet">Datos estacionales (Parquet)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">Citar esta edición · v1.3.0</a></p></section>
 <section class="section" id="results"><h2>Comparar ciudades</h2>
 <div class="filters"><label>Preferencia<select id="aim"><option value="winter_warmth">Invierno suave</option><option value="summer_coolness">Verano fresco</option></select></label>
-<label>Período de comparación<select id="period"></select></label><label>Perfil de puntuación<select id="profile"><option value="preference-2">Intervalo estacional · 2×</option><option value="preference-1.5">Intervalo estacional · 1,5×</option><option value="preference-3">Intervalo estacional · 3×</option><option value="weighted-2">Intervalo original · 2×</option><option value="baseline">Puntuación original · 1×</option></select></label>
+<label>Período de comparación<select id="period"></select></label><label>Perfil de puntuación<select id="profile"><option value="preference-2">Confort estacional · 2×</option><option value="preference-1.5">Confort estacional · 1,5×</option><option value="preference-3">Confort estacional · 3×</option><option value="weighted-2">Intervalo original · 2×</option><option value="baseline">Puntuación original · 1×</option></select></label>
 <label>País o territorio<select disabled="" id="country"><option value="">Todo el mundo</option></select></label>
 <label>Ciudad, sede administrativa o país<input id="query" placeholder="Buscar una ciudad o un lugar" type="search"/></label></div>
 <p class="explain" id="formula"></p><p aria-live="polite" id="summary">Cargando la clasificación…</p>
-<details data-kind="seasonal" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="local-head">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>Meses evaluados</th><th>Puntuación / 100</th><th>País o territorio</th><th>Temperatura media del aire</th><th>Deducción por frío</th><th>Deducción por calor</th><th>Horas en el intervalo objetivo (%)</th><th>Amplitud estacional</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details data-kind="seasonal" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="local-head">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>Meses evaluados</th><th>Puntuación / 100</th><th>País o territorio</th><th>Temperatura media del aire</th><th>Deducción por frío</th><th>Deducción por calor</th><th>Horas en el intervalo de confort (%)</th><th>Amplitud estacional</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Las deducciones se expresan en puntos sobre 100.</span><div><button disabled="" id="prev">Anterior</button> <button disabled="" id="next">Siguiente</button></div></div></section>
 <section class="section"><h2>Cómo se eligen las estaciones</h2>
 <p class="explain">Para cada ciudad se comparan doce trimestres consecutivos posibles, incluidos los que cruzan diciembre. Se eligen los de menor o mayor temperatura media del aire a 2 m, ponderada por población y tiempo. La exposición se puntúa con el UTCI, que también tiene en cuenta la humedad, el viento y la radiación. La amplitud estacional es la diferencia entre las temperaturas medias de los trimestres más cálido y más frío.</p>
-<p class="explain">Por defecto, el intervalo de invierno es de 18 a 26 °C UTCI y la penalización por frío se duplica. En verano es de 9 a 23 °C, con penalización doble por calor. Son preferencias del proyecto. También puedes comparar el intervalo original de 9 a 26 °C y otros pesos. La puntuación y el porcentaje de horas en el intervalo miden cosas distintas.</p>
+<p class="explain">El intervalo de confort predeterminado es de 18–26 °C UTCI para el invierno, con penalización doble por frío, y de 9–23 °C UTCI para el verano, con penalización doble por calor. Estos intervalos reflejan las preferencias del proyecto. También puedes elegir el intervalo original de 9–26 °C. El porcentaje indica qué parte de las horas válidas estuvo en el intervalo. La puntuación también tiene en cuenta la intensidad del frío y del calor.</p>
 <p class="links"><a href="method.html#seasonal">Método completo y cálculo</a></p></section></main>
 <footer><div class="wrap">Global City Thermal Comfort contributors · Edición estacional v1.3.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
 </body></html>

@@ -51,7 +51,7 @@ def metadata(page, lang, title, description):
     directory, _, culture = LANGS[lang]
     url = PUBLIC + directory + route(page)
     slug = "annual" if page == "index" else page
-    folder = "site/share" if page == "method" else "site/share/v1.4.1"
+    folder = "site/share" if page == "method" else "site/share/v1.4.2"
     image = PUBLIC + f"{folder}/{lang.lower()}-{slug}.png"
     parts = [f'<link rel="canonical" href="{url}">']
     for code, (folder, _, _) in LANGS.items():

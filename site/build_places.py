@@ -45,7 +45,9 @@ def main():
         if key in editorial:
             translated[1:] = [editorial[key]["es"] or translated[1], editorial[key]["zh-Hans"] or translated[2]]
         cities[key] = dict(names=translated, local=alternate, seat=seat)
-    (HERE / "locales/places.json").write_text(json.dumps(dict(countries=countries, cities=cities),
+    provinces = {r["province"]: [r["province"], r["es"], r["zh-Hans"]]
+                 for r in read(HERE / "locales/provinces.tsv", "\t")}
+    (HERE / "locales/places.json").write_text(json.dumps(dict(countries=countries, cities=cities, provinces=provinces),
         ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 

@@ -9,7 +9,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = "v1.4.1"
+EDITION = "v1.4.2"
 PAGES = {
     "annual": "index.html",
     "monthly": "monthly.html?month=6",
