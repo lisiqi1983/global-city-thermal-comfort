@@ -7,7 +7,7 @@
 <title>Clasificación por mes · Global City Thermal Comfort</title>
 <link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
 <script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=739035daef"></script>
-<script defer="" src="../site/monthly.js?v=5b19da8013"></script>
+<script defer="" src="../site/monthly.js?v=58c9c65b7c"></script>
 
 <link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
@@ -40,9 +40,10 @@
 </section>
 <section class="section" id="results"><h2>Comparar ciudades</h2>
 <div class="filters"><label>Mes del año<select id="month"></select></label>
+<label>País o territorio<select id="country"><option value="">Todo el mundo</option></select></label>
 <label>Ciudad, sede administrativa o país<input id="query" placeholder="Buscar una ciudad o un lugar" type="search"/></label></div>
 <p aria-live="polite" id="summary">Cargando la clasificación…</p>
-<div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th>Ciudad / zona evaluada</th><th>País o territorio</th><th>Puntuación / 100</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="country-rank">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>País o territorio</th><th>Puntuación / 100</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Selecciona una ciudad para ver sus doce meses.</span><div><button disabled="" id="prev">Anterior</button> <button disabled="" id="next">Siguiente</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

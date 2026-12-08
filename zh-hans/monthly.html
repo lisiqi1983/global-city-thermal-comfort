@@ -7,7 +7,7 @@
 <title>全球城市户外热舒适度 · 逐月榜</title>
 <link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
 <script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=739035daef"></script>
-<script defer="" src="../site/monthly.js?v=5b19da8013"></script>
+<script defer="" src="../site/monthly.js?v=58c9c65b7c"></script>
 
 <link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
@@ -40,9 +40,10 @@
 </section>
 <section class="section" id="results"><h2>比较城市</h2>
 <div class="filters"><label>月份<select id="month"></select></label>
+<label>国家或地区<select id="country"><option value="">全球</option></select></label>
 <label>城市、政府驻地或国家<input id="query" placeholder="搜索城市或地区" type="search"/></label></div>
 <p aria-live="polite" id="summary">正在加载排名…</p>
-<div class="tablebox"><table><thead><tr><th>全球排名</th><th>城市 / 体感评估区</th><th>国家或地区</th><th>得分 / 100</th><th>无热应激小时占比</th><th>偏冷小时占比</th><th>偏热小时占比</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablebox"><table><thead><tr><th>全球排名</th><th hidden="" id="country-rank">国家或地区内排名</th><th>城市 / 体感评估区</th><th>国家或地区</th><th>得分 / 100</th><th>无热应激小时占比</th><th>偏冷小时占比</th><th>偏热小时占比</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>选择城市，查看全年各月表现。</span><div><button disabled="" id="prev">上一页</button> <button disabled="" id="next">下一页</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

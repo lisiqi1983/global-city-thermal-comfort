@@ -7,7 +7,7 @@
 <title>Calendar-month rankings · Global City Thermal Comfort</title>
 <link href="site/site.css" rel="stylesheet"/><link href="site/periods.css" rel="stylesheet"/>
 <script defer="" src="site/language.js?v=ecf9e3c5aa"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=739035daef"></script>
-<script defer="" src="site/monthly.js?v=5b19da8013"></script>
+<script defer="" src="site/monthly.js?v=58c9c65b7c"></script>
 
 <link href="site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
@@ -40,9 +40,10 @@
 </section>
 <section class="section" id="results"><h2>Compare cities</h2>
 <div class="filters"><label>Calendar month<select id="month"></select></label>
+<label>Country or area<select id="country"><option value="">Worldwide</option></select></label>
 <label>City, seat or country<input id="query" placeholder="Search cities or places" type="search"/></label></div>
 <p aria-live="polite" id="summary">Loading rankings…</p>
-<div class="tablebox"><table><thead><tr><th>Global rank</th><th>City / climate area</th><th>Country or area</th><th>Score / 100</th><th>No-stress hours</th><th>Cold hours</th><th>Hot hours</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablebox"><table><thead><tr><th>Global rank</th><th hidden="" id="country-rank">Country or area rank</th><th>City / climate area</th><th>Country or area</th><th>Score / 100</th><th>No-stress hours</th><th>Cold hours</th><th>Hot hours</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Select a city to see all twelve months.</span><div><button disabled="" id="prev">Previous</button> <button disabled="" id="next">Next</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>
