@@ -8,7 +8,7 @@ empty	No matching cities. Try another spelling or clear the filters.	No hay coin
 page	Page {n} of {total}	Página {n} de {total}	第 {n} 页，共 {total} 页
 range	{first}–{last} of {total} matching urban areas	Resultados {first}–{last} de {total} áreas urbanas	显示第 {first}–{last} 条，共 {total} 个城市地区
 seat	Seat: {name}	Sede: {name}	驻地：{name}
-bins	City counts by 10-point score interval.	Número de áreas urbanas por tramo de 10 puntos.	每 10 分一个区间，显示落入该区间的城市地区数。
+bins	Each bar counts urban areas in a 10-point score range.	Cada barra indica cuántas áreas urbanas hay en ese tramo de 10 puntos.	每 10 分一档，柱高表示这一档有多少个城市地区。
 bin	{lo} to under {hi} points	De {lo} a menos de {hi} puntos	{lo} 分至低于 {hi} 分
 lastBin	90–100 points	De 90 a 100 puntos	90 至 100 分
 englishChart	Full English chart (PNG)	Gráfico completo en inglés (PNG)	完整英文图（PNG）
