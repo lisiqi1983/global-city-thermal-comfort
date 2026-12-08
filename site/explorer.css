@@ -138,7 +138,7 @@ footer {margin-top:26px;background:var(--pine)}
   .nav {min-height:0;grid-template-columns:1fr auto;grid-template-areas:"brand language" "sections sections";justify-content:normal;gap:3px;padding:8px 0 6px}
   .nav .brand {grid-area:brand;min-height:35px;font-size:.97rem}.mark {width:27px;height:27px}
   .language-menu {grid-area:language}.language-menu summary {min-height:35px}
-  .sections-nav {grid-area:sections;display:flex;min-width:0;overflow-x:auto;flex-wrap:nowrap!important;gap:3px}
+  .nav .sections-nav {grid-area:sections;display:flex;min-width:0;flex-wrap:wrap;gap:3px}
   .sections-nav a {font-size:.82rem;min-height:34px;padding:4px 10px}
   .hero,.intro {margin:12px 0 15px;border-radius:13px;padding:20px 19px}
   .hero {display:block}

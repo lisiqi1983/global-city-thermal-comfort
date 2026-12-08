@@ -36,8 +36,8 @@ chart.annualHeadline	Which cities feel mild year-round?	¿Dónde se está a gust
 chart.monthlyTitle	Monthly outdoor comfort	Confort al aire libre por mes	逐月户外热舒适榜
 chart.winterHeadline	Where can you escape the cold?	¿Dónde encontrar un invierno suave?	哪里适合避寒？
 chart.summerHeadline	Where can you escape the heat?	¿Dónde encontrar un verano fresco?	哪里适合避暑？
-chart.nightTitle	Nighttime outdoor comfort	Confort nocturno al aire libre	夜间户外热舒适榜
-chart.nightHeadline	Where are nights most comfortable?	¿Dónde son más suaves las noches?	哪里入夜后更舒适？
+chart.nightTitle	Outdoor comfort for nightlife	Confort al aire libre para la vida nocturna	城市夜生活舒适榜
+chart.nightHeadline	Where is the weather best for a night out?	¿Dónde acompaña el tiempo para salir de noche?	夜里出门，哪里最舒服？
 chart.worldwide	Worldwide	Mundo	全球
 chart.coldLoss	Cold loss	Penalización por frío	低温扣分
 chart.heatLoss	heat loss	por calor	高温扣分
@@ -77,7 +77,7 @@ match.one	{n} matching urban area	Área urbana encontrada: {n}	找到 {n} 个城
 counts.one	{n} urban area	{n} área urbana	{n} 个城市地区
 city.annual	Annual ranking	Clasificación anual	全年榜
 city.monthly	Monthly ranking	Clasificación mensual	逐月榜
-city.night	Nighttime ranking	Clasificación nocturna	夜间榜
+city.night	Nightlife ranking	Clasificación de vida nocturna	夜生活榜
 city.score	Score / 100	Puntos / 100	得分 / 100
 city.global	Global rank	Puesto mundial	全球排名
 city.only	Only city listed in {country}	Única ciudad incluida de {country}	{country}唯一收录城市
@@ -94,7 +94,7 @@ city.dark	20:00–02:00	20:00–02:00	20:00–02:00
 city.note	Both columns use local time and the same comfort band, 9–26 °C UTCI. Nighttime hours after midnight count toward the previous evening. The scores cover 2006–2025.	Ambas columnas usan la hora local y el mismo intervalo de confort, de 9 a 26 °C UTCI. Las horas posteriores a medianoche cuentan para la noche anterior. Los datos abarcan de 2006 a 2025.	数据取自 2006–2025 年，两个时段都按当地时间计算，舒适区同为 9–26 °C UTCI。零点后的时段算在前一晚。
 city.month	Month	Mes	月份
 city.peakDay	Highest daytime score	Máxima puntuación diurna	日间最高分月份
-city.peakNight	Highest nighttime score	Máxima puntuación nocturna	夜间最高分月份
+city.peakNight	Highest nightlife score	Mayor puntuación de vida nocturna	夜生活得分最高的月份
 city.see	Explore {month} in the monthly ranking	Ver {month} en la clasificación mensual	在逐月榜中查看{month}
 city.dataTitle	Local seasons	Temporadas locales	当地冷暖季
 city.standard	The default seasonal scores use each city’s coldest and warmest three-month stretches, chosen by mean air temperature from 07:00 to 22:00 local time.	Con los criterios predeterminados, se eligen los trimestres más frío y más cálido de cada ciudad por la temperatura media del aire entre las 07:00 y las 22:00, hora local.	这里列的是默认避寒、避暑得分。分别取当地最冷、最热的连续三个月，依据是每天 07:00–22:00 的平均气温。

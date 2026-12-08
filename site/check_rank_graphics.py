@@ -10,7 +10,8 @@ from threading import Thread
 
 from playwright.sync_api import expect, sync_playwright
 
-from build_rank_graphics import EDITION, PAGES, ROOT, Quiet
+from build_pages import graphic_edition
+from build_rank_graphics import PAGES, ROOT, Quiet
 from i18n import LOCALES, runtime_messages
 
 
@@ -129,6 +130,8 @@ def check(browser, base):
                 assert page.locator("#rows tr").count() == 1 and flag_count(page) == 0
             if name == "night":
                 labels = capture(page)
+                title = page.evaluate('tr("chart.nightTitle")')
+                assert any(title in label for label in labels)
                 assert labels.count("=1") == 2
                 full_mark = page.evaluate("decimal(100, 2)")
                 assert labels.count(full_mark) == 2
@@ -142,8 +145,9 @@ def check(browser, base):
                 assert page.evaluate("document.querySelector('#rows .place-meta').textContent.includes(shortMonths[11]+'–'+shortMonths[1])")
                 assert any("689" in s and "1 " in s for s in capture(page))
             social = page.locator('meta[property="og:image"]').get_attribute("content")
-            assert f"/share/{EDITION}/" in social
-            for root, shape in [(ROOT/"figures"/"editions"/EDITION, None), (ROOT/"site"/"share"/EDITION,(1200,630))]:
+            edition = graphic_edition(name)
+            assert f"/share/{edition}/" in social
+            for root, shape in [(ROOT/"figures"/"editions"/edition, None), (ROOT/"site"/"share"/edition,(1200,630))]:
                 data = (root / f"{language}-{name}.png").read_bytes()
                 size = struct.unpack(">II", data[16:24])
                 assert size == shape if shape else size[0] == 1080 and size[1] > 2000
