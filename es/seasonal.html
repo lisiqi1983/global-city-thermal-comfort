@@ -5,7 +5,7 @@
 <meta content="Compara el confort térmico de cada ciudad en su trimestre más frío o más cálido, o en el mes que elijas." name="description"/>
 <title>Inviernos suaves y veranos frescos · Global City Thermal Comfort</title>
 <link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=739035daef"></script><script defer="" src="../site/seasonal.js?v=4b563f337b"></script>
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=e6871d05c6"></script><script defer="" src="../site/seasonal.js?v=e7b1c2bd3f"></script>
 
 <link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/seasonal.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="en" rel="alternate"/>
@@ -37,10 +37,10 @@
 <section class="section" id="results"><h2>Comparar ciudades</h2>
 <div class="filters"><label>Preferencia<select id="aim"><option value="winter_warmth">Invierno suave</option><option value="summer_coolness">Verano fresco</option></select></label>
 <label>Período de comparación<select id="period"></select></label><label>Perfil de puntuación<select id="profile"><option value="preference-2">Intervalo estacional · 2×</option><option value="preference-1.5">Intervalo estacional · 1,5×</option><option value="preference-3">Intervalo estacional · 3×</option><option value="weighted-2">Intervalo original · 2×</option><option value="baseline">Puntuación original · 1×</option></select></label>
-<label>Ámbito geográfico<select id="scope"><option value="global">Todo el mundo (689)</option><option value="mainland">China continental (250)</option></select></label>
+<label>País o territorio<select disabled="" id="country"><option value="">Todo el mundo</option></select></label>
 <label>Ciudad, sede administrativa o país<input id="query" placeholder="Buscar una ciudad o un lugar" type="search"/></label></div>
 <p class="explain" id="formula"></p><p aria-live="polite" id="summary">Cargando la clasificación…</p>
-<div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="local-head">Puesto en China continental</th><th>Ciudad / zona evaluada</th><th>Meses evaluados</th><th>Puntuación / 100</th><th>País o territorio</th><th>Temperatura media del aire</th><th>Deducción por frío</th><th>Deducción por calor</th><th>Horas en el intervalo objetivo (%)</th><th>Amplitud estacional</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="local-head">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>Meses evaluados</th><th>Puntuación / 100</th><th>País o territorio</th><th>Temperatura media del aire</th><th>Deducción por frío</th><th>Deducción por calor</th><th>Horas en el intervalo objetivo (%)</th><th>Amplitud estacional</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Las deducciones se expresan en puntos sobre 100.</span><div><button disabled="" id="prev">Anterior</button> <button disabled="" id="next">Siguiente</button></div></div></section>
 <section class="section"><h2>Cómo se eligen las estaciones</h2>
 <p class="explain">Para cada ciudad se comparan doce trimestres consecutivos posibles, incluidos los que cruzan diciembre. Se eligen los de menor o mayor temperatura media del aire a 2 m, ponderada por población y tiempo. La exposición se puntúa con el UTCI, que también tiene en cuenta la humedad, el viento y la radiación. La amplitud estacional es la diferencia entre las temperaturas medias de los trimestres más cálido y más frío.</p>

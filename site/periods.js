@@ -30,6 +30,30 @@ function cityLabel(row, select) {
   if (row.climate_area && row.climate_area !== row.city) box.append(node("small", areaName(row)));
   return box;
 }
+function setCountryOptions(select, roster, requested) {
+  const countries = new Map();
+  for (const row of roster) {
+    if (!countries.has(row.iso3)) countries.set(row.iso3, {name:countryName(row), count:0});
+    countries.get(row.iso3).count++;
+  }
+  for (const [iso3, group] of [...countries].sort((a,b) => a[1].name.localeCompare(b[1].name, locale))) {
+    select.add(new Option(group.name + " (" + group.count + ")", iso3));
+  }
+  const iso3 = (requested || "").toUpperCase();
+  select.value = countries.has(iso3) ? iso3 : "";
+}
+function rankWithinCountries(orderedRows) {
+  const standings = new Map();
+  // Each table is in published global rank order. Full-precision ties keep their shared place.
+  for (const row of orderedRows) {
+    if (!standings.has(row.iso3)) standings.set(row.iso3, {count:0, previousRank:null, rank:0});
+    const group = standings.get(row.iso3);
+    group.count++;
+    if (row.rank !== group.previousRank) group.rank = group.count;
+    group.previousRank = row.rank;
+    row.countryRank = group.rank;
+  }
+}
 function paginate(getRows, makeRow) {
   let page = Math.max(0, (parseInt(new URLSearchParams(location.search).get("page"), 10) || 1) - 1);
   function render(reset = true) {

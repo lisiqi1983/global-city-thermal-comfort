@@ -10,32 +10,12 @@ async function showMonthly() {
     groups.get(r.calendar_month).push(r);
     profiles.get(r.city_id).push(r);
   }
-  const countries = new Map();
-  for (const [row] of profiles.values()) {
-    if (!countries.has(row.iso3)) countries.set(row.iso3, {name:countryName(row), count:0});
-    countries.get(row.iso3).count++;
-  }
-  for (const monthRows of groups.values()) {
-    const standings = new Map();
-    // The CSV is in global rank order. Equal published ranks share the same local place.
-    for (const r of monthRows) {
-      if (!standings.has(r.iso3)) standings.set(r.iso3, {count:0, previousRank:null, rank:0});
-      const group = standings.get(r.iso3);
-      group.count++;
-      if (r.rank !== group.previousRank) group.rank = group.count;
-      group.previousRank = r.rank;
-      r.countryRank = group.rank;
-    }
-  }
+  for (const monthRows of groups.values()) rankWithinCountries(monthRows);
   const month = field("month"), country = field("country"), query = field("query");
   const rankHeader = field("country-rank");
   months.forEach((name,i) => month.add(new Option(name, String(i+1))));
-  for (const [iso3, group] of [...countries].sort((a,b) => a[1].name.localeCompare(b[1].name, locale))) {
-    country.add(new Option(group.name + " (" + group.count + ")", iso3));
-  }
   month.value = groups.has(qs.get("month")) ? qs.get("month") : "1";
-  const iso3 = (qs.get("country") || "").toUpperCase();
-  country.value = countries.has(iso3) ? iso3 : "";
+  setCountryOptions(country, groups.get(month.value), qs.get("country"));
   query.value = qs.get("q") || "";
   let selected = profiles.has(qs.get("city")) ? qs.get("city") : null;
   function profile() {

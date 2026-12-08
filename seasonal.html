@@ -5,7 +5,7 @@
 <meta content="Compare outdoor thermal comfort during each city's own coldest or hottest three months, or during a chosen travel month." name="description"/>
 <title>Warm winters &amp; cool summers · Global City Thermal Comfort</title>
 <link href="site/site.css" rel="stylesheet"/><link href="site/periods.css" rel="stylesheet"/>
-<script defer="" src="site/language.js?v=ecf9e3c5aa"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=739035daef"></script><script defer="" src="site/seasonal.js?v=4b563f337b"></script>
+<script defer="" src="site/language.js?v=ecf9e3c5aa"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=e6871d05c6"></script><script defer="" src="site/seasonal.js?v=e7b1c2bd3f"></script>
 
 <link href="site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html" hreflang="en" rel="alternate"/>
@@ -37,10 +37,10 @@
 <section class="section" id="results"><h2>Compare cities</h2>
 <div class="filters"><label>Preference<select id="aim"><option value="winter_warmth">Winter warmth</option><option value="summer_coolness">Summer coolness</option></select></label>
 <label>Comparison period<select id="period"></select></label><label>Scoring profile<select id="profile"><option value="preference-2">Seasonal target · 2×</option><option value="preference-1.5">Seasonal target · 1.5×</option><option value="preference-3">Seasonal target · 3×</option><option value="weighted-2">Original band · 2×</option><option value="baseline">Original score · 1×</option></select></label>
-<label>Geographic scope<select id="scope"><option value="global">Worldwide (689)</option><option value="mainland">Mainland China (250)</option></select></label>
+<label>Country or area<select disabled="" id="country"><option value="">Worldwide</option></select></label>
 <label>City, seat or country<input id="query" placeholder="Search cities or places" type="search"/></label></div>
 <p class="explain" id="formula"></p><p aria-live="polite" id="summary">Loading rankings…</p>
-<div class="tablebox"><table><thead><tr><th>Global rank</th><th hidden="" id="local-head">Mainland rank</th><th>City / climate area</th><th>Scored months</th><th>Score / 100</th><th>Country or area</th><th>Mean air</th><th>Cold loss</th><th>Heat loss</th><th>Hours in target</th><th>Seasonal range</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="tablebox"><table><thead><tr><th>Global rank</th><th hidden="" id="local-head">Country or area rank</th><th>City / climate area</th><th>Scored months</th><th>Score / 100</th><th>Country or area</th><th>Mean air</th><th>Cold loss</th><th>Heat loss</th><th>Hours in target</th><th>Seasonal range</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Losses are points on the 100-point scale.</span><div><button disabled="" id="prev">Previous</button> <button disabled="" id="next">Next</button></div></div></section>
 <section class="section"><h2>How seasons are chosen</h2>
 <p class="explain">Each city has twelve possible three-month windows, including those that cross December. We use the lowest or highest population- and time-weighted mean 2 m air temperature to select the window. We then score outdoor exposure using UTCI, which also accounts for humidity, wind and radiation. The seasonal range is the temperature gap between the warmest and coldest windows. A small range indicates little seasonal temperature variation.</p>
