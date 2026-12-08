@@ -327,7 +327,7 @@ const rankingGraphic = (() => {
     const valid=tr("chart.validHours");
     const ruleText=tr("chart.ties");
     const bandType=info.seasonal ? tr("chart.selectedBand") :
-      tr("chart.noStressBand");
+      tr(info.night ? "chart.band" : "chart.noStressBand");
     const band=valid+"  ·  "+bandType+" "+info.limits+" °C"+tr("chart.utci")+(info.weights?"  ·  "+info.weights:"");
     const credit="Global City Thermal Comfort contributors  ·  CC BY 4.0  ·  flag-icons (MIT)";
     if(!compact) {
@@ -340,7 +340,7 @@ const rankingGraphic = (() => {
       label(edge,fy+39,ruleText,18,colors.ink,450);
       label(edge,fy+63,credit,17,colors.muted);
     }
-    label(end,compact?fy+63:fy+139,tr("chart.data")+" v"+editions[kind]+"  /  "+tr("chart.art")+" v1.4.4",
+    label(end,compact?fy+63:fy+139,tr("chart.data")+" v"+editions[kind]+"  /  "+tr("chart.art")+" "+panel.dataset.artEdition,
       compact?17:21,colors.muted,500,"right");
     canvas.setAttribute("aria-label",info.title+" · "+info.period+" · "+sample+" · "+listing);
   }
@@ -368,7 +368,7 @@ const rankingGraphic = (() => {
     await loadFlagsAfterPaint();
     if (!pageRows.length) return;
     paint(canvas);
-    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,"v1.4.4"].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
+    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,panel.dataset.artEdition].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
     canvas.toBlob(blob=>{
       if(!blob) return;
       const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download=filename+".png";a.click();

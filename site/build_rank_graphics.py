@@ -7,10 +7,10 @@ from pathlib import Path
 from threading import Thread
 
 from playwright.sync_api import sync_playwright
+from build_pages import graphic_edition
 from i18n import LOCALES
 
 ROOT = Path(__file__).resolve().parents[1]
-EDITION = "v1.4.4"
 PAGES = {
     "annual": "index.html",
     "monthly": "monthly.html?month=6",
@@ -26,14 +26,15 @@ class Quiet(SimpleHTTPRequestHandler):
 
 
 def build(browser, base):
-    target = ROOT / "figures" / "editions" / EDITION
-    shares = ROOT / "site" / "share" / EDITION
-    for folder in (target, shares):
-        folder.mkdir(exist_ok=True, parents=True)
     page = browser.new_page()
     for language, settings in LOCALES.items():
         lang, prefix = language.lower(), settings["path"]
         for kind, route in PAGES.items():
+            edition = graphic_edition(kind)
+            target = ROOT / "figures" / "editions" / edition
+            shares = ROOT / "site" / "share" / edition
+            for folder in (target, shares):
+                folder.mkdir(exist_ok=True, parents=True)
             page.goto(base + prefix + route + "#ranking-graphic")
             page.locator("#ranking-graphic canvas[data-flags-ready]").wait_for()
             page.evaluate("document.fonts.ready")

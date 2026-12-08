@@ -59,6 +59,12 @@ def check_pages():
                 assert link.get_text(strip=True) == i18n.LOCALES[target]["name"]
                 assert link["lang"] == link["hreflang"] == target
                 assert urljoin(alternates[code], link["href"]) == alternates[target]
+            if name == "night":
+                heading = i18n.page_label("night.heading", code)
+                assert doc.h1.get_text(strip=True) == heading and heading in doc.title.get_text()
+                assert doc.select_one('.intro a[href="method.html#night"]')
+            if name == "method":
+                assert doc.select_one('#night a[href="night.html"]')
             pages += 1
     print(f"Verified {pages} localized pages, catalogs, canonical URLs and reciprocal language links.")
 

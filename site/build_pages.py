@@ -81,10 +81,14 @@ def navigation(page, lang, translate, messages, prefix):
             f'<nav class="languages" aria-label="{title}">{" ".join(switches)}</nav></details></div></header>')
 
 
+def graphic_edition(kind):
+    return "v1.4.6" if kind == "night" else "v1.4.4"
+
+
 def metadata(page, lang, title, description, messages):
     url = PUBLIC + LOCALES[lang]["path"] + route(page)
     slug = "annual" if page == "index" else page
-    folder = "site/share" if page == "method" else "site/share/v1.4.4"
+    folder = "site/share" if page == "method" else f"site/share/{graphic_edition(slug)}"
     image = PUBLIC + f"{folder}/{lang.lower()}-{slug}.png"
     parts = [f'<link rel="canonical" href="{url}">']
     for code, config in LOCALES.items():
@@ -118,7 +122,7 @@ def build(source, page, lang, places, assets):
     doc.header.replace_with(BeautifulSoup(navigation(page,lang,translate,messages,prefix), "html.parser").header)
     if page != "method":
         kind = "annual" if page == "index" else page
-        panel = BeautifulSoup(f'<details id="ranking-graphic" data-kind="{kind}" hidden>'
+        panel = BeautifulSoup(f'<details id="ranking-graphic" data-kind="{kind}" data-art-edition="{graphic_edition(kind)}" hidden>'
             f'<summary>{translate("chart.show")}</summary><div>'
             f'<button type="button">{translate("chart.download")}</button></div>'
             f'<canvas role="img"></canvas></details>', "html.parser").details
