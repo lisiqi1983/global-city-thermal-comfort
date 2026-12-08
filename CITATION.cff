@@ -3,7 +3,7 @@ message: "Please cite the release version you used and acknowledge the upstream 
 title: "Global City Thermal Comfort: 689 urban areas, 2006-2025"
 authors:
   - name: "Global City Thermal Comfort contributors"
-version: 1.4.3
+version: 1.4.4
 date-released: 2026-12-08
 type: dataset
 repository-code: "https://github.com/lisiqi1983/global-city-thermal-comfort"

@@ -6,6 +6,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from i18n import place_label
+
 SITE = Path(__file__).resolve().parent
 DATA = SITE.parent / "data"
 INK, MUTED, GREEN = "#193e36", "#49645c", "#126e56"
@@ -55,11 +57,11 @@ def main(args):
     june = [r for r in rows(DATA / "calendar_rankings.csv") if r["calendar_month"] == "6"][:3]
     seasonal = {r["aim"]:r for r in rows(DATA / "seasonal/preference-2.csv")
                 if r["period"] == "local_quarter" and r["rank"] == "1"}
-    output = SITE / "share"
-    output.mkdir(exist_ok=True)
-    for index, (lang, labels) in enumerate(COPY.items()):
+    output = args.output
+    output.mkdir(parents=True, exist_ok=True)
+    for lang, labels in COPY.items():
         def name(row):
-            return names[row["city_id"]]["names"][index]
+            return place_label(names[row["city_id"]]["names"], lang, row["city"])
 
         def score(row):
             text = f"{float(row['comfort_score']):.2f}"
@@ -105,6 +107,7 @@ def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--page", choices=["annual", "monthly", "seasonal", "night", "method"])
+    parser.add_argument("--output", type=Path, default=SITE / "share", help="Destination for the legacy social cards")
     parser.add_argument("--font", default="segoeui.ttf")
     parser.add_argument("--bold", default="segoeuib.ttf")
     parser.add_argument("--cjk", default="msyh.ttc")

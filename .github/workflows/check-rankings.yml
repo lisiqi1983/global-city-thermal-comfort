@@ -16,3 +16,9 @@ jobs:
       - run: python seasonal_rankings.py --check
       - run: python -m unittest discover -s pipeline -p test_night_window.py
       - run: python night_rankings.py --check
+      - run: python site/build_rank_slices.py --check
+      - run: python site/build_city_details.py --check
+      - run: python -m pip install -r site/requirements.txt
+      - run: python site/build_pages.py
+      - run: python site/check_locales.py
+      - run: git diff --exit-code

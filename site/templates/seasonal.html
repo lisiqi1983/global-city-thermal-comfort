@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+
+<html>
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="{{msg:seasonal.description}}" name="description"/>
+<title>{{msg:seasonal.title}}</title>
+</head>
+<body data-page="seasonal"><a class="skip" href="#results">{{msg:seasonal.skip}}</a>
+<header></header>
+<main class="wrap">
+<section class="intro"><p class="period">{{msg:common.dayWindow}}</p><h1>{{msg:seasonal.heading}}</h1>
+<p class="lead">{{msg:seasonal.lead}}</p>
+<div class="hero-actions"><a class="main-action" href="#results">{{msg:common.compare}}</a><details class="resources"><summary>{{msg:common.resources}}</summary><p class="links"><a download="" href="data/seasonal/preference-2.csv" id="download">{{msg:seasonal.download}}</a><a download="" href="data/seasonal_inputs.parquet">{{msg:seasonal.inputs}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">{{msg:seasonal.citation}}</a></p></details></div></section>
+<section class="section" id="results"><h2>{{msg:rankings.compare}}</h2>
+<div class="filters"><label>{{msg:seasonal.preference}}<select id="aim"><option value="winter_warmth">{{msg:seasonal.winter}}</option><option value="summer_coolness">{{msg:seasonal.summer}}</option></select></label>
+<label>{{msg:seasonal.period}}<select id="period"></select></label><label>{{msg:seasonal.profile}}<select id="profile"><option value="preference-2">{{msg:seasonal.profileTwo}}</option><option value="preference-1.5">{{msg:seasonal.profileOneHalf}}</option><option value="preference-3">{{msg:seasonal.profileThree}}</option><option value="weighted-2">{{msg:seasonal.originalTwo}}</option><option value="baseline">{{msg:seasonal.originalScore}}</option></select></label>
+<label>{{msg:filters.country}}<select disabled="" id="country"><option value="">{{msg:common.worldwide}}</option></select></label>
+<label>{{msg:filters.searchLabel}}<input id="query" placeholder="{{msg:filters.searchHint}}" type="search"/></label></div>
+<p class="explain" id="formula"></p><p aria-live="polite" id="summary">{{msg:rankings.loading}}</p>
+<div class="view-tools"><div aria-label="{{msg:view.label}}" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">{{msg:view.visual}}</button><button aria-pressed="false" data-view="data" type="button">{{msg:view.table}}</button></div><div class="exposure-key"><span class="cold">{{msg:view.cold}}</span><span class="band">{{msg:view.band}}</span><span class="hot">{{msg:view.hot}}</span></div></div><p class="scroll-hint">{{msg:view.scroll}}</p><div class="tablebox"><table class="ranking-table"><thead><tr><th data-field="world" scope="col">{{msg:rankings.globalRank}}</th><th data-field="local" hidden="" id="local-head" scope="col">{{msg:rankings.countryRank}}</th><th data-field="city" scope="col">{{msg:rankings.climateArea}}</th><th data-field="months" scope="col">{{msg:rankings.scoredMonths}}</th><th data-field="score" scope="col">{{msg:rankings.score}}</th><th data-field="country" scope="col">{{msg:filters.country}}</th><th data-field="air" scope="col">{{msg:rankings.meanAir}}</th><th data-field="coldloss" scope="col">{{msg:rankings.coldLoss}}</th><th data-field="heatloss" scope="col">{{msg:rankings.heatLoss}}</th><th data-field="band" scope="col">{{msg:rankings.targetHours}}</th><th data-field="spread" scope="col">{{msg:rankings.seasonalRange}}</th><th class="composition-col" data-field="exposure" scope="col">{{msg:view.validHours}}</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span>{{msg:seasonal.lossNote}}</span><div><button disabled="" id="prev">{{msg:pager.previous}}</button> <button disabled="" id="next">{{msg:pager.next}}</button></div></div></section>
+<section class="section"><h2>{{msg:seasonal.howChosen}}</h2>
+<p class="explain">{{msg:seasonal.windows}}</p>
+<p class="explain">{{msg:seasonal.weights}}</p>
+<p class="links"><a href="method.html#seasonal">{{msg:seasonal.method}}</a></p></section></main>
+<footer><div class="wrap">{{msg:seasonal.credit}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body></html>

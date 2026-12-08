@@ -1,0 +1,4 @@
+# Build-time dependencies for the static website and the place-name catalog.
+beautifulsoup4==4.15.0
+Babel==2.19.0
+pycountry==26.2.16

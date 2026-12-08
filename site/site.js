@@ -52,7 +52,7 @@ function drawHistogram() {
     const low = i * 10;
     const high = low + 10;
     const label = i === 9 ? tr("lastBin") : tr("bin", {lo:low, hi:high});
-    const message = label + " · " + tr("counts", {n:count});
+    const message = label + " · " + trCount("counts", count);
     const bar = add(byId("bins"), "button", undefined, "bin");
     bar.type = "button";
     bar.setAttribute("aria-label", message);
@@ -101,7 +101,7 @@ function drawTable() {
     add(row, "td", percent(r.neutral_fraction), "number");
   }
   byId("summary").textContent = total
-    ? tr(total === 1 ? "matchOne" : "match", {n:total}) + " · " + (code ? state.countries.get(code).name : tr("worldwide"))
+    ? trCount("match", total) + " · " + (code ? state.countries.get(code).name : tr("worldwide"))
     : tr("empty");
   byId("page-label").textContent = total ? tr("page", {n:state.page,total:pages}) : "";
   rankingGraphic.refresh(visible, offset, total, state.countries.get(code)?.count);
@@ -121,14 +121,14 @@ function drawCharts() {
   const base = byId("chart-links");
   base.replaceChildren();
   const edition=locale.toLowerCase()+"-annual.png";
-  if (!country) link(base,tr("illustratedPoster"),"figures/editions/v1.4.2/"+edition);
+  if (!country) link(base,tr("illustratedPoster"),"figures/editions/v1.4.4/"+edition);
   link(base, tr(code ? "englishChart" : "poster"), englishFull);
   if (country) link(base, tr("local") + " (" + country.lang + ")", localPath + ".png");
   else link(base, tr("top") + " (PNG)", "figures/top-10.png");
   const count = country ? country.count : state.rows.length;
   const displayName = country ? country.name : tr("worldwide");
   byId("chart-info").textContent = displayName + " · " + tr("entries", {n:count});
-  const preview = country ? localPath + (count > 40 ? "-01.png" : ".png") : "site/share/v1.4.2/"+edition;
+  const preview = country ? localPath + (count > 40 ? "-01.png" : ".png") : "site/share/v1.4.4/"+edition;
   byId("preview").src = asset(preview);
   byId("preview").alt = country ? tr("chartAlt", {name:displayName}) : tr("annualCard");
   byId("preview-link").href = asset(preview);
@@ -150,16 +150,14 @@ function drawCharts() {
 }
 
 async function start() {
-  const [ranking, editions] = await Promise.all([
-    load("data/ranking.csv", ","), load("figures/localization/editions.tsv", "\t"), loadPlaces()
-  ]);
-  const langs = new Map(editions.map(r => [r.iso3, r.language]));
+  await loadPlaces();
+  const ranking = records(annualCsv, ",");
   state.rows = ranking.sort((a,b) => Number(a.rank) - Number(b.rank));
   rankingGraphic.markTies(state.rows);
   for (const r of state.rows) {
     r.score = Number(r.comfort_score);
     r.searchText = searchablePlace(r);
-    if (!state.countries.has(r.iso3)) state.countries.set(r.iso3, { name:countryName(r), count:0, lang:langs.get(r.iso3) });
+    if (!state.countries.has(r.iso3)) state.countries.set(r.iso3, { name:countryName(r), count:0, lang:editionLanguages[r.iso3] });
     const group = state.countries.get(r.iso3);
     group.count++;
     if (group.lastScore !== r.score) group.rank = group.count;
@@ -180,7 +178,17 @@ async function start() {
   byId("prev").addEventListener("click", () => { state.page--; drawTable(); });
   byId("next").addEventListener("click", () => { state.page++; drawTable(); });
   window.addEventListener("popstate", () => { loadLocation(); drawTable(); drawCharts(); });
-  loadLocation(); drawHistogram(); drawTable(); drawCharts();
+  loadLocation(); drawTable();
+  delete document.documentElement.dataset.query;
+  for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
+  drawHistogram(); drawCharts();
+  const map = document.querySelector(".map-panel");
+  const loadMap = () => {
+    const image = map.querySelector("img[data-src]");
+    if (map.open && image) { image.src=image.dataset.src; image.removeAttribute("data-src"); }
+  };
+  map.addEventListener("toggle", loadMap);
+  requestAnimationFrame(() => requestAnimationFrame(loadMap));
 }
 
 start().catch(error => {

@@ -27,18 +27,9 @@ function tripRanking(inputs, roster, first, last) {
   return rows;
 }
 
-async function showNights() {
-  const [standard, inputs] = await Promise.all([load("data/night_rankings.csv?v=1.4.0",","),
-    load("data/night_inputs.csv?v=1.4.0",","), loadPlaces()]);
-  const columns = Object.keys(standard[0]);
-  const tables = new Map();
-  for (const row of standard) {
-    if (!tables.has(row.period)) tables.set(row.period, []);
-    tables.get(row.period).push(row);
-    row.search = searchablePlace(row);
-  }
-  const roster = tables.get("annual"), qs = new URLSearchParams(location.search);
-  for (const table of tables.values()) rankingGraphic.markTies(table);
+
+function showNights() {
+  const qs = new URLSearchParams(location.search);
   const view = field("view"), country = field("country"), query = field("query");
   for (const [name, fallback] of [["month",1],["start",1],["end",2]]) {
     const select = field(name);
@@ -47,9 +38,8 @@ async function showNights() {
     select.value = String(Number.isInteger(n) && n>=1 && n<=12 ? n : fallback);
   }
   if ([...view.options].some(o => o.value === qs.get("view"))) view.value = qs.get("view");
-  setCountryOptions(country,roster,qs.get("country"));
   query.value = qs.get("q") || "";
-  let active, filtered, cachedKey, cachedRows;
+  let roster, inputs, active, filtered = [], columns;
   const render = paginate(() => {
     const q = fold(query.value.trim());
     filtered = active.filter(r => (!country.value || r.iso3 === country.value) && r.search.includes(q));
@@ -66,28 +56,45 @@ async function showNights() {
     return fillTableRow([...ranks, cityLabel(r), period, score, countryName(r), pct(r.neutral_fraction),
       pct(r.cold_fraction), pct(r.heat_fraction), points(r.cold_loss), points(r.heat_loss), decimal(r.mean_air_c,1)+" °C"]);
   });
-  function update(reset = true) {
-    const single = view.value === "month", range = view.value === "range";
-    field("single-label").hidden = !single;
-    for (const name of ["start-label","end-label","range-note"]) field(name).hidden = !range;
+
+  async function standard(key) {
+    const table = await readRankSlice("night/" + key);
+    if (!roster) {
+      roster = table;
+      columns = table.columns;
+      setCountryOptions(country, roster, qs.get("country"));
+    }
+    return table;
+  }
+  async function rangeTable(first, last) {
+    if (!inputs) {
+      inputs = load("data/night_inputs.csv?v=1.4.0", ",").catch(error => { inputs = null; throw error; });
+    }
+    const [rows, cities] = await Promise.all([inputs, roster || standard("annual")]);
+    return tripRanking(rows, cities, first, last);
+  }
+  const select = switchRanking((table, reset) => {
+    active = table;
     field("local-head").hidden = !country.value;
+    const single = view.value === "month", range = view.value === "range";
     const url = new URL(location.href);
     for (const [k,v] of [["view",view.value],["month",single && field("month").value],
       ["start",range && field("start").value],["end",range && field("end").value],["country",country.value],["q",query.value.trim()]]) {
       if (v) url.searchParams.set(k,v); else url.searchParams.delete(k);
     }
     saveState(url);
-    if (range) {
-      const first = Number(field("start").value), last = Number(field("end").value), key = first+"-"+last;
-      if (cachedKey !== key) {
-        cachedRows = tripRanking(inputs,roster,first,last);
-        cachedKey = key;
-      }
-      active = cachedRows;
-    } else {
-      active = tables.get(single ? "month-"+twoDigits(field("month").value) : view.value);
-    }
     render(reset);
+  });
+  function update(reset = true) {
+    const range = view.value === "range", single = view.value === "month";
+    field("single-label").hidden = !single;
+    for (const name of ["start-label","end-label","range-note"]) field(name).hidden = !range;
+    if (range) {
+      const first = Number(field("start").value), last = Number(field("end").value);
+      return select("range-" + first + "-" + last, () => rangeTable(first, last), reset);
+    }
+    const key = single ? "month-" + twoDigits(field("month").value) : view.value;
+    return select(key, () => standard(key), reset);
   }
   field("download").onclick = () => {
     const quote = value => '"'+String(value).replaceAll('"','""')+'"';
@@ -99,6 +106,6 @@ async function showNights() {
   };
   for (const id of ["view","month","start","end","country"]) field(id).onchange = () => update();
   query.oninput = () => update();
-  update(false);
+  return update(false);
 }
 showNights().catch(showError);

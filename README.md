@@ -14,7 +14,7 @@ Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor th
 
 ## Illustrated ranking charts
 
-The explorer opens in **Visual ranking** view. Each city has a score and a proportional bar for cold, comfort-band and hot exposure hours. The figures update with the selected period, country and scoring profile. On a phone the bar sits below the city and score. Use **Data table** for the full metrics or **Chart this page of results** for the downloadable PNG. Country or area selections show both ranks. The v1.4.3 website uses the [v1.4.2 graphic edition](figures/editions/v1.4.2/README.md).
+The explorer opens in **Visual ranking** view. Each city has a score and a proportional bar for cold, comfort-band and hot exposure hours. The figures update with the selected period, country and scoring profile. On a phone the bar sits below the city and score. Use **Data table** for the full metrics or **Chart this page of results** for the downloadable PNG. Country or area selections show both ranks. The v1.4.4 graphic edition uses a light hatched blue for cold hours and a solid dark green for the comfort band. Select a city to see its day and night scores, monthly pattern and local seasons. [Download edition graphics](figures/editions/v1.4.4/README.md).
 
 ## Calendar-month rankings
 
@@ -70,7 +70,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.3.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.3) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.4.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.4) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 

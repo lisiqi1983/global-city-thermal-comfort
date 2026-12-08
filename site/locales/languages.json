@@ -1,0 +1,5 @@
+{
+  "en": {"path": "", "name": "English", "dir": "ltr", "og": "en_US"},
+  "es": {"path": "es/", "name": "Español", "dir": "ltr", "og": "es_ES", "fallback": "en"},
+  "zh-Hans": {"path": "zh-hans/", "name": "简体中文", "dir": "ltr", "og": "zh_CN", "fallback": "en"}
+}

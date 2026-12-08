@@ -1,0 +1,109 @@
+key	en	es	zh-Hans
+illustratedPoster	Illustrated top 20 (PNG)	Los 20 primeros en un gráfico (PNG)	全球前 20 名长图（PNG）
+annualCard	Annual top four	Los cuatro primeros del año	全年榜前四名
+loading	Loading rankings…	Cargando la clasificación…	正在加载排名…
+error	The ranking could not be loaded. Reload the page or use the CSV download.	No se pudo cargar la clasificación. Recarga la página o descarga el CSV.	排名加载失败。请刷新页面或下载 CSV。
+worldwide	Worldwide	Todo el mundo	全球
+empty	No matching cities. Try another spelling or clear the filters.	No hay coincidencias. Prueba otra grafía o borra los filtros.	未找到匹配城市，可更换拼写或清除筛选。
+page	Page {n} of {total}	Página {n} de {total}	第 {n} 页，共 {total} 页
+range	{first}–{last} of {total} matching urban areas	Resultados {first}–{last} de {total} áreas urbanas	显示第 {first}–{last} 条，共 {total} 个城市地区
+seat	Seat: {name}	Sede: {name}	驻地：{name}
+bins	City counts by 10-point score interval.	Número de áreas urbanas por tramo de 10 puntos.	每 10 分一个区间，显示落入该区间的城市地区数。
+bin	{lo} to under {hi} points	De {lo} a menos de {hi} puntos	{lo} 分至低于 {hi} 分
+lastBin	90–100 points	De 90 a 100 puntos	90 至 100 分
+englishChart	Full English chart (PNG)	Gráfico completo en inglés (PNG)	完整英文图（PNG）
+poster	Global poster (PNG)	Cartel mundial (PNG)	全球排名长图（PNG）
+local	Local edition	Edición local	当地语言版
+top	Global top ten	Diez primeros del mundo	全球前十
+entries	Qualifying entries: {n}	Áreas incluidas: {n}	入榜地区数：{n}
+chartAlt	Ranking chart · {name}	Gráfico de clasificación · {name}	排名图 · {name}
+full	Open full-size image	Ver imagen completa	查看原图
+first	First page	Primera página	首页
+chartRanges	Charts by rank range	Gráficos por tramo de puestos	按名次区间下载图表
+english	English	Inglés	英文
+profileTitle	{city} across the year	{city} a lo largo del año	{city}的全年表现
+climateArea	Climate area: {area}	Zona evaluada: {area}	体感评估区：{area}
+rank	Global rank {n}	Puesto mundial {n}	全球第 {n} 名
+points	{n} points	{n} puntos	{n} 分
+quarter	Local three-month season	Trimestre local	当地连续三个月
+formula	Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}	Intervalo de confort de esta comparación: {lo}–{hi} °C UTCI · Penalización por frío ×{cold} · Por calor ×{heat}	本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}
+brand	Global City Thermal Comfort	Confort Térmico Urbano	全球城市热舒适度
+navLanguage	Language	Idioma	切换语言
+shareGraphic	Share graphic for	Gráfico para compartir	分享图
+chart.annualTitle	Annual outdoor comfort	Confort al aire libre	全年户外热舒适榜
+chart.fullYear	Full year	Todo el año	全年
+chart.annualHeadline	Which cities feel mild year-round?	¿Dónde se está a gusto todo el año?	哪里全年户外更舒适？
+chart.monthlyTitle	Monthly outdoor comfort	Confort al aire libre por mes	逐月户外热舒适榜
+chart.winterHeadline	Where can you escape the cold?	¿Dónde encontrar un invierno suave?	哪里适合避寒？
+chart.summerHeadline	Where can you escape the heat?	¿Dónde encontrar un verano fresco?	哪里适合避暑？
+chart.nightTitle	Nighttime outdoor comfort	Confort nocturno al aire libre	夜间户外热舒适榜
+chart.nightHeadline	Where are nights most comfortable?	¿Dónde son más suaves las noches?	哪里入夜后更舒适？
+chart.worldwide	Worldwide	Mundo	全球
+chart.coldLoss	Cold loss	Penalización por frío	低温扣分
+chart.heatLoss	heat loss	por calor	高温扣分
+chart.municipality	Municipality	Municipalidad	直辖市
+chart.cities	cities	ciudades	城
+chart.world	world	mundo	全球
+chart.nightHours	20:00–02:00 next day	20:00–02:00 del día siguiente	当地 20:00 至次日 02:00
+chart.dayHours	07:00–22:00 local	07:00–22:00 local	当地 07:00–22:00
+chart.matchesPrefix	Matches	Coincidencias	匹配条目
+chart.entriesPrefix	Entries	Filas	条目
+chart.local	Local	Local	组内
+chart.rank	Rank	Puesto	名次
+chart.cityArea	City / area	Ciudad / área	城市／地区
+chart.scoreOutOf100	Score / 100	Puntos / 100	得分／100
+chart.cold	Cold	Frío	偏冷
+chart.band	Comfort band	Confort	舒适区
+chart.hot	Hot	Calor	偏热
+chart.worldPrefix	World	Mund.	全球
+chart.validHours	Share of valid hours	Horas válidas	有效小时占比
+chart.ties	Ranks use unrounded scores. = shared rank.	Puestos antes del redondeo. = empate.	按未舍入得分排名，= 表示并列。
+chart.selectedBand	Selected comfort band	Intervalo de confort elegido	本榜舒适区
+chart.noStressBand	No-stress band	Intervalo sin estrés térmico	无热应激区间
+chart.utci	 UTCI	 UTCI	（UTCI 体感温度）
+chart.data	Data	Datos	数据
+chart.art	Art	Gráfico	制图
+chart.monthlyHeadline	Which cities feel mild in {period}?	¿Dónde es más suave el clima en {period}?	{period}，哪里户外更舒适？
+chart.scoringOptions	Period and scoring options	Período y puntuación	时段与评分方案
+chart.global	Global	Global	全球
+cityOpen	View comfort details for {city}	Ver el confort térmico de {city}	查看{city}的热舒适度详情
+cityClose	Close	Cerrar	关闭
+cityLoading	Loading city details…	Cargando los datos de la ciudad…	正在加载城市详情…
+cityLoadError	The city details could not be loaded.	No se pudieron cargar los datos de la ciudad.	城市详情加载失败。
+retry	Try again	Reintentar	重试
+match.other	{n} matching urban areas	Áreas urbanas encontradas: {n}	找到 {n} 个城市地区
+counts.other	{n} urban areas	{n} áreas urbanas	{n} 个城市地区
+match.one	{n} matching urban area	Área urbana encontrada: {n}	找到 {n} 个城市地区
+counts.one	{n} urban area	{n} área urbana	{n} 个城市地区
+city.annual	Annual ranking	Clasificación anual	全年榜
+city.monthly	Monthly ranking	Clasificación mensual	逐月榜
+city.night	Nighttime ranking	Clasificación nocturna	夜间榜
+city.score	Score / 100	Puntos / 100	得分 / 100
+city.global	Global rank	Puesto mundial	全球排名
+city.only	Only city listed in {country}	Única ciudad incluida de {country}	{country}唯一收录城市
+city.local	Rank in {country}	Puesto en {country}	{country}组内排名
+city.periods	Share of valid hours	Distribución de horas válidas	有效时段占比
+city.cold	Cold	Frío	偏冷
+city.band	Comfort band	Confort	舒适区
+city.hot	Hot	Calor	偏热
+city.coldLoss	Cold	Frío	偏冷扣分
+city.hotLoss	Heat	Calor	偏热扣分
+city.comparison	Comfort through the year	El confort a lo largo del año	这座城市哪几个月更舒适？
+city.day	07:00–22:00	07:00–22:00	07:00–22:00
+city.dark	20:00–02:00	20:00–02:00	20:00–02:00
+city.note	Local time, 2006–2025. Both series use the 9–26 °C UTCI comfort band. Nights run into the next day.	Hora local, 2006–2025. Ambas series usan el intervalo UTCI de 9–26 °C. Las noches terminan al día siguiente.	采用 2006–2025 年当地时间；两个时段的舒适区均为 UTCI 9–26 °C，夜间截至次日凌晨。
+city.month	Month	Mes	月份
+city.peakDay	Highest daytime score	Máxima puntuación diurna	日间最高分月份
+city.peakNight	Highest nighttime score	Máxima puntuación nocturna	夜间最高分月份
+city.see	Explore {month} in the monthly ranking	Ver {month} en la clasificación mensual	在逐月榜中查看{month}
+city.dataTitle	Local seasons	Temporadas locales	当地冷暖季
+city.standard	Default preference · coldest and hottest consecutive three months by mean air temperature, 07:00–22:00 local time.	Preferencia predeterminada · los tres meses consecutivos más fríos y más cálidos según la temperatura media del aire, de 07:00 a 22:00, hora local.	采用默认偏好，按当地 07:00–22:00 平均气温选出最冷和最热的连续三个月。
+city.winter_warmth	Winter warmth	Calidez invernal	避寒
+city.summer_coolness	Summer coolness	Frescor estival	避暑
+city.country	Country or area	País o área	国家或地区
+city.area	Climate area	Zona evaluada	体感评估区
+city.nextYear	next year	año siguiente	次年
+city.tied	Tied	Empate	并列
+city.all	all months	todos los meses	全年各月
+city.scoreRank	{score} points · global rank {rank}	{score} puntos · puesto mundial {rank}	{score} 分 · 全球第 {rank} 名
+city.seasonal	Seasonal ranking	Clasificación estacional	冷暖季榜
