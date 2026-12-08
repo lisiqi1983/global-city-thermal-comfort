@@ -176,6 +176,8 @@ def charts(folder, rows, country=""):
 
 def main():
     rows, groups = read_rows()
+    with (ROOT / "figures/localization/editions.tsv").open(encoding="utf-8", newline="") as src:
+        editions = {r["iso3"]: r["language"] for r in csv.DictReader(src, delimiter="\t")}
     world_pages = charts(GALLERY/"global", rows)
     index = [
         "# Outdoor thermal comfort in million-plus cities", "",
@@ -194,14 +196,15 @@ def main():
         "For 250 mainland Chinese entries the entire jurisdiction exceeds one million urban residents in the 2020 census. "
         "Their climate is scored at the government seat. Hong Kong, Macao and Taiwan use the UN urban-centre criterion. "
         "The table follows the country and area groups in the source CSV.", "",
-        "| Country or area | Entries | Complete image | Local rank pages |",
-        "| --- | ---: | --- | --- |",
+        "| Country or area | Entries | English image | Local-language image | Local rank pages (English) |",
+        "| --- | ---: | --- | --- | --- |",
     ]
     for iso, group in sorted(groups.items(), key=lambda item: item[1][0]["country_or_area"]):
         country = group[0]["country_or_area"]
         folder = GALLERY/"countries"/iso.lower()
         pages = charts(folder, group, country)
         index.append(f"| {country} | {len(group)} | [PNG](countries/{iso.lower()}/complete.png) | "
+                     f"[{editions[iso]}](../local/{iso.lower()}/{editions[iso]}.png) | "
                      + (" · ".join(pages) if pages else "—") + " |")
     index.extend(["", f"Graphics: Global City Thermal Comfort contributors, {VERSION} (2026), "
                   "[CC BY 4.0](../../LICENSE-DATA.md). Original score dataset: "

@@ -4,7 +4,7 @@ Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor th
 
 [Browse all 689 scores](data/ranking.csv) · [Download the versioned CSV](https://raw.githubusercontent.com/lisiqi1983/global-city-thermal-comfort/v1.1.0/data/ranking.csv) · [Full-size ranking graphic](figures/top-10.png) · [Method](METHODS.md) · [Sources and reuse](SOURCES.md)
 
-**Million-plus city charts:** [Full global poster](figures/rankings/global/complete.png) · [Global pages and all 128 country and area charts](figures/rankings/README.md) · [Download all charts (ZIP)](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.1/million-plus-city-charts.zip). The v1.1.1 graphics use the v1.1.0 scores. Country and area charts show the local and global ranks side by side.
+**Million-plus city charts** · [Full global poster](figures/rankings/global/complete.png) · [English gallery](figures/rankings/README.md) · [Local-language gallery for all 128 countries and areas](figures/local/README.md). Country and area charts show local and global ranks side by side. The graphics use the v1.1.0 scores. [English PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.1/million-plus-city-charts.zip) · [Local-language PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.2/local-language-city-charts.zip)
 
 ![Global top ten for outdoor thermal comfort, with city scores and shares of hours in the no-thermal-stress band. Quito, Bogotá and Lima lead.](figures/top-10.png)
 
@@ -41,6 +41,6 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.1.1.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.1.1) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.1.2.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.1.2) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.

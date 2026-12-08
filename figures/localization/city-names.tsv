@@ -1,0 +1,495 @@
+city_id	release_name	seat_note	local_name
+61	Turin		Torino
+100	Sofia		София
+140	Manama		المنامة
+141	Doha		الدوحة
+165	Singapore		新加坡
+207	Nouakchott		نواكشوط
+217	Lisbon		Lisboa
+275	Alexandria		الإسكندرية
+305	Kuwait City		مدينة الكويت
+309	Abu Dhabi		أبوظبي
+320	Ulaanbaatar		Улаанбаатар
+332	Seoul		서울
+334	Sapporo		札幌
+350	Havana		La Habana
+377	Dublin		Baile Átha Cliath
+400	Tripoli		طرابلس
+413	Cape Town		Kaapstad
+438	Gaza		غزة
+439	Tel Aviv		תל אביב
+441	Beirut		بيروت
+451	Yerevan		Երևան
+542	Prague		Praha
+556	Belgrade		Београд
+568	Saint Petersburg		Санкт-Петербург
+615	Sri Jayawardenepura Kotte - Colombo		ශ්‍රී ජයවර්ධනපුර කෝට්ටේ – කොළඹ
+640	Panama City		Ciudad de Panamá
+680	Copenhagen		København
+704	Minsk		Мінск
+728	Medina		المدينة المنورة
+742	Herat		هرات
+833	Athens		Αθήνα
+850	Amman		عمّان
+865	Dubai		دبي
+884	Fukuoka		福岡
+922	Oran		وهران
+987	Bishkek		Бишкек
+1001	Kitakyushu		北九州
+1005	Auckland		Tāmaki Makaurau
+1054	Vienna		Wien
+1069	Izmir		İzmir
+1086	Jeddah		جدة
+1095	Ashgabat		Aşgabat
+1101	Quetta		کوئٹہ
+1157	Brussels		Bruxelles
+1160	Cologne		Köln
+1212	Dushanbe		Душанбе
+1225	Phnom Penh		ភ្នំពេញ
+1351	Port-au-Prince		Pòtoprens
+1378	Tunis		تونس العاصمة
+1402	East Jerusalem		القدس الشرقية
+1404	Damascus		دمشق
+1410	Mosul		الموصل
+1412	Tabriz		تبریز
+1513	Mecca		مكة المكرمة
+1601	Aleppo		حلب
+1705	Astana		Астана
+1712	Kathmandu		काठमाडौं
+1742	Marrakesh		مراكش
+1848	Milan		Milano
+1960	Hargeisa		Hargeysa
+1967	Srinagar		श्रीनगर
+1975	Hanoi		Hà Nội
+2059	Angeles		Lungsod ng Angeles
+2063	Guatemala City		Ciudad de Guatemala
+2076	Casablanca		الدار البيضاء
+2178	Kyiv		Київ
+2214	Daejeon		대전
+2286	Bangkok		กรุงเทพมหานคร
+2329	Bucharest		București
+2345	Erbil		أربيل
+2348	Baku		Bakı
+2354	Shymkent		Шымкент
+2369	Manila		Maynila
+2381	Cordoba		Córdoba
+2485	Moscow		Москва
+2578	Karachi		کراچی
+2626	Istanbul		İstanbul
+2656	Gwangju		광주
+2739	Rabat		الرباط
+2835	Kirkuk		كركوك
+2915	Daegu		대구
+2961	Riyadh		الرياض
+2965	Almaty		Алматы
+3037	Hiroshima		広島
+3082	Tashkent		Toshkent
+3089	Mandalay		မန္တလေး
+3197	Mogadishu		Muqdisho
+3298	Tanta		طنطا
+3303	Baghdad		بغداد
+3444	Algiers		الجزائر العاصمة
+3462	Karbala		كربلاء
+3520	Dammam		الدمام
+3577	Jammu		जम्मू
+3645	Montreal		Montréal
+3660	Warsaw		Warszawa
+3737	Pyongyang		평양
+3861	Al Hillah		الحلة
+3878	Busan		부산
+3888	Tangier		طنجة
+3991	Kharkiv		Харків
+3993	El Mahalla El Kubra		المحلة الكبرى
+4003	Rajkot		राजकोट
+4039	Al-Najaf		النجف
+4156	Rome		Roma
+4325	Khartoum		الخرطوم
+4328	Sana'a		صنعاء
+4398	Banha		بنها
+4408	Peshawar		پشاور
+4424	Fez		فاس
+4435	Cairo		القاهرة
+4441	Ta'izz		تعز
+4483	Amritsar		अमृतसर
+4490	Osaka		大阪
+4601	Naha		那覇
+4622	Nizhny Novgorod		Нижний Новгород
+4627	Ahwaz		اهواز
+4703	Kabul		کابل
+4726	Naples		Napoli
+4923	Batam City		Kota Batam
+5012	Rostov-on-Don		Ростов-на-Дону
+5062	Cebu City		Lungsod ng Cebu
+5114	Karaj		کرج
+5245	Nagoya		名古屋
+5256	El Mansura		المنصورة
+5262	Basra		البصرة
+5264	Tehran		تهران
+5337	Munich		München
+5433	Yangon		ရန်ကုန်
+5435	Ho Chi Minh City		Thành phố Hồ Chí Minh
+5439	Mexico City		Ciudad de México
+5483	Mardan		مردان
+5536	Jodhpur		जोधपुर
+5560	Mingora		مینگورہ
+5593	Sendai		仙台
+5822	Hyderabad		حیدرآباد
+5852	Davao City		Lungsod ng Davao
+5884	Isfahan		اصفهان
+5907	Jalandhar		जालंधर
+5923	Kazan		Казань
+6006	Khulna		খুলনা
+6030	Tokyo		東京
+6037	Al Zaqaziq		الزقازيق
+6158	Savar		সাভার
+6249	Dhaka		ঢাকা
+6353	Addis Ababa		አዲስ አበባ
+6408	Ahmedabad		अहमदाबाद
+6425	Kishoreganj		কিশোরগঞ্জ
+6504	Ludhiana		लुधियाना
+6703	Sarvestan		سروستان
+6721	Brahmanbaria		ব্রাহ্মণবাড়িয়া
+6909	Asyut		أسيوط
+7017	Islāmābād		اسلام آباد
+7072	Mashhad		مشهد
+7152	Yekaterinburg		Екатеринбург
+7167	Multan		ملتان
+7221	Sylhet		সিলেট
+7228	Suhaj		سوهاج
+7233	Surat		सूरत
+7337	Vadodara		वडोदरा
+7349	Sargodha		سرگودھا
+7397	Luxor		الأقصر
+7476	Chandigarh		चंडीगढ़
+7486	Novosibirsk		Новосибирск
+7537	Chattogram		চট্টগ্রাম
+7621	Kutubdia		কুতুবদিয়া
+7724	Faisalabad		فیصل آباد
+7917	Vasai-Virar		वसई-विरार
+7945	Mumbai		मुंबई
+8021	Lahore		لاہور
+8026	Sao Goncalo		São Gonçalo
+8042	Gujranwala		گوجرانوالہ
+8064	Jaipur		जयपुर
+8120	Kalyan-Dombivli		कल्याण-डोंबिवली
+8126	Sialkot		سیالکوٹ
+8364	New Delhi		नई दिल्ली
+8376	Saharanpur		सहारनपुर
+8394	Nashik		नाशिक
+8508	Dehradun		देहरादून
+8604	Kota		कोटा
+8616	Pune		पुणे
+8652	Meerut		मेरठ
+8886	Indore		इंदौर
+8935	Aligarh		अलीगढ़
+8971	Agra		आगरा
+8979	Moradabad		मुरादाबाद
+8983	Chhatrapati Sambhajinagar		छत्रपति संभाजीनगर
+9121	Gwalior		ग्वालियर
+9183	Bareilly		बरेली
+9213	Bhopal		भोपाल
+9287	Solapur		सोलापुर
+9497	Thalassery		तलश्शेरी
+9587	Kozhikode		कोझिकोड
+9603	Kanpur		कानपुर
+9663	Ponnani		पोन्नानी
+9717	Lucknow		लखनऊ
+9737	Thrissur		त्रिशूर
+9765	Kochi		कोच्चि
+9769	Mysuru		मैसूरु
+9793	Nagpur		नागपुर
+9847	Kollam		कोल्लम
+9851	Jabalpur		जबलपुर
+9857	Kottayam		कोट्टायम
+9895	Coimbatore		कोयंबटूर
+9913	Hyderabad		हैदराबाद
+9949	Bengaluru		बेंगलुरु
+10013	Thiruvananthapuram		तिरुवनंतपुरम
+10021	Tiruppur		तिरुप्पुर
+10119	Prayagraj		प्रयागराज
+10215	Salem		सेलम
+10281	Gyanpur		ज्ञानपुर
+10301	Madurai		मदुरै
+10399	Gorakhpur		गोरखपुर
+10415	Tiruchirappalli		तिरुचिरापल्ली
+10435	Durg		दुर्ग
+10447	Varanasi		वाराणसी
+10523	Raipur		रायपुर
+10677	Vijayawada		विजयवाड़ा
+10747	Chennai		चेन्नई
+10755	Barharia		बड़हरिया
+10789	Maharajganj		महाराजगंज
+10889	Dighwara		दिघवारा
+10971	Mehsi		मेहसी
+11027	Hajipur		हाजीपुर
+11039	Patna		पटना
+11221	Bibhutpur		विभूतिपुर
+11255	Visakhapatnam		विशाखापत्तनम
+11269	Begusarai		बेगूसराय
+11291	Ranchi		राँची
+11445	Dhanbad		धनबाद
+11460	Macau - Zhuhai		澳門－珠海
+11483	Jamshedpur		जमशेदपुर
+11531	Asansol		आसनसोल
+11540	Tuen Mun		屯門
+11566	Tamar (Hong Kong)		添馬（香港）
+11573	Bhubaneshwar		भुवनेश्वर
+11609	Malda		मालदा
+11633	Dhulian		धुलियान
+11733	Berhampore		बहरामपुर
+11755	Tamluk		तमलुक
+11821	Kolkata		कोलकाता
+11949	Guwahati		गुवाहाटी
+12126	Taichung		臺中
+12128	Taipei		臺北
+12135	Kaohsiung		高雄
+110000	Beijing	驻地城区：北京市通州区	北京市
+120000	Tianjin		天津市
+130100	Shijiazhuang		石家庄市
+130200	Tangshan		唐山市
+130300	Qinhuangdao		秦皇岛市
+130400	Handan		邯郸市
+130500	Xingtai		邢台市
+130600	Baoding		保定市
+130700	Zhangjiakou		张家口市
+130800	Chengde		承德市
+130900	Cangzhou		沧州市
+131000	Langfang		廊坊市
+131100	Hengshui		衡水市
+140100	Taiyuan		太原市
+140200	Datong		大同市
+140400	Changzhi		长治市
+140500	Jincheng		晋城市
+140700	Jinzhong		晋中市
+140800	Yuncheng		运城市
+140900	Xinzhou		忻州市
+141000	Linfen		临汾市
+141100	Lüliang		吕梁市
+150100	Hohhot		呼和浩特市
+150200	Baotou		包头市
+150400	Chifeng		赤峰市
+150500	Tongliao		通辽市
+150600	Ordos		鄂尔多斯市
+150700	Hulunbuir		呼伦贝尔市
+150900	Ulanqab		乌兰察布市
+210100	Shenyang		沈阳市
+210200	Dalian		大连市
+210300	Anshan		鞍山市
+210400	Fushun		抚顺市
+210500	Benxi		本溪市
+210600	Dandong		丹东市
+210700	Jinzhou		锦州市
+210800	Yingkou		营口市
+210900	Fuxin		阜新市
+211000	Liaoyang		辽阳市
+211100	Panjin		盘锦市
+211200	Tieling		铁岭市
+211300	Chaoyang		朝阳市
+211400	Huludao		葫芦岛市
+220100	Changchun		长春市
+220200	Jilin		吉林市
+220500	Tonghua		通化市
+220700	Songyuan		松原市
+222400	Yanbian Korean Autonomous Prefecture	驻地城区：延吉	延边朝鲜族自治州
+230100	Harbin		哈尔滨市
+230200	Qiqihar		齐齐哈尔市
+230300	Jixi		鸡西市
+230600	Daqing		大庆市
+230800	Jiamusi		佳木斯市
+231000	Mudanjiang		牡丹江市
+231200	Suihua		绥化市
+310000	Shanghai		上海市
+320100	Nanjing		南京市
+320200	Wuxi		无锡市
+320300	Xuzhou		徐州市
+320400	Changzhou		常州市
+320500	Suzhou		苏州市（江苏省）
+320600	Nantong		南通市
+320700	Lianyungang		连云港市
+320800	Huai'an		淮安市
+320900	Yancheng		盐城市
+321000	Yangzhou		扬州市
+321100	Zhenjiang		镇江市
+321200	Taizhou		泰州市（江苏省）
+321300	Suqian		宿迁市
+330100	Hangzhou		杭州市
+330200	Ningbo		宁波市
+330300	Wenzhou		温州市
+330400	Jiaxing		嘉兴市
+330500	Huzhou		湖州市
+330600	Shaoxing		绍兴市
+330700	Jinhua		金华市
+330800	Quzhou		衢州市
+331000	Taizhou		台州市（浙江省）
+331100	Lishui		丽水市
+340100	Hefei		合肥市
+340200	Wuhu		芜湖市
+340300	Bengbu		蚌埠市
+340400	Huainan		淮南市
+340500	Ma'anshan		马鞍山市
+340600	Huaibei		淮北市
+340800	Anqing		安庆市
+341100	Chuzhou		滁州市
+341200	Fuyang		阜阳市
+341300	Suzhou		宿州市（安徽省）
+341500	Lu'an		六安市
+341600	Bozhou		亳州市
+341800	Xuancheng		宣城市
+350100	Fuzhou		福州市（福建省）
+350200	Xiamen		厦门市
+350300	Putian		莆田市
+350400	Sanming		三明市
+350500	Quanzhou		泉州市
+350600	Zhangzhou		漳州市
+350700	Nanping		南平市
+350800	Longyan		龙岩市
+350900	Ningde		宁德市
+360100	Nanchang		南昌市
+360200	Jingdezhen		景德镇市
+360300	Pingxiang		萍乡市
+360400	Jiujiang		九江市
+360700	Ganzhou		赣州市
+360800	Ji'an		吉安市
+360900	Yichun		宜春市
+361000	Fuzhou		抚州市（江西省）
+361100	Shangrao		上饶市
+370100	Jinan		济南市
+370200	Qingdao		青岛市
+370300	Zibo		淄博市
+370400	Zaozhuang		枣庄市
+370500	Dongying		东营市
+370600	Yantai		烟台市
+370700	Weifang		潍坊市
+370800	Jining		济宁市
+370900	Tai'an		泰安市
+371000	Weihai		威海市
+371100	Rizhao		日照市
+371300	Linyi		临沂市
+371400	Dezhou		德州市
+371500	Liaocheng		聊城市
+371600	Binzhou		滨州市
+371700	Heze		菏泽市
+410100	Zhengzhou		郑州市
+410200	Kaifeng		开封市
+410300	Luoyang		洛阳市
+410400	Pingdingshan		平顶山市
+410500	Anyang		安阳市
+410700	Xinxiang		新乡市
+410800	Jiaozuo		焦作市
+410900	Puyang		濮阳市
+411000	Xuchang		许昌市
+411100	Luohe		漯河市
+411200	Sanmenxia		三门峡市
+411300	Nanyang		南阳市
+411400	Shangqiu		商丘市
+411500	Xinyang		信阳市
+411600	Zhoukou		周口市
+411700	Zhumadian		驻马店市
+420100	Wuhan		武汉市
+420200	Huangshi		黄石市
+420300	Shiyan		十堰市
+420500	Yichang		宜昌市
+420600	Xiangyang		襄阳市
+420800	Jingmen		荆门市
+420900	Xiaogan		孝感市
+421000	Jingzhou		荆州市
+421100	Huanggang		黄冈市
+421200	Xianning		咸宁市
+421300	Suizhou		随州市
+422800	Enshi Tujia and Miao Autonomous Prefecture	驻地城区：恩施	恩施土家族苗族自治州
+430100	Changsha		长沙市
+430200	Zhuzhou		株洲市
+430300	Xiangtan		湘潭市
+430400	Hengyang		衡阳市
+430500	Shaoyang		邵阳市
+430600	Yueyang		岳阳市
+430700	Changde		常德市
+430900	Yiyang		益阳市
+431000	Chenzhou		郴州市
+431100	Yongzhou		永州市
+431200	Huaihua		怀化市
+431300	Loudi		娄底市
+433100	Xiangxi Tujia and Miao Autonomous Prefecture	驻地城区：吉首	湘西土家族苗族自治州
+440100	Guangzhou		广州市
+440200	Shaoguan		韶关市
+440300	Shenzhen		深圳市
+440400	Zhuhai		珠海市
+440500	Shantou		汕头市
+440600	Foshan		佛山市
+440700	Jiangmen		江门市
+440800	Zhanjiang		湛江市
+440900	Maoming		茂名市
+441200	Zhaoqing		肇庆市
+441300	Huizhou		惠州市
+441400	Meizhou		梅州市
+441500	Shanwei		汕尾市
+441600	Heyuan		河源市
+441700	Yangjiang		阳江市
+441800	Qingyuan		清远市
+441900	Dongguan		东莞市
+442000	Zhongshan		中山市
+445100	Chaozhou		潮州市
+445200	Jieyang		揭阳市
+445300	Yunfu		云浮市
+450100	Nanning		南宁市
+450200	Liuzhou		柳州市
+450300	Guilin		桂林市
+450400	Wuzhou		梧州市
+450700	Qinzhou		钦州市
+450800	Guigang		贵港市
+450900	Yulin		玉林市（广西壮族自治区）
+451000	Baise		百色市
+451200	Hechi		河池市
+451300	Laibin		来宾市
+460100	Haikou		海口市
+500000	Chongqing		重庆市
+510100	Chengdu		成都市
+510300	Zigong		自贡市
+510500	Luzhou		泸州市
+510600	Deyang		德阳市
+510700	Mianyang		绵阳市
+510800	Guangyuan		广元市
+510900	Suining		遂宁市
+511000	Neijiang		内江市
+511100	Leshan		乐山市
+511300	Nanchong		南充市
+511400	Meishan		眉山市
+511500	Yibin		宜宾市
+511600	Guang'an		广安市
+511700	Dazhou		达州市
+511900	Bazhong		巴中市
+513400	Liangshan Yi Autonomous Prefecture	驻地城区：西昌	凉山彝族自治州
+520100	Guiyang		贵阳市
+520200	Liupanshui		六盘水市
+520300	Zunyi		遵义市
+520400	Anshun		安顺市
+520500	Bijie		毕节市
+520600	Tongren		铜仁市
+522300	Qianxinan Bouyei and Miao Autonomous Prefecture	驻地城区：兴义	黔西南布依族苗族自治州
+522600	Qiandongnan Miao and Dong Autonomous Prefecture	驻地城区：凯里	黔东南苗族侗族自治州
+522700	Qiannan Bouyei and Miao Autonomous Prefecture	驻地城区：都匀	黔南布依族苗族自治州
+530100	Kunming	驻地城区：昆明市呈贡区	昆明市
+530300	Qujing	驻地城区：曲靖市麒麟区	曲靖市
+530400	Yuxi		玉溪市
+530600	Zhaotong		昭通市
+532300	Chuxiong Yi Autonomous Prefecture	驻地城区：楚雄	楚雄彝族自治州
+532500	Honghe Hani and Yi Autonomous Prefecture	驻地城区：蒙自	红河哈尼族彝族自治州
+532600	Wenshan Zhuang and Miao Autonomous Prefecture	驻地城区：文山	文山壮族苗族自治州
+532900	Dali Bai Autonomous Prefecture	驻地城区：大理市下关城区	大理白族自治州
+610100	Xi'an		西安市
+610300	Baoji		宝鸡市
+610400	Xianyang		咸阳市
+610500	Weinan		渭南市
+610600	Yan'an		延安市
+610700	Hanzhong		汉中市
+610800	Yulin		榆林市（陕西省）
+610900	Ankang		安康市
+620100	Lanzhou		兰州市
+620500	Tianshui		天水市
+630100	Xining		西宁市
+640100	Yinchuan		银川市
+650100	Ürümqi		乌鲁木齐市
+652300	Changji Hui Autonomous Prefecture	驻地城区：昌吉	昌吉回族自治州
+652900	Aksu Prefecture	驻地城区：阿克苏	阿克苏地区
+653100	Kashgar Prefecture	驻地城区：喀什	喀什地区
+654000	Ili Kazakh Autonomous Prefecture	驻地城区：伊宁	伊犁哈萨克自治州

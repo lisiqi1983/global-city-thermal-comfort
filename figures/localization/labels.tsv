@@ -1,0 +1,58 @@
+key	title	population	city	local_rank	world_rank	score	local_time
+en	Outdoor thermal comfort	Urban population	City / urban area	Local rank	Global rank	Score	Local time
+es	Confort térmico al aire libre	Población urbana	Ciudad o área urbana	Puesto local	Puesto mundial	Puntos	Hora local
+fr	Confort thermique en plein air	Population urbaine	Ville ou zone urbaine	Rang local	Rang mondial	Score	Heure locale
+pt	Conforto térmico ao ar livre	População urbana	Cidade ou área urbana	Posição local	Posição mundial	Pontuação	Hora local
+de	Thermischer Komfort im Freien	Stadtbevölkerung	Stadt oder Stadtgebiet	Rang im Land	Weltrang	Punkte	Ortszeit
+zh-Hans	百万人口城市户外热舒适度排名	城镇人口	城市或地区	本地排名	全球排名	得分	当地时间
+zh-Hant	百萬人口城市戶外熱舒適度排名	城鎮人口	城市或地區	本地排名	全球排名	得分	當地時間
+ar	الراحة الحرارية في الهواء الطلق	عدد سكان المناطق الحضرية	المدينة أو المنطقة الحضرية	الترتيب المحلي	الترتيب العالمي	النقاط	التوقيت المحلي
+fa	آسایش حرارتی در فضای باز	جمعیت شهری	شهر یا منطقهٔ شهری	رتبهٔ محلی	رتبهٔ جهانی	امتیاز	وقت محلی
+hy	Ջերմային հարմարավետությունը բացօթյա պայմաններում	Քաղաքային բնակչություն	Քաղաք կամ քաղաքային տարածք	Տեղական տեղ	Տեղն աշխարհում	Միավոր	Տեղական ժամանակ
+az	Açıq havada istilik rahatlığı	Şəhər əhalisi	Şəhər və ya şəhər ərazisi	Yerli sıra	Dünya sıralaması	Bal	Yerli vaxt
+bn	খোলা আকাশের নিচে তাপীয় স্বাচ্ছন্দ্য	শহুরে জনসংখ্যা	শহর বা নগর এলাকা	দেশে অবস্থান	বিশ্বে অবস্থান	স্কোর	স্থানীয় সময়
+bg	Топлинен комфорт на открито	Градско население	Град или градска зона	Място в страната	Място в света	Точки	Местно време
+be	Цеплавы камфорт на адкрытым паветры	Гарадское насельніцтва	Горад або гарадская тэрыторыя	Месца ў краіне	Месца ў свеце	Балы	Мясцовы час
+cs	Tepelný komfort ve venkovním prostředí	Městské obyvatelstvo	Město nebo městská oblast	Pořadí v zemi	Světové pořadí	Body	Místní čas
+da	Termisk komfort udendørs	Bybefolkning	By eller byområde	Placering i landet	Global placering	Point	Lokal tid
+am	ከቤት ውጭ የሙቀት ምቾት	የከተማ ነዋሪ ብዛት	ከተማ ወይም የከተማ አካባቢ	የአገር ውስጥ ደረጃ	የዓለም ደረጃ	ነጥብ	የአካባቢ ሰዓት
+fi	Lämpöviihtyvyys ulkona	Kaupunkiväestö	Kaupunki tai kaupunkialue	Sija maassa	Sija maailmassa	Pisteet	Paikallista aikaa
+el	Θερμική άνεση σε υπαίθριους χώρους	Αστικός πληθυσμός	Πόλη ή αστική περιοχή	Θέση στη χώρα	Παγκόσμια θέση	Βαθμολογία	Τοπική ώρα
+hu	Kültéri hőkomfort	Városi népesség	Város vagy városi térség	Országos helyezés	Világranglista-hely	Pontszám	Helyi idő
+id	Kenyamanan termal di luar ruangan	Penduduk perkotaan	Kota atau kawasan perkotaan	Peringkat nasional	Peringkat dunia	Skor	Waktu setempat
+hi	खुले में तापीय आराम	शहरी आबादी	शहर या शहरी क्षेत्र	देश में स्थान	विश्व में स्थान	स्कोर	स्थानीय समय
+ga	Compord teirmeach faoin aer	Daonra uirbeach	Cathair nó ceantar uirbeach	Rang sa tír	Rang domhanda	Scór	Am áitiúil
+he	נוחות תרמית באוויר הפתוח	אוכלוסייה עירונית	עיר או אזור עירוני	דירוג מקומי	דירוג עולמי	ציון	זמן מקומי
+it	Comfort termico all’aperto	Popolazione urbana	Città o area urbana	Posizione nazionale	Posizione mondiale	Punti	Ora locale
+ja	屋外の温熱快適性ランキング	都市人口	都市・都市圏	国内順位	世界順位	スコア	現地時間
+kk	Ашық ауадағы жылулық жайлылық	Қала халқы	Қала немесе қалалық аумақ	Елдегі орны	Әлемдегі орны	Ұпай	Жергілікті уақыт
+sw	Faraja ya joto nje ya majengo	Idadi ya watu mijini	Jiji au eneo la mjini	Nafasi nchini	Nafasi duniani	Alama	Saa za eneo
+ky	Ачык абадагы жылуулук жайлуулугу	Шаар калкы	Шаар же шаар аймагы	Өлкөдөгү орду	Дүйнөдөгү орду	Упай	Жергиликтүү убакыт
+km	ផាសុកភាពកម្ដៅនៅទីវាល	ចំនួនប្រជាជនទីក្រុង	ទីក្រុង ឬតំបន់ទីក្រុង	ចំណាត់ថ្នាក់ក្នុងប្រទេស	ចំណាត់ថ្នាក់ពិភពលោក	ពិន្ទុ	ម៉ោងក្នុងតំបន់
+ko	도시 야외 온열 쾌적성 순위	도시 인구	도시 또는 도시 지역	국내 순위	세계 순위	점수	현지 시간
+si	එළිමහන් තාප සුවපහසුව	නාගරික ජනගහනය	නගරය හෝ නාගරික ප්‍රදේශය	රට තුළ ස්ථානය	ලෝක ස්ථානය	ලකුණු	දේශීය වේලාව
+my	ပြင်ပအပူချိန် သက်သောင့်သက်သာရှိမှု	မြို့ပြလူဦးရေ	မြို့ သို့မဟုတ် မြို့ပြဧရိယာ	နိုင်ငံတွင်း အဆင့်	ကမ္ဘာ့အဆင့်	ရမှတ်	ဒေသစံတော်ချိန်
+mn	Гадаах орчны дулааны тав тух	Хотын хүн ам	Хот буюу хот суурин газар	Улсад эзлэх байр	Дэлхийд эзлэх байр	Оноо	Орон нутгийн цаг
+ms	Keselesaan terma di luar bangunan	Penduduk bandar	Bandar atau kawasan bandar	Kedudukan dalam negara	Kedudukan dunia	Skor	Waktu tempatan
+nl	Thermisch comfort in de buitenlucht	Stedelijke bevolking	Stad of stedelijk gebied	Nationale rang	Wereldrang	Score	Plaatselijke tijd
+ne	खुला ठाउँमा तापीय सहजता	सहरी जनसङ्ख्या	सहर वा सहरी क्षेत्र	देशमा स्थान	विश्वमा स्थान	अङ्क	स्थानीय समय
+mi	Te hāneanea o te tinana i te wera me te mātao o waho	Taupori tāone	Tāone, rohe tāone rānei	Tūranga ā-motu	Tūranga ā-ao	Kaute	Wā ā-rohe
+ur	کھلی فضا میں حرارتی آسودگی	شہری آبادی	شہر یا شہری علاقہ	ملکی درجہ	عالمی درجہ	اسکور	مقامی وقت
+fil	Ginhawa sa init at lamig sa labas	Populasyon sa mga lungsod	Lungsod o pook urbano	Ranggo sa bansa	Ranggo sa mundo	Iskor	Lokal na oras
+pl	Komfort cieplny na zewnątrz	Ludność miejska	Miasto lub obszar miejski	Miejsce w kraju	Miejsce na świecie	Punkty	Czas lokalny
+ro	Confort termic în aer liber	Populație urbană	Oraș sau zonă urbană	Loc în țară	Loc în lume	Punctaj	Ora locală
+ru	Тепловой комфорт на открытом воздухе	Городское население	Город или городская территория	Место в стране	Место в мире	Баллы	Местное время
+so	Raaxada kulaylka iyo qabowga ee bannaanka	Tirada dadka magaalooyinka	Magaalo ama degaan magaalo	Kaalinta dalka	Kaalinta dunida	Dhibcaha	Waqtiga maxalliga ah
+sr	Топлотни комфор на отвореном	Градско становништво	Град или градско подручје	Место у земљи	Место у свету	Бодови	Локално време
+sv	Termisk komfort utomhus	Stadsbefolkning	Stad eller stadsområde	Placering i landet	Placering i världen	Poäng	Lokal tid
+th	ความสบายเชิงความร้อนกลางแจ้ง	ประชากรเขตเมือง	เมืองหรือเขตเมือง	อันดับในประเทศ	อันดับโลก	คะแนน	เวลาท้องถิ่น
+tg	Бароҳатии ҳароратӣ дар ҳавои кушод	Аҳолии шаҳрӣ	Шаҳр ё минтақаи шаҳрӣ	Ҷой дар кишвар	Ҷой дар ҷаҳон	Хол	Вақти маҳаллӣ
+tk	Açyk howada ýylylyk rahatlygy	Şäher ilaty	Şäher ýa-da şäher zolagy	Ýurtdaky orny	Dünýädäki orny	Utuk	Ýerli wagt
+tr	Açık havada termal konfor	Kentsel nüfus	Şehir veya kentsel alan	Ülke sırası	Dünya sırası	Puan	Yerel saat
+uk	Тепловий комфорт просто неба	Міське населення	Місто або міська територія	Місце в країні	Місце у світі	Бали	Місцевий час
+uz	Ochiq havodagi issiqlik qulayligi	Shahar aholisi	Shahar yoki shahar hududi	Mamlakatdagi o‘rni	Jahondagi o‘rni	Ball	Mahalliy vaqt
+vi	Tiện nghi nhiệt ngoài trời	Dân số đô thị	Thành phố hoặc khu vực đô thị	Hạng trong nước	Hạng thế giới	Điểm	Giờ địa phương
+af	Termiese gemak in die buitelug	Stedelike bevolking	Stad of stedelike gebied	Plaaslike rang	Wêreldrang	Punte	Plaaslike tyd
+ht	Konfò tèmik deyò	Popilasyon iben	Vil oswa zòn iben	Klasman nan peyi a	Klasman mondyal	Pwen	Lè lokal
+rw	Uburyo ubushyuhe n’ubukonje bwo hanze bumerera umubiri	Abatuye mu mijyi	Umujyi cyangwa agace k’umujyi	Umwanya mu gihugu	Umwanya ku isi	Amanota	Isaha y’aho hantu
+mg	Hafanana sy hatsiaka mampahazo aina eny ivelany	Mponina an-tanàn-dehibe	Tanàna na faritra an-tanàn-dehibe	Laharana eto amin’ny firenena	Laharana maneran-tany	Isa	Ora eo an-toerana

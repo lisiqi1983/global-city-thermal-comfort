@@ -1,0 +1,105 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local-language thermal comfort rankings</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; color: #193733; background: #fffef9; font: 21px/1.28 "Segoe UI", Arial, sans-serif; }
+:lang(zh-Hans) { font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+:lang(zh-Hant) { font-family: "Microsoft JhengHei", "Noto Sans CJK TC", sans-serif; }
+:lang(ja) { font-family: "Yu Gothic", "Noto Sans CJK JP", sans-serif; }
+:lang(ko) { font-family: "Malgun Gothic", "Noto Sans CJK KR", sans-serif; }
+header { background: #183d39; color: #fffef9; padding: 19px 38px 22px; }
+.brand, .meta { display: flex; justify-content: space-between; gap: 28px; align-items: center; }
+.brand { color: #b8e8d5; font: 700 17px/1.4 "Segoe UI", sans-serif; letter-spacing: 1px; }
+h1 { font-size: 52px; line-height: 1.32; margin: 9px 0 2px; }
+.topic { font-size: 29px; font-weight: 600; }
+.meta { color: #345952; font-size: 19px; padding: 13px 38px; }
+main { display: flex; align-items: flex-start; }
+.panel { padding: 0 26px; width: 1180px; flex: 0 0 1180px; }
+.panel + .panel { border-inline-start: 1px solid #c3d3ca; }
+.row, .labels { display: grid; grid-template-columns: 156px minmax(0,1fr) 182px 185px; }
+.row > *, .labels > * { display: flex; align-items: center; padding: 3px 13px; min-width: 0; }
+.labels { border-bottom: 2px solid #00665b; color: #00665b; min-height: 45px; font-size: 18px; font-weight: 650; }
+.row { min-height: 62px; border-bottom: 1px solid #e8ede6; }
+.row:nth-child(even) { background: #f0f5ee; }
+.num, .labels .end { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+.rank { color: #00665b; font-weight: 700; }
+.cellname { flex-direction: column; align-items: flex-start; justify-content: center; }
+.name { font-size: 23px; font-weight: 650; }
+.alt { color: #516960; font: 14px/1.25 "Segoe UI", sans-serif; }
+.seat { font: inherit; font-size: 15px; }
+.fit { white-space: nowrap; display: inline-block; max-width: none; }
+.labels .fit { white-space: normal; max-width: 100%; overflow-wrap: anywhere; text-align: end; }
+.labels > :nth-child(2) .fit { text-align: start; }
+.score { justify-content: flex-end; gap: 9px; font-size: 23px; font-weight: 700; }
+.track { width: 62px; height: 7px; background: #cdded2; flex-shrink: 0; }
+.fill { display: block; height: 100%; background: #36836e; }
+footer { border-top: 2px solid #347c68; padding: 12px 38px 18px; color: #3f5953; font-size: 17px; line-height: 1.55; }
+.source { font: 16px/1.48 "Segoe UI", sans-serif; margin-top: 4px; }
+.source b { color: #00665b; }
+</style>
+<header><div class="brand" dir="ltr"><span>GLOBAL CITY THERMAL COMFORT</span><span>2006–2025</span></div>
+<h1></h1><div class="topic"></div></header><div class="meta"></div><main></main><footer></footer>
+<script>
+function element(tag, parent, text, cls) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined) el.textContent = text;
+  parent.append(el);
+  return el;
+}
+function render(data) {
+  const { locale, rtl, labels: l, rows } = data;
+  const integer = new Intl.NumberFormat(locale);
+  const score = new Intl.NumberFormat(locale, {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = value => integer.format(value);
+  const bidi = value => '\u2066'+value+'\u2069';
+  const root = document.documentElement;
+  root.lang=locale; root.dir=rtl?'rtl':'ltr';
+  document.querySelector('h1').textContent=data.country;
+  document.querySelector('.topic').textContent=l.title;
+  const meta=document.querySelector('.meta'); meta.replaceChildren();
+  element('span',meta,l.local_time+'  '+bidi('07:00–22:00')+'   ·   UTCI');
+  element('span',meta,l.city+'  ·  '+fmt(data.total)+(data.pages?'   |   '+bidi(fmt(data.page)+' / '+fmt(data.pages)):''));
+  const main=document.querySelector('main'); main.replaceChildren();
+  const perColumn=Math.ceil(rows.length/data.columns);
+  for(let col=0;col<data.columns;col++) {
+    const panel=element('section',main,undefined,'panel');
+    const hdr=element('div',panel,undefined,'labels');
+    for(const [j,t] of [l.local_rank,l.city,l.world_rank,l.score+' '+bidi('/ '+fmt(100))].entries()){
+      const h=element('div',hdr,undefined,j===1?'':'end');
+      element('span',h,t,'fit');
+    }
+    for(const d of rows.slice(col*perColumn,(col+1)*perColumn)){
+      const row=element('div',panel,undefined,'row');
+      row.dataset.id=d.id;
+      element('span',row,fmt(d.local),'num rank');
+      const city=element('div',row,undefined,'cellname');
+      element('span',city,d.name,'name fit');
+      if(d.sub){
+        const sub=element('span',city,d.sub,'alt fit'+(d.seat?' seat':''));
+        sub.dir='auto';
+      }
+      element('span',row,fmt(d.world),'num world');
+      const s=element('div',row,undefined,'num score');
+      const bar=element('span',s,undefined,'track');
+      element('i',bar,undefined,'fill').style.width=d.score+'%';
+      element('bdi',s,score.format(d.score),'value');
+    }
+  }
+  const foot=document.querySelector('footer'); foot.replaceChildren();
+  const pop=data.china?'2020 年第七次全国人口普查：全辖区城镇常住人口超过 100 万，气候按政府驻地城区评估。':
+    l.population+'  '+bidi('> '+fmt(1000000))+'   ·   UN DESA / WUP 2025';
+  element('div',foot,pop,'eligibility');
+  const source=element('div',foot,undefined,'source'); source.dir='ltr';
+  element('b',source,'Global City Thermal Comfort contributors  ·  '+data.version+'  ·  CC BY 4.0');
+  element('div',source,'github.com/lisiqi1983/global-city-thermal-comfort/releases/tag/'+data.version);
+  element('div',source,'C3S/ECMWF via Open-Meteo · NASA POWER/CERES · UN DESA · EC–JRC/GHSL · China NBS · timezonefinder / © OpenStreetMap (ODbL)');
+  for(const s of document.querySelectorAll('.fit')){
+    const room=s.parentElement.clientWidth-26;
+    let size=parseFloat(getComputedStyle(s).fontSize);
+    while(s.getBoundingClientRect().width>room && size>13){size--;s.style.fontSize=size+'px';}
+    if(s.getBoundingClientRect().width>room+0.5) throw Error('Label overflow: '+s.textContent);
+  }
+}
+</script>

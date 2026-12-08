@@ -27,6 +27,12 @@ The international roster's IANA time zone identifiers were assigned by point loo
 
 [timezonefinder licences](https://github.com/jannikmi/timezonefinder#license) · [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) · [OpenStreetMap attribution and licence](https://www.openstreetmap.org/copyright)
 
+## Local-language charts
+
+The v1.1.2 gallery uses Unicode CLDR territory display names exposed by Babel 2.19.0 and locale-specific number formatting in Chromium. The underlying city identifiers, geographic footprint and scores come from the versioned study data. Chart headings, publication-language selections and local city spellings are editorial. Mainland Chinese names are joined to the study's Chinese-language register by city ID. Original study spellings are provided as secondary labels where applicable.
+
+[Unicode CLDR](https://cldr.unicode.org/) · [Unicode data licence](licenses/Unicode-3.0.txt) · [Local-language gallery](figures/local/README.md)
+
 ## Scientific references
 
 - Bröde et al. (2012). Deriving the operational procedure for the Universal Thermal Climate Index (UTCI). [International Journal of Biometeorology](https://doi.org/10.1007/s00484-011-0454-1)
@@ -36,4 +42,4 @@ The international roster's IANA time zone identifiers were assigned by point loo
 
 ## How to credit a reuse
 
-For a chart based on this release, a suitable credit is: “Source: Global City Thermal Comfort contributors, v1.1.1 (2026), CC BY 4.0. Weather: Copernicus C3S/ECMWF via Open-Meteo and NASA POWER/CERES. Population and footprints: UN DESA, EC-JRC/GHSL and China's Seventh National Population Census.” Link to the repository and the licence and indicate your changes, for example, “Selected ten cities and rounded to one decimal.” Preserve the relevant provider notices when using third-party fields or their source datasets.
+For a chart based on this release, a suitable credit is: “Source: Global City Thermal Comfort contributors, v1.1.2 (2026), CC BY 4.0. Weather: Copernicus C3S/ECMWF via Open-Meteo and NASA POWER/CERES. Population and footprints: UN DESA, EC-JRC/GHSL and China's Seventh National Population Census.” Link to the repository and the licence and indicate your changes, for example, “Selected ten cities and rounded to one decimal.” Preserve the relevant provider notices when using third-party fields or their source datasets.
