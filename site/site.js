@@ -77,16 +77,20 @@ function drawHistogram() {
   for (const r of state.rows) counts[Math.min(9, Math.floor(r.score / 10))]++;
   const max = Math.max(...counts);
   const note = byId("bin-note");
-  const reset = () => { note.textContent = "City counts by score interval · 0 to 100 points"; };
-  for (const [i, count] of counts.entries()) {
-    const label = i === 9 ? "90–100 points" : (i*10) + " to under " + ((i+1)*10) + " points";
+  const reset = () => { note.textContent = "City counts by 10-point score interval."; };
+  for (let i = counts.length - 1; i >= 0; i--) {
+    const count = counts[i];
+    if (count === 0) continue;
+    const low = i * 10;
+    const high = low + 10;
+    const label = i === 9 ? "90–100 points" : low + " to under " + high + " points";
     const message = label + " · " + count + " urban areas";
     const bar = add(byId("bins"), "button", undefined, "bin");
     bar.type = "button";
     bar.setAttribute("aria-label", message);
-    bar.style.setProperty("--height", count ? Math.max(3, Math.round(78 * count / max))+"%" : "0");
+    bar.style.setProperty("--height", Math.max(3, Math.round(78 * count / max)) + "%");
     add(bar, "span", undefined, "bar");
-    add(bar, "span", String(i * 10), "bound");
+    add(bar, "span", low + (i === 9 ? "–" : "–<") + high, "bound");
     for (const event of ["mouseenter", "focus", "click"]) bar.addEventListener(event, () => { note.textContent = message; });
     for (const event of ["mouseleave", "blur"]) bar.addEventListener(event, reset);
   }
