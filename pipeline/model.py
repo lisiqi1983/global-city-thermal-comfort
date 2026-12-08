@@ -4,12 +4,13 @@ import numpy as np
 import thermofeel as tf
 
 
-def penalties(utci):
+def penalties(utci, lower=9, upper=26):
     """Return cold and heat points per hour, including the two linear tails."""
-    cold = np.maximum((9 - utci) / 22, 0)
+    cold = np.maximum((lower - utci) / (lower + 13), 0)
     cold = np.where(utci < -13, 1 + (-13 - utci) / 14, cold)
     cold = np.where(utci < -27, 2 + (-27 - utci) / 13, cold)
-    heat = np.maximum((utci - 26) / 6, 0)
+    heat = np.maximum((utci - upper) / (32 - upper), 0)
+    heat = np.where(utci > 32, 1 + (utci - 32) / 6, heat)
     return cold, np.where(utci > 38, 2 + (utci - 38) / 8, heat)
 
 
@@ -37,13 +38,8 @@ MEASURES = [
 ]
 
 
-def hourly_measures(air, dewpoint, wind_u, wind_v, precipitation, snow, radiant):
-    """Convert ERA5 endpoint readings and interval-mean radiant temperature to exposures.
-
-    Temperatures at 2 m are in degrees Celsius, 10 m wind components in m/s,
-    accumulated precipitation and snow in mm water equivalent, and radiant in K.
-    Each meteorological array has one more endpoint than the radiant array.
-    """
+def thermal_interval(air, dewpoint, wind_u, wind_v, radiant):
+    """Convert meteorological endpoints and interval-mean radiant temperature to UTCI."""
     temp = (air[:-1] + air[1:]) * 0.5
     dew = np.minimum(temp, (dewpoint[:-1] + dewpoint[1:]) * 0.5)
     speed = 0.5 * np.hypot(wind_u[:-1] + wind_u[1:], wind_v[:-1] + wind_v[1:])
@@ -68,6 +64,27 @@ def hourly_measures(air, dewpoint, wind_u, wind_v, precipitation, snow, radiant)
         - 273.15
     )
     valid &= np.isfinite(utci)
+    return temp, speed, utci, valid
+
+
+SEASONAL_MEASURES = [
+    "cold18_sum", "heat23_sum", "below18_hours", "above23_hours",
+    "air_degree_hours", "air_hours", "utci_valid_hours",
+]
+
+
+def seasonal_measures(air, dewpoint, wind_u, wind_v, radiant):
+    temp, _, utci, valid = thermal_interval(air, dewpoint, wind_u, wind_v, radiant)
+    cold, heat = penalties(utci, lower=18, upper=23)
+    finite_air = np.isfinite(temp)
+    return (np.where(valid, cold, 0), np.where(valid, heat, 0),
+            valid & (utci < 18), valid & (utci > 23),
+            np.where(finite_air, temp, 0), finite_air, valid)
+
+
+def hourly_measures(air, dewpoint, wind_u, wind_v, precipitation, snow, radiant):
+    """Aggregate UTCI, calm wind and liquid precipitation from hourly inputs."""
+    temp, speed, utci, valid = thermal_interval(air, dewpoint, wind_u, wind_v, radiant)
     cold, heat = penalties(utci)
     rain = np.maximum(0, precipitation[1:] - snow[1:])
     rain_valid = valid & np.isfinite(rain)

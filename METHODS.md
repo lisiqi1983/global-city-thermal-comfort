@@ -68,3 +68,29 @@ UTCI incorporates temperature, humidity, wind and radiant exposure under its sta
 For each city, sum the released exposure measures separately for each of the twelve local calendar months. Divide pooled cold and heat penalty sums by pooled valid hours and multiply each by 100/3. The score is 100 minus both deductions, floored at zero. The table ranks the 689 unrounded scores within each calendar month, with equal scores sharing the minimum rank. Where city names coincide, the stable city ID distinguishes the records. A comparison is climatic and covers 2006–2025.
 
 Run `python calendar_rankings.py --write` to generate the CSV or `python calendar_rankings.py --check` to compare every field with it. The released `data/monthly.parquet` supplies all necessary exposures; the hourly archive route above reproduces that input.
+
+## Seasonal preference rankings
+
+**Time and place.** Use the same 689 footprints, population weights, local interval overlaps and 2006–2025 coverage as the annual edition. For each city and local calendar month, pool 2 m air-temperature degree-hours and activity hours with finite air temperature across all years. Evaluate all twelve consecutive three-month windows, including November–January and December–February. Divide each window's pooled degree-hours by its pooled air hours. Choose the lowest mean for winter warmth and the highest for summer coolness. In an exact tie choose the lowest numeric starting month. This temperature-based selection is independent of the comfort score. A specified calendar month instead evaluates the same dates everywhere.
+
+**Preference.** The default winter-warmth profile moves the cold threshold to 18°C UTCI and doubles the cold penalty. The heat threshold stays at 26°C. Summer coolness moves the heat threshold to 23°C and doubles the heat penalty. The cold threshold stays at 9°C. Interpolate from the respective threshold (zero penalty) to −13°C (one cold penalty point) or 32°C (one heat penalty point). Beyond these anchors use the annual curves. Both endpoints are included in the target band. The thresholds and weights are project preferences. UTCI supplies the thermal index.
+
+Each profile pools all valid weighted hours in the chosen period before dividing. For accumulated cold and heat penalties C and H, weights a and b, and valid exposure V, the score is max(0, 100 × [1 − (aC + bH)/(3V)]). Rank full-precision scores within each aim, period and comparison group. Exact ties share the minimum rank, including scores at zero.
+
+| Profile | Band and scoring |
+| --- | --- |
+| baseline | Annual 9–26°C band and original weights in the selected period |
+| weighted-2 | Same band, double the cold penalty in winter or heat penalty in summer |
+| preference-2 | Winter 18–26°C or summer 9–23°C and double the corresponding penalty |
+| preference-1.5, preference-3 | Same seasonal targets with a 1.5× or 3× multiplier for sensitivity comparisons |
+
+**Quick reproduction.** Install the root requirements, then run `python seasonal_rankings.py --check` to compare every published column across all five profiles. Use `--write` to regenerate the CSV files. Inputs are the published city roster, monthly exposures and seasonal aggregates in [the data dictionary](DATA.md#seasonal-inputs-and-ranking-tables).
+
+**Rebuild the additional inputs.** Follow the hourly archive download steps above. With the published grid weights and the prepared cache, run:
+
+```sh
+python pipeline/rebuild_monthly.py --seasonal --out recomputed-seasonal-inputs.parquet
+python seasonal_rankings.py --inputs recomputed-seasonal-inputs.parquet --check
+```
+
+The archive path evaluates the hourly thermal index and both one-sided curves, applies validity masks before aggregation and separately accumulates temperature degree-hours and hours. The release was checked against twenty years of locally archived ERA5 and CERES subsets and the independent study calculations. The frozen Parquet inputs allow quick reproduction when upstream archives change.

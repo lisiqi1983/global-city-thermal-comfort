@@ -46,3 +46,19 @@ Annual or seasonal calculations can be built from these sums. For example, the s
 ## Calendar-month table
 
 `data/calendar_rankings.csv` has one row per `city_id` and integer `calendar_month` (1–12), across 2006–2025. `rank` is worldwide within that month. City and climate-area fields use the roster. `comfort_score` and the three exposure fractions use the annual definitions for that month's valid hours. `cold_loss` and `heat_loss` are points deducted on the 100-point scale before the floor. `valid_hours` is accumulated population-weighted exposure over all twenty occurrences of the month. `coverage` divides it by target exposure.
+
+## Seasonal inputs and ranking tables
+
+`data/seasonal_inputs.parquet` contains 8,268 rows keyed by integer `city_id` and `calendar_month`. Each row pools the twenty occurrences of a local month. Join it to the same two keys after pooling the original monthly exposures.
+
+| Field | Quantity before scoring |
+| --- | --- |
+| cold18_sum, heat23_sum | Weighted sums of the hourly penalty curves with lower threshold 18°C and upper threshold 23°C, respectively; no seasonal multiplier applied. |
+| below18_hours, above23_hours | Valid weighted UTCI hours strictly below 18°C or above 23°C. |
+| air_degree_hours | Weighted sum of hourly mean 2 m air temperature in °C times activity hours. Negative temperatures keep their sign. |
+| air_hours | Population-weighted activity hours with finite air temperature; denominator for choosing local quarters. |
+| utci_valid_hours | Denominator for UTCI scoring; check against pooled valid hours from the original exposures. |
+
+Each CSV in `data/seasonal/` has 17,914 rows. Its filename identifies the profile. The unique key within one file is `aim`, `period`, `city_id`. `aim` is `winter_warmth` or `summer_coolness`. Read `period` as text: `local_quarter` or a two-digit calendar month (`01`–`12`). The inclusive `start_month` and `end_month` may cross December. `rank` is worldwide within the aim and period. `mainland_rank` ranks the 250 mainland administrative entries within that subset and is blank for other entries.
+
+Target endpoints are inclusive UTCI °C. `cold_weight` and `heat_weight` are penalty multipliers. `cold_loss` and `heat_loss` are the weighted points deducted from 100 before the floor. `below_target_fraction`, `target_fraction` and `above_target_fraction` refer to the selected profile's band and use valid weighted hours as their denominator. `mean_air_c` is the mean 2 m air temperature during activity hours for the selected period. `local_season_range_c` is the warmest quarter's mean air temperature minus the coldest quarter's mean. City and coverage fields use the calendar-month definitions.

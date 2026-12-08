@@ -8,3 +8,7 @@ Siqi Li started Global City Thermal Comfort. Residents, translators, journalists
 * **Release a correction or extension.** Rebuild from a clean checkout and run the checks in the README. Verify the CSV against Pages and any affected figures. Use a new tag and explain the affected outputs in its release notes. Keep older citations working and credit accepted contributions by the contributor’s chosen public name or handle.
 
 Include a source and reuse terms for new inputs. See [Sources](SOURCES.md), [software licence](LICENSE) and [data licence](LICENSE-DATA.md).
+
+## Before publishing changes
+
+Run `python rank.py --check`, `python calendar_rankings.py --check` and `python seasonal_rankings.py --check` in a clean checkout. The repository workflow runs these checks on pushes and pull requests. For a change to hourly physics or window selection, also rebuild the affected aggregates using the archive instructions in [METHODS.md](METHODS.md). Compare the local-quarter and fixed-month outputs separately, including a cross-year season and a city with little seasonal temperature change. Update the data dictionary, versioned citations and Pages references when changing a published method or table.

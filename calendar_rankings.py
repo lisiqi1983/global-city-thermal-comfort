@@ -38,8 +38,10 @@ def calendar_ranking(monthly, cities):
         ["calendar_month", "rank", "city_id"], ignore_index=True)
 
 
-def verify_csv(table, path):
+def verify_csv(table, path, nullable_ranks=()):
     reference = pd.read_csv(path, keep_default_na=False)
+    for column in nullable_ranks:
+        reference[column] = pd.to_numeric(reference[column].replace("", pd.NA)).astype("Int64")
     pd.testing.assert_frame_equal(table, reference, rtol=1e-12, atol=1e-10)
 
 

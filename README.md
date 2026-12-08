@@ -16,6 +16,12 @@ Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor th
 
 In the March ranking, Yuxi is second among 689 urban areas. Lima leads in June through September. Select a city on the monthly page to inspect its twelve scores and positions. Each month pools twenty years of valid activity hours; the annual ranking and its underlying data retain their published values.
 
+## Winter warmth and summer coolness
+
+[Explore the seasonal rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html) · [Default profile CSV](data/seasonal/preference-2.csv) · [All five profiles](data/seasonal/) · [Recalculation inputs](data/seasonal_inputs.parquet) · [Method](METHODS.md#seasonal-preference-rankings)
+
+Each city is assessed in its own coldest or hottest consecutive three months. The default project preference gives double weight to cold below 18°C UTCI for winter warmth, or heat above 23°C UTCI for summer coolness. Bogotá leads the winter-warmth ranking in its May–July cold season. Dublin leads the summer-coolness ranking in June–August. To compare trips at the same time of year, choose a calendar month. Each profile CSV includes both comparisons for all 689 urban areas.
+
 ## Reading the score
 
 An hour within **9–26 °C UTCI** earns 100 points. Hourly scores reach zero at −40 °C and 46 °C and turn negative beyond those anchors. The city score is the average over valid hours, weighted by population and local activity time, with a minimum of zero applied after averaging. Higher scores indicate greater overall thermal comfort. Quito's score is **99.73 points** and its share of valid hours in the no-thermal-stress band is **94.2%**. The CSV gives both measures alongside the annual cold and heat penalties.
@@ -35,6 +41,7 @@ From the repository root, use Python 3.12 and install the dependencies. The quic
 python -m pip install -r requirements.txt
 python rank.py --check
 python calendar_rankings.py --check
+python seasonal_rankings.py --check
 python rank.py --out recomputed-ranking.csv
 ```
 
@@ -50,7 +57,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.2.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.3.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 
