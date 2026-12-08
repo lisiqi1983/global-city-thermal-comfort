@@ -15,7 +15,7 @@ englishChart	Full English chart (PNG)	Gráfico completo en inglés (PNG)	完整�
 poster	Global poster (PNG)	Cartel mundial (PNG)	全球排名长图（PNG）
 local	Local edition	Edición local	当地语言版
 top	Global top ten	Diez primeros del mundo	全球前十
-entries	Qualifying entries: {n}	Áreas incluidas: {n}	入榜地区数：{n}
+entries	Ranked urban areas ({n})	Áreas urbanas de la clasificación ({n})	{n} 个城市地区参评
 chartAlt	Ranking chart · {name}	Gráfico de clasificación · {name}	排名图 · {name}
 full	Open full-size image	Ver imagen completa	查看原图
 first	First page	Primera página	首页
@@ -80,7 +80,7 @@ city.monthly	Monthly ranking	Clasificación mensual	逐月榜
 city.night	Nightlife ranking	Clasificación de vida nocturna	夜生活榜
 city.score	Score / 100	Puntos / 100	得分 / 100
 city.global	Global rank	Puesto mundial	全球排名
-city.only	Only city listed in {country}	Única ciudad incluida de {country}	{country}唯一收录城市
+city.only	Only ranked urban area · {country}	Única área urbana en la clasificación · {country}	{country}只有这一个参评城市地区
 city.local	Rank in {country}	Puesto en {country}	{country}组内排名
 city.periods	Share of valid hours	Distribución de horas válidas	有效时段占比
 city.cold	Cold	Frío	偏冷
