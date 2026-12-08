@@ -37,12 +37,15 @@ function setCountryOptions(select, roster, requested) {
     countries.get(row.iso3).count++;
   }
   for (const [iso3, group] of [...countries].sort((a,b) => a[1].name.localeCompare(b[1].name, locale))) {
-    select.add(new Option(group.name + " (" + group.count + ")", iso3));
+    const option = new Option(group.name + " (" + group.count + ")", iso3);
+    option.dataset.count = group.count;
+    select.add(option);
   }
   const iso3 = (requested || "").toUpperCase();
   select.value = countries.has(iso3) ? iso3 : "";
 }
 function rankWithinCountries(orderedRows) {
+  rankingGraphic.markTies(orderedRows);
   const standings = new Map();
   // Each table is in published global rank order. Full-precision ties keep their shared place.
   for (const row of orderedRows) {
@@ -61,11 +64,13 @@ function paginate(getRows, makeRow) {
     const rows = getRows();
     page = Math.min(page, Math.max(0, Math.ceil(rows.length/20)-1));
     const start = page * 20;
-    field("rows").replaceChildren(...rows.slice(start,start+20).map(row => {
+    const visible = rows.slice(start,start+20);
+    field("rows").replaceChildren(...visible.map(row => {
       const element = makeRow(row);
       element.dataset.cityId = row.city_id;
       return element;
     }));
+    rankingGraphic.refresh(visible, start, rows.length, Number(field("country").selectedOptions[0]?.dataset.count));
     field("summary").textContent = rows.length ? tr("range", {first:start+1, last:Math.min(start+20,rows.length), total:rows.length}) : tr("empty");
     const url = new URL(location.href);
     if (page) url.searchParams.set("page", page+1); else url.searchParams.delete("page");

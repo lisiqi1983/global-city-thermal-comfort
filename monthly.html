@@ -6,7 +6,7 @@
 <meta content="Compare 689 urban areas in each calendar month using twenty years of local outdoor thermal exposure." name="description"/>
 <title>Calendar-month rankings · Global City Thermal Comfort</title>
 <link href="site/site.css" rel="stylesheet"/><link href="site/periods.css" rel="stylesheet"/>
-<script defer="" src="site/language.js?v=ecf9e3c5aa"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=e6871d05c6"></script>
+<script defer="" src="site/language.js?v=ecf9e3c5aa"></script><script defer="" src="site/ranking-graphic.js?v=81ee15b53c"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=0e3cb0bbaa"></script>
 <script defer="" src="site/monthly.js?v=2e1f81f4ae"></script>
 
 <link href="site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" rel="canonical"/>
@@ -20,7 +20,7 @@
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" property="og:url"/>
 <meta content="Calendar-month rankings · Global City Thermal Comfort" property="og:title"/>
 <meta content="Compare 689 urban areas in each calendar month using twenty years of local outdoor thermal exposure." property="og:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/en-monthly.png" property="og:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/en-monthly.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -28,7 +28,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Calendar-month rankings · Global City Thermal Comfort" name="twitter:title"/>
 <meta content="Compare 689 urban areas in each calendar month using twenty years of local outdoor thermal exposure." name="twitter:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/en-monthly.png" name="twitter:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/en-monthly.png" name="twitter:image"/>
 <meta content="Share graphic for · Calendar-month rankings · Global City Thermal Comfort" name="twitter:image:alt"/></head>
 <body>
 <a class="skip" href="#results">Skip to monthly rankings</a>
@@ -43,7 +43,7 @@
 <label>Country or area<select id="country"><option value="">Worldwide</option></select></label>
 <label>City, seat or country<input id="query" placeholder="Search cities or places" type="search"/></label></div>
 <p aria-live="polite" id="summary">Loading rankings…</p>
-<div class="tablebox"><table><thead><tr><th>Global rank</th><th hidden="" id="country-rank">Country or area rank</th><th>City / climate area</th><th>Country or area</th><th>Score / 100</th><th>No-stress hours</th><th>Cold hours</th><th>Hot hours</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details data-kind="monthly" hidden="" id="ranking-graphic"><summary>Chart this page of results</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Global rank</th><th hidden="" id="country-rank">Country or area rank</th><th>City / climate area</th><th>Country or area</th><th>Score / 100</th><th>No-stress hours</th><th>Cold hours</th><th>Hot hours</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Select a city to see all twelve months.</span><div><button disabled="" id="prev">Previous</button> <button disabled="" id="next">Next</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

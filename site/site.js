@@ -75,7 +75,9 @@ function drawTable() {
   document.querySelector("th.localcol").hidden = !code;
   const body = byId("rows");
   body.replaceChildren();
-  for (const r of matches.slice((state.page - 1) * pageSize, state.page * pageSize)) {
+  const offset = (state.page - 1) * pageSize;
+  const visible = matches.slice(offset, offset + pageSize);
+  for (const r of visible) {
     const row = add(body, "tr");
     row.dataset.cityId = r.city_id;
     add(row, "td", r.rank, "rank");
@@ -102,6 +104,7 @@ function drawTable() {
     ? tr(total === 1 ? "matchOne" : "match", {n:total}) + " · " + (code ? state.countries.get(code).name : tr("worldwide"))
     : tr("empty");
   byId("page-label").textContent = total ? tr("page", {n:state.page,total:pages}) : "";
+  rankingGraphic.refresh(visible, offset, total, state.countries.get(code)?.count);
   byId("prev").disabled = state.page <= 1;
   byId("next").disabled = state.page >= pages;
   byId("reset").hidden = !code && !byId("search").value;
@@ -149,6 +152,7 @@ async function start() {
   ]);
   const langs = new Map(editions.map(r => [r.iso3, r.language]));
   state.rows = ranking.sort((a,b) => Number(a.rank) - Number(b.rank));
+  rankingGraphic.markTies(state.rows);
   for (const r of state.rows) {
     r.score = Number(r.comfort_score);
     r.searchText = searchablePlace(r);

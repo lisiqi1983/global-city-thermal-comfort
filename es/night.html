@@ -4,7 +4,7 @@
 <meta content="Compara el confort térmico al aire libre de 20:00 a 02:00 en 689 áreas urbanas durante todo el año, un mes, un viaje o la estación fría o cálida de cada ciudad." name="description"/>
 <title>Confort térmico nocturno al aire libre · Global City Thermal Comfort</title>
 <link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=e6871d05c6"></script><script defer="" src="../site/night.js?v=ba00101111"></script>
+<script defer="" src="../site/language.js?v=ecf9e3c5aa"></script><script defer="" src="../site/ranking-graphic.js?v=81ee15b53c"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=0e3cb0bbaa"></script><script defer="" src="../site/night.js?v=c946cba534"></script>
 
 <link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/night.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/night.html" hreflang="en" rel="alternate"/>
@@ -17,7 +17,7 @@
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/es/night.html" property="og:url"/>
 <meta content="Confort térmico nocturno al aire libre · Global City Thermal Comfort" property="og:title"/>
 <meta content="Compara el confort térmico al aire libre de 20:00 a 02:00 en 689 áreas urbanas durante todo el año, un mes, un viaje o la estación fría o cálida de cada ciudad." property="og:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/es-night.png" property="og:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/es-night.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
@@ -25,7 +25,7 @@
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="Confort térmico nocturno al aire libre · Global City Thermal Comfort" name="twitter:title"/>
 <meta content="Compara el confort térmico al aire libre de 20:00 a 02:00 en 689 áreas urbanas durante todo el año, un mes, un viaje o la estación fría o cálida de cada ciudad." name="twitter:description"/>
-<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/es-night.png" name="twitter:image"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.1/es-night.png" name="twitter:image"/>
 <meta content="Gráfico para compartir · Confort térmico nocturno al aire libre · Global City Thermal Comfort" name="twitter:image:alt"/></head>
 <body><a class="skip" href="#results">Ir a la clasificación nocturna</a><header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Navegación principal"><a href="./">Anual</a> <a href="monthly.html">Mensual</a> <a href="seasonal.html">Estacional</a> <a aria-current="page" href="night.html">De noche</a> <a href="method.html">Método</a></nav><nav aria-label="Idioma" class="languages"><a data-language="en" href="../night.html" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/night.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/night.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
 <main class="wrap"><section class="intro"><p class="period">2006–2025 · 20:00–02:00, hora local</p>
@@ -41,7 +41,7 @@
 <label>Ciudad, sede administrativa o país<input id="query" placeholder="Buscar una ciudad o un lugar" type="search"/></label></div>
 <p class="explain" hidden="" id="range-note">Se incluyen ambos meses. Un período de diciembre a febrero cruza el fin de año y compara los mismos meses en todas las ciudades.</p>
 <p aria-live="polite" id="summary">Cargando la clasificación…</p>
-<div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="local-head">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>Meses evaluados</th><th>Puntuación / 100</th><th>País o territorio</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th><th>Deducción por frío</th><th>Deducción por calor</th><th>Temperatura media del aire</th></tr></thead><tbody id="rows"></tbody></table></div>
+<details data-kind="night" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="local-head">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>Meses evaluados</th><th>Puntuación / 100</th><th>País o territorio</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th><th>Deducción por frío</th><th>Deducción por calor</th><th>Temperatura media del aire</th></tr></thead><tbody id="rows"></tbody></table></div>
 <p class="explain">Los puestos se calculan antes del redondeo. El símbolo &lt;100,00 indica puntuaciones inferiores a 100 que al redondearse darían 100,00. Las penalizaciones por frío y calor son puntos sobre 100.</p>
 <div class="pager"><button disabled="" id="download" type="button">Descargar los resultados filtrados (CSV)</button><div><button disabled="" id="prev">Anterior</button> <button disabled="" id="next">Siguiente</button></div></div></section>
 <section class="section" id="method"><h2>Cómo se cuenta una noche</h2>

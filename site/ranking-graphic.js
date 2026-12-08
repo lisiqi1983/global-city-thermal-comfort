@@ -1,0 +1,228 @@
+"use strict";
+
+// The table owns the selection, pagination and ranks. The graphic only lays out its rows.
+const rankingGraphic = (() => {
+  const panel = document.getElementById("ranking-graphic");
+  const kind = panel.dataset.kind;
+  const text = (en, es, zh) => [en, es, zh][localeIndex];
+  const el = id => document.getElementById(id);
+  const pick = id => el(id).selectedOptions[0].textContent;
+  const colors = {paper:"#f7f4ea", ink:"#16382f", muted:"#50655c", line:"#c8cfc1",
+    cold:"#47748e", middle:"#22745e", hot:"#b8522f", gold:"#ebc77d", light:"#fffdf7"};
+  const fonts = '"Segoe UI", "Noto Sans", "Microsoft YaHei", sans-serif';
+  const serif = 'Georgia, "Noto Serif SC", "Songti SC", serif';
+  const editions = {annual:"1.1.0",monthly:"1.2.0",seasonal:"1.3.0",night:"1.4.0"};
+  let pageRows = [], first = 0, matches = 0, groupSize = 689;
+  const fmt = (v,n=1) => decimal(v,n);
+  const monthName = n => new Intl.DateTimeFormat(locale,{month:"short",timeZone:"UTC"}).format(Date.UTC(2000,n-1,1));
+  const rangeName = (a,b) => Number(a) === Number(b) ? monthName(a) : monthName(a)+"–"+monthName(b);
+  function score(value) {
+    const label = fmt(value,2);
+    return Number(value)<100 && label===fmt(100,2) ? "<"+label : label;
+  }
+  function pct(value) {
+    if (value > 0 && value*100 < .05) return "<"+fmt(.1);
+    if (value < 1 && value*100 > 99.95) return ">"+fmt(99.9);
+    return fmt(value*100);
+  }
+  function context() {
+    const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
+    let title, period, headline;
+    if (kind === "annual") {
+      title = text("Annual outdoor comfort","Confort al aire libre","全年户外热舒适榜");
+      period = text("Full year","Todo el año","全年");
+      headline = text("Which cities feel mild year-round?","¿Dónde se está a gusto todo el año?","哪里全年户外更舒适？");
+    } else if (kind === "monthly") {
+      title = text("Monthly outdoor comfort","Confort al aire libre por mes","逐月户外热舒适榜");
+      period = pick("month");
+      headline = text("Which cities feel mild in "+period+"?","¿Dónde es más suave el clima en "+period+"?",period+"，哪里户外更舒适？");
+    } else if (seasonal) {
+      title = pick("aim"); period = pick("period")+"  ·  "+pick("profile");
+      headline = el("aim").value==="winter_warmth" ? text("Where can you escape the cold?","¿Dónde encontrar un invierno suave?","哪里适合避寒？") :
+        text("Where can you escape the heat?","¿Dónde encontrar un verano fresco?","哪里适合避暑？");
+    } else {
+      title = text("Nighttime outdoor comfort","Confort nocturno al aire libre","夜间户外热舒适榜");
+      const mode = el("view").value;
+      period = mode === "month" ? pick("month") : mode === "range" ? rangeName(el("start").value,el("end").value) : pick("view");
+      headline = text("Where are nights most comfortable?","¿Dónde son más suaves las noches?","哪里入夜后更舒适？");
+    }
+    const code = el("country").value;
+    const scope = code ? countryName(sample) : text("Worldwide","Mundo","全球");
+    return {title,headline,period,scope,code,night,seasonal,
+      limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : "9–26",
+      localMonths:seasonal || (night && el("view").value.startsWith("local-")),
+      weights:seasonal ? text("Cold loss","Frío","低温扣分")+" ×"+sample.cold_weight+" / "+text("heat loss","calor","高温扣分")+" ×"+sample.heat_weight : ""};
+  }
+  function paint(canvas, compact=false) {
+    if (!pageRows.length) return;
+    const info = context(), rows = compact ? pageRows.slice(0,4) : pageRows;
+    const width = compact ? 1200 : 1080, ctx = canvas.getContext("2d");
+    function font(size, weight=400, family=fonts) {ctx.font = weight+" "+size+"px "+family;}
+    function label(x,y,value,size,color=colors.ink,weight=400,align="left",maxWidth,family=fonts) {
+      font(size,weight,family);
+      ctx.fillStyle=color; ctx.textAlign=align; ctx.textBaseline="middle";
+      if (maxWidth && ctx.measureText(value).width>maxWidth) ctx.fillText(value,x,y,maxWidth);
+      else ctx.fillText(value,x,y);
+    }
+    function wrapped(value,size,width,weight) {
+      font(size,weight);
+      const result = [];
+      let line = "";
+      for (const word of Array.from(new Intl.Segmenter(locale,{granularity:"word"}).segment(value),w=>w.segment)) {
+        if (line && ctx.measureText(line+word).width>width) {result.push(line.trimEnd());line="";}
+        line += line ? word : word.trimStart();
+      }
+      if (line) result.push(line.trimEnd());
+      return result;
+    }
+    function box(x,y,w,h,color) {ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+    function rule(x,y,x2,color=colors.line) {box(x,y,x2-x,1,color);}
+    function clock(x,y,r) {
+      const angle = h => h/24*2*Math.PI-Math.PI/2;
+      ctx.lineWidth=5;ctx.strokeStyle="#46645a";ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.stroke();
+      ctx.strokeStyle=colors.gold;ctx.lineWidth=9;ctx.beginPath();ctx.arc(x,y,r,angle(info.night?20:7),angle(info.night?26:22));ctx.stroke();
+      for(let i=0;i<24;i++) {
+        const a=angle(i), outer=r-9, inner=outer-(i%6===0?8:3);
+        ctx.strokeStyle="#9ab1a3";ctx.lineWidth=i%6===0?2:1;ctx.beginPath();
+        ctx.moveTo(x+inner*Math.cos(a),y+inner*Math.sin(a));ctx.lineTo(x+outer*Math.cos(a),y+outer*Math.sin(a));ctx.stroke();
+      }
+      for(const h of [0,6,12,18]) {
+        const a=angle(h),inner=r*.64;
+        label(x+inner*Math.cos(a),y+inner*Math.sin(a),String(h).padStart(2,"0"),r*.22,colors.light,600,"center");
+      }
+      label(x,y,"24h",r*.32,colors.gold,600,"center");
+    }
+    // One outer clip keeps tiny categories proportional; segment boundaries use cumulative fractions.
+    function strip(x,y,w,h,parts) {
+      ctx.save();ctx.beginPath();ctx.roundRect(x,y,w,h,h/2);ctx.clip();
+      let left=0, sum=0;
+      for (const [i,fraction] of parts.entries()) {
+        sum+=fraction;
+        const right=i===2?w:Math.round(w*Math.max(0,Math.min(sum,1)));
+        box(x+left,y,right-left,h,[colors.cold,colors.middle,colors.hot][i]);left=right;
+      }
+      ctx.restore();
+    }
+    const citySize=compact?31:37, metaSize=compact?21:25, cityWidth=405;
+    const items=rows.map(r=>{
+      const subtitle=[countryName(r)];
+      if (r.iso3==="CHN" && r.climate_area!==r.city) subtitle.push(areaName(r));
+      if (info.localMonths) subtitle.push(rangeName(r.start_month,r.end_month));
+      const city=wrapped(cityName(r),citySize,cityWidth,600), meta=wrapped(subtitle.join(" · "),metaSize,cityWidth,400);
+      return {r,city,meta,parts:[Number(r.cold_fraction??r.below_target_fraction),
+        Number(r.neutral_fraction??r.target_fraction),Number(r.heat_fraction??r.above_target_fraction)],
+        height:compact?74:Math.max(99,city.length*42+meta.length*29+25)};
+    });
+    const top=compact?245:386, footer=compact?81:168;
+    canvas.width=width; canvas.height=compact?630:top+items.reduce((n,i)=>n+i.height,0)+footer;
+    const H=canvas.height, edge=compact?46:52, header=compact?165:268, end=width-edge;
+    box(0,0,width,H,colors.paper);box(0,0,width,header,colors.ink);
+    label(edge,compact?26:39,"GLOBAL CITY THERMAL COMFORT   /   "+info.title,compact?17:22,"#c3d6c7",650,"left",width-320);
+    label(end,compact?26:39,"2006–2025",compact?20:25,colors.light,500,"right");
+    rule(edge,compact?46:65,end,"#537568");
+    label(edge,compact?87:129,info.headline,compact?48:65,colors.light,700,"left",width-250);
+    label(edge,compact?135:210,info.scope+"   /   "+info.period,compact?25:32,colors.gold,500,"left",width-245);
+    clock(end-(compact?59:73),compact?103:165,compact?40:59);
+    const local=info.code!=="", rankX=edge, nameX=compact?144:148, scoreX=compact?707:669, barX=compact?761:710, bw=end-barX;
+    const countLabel=text("cities","ciudades","城");
+    const sample=local?info.scope+" "+groupSize+"  /  "+text("world","mundo","全球")+" 689":text("Worldwide","Mundo","全球")+" 689 "+countLabel;
+    const listing=(first+1)+"–"+(first+rows.length)+" / "+matches;
+    const hours=info.night?text("20:00–02:00 next day","20:00–02:00 del día siguiente","当地 20:00 至次日 02:00"):
+      text("07:00–22:00 local","07:00–22:00 local","当地 07:00–22:00");
+    label(edge,header+(compact?23:32),sample+"    ·    "+hours,compact?21:25,colors.ink,600,"left",width-320);
+    const query=(el("search")||el("query")).value.trim();
+    const entryLabel=query ? text("Matches ","Coincidencias ","匹配条目 ") : text("Entries ","Filas ","条目 ");
+    label(end,header+(compact?23:32),entryLabel+listing,compact?20:24,colors.muted,450,"right",260);
+    const legendY=top-(compact?21:27), small=compact?19:23;
+    label(rankX,legendY,local?text("Local","Local","组内"):text("Rank","Puesto","名次"),small,colors.muted,600);
+    label(nameX,legendY,text("City / area","Ciudad / área","城市／地区"),small,colors.muted,600);
+    label(scoreX,legendY,text("Score / 100","Puntos / 100","得分／100"),small,colors.muted,600,"right");
+    const names=[text("Cold","Frío","偏冷"),info.seasonal?text("Target","Objetivo","目标内"):text("No stress","Sin estrés","无热应激"),text("Hot","Calor","偏热")];
+    const palette=[colors.cold,colors.middle,colors.hot];
+    function keyedValue(i, y, value, size, weight) {
+      font(size,weight);
+      const labelWidth=Math.min(ctx.measureText(value).width,bw/3-18);
+      const left=barX+bw*(i+.5)/3-(labelWidth+15)/2;
+      box(left,y-5,9,10,palette[i]);
+      label(left+15,y,value,size,colors.ink,weight,"left",bw/3-18);
+    }
+    names.forEach((name,i)=>keyedValue(i,legendY,name,small,600));
+    let y=top;
+    for (const [idx,item] of items.entries()) {
+      const {r,parts,height,city,meta}=item;
+      if(idx%2===0) box(0,y,width,height,"#fffcf4");
+      rule(edge,y,end);
+      const mid=y+height/2, dataY=compact?mid-6:mid-10;
+      const localRank=r.country_rank??r.countryRank??r.localRank;
+      const rank=(local?r.graphicLocalTie:r.graphicWorldTie)?"=":"";
+      label(rankX,local?mid-8:mid,rank+(local?localRank:r.rank),compact?35:43,colors.ink,400,"left",78,serif);
+      if(local) label(rankX,mid+23,text("World ","Mund. ","全球 ")+(r.graphicWorldTie?"=":"")+r.rank,compact?18:20,colors.muted,500,"left",95);
+      let cy=compact?mid-13:y+(height-(city.length*42+meta.length*29))/2+20;
+      if(compact) {
+        label(nameX,cy,cityName(r),citySize,colors.ink,650,"left",cityWidth);
+        label(nameX,mid+18,meta.join(" "),metaSize,colors.muted,450,"left",cityWidth);
+      } else {
+        for(const line of city){label(nameX,cy,line,citySize,colors.ink,650,"left",cityWidth);cy+=42;}
+        for(const line of meta){label(nameX,cy-5,line,metaSize,colors.muted,450,"left",cityWidth);cy+=29;}
+      }
+      const value=Number(r.comfort_score);
+      const nearMax=value<100 && fmt(value,2)===fmt(100,2);
+      label(scoreX,nearMax?dataY:mid,score(value),compact?35:40,colors.ink,650,"right",145);
+      if(nearMax) {
+        let digits=6;
+        while(digits<14 && fmt(value,digits)===fmt(100,digits)) digits++;
+        label(scoreX,mid+(compact?22:26),fmt(value,digits),compact?18:21,colors.muted,500,"right",145);
+      }
+      strip(barX,dataY-(compact?9:12),bw,compact?18:25,parts);
+      parts.forEach((value,i)=>keyedValue(i,dataY+(compact?23:32),pct(value)+"%",compact?19:24,500));
+      y+=height;
+    }
+    const fy=H-footer;box(0,fy,width,footer,"#e5eadd");
+    const valid=text("Share of valid hours","Horas válidas","有效小时占比");
+    const ruleText=text("Ranks use unrounded scores. = shared rank.","Puestos antes del redondeo. = empate.","按未舍入得分排名，= 表示并列。");
+    const band=valid+"  ·  UTCI "+info.limits+" °C"+(info.weights?"  ·  "+info.weights:"");
+    if(!compact) {
+      label(edge,fy+29,band,25,colors.ink,600,"left",width-2*edge);
+      label(edge,fy+63,ruleText,23,colors.ink,450);
+      label(edge,fy+103,"Global City Thermal Comfort contributors  ·  CC BY 4.0",23,colors.muted,450);
+      label(edge,fy+139,"lisiqi1983.github.io/global-city-thermal-comfort/",23,colors.muted,450);
+    } else {
+      label(edge,fy+16,band,19,colors.ink,600,"left",width-2*edge);
+      label(edge,fy+39,ruleText,18,colors.ink,450);
+      label(edge,fy+63,"Global City Thermal Comfort contributors  ·  CC BY 4.0",17,colors.muted);
+    }
+    label(end,compact?fy+63:fy+139,text("Data","Datos","数据")+" v"+editions[kind]+"  /  "+text("Art","Gráfico","制图")+" v1.4.1",
+      compact?17:21,colors.muted,500,"right");
+    canvas.setAttribute("aria-label",info.title+" · "+info.period+" · "+sample+" · "+listing);
+  }
+  const canvas=panel.querySelector("canvas");
+  function refresh(rows, start, total, size) {
+    pageRows=rows;first=start;matches=total;groupSize=size||689;
+    panel.hidden=!rows.length;
+    if(panel.open && rows.length) paint(canvas);
+  }
+  panel.addEventListener("toggle",()=>{if(panel.open && pageRows.length) paint(canvas);});
+  if(location.hash==="#ranking-graphic") panel.open=true;
+  panel.querySelector("button").addEventListener("click",()=>{
+    if (!pageRows.length) return;
+    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,"v1.4.1"].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
+    canvas.toBlob(blob=>{
+      if(!blob) return;
+      const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download=filename+".png";a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),10000);
+    },"image/png");
+  });
+  function markTies(table) {
+    const previousByCountry=new Map();
+    let previous;
+    for(const row of table) {
+      const sameCountry=previousByCountry.get(row.iso3);
+      row.graphicWorldTie=!!previous && row.rank===previous.rank;
+      row.graphicLocalTie=!!sameCountry && row.rank===sameCountry.rank;
+      if(row.graphicWorldTie) previous.graphicWorldTie=true;
+      if(row.graphicLocalTie) sameCountry.graphicLocalTie=true;
+      previous=row;previousByCountry.set(row.iso3,row);
+    }
+  }
+  return {refresh,paint,markTies};
+})();

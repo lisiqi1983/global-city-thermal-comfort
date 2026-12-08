@@ -51,7 +51,8 @@ def metadata(page, lang, title, description):
     directory, _, culture = LANGS[lang]
     url = PUBLIC + directory + route(page)
     slug = "annual" if page == "index" else page
-    image = PUBLIC + f"site/share/{lang.lower()}-{slug}.png"
+    folder = "site/share" if page == "method" else "site/share/v1.4.1"
+    image = PUBLIC + f"{folder}/{lang.lower()}-{slug}.png"
     parts = [f'<link rel="canonical" href="{url}">']
     for code, (folder, _, _) in LANGS.items():
         parts.append(f'<link rel="alternate" hreflang="{code}" href="{PUBLIC}{folder}{route(page)}">')
@@ -77,7 +78,7 @@ def build(source, page, lang, translations):
     doc.html["lang"] = lang
     doc.title.string = title
     doc.select_one('meta[name="description"]')["content"] = description
-    for tag in doc.select('meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[src*="language.js"],link[href$="languages.css"]'):
+    for tag in doc.select('meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[src*="language.js"],script[src*="ranking-graphic.js"],#ranking-graphic,link[href$="languages.css"]'):
         tag.decompose()
     for tag in doc.body.find_all(string=True):
         if isinstance(tag, Comment) or tag.find_parent("header"):
@@ -101,6 +102,15 @@ def build(source, page, lang, translations):
         existing.insert_before(language_script)
     else:
         doc.head.append(language_script)
+    if page != "method":
+        graphic = doc.new_tag("script", src="site/ranking-graphic.js", defer="")
+        language_script.insert_after(graphic)
+        kind = "annual" if page == "index" else page
+        panel = BeautifulSoup(f'<details id="ranking-graphic" data-kind="{kind}" hidden>'
+            f'<summary>{translate("Chart this page of results")}</summary><div>'
+            f'<button type="button">{translate("Download chart (PNG)")}</button></div>'
+            f'<canvas role="img"></canvas></details>', "html.parser").details
+        doc.select_one("#rows").find_parent("table").find_parent("div").insert_before(panel)
     doc.head.append(doc.new_tag("link", rel="stylesheet", href="site/languages.css"))
     for tag in doc.select("[href],[src]"):
         attr = "href" if "href" in tag.attrs else "src"
