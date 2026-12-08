@@ -34,7 +34,7 @@ Local rank	Puesto local	本地排名
 City / urban area	Ciudad o área urbana	城市或城区
 Country / area	País o territorio	国家或地区
 Score / 100	Puntuación / 100	得分 / 100
-No-stress hours	Horas sin estrés térmico	无热应激小时占比
+No-stress hours	Horas sin estrés térmico (%)	无热应激小时占比
 ← Previous	← Anterior	← 上一页
 Next →	Siguiente →	下一页 →
 Charts for download	Gráficos para descargar	下载排名图
@@ -72,8 +72,8 @@ Compare cities	Comparar ciudades	比较城市
 Calendar month	Mes del año	月份
 City, seat or country	Ciudad, sede administrativa o país	城市、政府驻地或国家
 City / climate area	Ciudad / zona evaluada	城市 / 体感评估区
-Cold hours	Horas de frío	偏冷小时占比
-Hot hours	Horas de calor	偏热小时占比
+Cold hours	Horas de frío (%)	偏冷小时占比
+Hot hours	Horas de calor (%)	偏热小时占比
 Select a city to see all twelve months.	Selecciona una ciudad para ver sus doce meses.	选择城市，查看全年各月表现。
 Previous	Anterior	上一页
 Next	Siguiente	下一页
@@ -109,7 +109,7 @@ Scored months	Meses evaluados	计分月份
 Mean air	Temperatura media del aire	平均气温
 Cold loss	Deducción por frío	偏冷扣分
 Heat loss	Deducción por calor	偏热扣分
-Hours in target	Horas en el intervalo objetivo	目标区间小时占比
+Hours in target	Horas en el intervalo objetivo (%)	目标区间小时占比
 Seasonal range	Amplitud estacional	季节温差
 Losses are points on the 100-point scale.	Las deducciones se expresan en puntos sobre 100.	冷热扣分以百分制中的分值表示。
 How seasons are chosen	Cómo se eligen las estaciones	如何选定当地冬夏
