@@ -2,6 +2,8 @@
 
 [Explore the interactive rankings and chart library](https://lisiqi1983.github.io/global-city-thermal-comfort/)
 
+[Spanish feature: Quito, Bogotá and Lima through the seasons](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
+
 Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor thermal comfort, followed by Bogotá (98.69) and Lima (98.44). The study covers **128 countries and areas**, using hourly weather during **07:00–22:00 local time** from **2006 through 2025**.
 
 [Browse all 689 scores](data/ranking.csv) · [Download the versioned CSV](https://raw.githubusercontent.com/lisiqi1983/global-city-thermal-comfort/v1.1.0/data/ranking.csv) · [Full-size ranking graphic](figures/top-10.png) · [Method](METHODS.md) · [Sources and reuse](SOURCES.md)

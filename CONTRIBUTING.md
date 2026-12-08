@@ -2,6 +2,18 @@
 
 Siqi Li started Global City Thermal Comfort. Residents, translators, journalists and researchers can help check the rankings.
 
+## Choose a first contribution
+
+| Open task | A contribution we can verify |
+| --- | --- |
+| [Verify a local city name or government seat (#1)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/1) | Comment with the city ID, the wording used locally, a public source and the affected chart. For mainland China, distinguish the qualifying jurisdiction from its government seat. |
+| [Reproduce Lima's February and June results (#2)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/2) | Sum the valid hours and the hours without thermal stress for each calendar month across twenty years. Show how you obtain 52.1% for February and 94.4% for June. |
+| [Compare the score with the share of hours without thermal stress (#3)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/3) | Compare all 689 positions. Lisbon ranks 9th by the published score and 17th by hours in the band. Share a reproducible comparison and illustrate what the two measures tell readers. |
+
+A comment on an issue is enough to get started. For a code, data or chart change, fork the repository and open a pull request. Maintainers review proposed changes before merging them. A different activity window or new stress thresholds require recalculation from the [hourly weather archives](METHODS.md#rebuild-from-hourly-archives).
+
+## How changes enter a release
+
 * **Report a correction.** Open an [issue](https://github.com/lisiqi1983/global-city-thermal-comfort/issues) with the edition, city ID or display name, the affected file or chart, and a public source or worked example. A maintainer can record feedback received outside GitHub. A local-language place name is welcome alongside an English explanation.
 * **Propose a change.** State the question, affected data, units and source terms. A pull request should include the smallest reproducible change and the checks you ran. Public documentation, code and data fields use English. Local-language charts use the same city IDs and results.
 * **Change a method.** Discuss the sample, threshold, time window, weighting, missing data and tie rule before changing a published table. Compare the effect across the full sample. A separately named comparison can be useful even when the annual score stays the same.
