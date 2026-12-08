@@ -10,8 +10,8 @@
 <main class="wrap">
 <section class="intro"><p class="period">{{msg:common.dayWindow}}</p><h1>{{msg:seasonal.heading}}</h1>
 <p class="lead">{{msg:seasonal.lead}}</p>
-<div class="hero-actions"><a class="main-action" href="#results">{{msg:common.compare}}</a><details class="resources"><summary>{{msg:common.resources}}</summary><p class="links"><a download="" href="data/seasonal/preference-2.csv" id="download">{{msg:seasonal.download}}</a><a download="" href="data/seasonal_inputs.parquet">{{msg:seasonal.inputs}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">{{msg:seasonal.citation}}</a></p></details></div></section>
-<section class="section" id="results"><h2>{{msg:rankings.compare}}</h2>
+</section>
+<section class="section" id="results"><div class="sectionhead comparison-heading"><h2>{{msg:rankings.compare}}</h2><details class="resources"><summary>{{msg:common.resources}}</summary><p class="links"><a download="" href="data/seasonal/preference-2.csv" id="download">{{msg:seasonal.download}}</a><a download="" href="data/seasonal_inputs.parquet">{{msg:seasonal.inputs}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0">{{msg:seasonal.citation}}</a></p></details></div>
 <div class="filters"><label>{{msg:seasonal.preference}}<select id="aim"><option value="winter_warmth">{{msg:seasonal.winter}}</option><option value="summer_coolness">{{msg:seasonal.summer}}</option></select></label>
 <label>{{msg:seasonal.period}}<select id="period"></select></label><label>{{msg:seasonal.profile}}<select id="profile"><option value="preference-2">{{msg:seasonal.profileTwo}}</option><option value="preference-1.5">{{msg:seasonal.profileOneHalf}}</option><option value="preference-3">{{msg:seasonal.profileThree}}</option><option value="weighted-2">{{msg:seasonal.originalTwo}}</option><option value="baseline">{{msg:seasonal.originalScore}}</option></select></label>
 <label>{{msg:filters.country}}<select disabled="" id="country"><option value="">{{msg:common.worldwide}}</option></select></label>

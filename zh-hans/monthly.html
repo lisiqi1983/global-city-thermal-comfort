@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-locale-fallback="en" data-root="../" dir="ltr" lang="zh-Hans">
+<html data-city-catalog="site/locales/city/v1.4.5/zh-Hans.json" data-locale-fallback="en" data-root="../" dir="ltr" lang="zh-Hans">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="description"/>
@@ -171,15 +171,12 @@ summary::-webkit-details-marker {display:none}
 .hero {display:grid;grid-template-columns:1fr 1.08fr;gap:4%;align-items:center}
 .hero>div,.intro>* {min-width:0}
 .hero .period,.intro .period {display:flex;align-items:center;gap:.48em;color:#f2cf86;font-weight:650;font-size:.83rem;letter-spacing:.03em;margin:0 0 14px}
-.period::before {content:"";display:inline-block;width:24px;height:2px;background:currentColor}
 .period span {color:#b5c4ae;padding:0}
 .hero h1,.intro h1 {font-size:clamp(2.35rem,3.9vw,3.75rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
 :lang(zh-Hans) .hero h1,:lang(zh-Hans) .intro h1 {font-family:var(--serif);line-height:1.16;font-weight:650;letter-spacing:.015em}
 .hero .lead,.intro .lead {margin-top:13px;color:#deeadc;font-size:.98rem;max-width:63ch;line-height:1.65}
 .hero-actions {display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
-.main-action,.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
-.main-action {background:var(--gold);color:#213e33;border-radius:7px;padding:8px 15px}
-.main-action::after {content:"↓"}.main-action:hover {background:#ffe3a8}
+.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
 .second-action,.resources summary {color:#f5f5e9}.second-action {text-decoration:underline;text-underline-offset:4px}
 .resources .links {right:auto;left:0;min-width:min(310px,80vw);margin:0}
 .map-panel {min-width:0}.map-panel summary {display:none}
@@ -195,7 +192,10 @@ body[data-page="night"] .intro {background:radial-gradient(ellipse at 100% 0,#32
 .sectionhead {align-items:center;margin:0 0 15px}
 .section h2,.distribution h2 {color:var(--ink);font-family:var(--serif);font-weight:550;font-size:clamp(1.55rem,2.45vw,2.3rem);letter-spacing:-.035em}
 :lang(zh-Hans) .section h2 {font-weight:650;letter-spacing:.005em}
-.sectionhead>a,.links a {color:var(--green)}
+.sectionhead>a,.links a,.comparison-heading .resources summary {color:var(--green)}
+.comparison-heading {position:relative}
+.comparison-heading .resources {position:static}
+.comparison-heading .resources .links {inset-inline-start:auto;inset-inline-end:0}
 .filters,.section .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-items:end;gap:10px 13px;margin-top:14px}
 .filters label,.section .filters label {width:100%;min-width:0;font-weight:650;font-size:.8rem}
 .filters label:has(input[type="search"]) {grid-column:span 1}
@@ -283,7 +283,8 @@ footer {margin-top:26px;background:var(--pine)}
   .hero .period,.intro .period {margin-bottom:8px;font-size:.74rem}
   .hero .lead,.intro .lead {font-size:.88rem;line-height:1.45;margin-top:9px}
   .hero-actions {gap:9px 16px;margin-top:12px}
-  .main-action,.second-action,.resources summary {font-size:.8rem;min-height:34px}
+  body[data-page="night"] .filters label:has(#query) {grid-column:1/-1}
+  .second-action,.resources summary {font-size:.8rem;min-height:34px}
   .map-panel {margin-top:8px}
   .map-panel summary {display:flex;align-items:center;gap:6px;color:#d7e3ce;font-size:.75rem;min-height:28px}
   .map-panel figure {max-width:440px}
@@ -331,7 +332,11 @@ footer {margin-top:26px;background:var(--pine)}
   .sections-nav a {padding-inline:7px}.resources .links {position:static}
 }
 @media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
-</style><script>if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../site/rank-data/v1.4.4/monthly/01.csv";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一个区间，显示落入该区间的城市地区数。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"入榜地区数：{n}","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"夜间户外热舒适榜","chart.nightHeadline":"哪里入夜后更舒适？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区"}</script><script defer="" src="../site/bundles/shared.js?v=935909a1efbf"></script><script defer="" src="../site/bundles/monthly.js?v=304e751041cd"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" rel="canonical"/>
+
+@media(max-width:400px) {
+  .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
+}
+</style><script>if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../site/rank-data/v1.4.4/monthly/01.csv";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一档，柱高表示这一档有多少个城市地区。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"入榜地区数：{n}","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"夜间户外热舒适榜","chart.nightHeadline":"哪里入夜后更舒适？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区"}</script><script defer="" src="../site/bundles/shared.js?v=a117951bb967"></script><script defer="" src="../site/bundles/monthly.js?v=304e751041cd"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" hreflang="zh-Hans" rel="alternate"/>
@@ -357,9 +362,9 @@ footer {margin-top:26px;background:var(--pine)}
 <header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>全球城市热舒适度</a><nav aria-label="主导航" class="sections-nav"><a href="./">全年榜</a> <a aria-current="page" href="monthly.html">逐月榜</a> <a href="seasonal.html">避寒避暑榜</a> <a href="night.html">夜间榜</a> <a href="method.html">评分方法</a></nav><details class="language-menu"><summary aria-label="切换语言 · 简体中文">简体中文</summary><nav aria-label="切换语言" class="languages"><a data-language="en" dir="ltr" href="../monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" dir="ltr" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 年 · 当地时间 07:00–22:00</p><h1>逐月热舒适度排名</h1>
-<p class="lead">例如，哪些城市的三月户外体感最舒适？选择月份，比较 689 个城市地区在二十年里该月的当地活动时段。</p>
-<div class="hero-actions"><a class="main-action" href="#results">比较城市</a><details class="resources"><summary>数据与引用</summary><p class="links"><a download="" href="../data/calendar_rankings.csv">下载全部 12 个月的排名（CSV）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">引用此版本 · v1.2.0</a></p></details></div></section>
-<section class="section" id="results"><h2>比较城市</h2>
+<p class="lead">重庆二月排全球第 20。虽然有 36.0% 的日间时段偏冷，低温却只扣了 1.81 分。选一个月，就能看 689 个城市地区在同一个月的排名。</p>
+</section>
+<section class="section" id="results"><div class="sectionhead comparison-heading"><h2>比较城市</h2><details class="resources"><summary>数据与引用</summary><p class="links"><a download="" href="../data/calendar_rankings.csv">下载全部 12 个月的排名（CSV）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">引用此版本 · v1.2.0</a></p></details></div>
 <div class="filters"><label>月份<select id="month"></select></label>
 <label>国家或地区<select id="country"><option value="">全球</option></select></label>
 <label>城市、政府驻地或国家<input id="query" placeholder="搜索城市或地区" type="search"/></label></div>
@@ -368,7 +373,7 @@ footer {margin-top:26px;background:var(--pine)}
 <div class="pager"><span>选择城市，查看全年各月表现。</span><div><button disabled="" id="prev">上一页</button> <button disabled="" id="next">下一页</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>
-<section class="section"><h2>如何理解月榜</h2><p class="explain">得分反映 UTCI 低于 9 °C 或高于 26 °C 的频率与程度。无热应激小时占比按人口加权，以有效时段为分母。每个月汇总 2006–2025 年同月暴露后计分，未取整的分数完全相同则并列。</p>
+<section class="section"><h2>如何理解月榜</h2><p class="explain">以二月为例，榜单汇总 2006–2025 年所有二月的有效时段，并按人口加权。舒适时段占比看的是有多长时间落在 9–26 °C UTCI 之间。打分还要看其余时段有多冷、多热。用未舍入的分数排名，同分并列。</p>
 <p class="links"><a href="method.html#monthly">评分方法与复算</a></p></section>
 </main><footer><div class="wrap">Global City Thermal Comfort contributors · 逐月榜 v1.2.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
 </body></html>

@@ -9,7 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from first_rows import render as render_first_rows
-from i18n import LOCALES, build_city_catalogs, fallback_chain, page_label, render_template, runtime_messages
+from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_chain, page_label, render_template, runtime_messages
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -111,6 +111,8 @@ def build(source, page, lang, places, assets):
     doc = BeautifulSoup(render_template(source, lang), "html.parser")
     doc.html.attrs.update({"lang":lang, "dir":config["dir"], "data-root":prefix or "./",
                            "data-locale-fallback":" ".join(fallback_chain(lang)[1:])})
+    if page != "method":
+        doc.html["data-city-catalog"] = f"site/locales/city/{CITY_CATALOG_EDITION}/{lang}.json"
     title = doc.title.get_text(strip=True)
     description = doc.select_one('meta[name="description"]')["content"]
     doc.header.replace_with(BeautifulSoup(navigation(page,lang,translate,messages,prefix), "html.parser").header)

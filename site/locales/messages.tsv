@@ -8,7 +8,7 @@ empty	No matching cities. Try another spelling or clear the filters.	No hay coin
 page	Page {n} of {total}	Página {n} de {total}	第 {n} 页，共 {total} 页
 range	{first}–{last} of {total} matching urban areas	Resultados {first}–{last} de {total} áreas urbanas	显示第 {first}–{last} 条，共 {total} 个城市地区
 seat	Seat: {name}	Sede: {name}	驻地：{name}
-bins	City counts by 10-point score interval.	Número de áreas urbanas por tramo de 10 puntos.	每 10 分一个区间，显示落入该区间的城市地区数。
+bins	Each bar counts urban areas in a 10-point score range.	Cada barra indica cuántas áreas urbanas hay en ese tramo de 10 puntos.	每 10 分一档，柱高表示这一档有多少个城市地区。
 bin	{lo} to under {hi} points	De {lo} a menos de {hi} puntos	{lo} 分至低于 {hi} 分
 lastBin	90–100 points	De 90 a 100 puntos	90 至 100 分
 englishChart	Full English chart (PNG)	Gráfico completo en inglés (PNG)	完整英文图（PNG）
@@ -91,13 +91,13 @@ city.hotLoss	Heat	Calor	偏热扣分
 city.comparison	Comfort through the year	El confort a lo largo del año	这座城市哪几个月更舒适？
 city.day	07:00–22:00	07:00–22:00	07:00–22:00
 city.dark	20:00–02:00	20:00–02:00	20:00–02:00
-city.note	Local time, 2006–2025. Both series use the 9–26 °C UTCI comfort band. Nights run into the next day.	Hora local, 2006–2025. Ambas series usan el intervalo UTCI de 9–26 °C. Las noches terminan al día siguiente.	采用 2006–2025 年当地时间；两个时段的舒适区均为 UTCI 9–26 °C，夜间截至次日凌晨。
+city.note	Both columns use local time and the same comfort band, 9–26 °C UTCI. Nighttime hours after midnight count toward the previous evening. The scores cover 2006–2025.	Ambas columnas usan la hora local y el mismo intervalo de confort, de 9 a 26 °C UTCI. Las horas posteriores a medianoche cuentan para la noche anterior. Los datos abarcan de 2006 a 2025.	数据取自 2006–2025 年，两个时段都按当地时间计算，舒适区同为 9–26 °C UTCI。零点后的时段算在前一晚。
 city.month	Month	Mes	月份
 city.peakDay	Highest daytime score	Máxima puntuación diurna	日间最高分月份
 city.peakNight	Highest nighttime score	Máxima puntuación nocturna	夜间最高分月份
 city.see	Explore {month} in the monthly ranking	Ver {month} en la clasificación mensual	在逐月榜中查看{month}
 city.dataTitle	Local seasons	Temporadas locales	当地冷暖季
-city.standard	Default preference · coldest and hottest consecutive three months by mean air temperature, 07:00–22:00 local time.	Preferencia predeterminada · los tres meses consecutivos más fríos y más cálidos según la temperatura media del aire, de 07:00 a 22:00, hora local.	采用默认偏好，按当地 07:00–22:00 平均气温选出最冷和最热的连续三个月。
+city.standard	The default seasonal scores use each city’s coldest and warmest three-month stretches, chosen by mean air temperature from 07:00 to 22:00 local time.	Con los criterios predeterminados, se eligen los trimestres más frío y más cálido de cada ciudad por la temperatura media del aire entre las 07:00 y las 22:00, hora local.	这里列的是默认避寒、避暑得分。分别取当地最冷、最热的连续三个月，依据是每天 07:00–22:00 的平均气温。
 city.winter_warmth	Winter warmth	Calidez invernal	避寒
 city.summer_coolness	Summer coolness	Frescor estival	避暑
 city.country	Country or area	País o área	国家或地区

@@ -30,7 +30,7 @@ def check_catalogs():
         assert i18n.fallback_chain(code)[-1] == "en"
         runtime = i18n.runtime_messages(code)
         assert all(key in runtime for key in ("match.other", "counts.other", "cityOpen"))
-        details = json.loads((i18n.LOCALE_DIR / "city" / "v1.4.4" / f"{code}.json").read_text(encoding="utf-8"))
+        details = json.loads((i18n.LOCALE_DIR / "city" / i18n.CITY_CATALOG_EDITION / f"{code}.json").read_text(encoding="utf-8"))
         assert details and details == i18n.city_messages(code)
         assert not any(k.startswith("city.") for k in runtime)
 
@@ -46,6 +46,8 @@ def check_pages():
             assert "{{msg:" not in source, file
             doc = BeautifulSoup(source, "html.parser")
             assert (doc.html["lang"], doc.html["dir"]) == (code, config["dir"]), file
+            if name != "method":
+                assert doc.html["data-city-catalog"] == f"site/locales/city/{i18n.CITY_CATALOG_EDITION}/{code}.json"
             assert doc.select_one('[rel="canonical"]')["href"] == alternates[code]
             assert {link["hreflang"]:link["href"] for link in doc.select('link[hreflang]')} == alternates
             assert doc.select_one('meta[property="og:locale"]')["content"] == config["og"]
