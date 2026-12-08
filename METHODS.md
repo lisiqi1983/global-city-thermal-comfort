@@ -62,3 +62,9 @@ The downloads span two decades. Run the stages sequentially. Finished archive su
 ## Interpretation
 
 UTCI incorporates temperature, humidity, wind and radiant exposure under its standard activity and clothing assumptions. The neutral fraction reports how often UTCI was in the no-thermal-stress band. The comfort score also reflects how far conditions lay outside that band. Individual preferences, altitude-related oxygen availability, indoor conditions, air pollution and street-level shade are outside the score. Coarse weather and radiation grids can miss topography, street geometry and urban microclimates. A small score difference between cities should be read alongside the components and exposure fractions. This release gives point estimates.
+
+## Calendar-month rankings
+
+For each city, sum the released exposure measures separately for each of the twelve local calendar months. Divide pooled cold and heat penalty sums by pooled valid hours and multiply each by 100/3. The score is 100 minus both deductions, floored at zero. The table ranks the 689 unrounded scores within each calendar month, with equal scores sharing the minimum rank. Where city names coincide, the stable city ID distinguishes the records. A comparison is climatic and covers 2006–2025.
+
+Run `python calendar_rankings.py --write` to generate the CSV or `python calendar_rankings.py --check` to compare every field with it. The released `data/monthly.parquet` supplies all necessary exposures; the hourly archive route above reproduces that input.

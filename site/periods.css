@@ -1,0 +1,14 @@
+.intro {padding:44px 0 32px}
+.intro .links,.section .links {margin-top:15px}
+.section .filters {margin-top:18px;flex-wrap:wrap}
+.tablebox td {font-variant-numeric:tabular-nums}
+.tablebox td small {font-weight:400}
+.city-link {background:transparent;border:0;padding:0;text-align:left;font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+.calendar {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
+.calendar button {text-align:left}
+.calendar button[aria-pressed=true] {background:var(--green);color:white}
+.calendar span,.calendar strong {display:block}
+.calendar small {font-size:.76rem}
+.explain {max-width:80ch;margin-top:12px}
+nav {flex-wrap:wrap}
+@media(max-width:650px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr))}.section .filters label{width:min(100%,240px)}.intro{padding:28px 0 22px}}

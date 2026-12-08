@@ -24,7 +24,7 @@ COUNTS = [
 ]
 
 
-def rebuild(monthly, cities):
+def validate_monthly(monthly, cities):
     expected = pd.MultiIndex.from_product(
         [cities.city_id, MONTHS], names=["city_id", "month"]
     )
@@ -51,6 +51,10 @@ def rebuild(monthly, cities):
         monthly.valid_hours <= 0
     ).any():
         raise ValueError("Invalid monthly coverage.")
+
+
+def rebuild(monthly, cities):
+    validate_monthly(monthly, cities)
     sums = monthly.groupby("city_id")[COUNTS].sum().astype("float64")
     result = pd.DataFrame(index=sums.index)
     result["cold_penalty"] = ANNUAL_HOURS * sums.cold_sum / sums.valid_hours

@@ -42,3 +42,7 @@ The `month` field is the first day of the local calendar month. Each city has 24
 | calm_hours | Valid exposure hours for which the original wind speed was below 0.5 m/s |
 
 Annual or seasonal calculations can be built from these sums. For example, the share of March hours in the neutral band is the sum of all March `comfortable_hours` divided by the sum of all March `valid_hours`.
+
+## Calendar-month table
+
+`data/calendar_rankings.csv` has one row per `city_id` and integer `calendar_month` (1–12), across 2006–2025. `rank` is worldwide within that month. City and climate-area fields use the roster. `comfort_score` and the three exposure fractions use the annual definitions for that month's valid hours. `cold_loss` and `heat_loss` are points deducted on the 100-point scale before the floor. `valid_hours` is accumulated population-weighted exposure over all twenty occurrences of the month. `coverage` divides it by target exposure.

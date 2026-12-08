@@ -10,6 +10,12 @@ Quito leads the 689 urban areas studied with **99.73 out of 100** for outdoor th
 
 ![Global top ten for outdoor thermal comfort, with city scores and shares of hours in the no-thermal-stress band. Quito, Bogotá and Lima lead.](figures/top-10.png)
 
+## Calendar-month rankings
+
+[Explore all twelve months](https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html) · [8,268 city-month rankings (CSV)](data/calendar_rankings.csv) · [Method](METHODS.md#calendar-month-rankings)
+
+In the March ranking, Yuxi is second among 689 urban areas. Lima leads in June through September. Select a city on the monthly page to inspect its twelve scores and positions. Each month pools twenty years of valid activity hours; the annual ranking and its underlying data retain their published values.
+
 ## Reading the score
 
 An hour within **9–26 °C UTCI** earns 100 points. Hourly scores reach zero at −40 °C and 46 °C and turn negative beyond those anchors. The city score is the average over valid hours, weighted by population and local activity time, with a minimum of zero applied after averaging. Higher scores indicate greater overall thermal comfort. Quito's score is **99.73 points** and its share of valid hours in the no-thermal-stress band is **94.2%**. The CSV gives both measures alongside the annual cold and heat penalties.
@@ -28,6 +34,7 @@ From the repository root, use Python 3.12 and install the dependencies. The quic
 ```sh
 python -m pip install -r requirements.txt
 python rank.py --check
+python calendar_rankings.py --check
 python rank.py --out recomputed-ranking.csv
 ```
 
@@ -39,10 +46,12 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 | [cities.csv](data/cities.csv) | City identifiers, population criteria and reference links, footprint definitions and time zones |
 | [grid_weights.csv](data/grid_weights.csv) | 2,523 population weights linking city footprints to 2,414 distinct ERA5 grid points |
 | [monthly.parquet](data/monthly.parquet) | 165,360 rows of weighted exposure and penalty sums, one row per city and local month |
-| [Data dictionary](DATA.md) | Units, denominators and join keys for all four tables |
+| [Data dictionary](DATA.md) | Units, denominators and join keys for the published tables |
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.1.2.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.1.2) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.2.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
+
+Siqi Li started the project. To report a city correction or propose a reproducible comparison, see [Contributing](CONTRIBUTING.md).
