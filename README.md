@@ -74,7 +74,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.6.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.6) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.7.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.7) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 
