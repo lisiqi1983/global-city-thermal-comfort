@@ -103,7 +103,7 @@ th[data-field="exposure"] small {font-size:.76rem;font-weight:450;margin-left:8p
 [data-layout="visual"] td[data-field="city"] {min-width:10rem}
 [data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-weight:700;font-size:1.03rem}
 .place-meta {display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
-.place-flag {width:19px;height:14px;vertical-align:-2px;box-shadow:0 0 0 1px #51645735;margin-right:6px}
+.place-flag {display:inline-block;flex:none;width:19px;height:14px;vertical-align:-2px;background-image:var(--place-flag-sheet);background-repeat:no-repeat;box-shadow:0 0 0 1px #51645735;margin-right:6px}
 [data-layout="visual"] [data-field="score"] {text-align:right;width:13%;font-variant-numeric:tabular-nums}
 [data-layout="visual"] td[data-field="score"] {color:var(--ink);font-size:1.25rem;font-weight:740;white-space:nowrap}
 .precise-score {display:block;font-size:.72rem;color:var(--muted)}

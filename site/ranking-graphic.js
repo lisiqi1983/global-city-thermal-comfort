@@ -21,6 +21,7 @@ const rankingGraphic = (() => {
     image.src = png;
     await image.decode();
     flags = {image, width, height, columns, index:new Map(codes.map((code,i)=>[code,i]))};
+    document.documentElement.style.setProperty("--place-flag-sheet",'url("'+png+'")');
   })().catch(() => {}); // Names remain available if the optional graphic asset is unavailable.
   // The WUP Macao–Zhuhai footprint spans both places. Retain its written statistical group.
   function flagCode(row) { return String(row.city_id)==="11460" ? "" : row.iso3; }
@@ -47,9 +48,10 @@ const rankingGraphic = (() => {
     flagsReady.then(()=>{
       const index=flags?.index.get(code);
       if(index==null || !element.isConnected) return;
-      const icon=document.createElement("canvas"), {width,height,columns,image}=flags;
-      icon.width=width;icon.height=height;icon.className="place-flag";icon.setAttribute("aria-hidden","true");
-      icon.getContext("2d").drawImage(image,index%columns*width,Math.floor(index/columns)*height,width,height,0,0,width,height);
+      const icon=document.createElement("span"), columns=flags.columns, rows=Math.ceil(flags.index.size/columns);
+      icon.className="place-flag";icon.setAttribute("aria-hidden","true");
+      icon.style.backgroundSize=columns*100+"% "+rows*100+"%";
+      icon.style.backgroundPosition=(index%columns)/(columns-1)*100+"% "+Math.floor(index/columns)/(rows-1)*100+"%";
       element.prepend(icon);
     });
   }
