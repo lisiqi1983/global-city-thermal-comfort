@@ -26,7 +26,7 @@ Lima leads the monthly rankings from June through September. In February, 52.1% 
 
 [Seasonal rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/seasonal.html) · [Default profile CSV](data/seasonal/preference-2.csv) · [All five profiles](data/seasonal/) · [Recalculation inputs](data/seasonal_inputs.parquet) · [Method](METHODS.md#seasonal-preference-rankings)
 
-Bogotá leads the winter warmth ranking for May–July, its coldest three months. Dublin leads the summer coolness ranking for June–August, its warmest three. Each city gets its own three-month window. For a trip in July, for example, select July on the seasonal page to compare every city in that month. The default winter score doubles the penalty below 18 °C UTCI. The summer score doubles it above 23 °C UTCI.
+Bogotá leads the winter warmth ranking for May–July, its coldest three months. Dublin leads the summer coolness ranking for June–August, its warmest three. Each city gets its own three-month window. For a trip in July, for example, select July on the seasonal page to compare every city in that month. The default winter comfort band is 18–26 °C UTCI, with double the cold penalty below 18 °C. The summer band is 9–23 °C UTCI, with double the heat penalty above 23 °C.
 
 ## Nighttime outdoor thermal comfort
 
@@ -36,7 +36,7 @@ Cali (Colombia) and Beni (Democratic Republic of the Congo) share first place fo
 
 ## Reading the score
 
-The Universal Thermal Climate Index (UTCI) combines air temperature, humidity, wind and radiation. An hour at **9–26 °C UTCI** earns 100 points. The hourly score falls to zero at −40 °C and 46 °C and turns negative beyond those temperatures. The city score averages valid hours, weighted by population and local activity time. The minimum city score is zero.
+The Universal Thermal Climate Index (UTCI) combines air temperature, humidity, wind and radiation. In the annual, monthly and nighttime rankings, an hour at **9–26 °C UTCI** earns 100 points. The hourly score falls to zero at −40 °C and 46 °C and turns negative beyond those temperatures. The city score averages valid hours, weighted by population and local activity time. The minimum city score is zero.
 
 Quito scores **99.73 points** with **94.2%** of its valid daytime hours in the comfort band. Hours just outside the band can still earn nearly 100 points. The distinction affects the order of cities. Lisbon ranks **9th** by score and **17th** by its share of hours in the band. The annual CSV includes both measures and the cold and heat penalties.
 
