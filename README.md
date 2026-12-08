@@ -1,6 +1,6 @@
 # Global City Thermal Comfort
 
-Explore the annual, calendar-month and seasonal rankings and their scoring method in [English](https://lisiqi1983.github.io/global-city-thermal-comfort/), [Spanish](https://lisiqi1983.github.io/global-city-thermal-comfort/es/) or [Simplified Chinese](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/). Each language uses the same published city IDs and scores.
+Explore the annual, monthly, seasonal and nighttime rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comfort/), [Spanish](https://lisiqi1983.github.io/global-city-thermal-comfort/es/) or [Simplified Chinese](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/). Each language uses the same published city IDs and scores.
 
 [Spanish feature: Quito, Bogotá and Lima through the seasons](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
 
@@ -24,6 +24,12 @@ In the March ranking, Yuxi is second among 689 urban areas. Lima leads in June t
 
 Each city is assessed in its own coldest or hottest consecutive three months. The default project preference gives double weight to cold below 18°C UTCI for winter warmth, or heat above 23°C UTCI for summer coolness. Bogotá leads the winter-warmth ranking in its May–July cold season. Dublin leads the summer-coolness ranking in June–August. To compare trips at the same time of year, choose a calendar month. Each profile CSV includes both comparisons for all 689 urban areas.
 
+## Nighttime outdoor thermal comfort
+
+Which cities have mild evenings for a walk or an outdoor meal? The nighttime edition covers **20:00 to 02:00 local time**. Cali (Colombia) and Beni (Democratic Republic of the Congo) share first place for the year. All their valid population-weighted exposure fell in the 9–26°C UTCI band.
+
+Compare the full year, any month, or each city's coldest or warmest three consecutive months at night. Choose a start and end month for a holiday or trip, including a range that crosses December. The 128 country and area filters show the selected group's size and both ranks. [Night rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/night.html) · [Standard comparisons (CSV)](data/night_rankings.csv) · [Monthly night inputs (CSV)](data/night_inputs.csv) · [Method and custom exports](METHODS.md#nighttime-outdoor-thermal-comfort)
+
 ## Reading the score
 
 An hour within **9–26 °C UTCI** earns 100 points. Hourly scores reach zero at −40 °C and 46 °C and turn negative beyond those anchors. The city score is the average over valid hours, weighted by population and local activity time, with a minimum of zero applied after averaging. Higher scores indicate greater overall thermal comfort. Quito's score is **99.73 points** and its share of valid hours in the no-thermal-stress band is **94.2%**. The CSV gives both measures alongside the annual cold and heat penalties.
@@ -44,6 +50,7 @@ python -m pip install -r requirements.txt
 python rank.py --check
 python calendar_rankings.py --check
 python seasonal_rankings.py --check
+python night_rankings.py --check
 python rank.py --out recomputed-ranking.csv
 ```
 
@@ -59,7 +66,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.3.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.3.0) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.0) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 

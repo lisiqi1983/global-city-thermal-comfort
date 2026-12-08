@@ -26,6 +26,31 @@ Download full CSV ↓	Descargar el CSV completo ↓	下载完整 CSV ↓
 Find a city or government seat	Buscar una ciudad o sede administrativa	搜索城市或政府驻地
 Country or area	País o territorio	国家或地区
 Country or area rank	Puesto en el país o territorio	国家或地区内排名
+At night	De noche	夜间榜
+Nighttime outdoor thermal comfort	Confort térmico nocturno al aire libre	城市夜间户外热舒适榜
+Nighttime outdoor thermal comfort · Global City Thermal Comfort	Confort térmico nocturno al aire libre · Global City Thermal Comfort	城市夜间户外热舒适榜 · 全球城市户外热舒适度
+Compare outdoor thermal comfort from 8 pm to 2 am in 689 urban areas, for the year, a month, a trip or each city's coldest and warmest nights.	Compara el confort térmico al aire libre de 20:00 a 02:00 en 689 áreas urbanas durante todo el año, un mes, un viaje o la estación fría o cálida de cada ciudad.	比较 689 个城市地区从晚 8 点到次日凌晨 2 点的户外冷热，可查全年、单月、自选出行月份或各地冷暖季。
+2006–2025 · 20:00–02:00 local time	2006–2025 · 20:00–02:00, hora local	2006–2025 年 · 当地 20:00 至次日 02:00
+Skip to night rankings	Ir a la clasificación nocturna	跳至夜间榜单
+Where are evenings mild enough for a walk or an outdoor meal? Compare how often, and how far, conditions stray from the UTCI no-thermal-stress band between 8 pm and 2 am.	¿Dónde son suaves las noches para pasear o cenar al aire libre? Compara con qué frecuencia y en qué medida el índice UTCI se aleja del intervalo sin estrés térmico entre las 20:00 y las 02:00.	想在晚饭后散步，或坐在户外吃宵夜？这张榜比较晚 8 点至次日凌晨 2 点各地偏冷、偏热的时长和程度。
+Download annual, monthly and local-season rankings	Descargar las clasificaciones anuales, mensuales y por estación local	下载全年、逐月和当地冷暖季排名
+Download night exposure inputs	Descargar los datos para reproducir el cálculo nocturno	下载夜间复算数据
+Cite this edition · v1.4.0	Citar esta edición · v1.4.0	引用本版 · v1.4.0
+Choose a month range	Elegir un intervalo de meses	自选起止月份
+Locally coldest three months at night	Tres meses con las noches más frías de cada ciudad	当地夜间最冷三个月
+Locally warmest three months at night	Tres meses con las noches más cálidas de cada ciudad	当地夜间最热三个月
+Whole year	Todo el año	全年
+Ranks use unrounded scores. The symbol <100.00 marks scores just below 100 that round to 100.00. Cold and heat losses are points on the 100-point scale.	Los puestos se calculan antes del redondeo. El símbolo <100,00 indica puntuaciones inferiores a 100 que al redondearse darían 100,00. Las penalizaciones por frío y calor son puntos sobre 100.	按未舍入得分排名。略低于 100、但四舍五入会显示为 100.00 的得分标作 <100.00。冷、热扣分均为百分制分值。
+Start month	Mes inicial	起始月份
+End month	Mes final	结束月份
+Both end months are included. A range such as December to February crosses New Year and compares the same months in every city.	Se incluyen ambos meses. Un período de diciembre a febrero cruza el fin de año y compara los mismos meses en todas las ciudades.	包含起止两个月。例如，选 12 月至 2 月，所有城市都按 12 月、1 月和 2 月比较。
+Download matching rows (CSV)	Descargar los resultados filtrados (CSV)	下载当前筛选结果（CSV）
+How to read a night	Cómo se cuenta una noche	一个夜晚怎么算
+A night belongs to the local date on which it starts. The hours after midnight on 1 January belong to the evening of 31 December. Clock changes can shorten or lengthen the window. The score pools the actual valid exposure hours across twenty years.	Cada noche se asigna a la fecha local en que empieza. La madrugada del 1 de enero corresponde a la noche del 31 de diciembre. Los cambios de hora pueden acortar o alargar el intervalo. La puntuación reúne las horas reales de exposición válida de los veinte años.	每晚按开始时的当地日期归档。1 月 1 日零点至凌晨 2 点计入上一年 12 月 31 日晚。遇到调钟，窗口可能变长或变短。得分按二十年实际有效暴露小时汇总。
+The local cold and warm seasons use each city's lowest and highest mean nighttime air temperature over three consecutive months. Every view uses the same 9–26°C UTCI comfort band. For a holiday or trip, choose its calendar months.	Las estaciones fría y cálida corresponden a los tres meses consecutivos con menor o mayor temperatura media nocturna del aire en cada ciudad. Todas las vistas utilizan el mismo intervalo UTCI de 9–26 °C. Para comparar un viaje, elige los meses de tus vacaciones.	按夜间平均气温，为每座城市分别找出最冷、最热的连续三个月。所有视图均以 UTCI 9–26°C 为无热应激区间。计划寒暑假或旅行时，可以自选对应的日历月份。
+This comparison measures outdoor heat and cold. Venue opening hours, entertainment, safety and sleep conditions are outside its scope.	La comparación mide la exposición al frío y al calor al aire libre. Los horarios de apertura, la oferta de ocio, la seguridad y las condiciones para dormir quedan fuera del estudio.	本榜评价户外冷热。场所营业时间、娱乐选择、治安和睡眠环境属于其他问题。
+Night scoring and reproduction	Cálculo y reproducción de la clasificación nocturna	夜间评分与复算方法
+Global City Thermal Comfort contributors · Nighttime edition v1.4.0 ·	Colaboradores de Global City Thermal Comfort · Edición nocturna v1.4.0 ·	全球城市户外热舒适度项目贡献者 · 夜间版 v1.4.0 ·
 Worldwide	Todo el mundo	全球
 Clear filters	Borrar filtros	清除筛选
 Loading rankings…	Cargando la clasificación…	正在加载排名…

@@ -62,3 +62,16 @@ Annual or seasonal calculations can be built from these sums. For example, the s
 Each CSV in `data/seasonal/` has 17,914 rows. Its filename identifies the profile. The unique key within one file is `aim`, `period`, `city_id`. `aim` is `winter_warmth` or `summer_coolness`. Read `period` as text: `local_quarter` or a two-digit calendar month (`01`–`12`). The inclusive `start_month` and `end_month` may cross December. `rank` is worldwide within the aim and period. `mainland_rank` ranks the 250 mainland administrative entries within that subset and is blank for other entries.
 
 Target endpoints are inclusive UTCI °C. `cold_weight` and `heat_weight` are penalty multipliers. `cold_loss` and `heat_loss` are the weighted points deducted from 100 before the floor. `below_target_fraction`, `target_fraction` and `above_target_fraction` refer to the selected profile's band and use valid weighted hours as their denominator. `mean_air_c` is the mean 2 m air temperature during activity hours for the selected period. `local_season_range_c` is the warmest quarter's mean air temperature minus the coldest quarter's mean. City and coverage fields use the calendar-month definitions.
+
+## Night exposure inputs and rankings
+
+[`night_inputs.csv`](data/night_inputs.csv) has 8,268 rows keyed by `city_id` and `calendar_month`. Each row pools twenty occurrences of the month of the **evening start**, using the local 20:00–02:00 clock window. All sums include the published footprint weights and the fraction of each UTC interval in the window.
+
+| Fields | Unit and denominator |
+| --- | --- |
+| `target_hours`, `valid_hours` | Actual population-weighted hours in the clock window, and its subset with valid UTCI. Clock changes affect the target. |
+| `cold_sum`, `heat_sum` | Sums of hourly cold and heat penalties times valid exposure hours, before conversion to points on the 100-point scale. |
+| `cool_hours`, `comfortable_hours`, `warm_hours` | Valid weighted hours with UTCI below 9°C, from 9°C to 26°C inclusive, and above 26°C. Together they sum to `valid_hours`. |
+| `air_degree_hours`, `air_hours` | Weighted °C·h and weighted hours with finite 2 m air temperature. Their ratio selects the coldest and warmest local quarters. |
+
+[`night_rankings.csv`](data/night_rankings.csv) has 10,335 rows keyed by `period` and `city_id`. Standard period keys are `annual`, `month-01` through `month-12`, `local-cold` and `local-hot`. Custom CSVs use `range-MM-MM` and the same fields. Inclusive `start_month` and `end_month` identify the months actually scored. `rank` is among all 689 entries and `country_rank` is within the `country_count` entries sharing the ISO3 country or area. Global and group ranks precede text filtering. Score, cold/heat deductions, exposure fractions and coverage follow the same definitions as the calendar-month table, applied only to night hours. `mean_air_c` is the selected window's mean 2 m air temperature in °C. Source IDs, geography and footprints are shared with the daytime editions.

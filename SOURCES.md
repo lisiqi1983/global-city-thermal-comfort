@@ -49,3 +49,7 @@ For a chart based on this release, a suitable credit is: “Source: Global City 
 ## Calendar and seasonal editions
 
 The v1.2.0 calendar-month tables aggregate the released monthly exposures. The additional v1.3.0 seasonal table aggregates ERA5 2 m air-temperature intervals and UTCI values derived with the same CERES radiation, city footprints, population weights and time zones described above. The new Parquet contains city-level weighted sums and hours. The project chose the seasonal bands, weights and local-quarter comparison. The existing source-specific attribution and mainland administrative-input qualifications apply to these editions. Cite the comparison, profile and release tag when reusing a table or chart.
+
+## Nighttime extension
+
+The v1.4.0 night inputs were reconstructed from the hourly ERA5 and NASA POWER/CERES archives using the same population weights, city footprints and source terms listed above. The project selects the 20:00–02:00 civil-time window and assigns post-midnight exposure to the evening-start date using the city roster's IANA time zones. The released CSVs contain project-derived aggregates and rankings. Cite the version, local clock window, comparison period and any country or area filter when reusing a result.

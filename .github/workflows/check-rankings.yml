@@ -14,3 +14,5 @@ jobs:
       - run: python rank.py --check
       - run: python calendar_rankings.py --check
       - run: python seasonal_rankings.py --check
+      - run: python -m unittest discover -s pipeline -p test_night_window.py
+      - run: python night_rankings.py --check

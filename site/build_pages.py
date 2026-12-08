@@ -15,7 +15,7 @@ ROOT = SITE.parent
 PUBLIC = "https://lisiqi1983.github.io/global-city-thermal-comfort/"
 LANGS = {"en": ("", "English", "en_US"), "es": ("es/", "Español", "es_ES"),
          "zh-Hans": ("zh-hans/", "简体中文", "zh_CN")}
-PAGES = {"index": "Annual", "monthly": "Monthly", "seasonal": "Seasonal", "method": "Method"}
+PAGES = {"index": "Annual", "monthly": "Monthly", "seasonal": "Seasonal", "night": "At night", "method": "Method"}
 IMAGE_ALT = {"en":"Share graphic for", "es":"Gráfico para compartir", "zh-Hans":"分享图"}
 
 
@@ -91,7 +91,7 @@ def build(source, page, lang, translations):
                 tag[attr] = translate(tag[attr])
     doc.header.replace_with(BeautifulSoup(navigation(page, lang, translate), "html.parser").header)
     for link in doc.select("main a[href]"):
-        if "/METHODS.md" in link["href"] and page != "method":
+        if "/METHODS.md" in link["href"] and page not in ("method", "night"):
             suffix = {"monthly":"#monthly","seasonal":"#seasonal"}.get(page, "")
             link["href"] = "method.html" + suffix
     prefix = "../" if lang != "en" else ""

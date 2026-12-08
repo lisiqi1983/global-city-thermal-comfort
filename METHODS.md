@@ -94,3 +94,22 @@ python seasonal_rankings.py --inputs recomputed-seasonal-inputs.parquet --check
 ```
 
 The archive path evaluates the hourly thermal index and both one-sided curves, applies validity masks before aggregation and separately accumulates temperature degree-hours and hours. The release was checked against twenty years of locally archived ERA5 and CERES subsets and the independent study calculations. The frozen Parquet inputs allow quick reproduction when upstream archives change.
+
+## Nighttime outdoor thermal comfort
+
+**Clock and date.** Include the portion of every hourly weather interval falling between 20:00 inclusive and 02:00 exclusive on each city's local clock. Assign it to the evening on which the window starts. The first evening starts on 1 January 2006 and the final evening ends on 1 January 2026. A December 31 evening belongs entirely to December. Weight fractional-hour time zones by the actual overlap. When clocks move forward, skipped clock minutes contribute zero exposure. When clocks move back, each real occurrence in the window contributes once. The hourly rebuild uses UTC padding at both ends of the study and includes UTCI input endpoints beyond the last selected hour. Temperature, humidity, wind and radiation use the published hourly physics, including the observed radiation during bright high-latitude evenings.
+
+**Periods and score.** The 12 input rows per city pool the twenty occurrences of each evening-start month. Add the cold and heat penalty sums and divide by the pooled valid population-weighted hours. The score is `max(0, 100 × (1 − (cold_sum + heat_sum) / (3 × valid_hours)))`. All night comparisons use the project's original cold and heat curves with the 9–26°C UTCI band and unit multipliers. Choose the local cold and warm seasons from all twelve three-month windows by mean nighttime 2 m air temperature, using pooled degree-hours divided by air hours. The lowest numbered start month wins an exact temperature tie. Every city keeps its own displayed start and end months in these two views.
+
+**Travel months.** Start and end are inclusive. July–August uses the same two calendar months in every city. December–February pools the twenty Decembers, Januaries and Februaries within the study. Equal endpoints select one month and all twelve months reproduce the annual comparison. Worldwide and country or area ranks use unrounded scores and minimum competition ranks. A city search preserves both ranks and their denominators. A displayed score of `<100.00` indicates a value below 100 that would otherwise round to 100.00.
+
+The index describes outdoor thermal exposure for the sampled urban footprint. Coarse grids cannot resolve the temperature at a particular night market or terrace. The score does not measure venue availability, cost, safety, indoor sleeping conditions or individual thermal preferences.
+
+```sh
+python night_rankings.py --check
+python night_rankings.py --range 12 2 --out december-february.csv
+# After the hourly archive download steps above
+python pipeline/rebuild_nights.py --out recomputed-night-inputs.csv
+python night_rankings.py --inputs recomputed-night-inputs.csv --check
+python -m unittest discover -s pipeline -p test_night_window.py
+```

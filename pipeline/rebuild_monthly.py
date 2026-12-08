@@ -24,14 +24,21 @@ GRID = ["grid_lat", "grid_lon"]
 
 def accumulate(start, stop, cities, weights, archive_points, *, seasonal=False):
     """Return exposure sums for this UTC span, grouped by city and local month."""
+    return accumulate_window(start, stop, cities, weights, archive_points, local_window,
+                             VARS[:4] if seasonal else VARS,
+                             seasonal_measures if seasonal else hourly_measures,
+                             len(SEASONAL_MEASURES if seasonal else MEASURES))
+
+
+def accumulate_window(start, stop, cities, weights, archive_points, window, variables, calculate, measure_count):
+    """Pool interval measures by city and the reporting month assigned by window."""
     points = weights[GRID].drop_duplicates().sort_values(GRID).to_numpy()
     archive_index = {tuple(point): idx for idx, point in enumerate(archive_points)}
     indices = [archive_index[tuple(point)] for point in points]
-    variables = VARS[:4] if seasonal else VARS
     met = [read_met(var, start, stop + HOUR, archive_points)[indices] for var in variables]
     radiant = radiant_temperature(points, start, stop)
     times = pd.date_range(start, stop, inclusive="left", freq="h")
-    windows = {zone: local_window(times, zone) for zone in cities.timezone.unique()}
+    windows = {zone: window(times, zone) for zone in cities.timezone.unique()}
     cells = defaultdict(list)
     city_index = {
         row.city_id: (idx, row.timezone) for idx, row in enumerate(cities.itertuples())
@@ -39,8 +46,6 @@ def accumulate(start, stop, cities, weights, archive_points, *, seasonal=False):
     for row in weights.itertuples():
         idx, zone = city_index[row.city_id]
         cells[row.grid_lat, row.grid_lon].append((idx, zone, row.weight))
-    measure_count = len(SEASONAL_MEASURES if seasonal else MEASURES)
-    calculate = seasonal_measures if seasonal else hourly_measures
     sums = np.zeros((len(cities), 240, measure_count), dtype=np.float64)
     for i, point in enumerate(points):
         measures = calculate(*(field[i] for field in met), radiant[i])
