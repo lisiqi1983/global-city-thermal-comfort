@@ -21,6 +21,7 @@ const rankingGraphic = (() => {
     image.src = png;
     await image.decode();
     flags = {image, width, height, columns, index:new Map(codes.map((code,i)=>[code,i]))};
+    document.documentElement.style.setProperty("--place-flag-sheet",'url("'+png+'")');
   })().catch(() => {}); // Names remain available if the optional graphic asset is unavailable.
   // The WUP Macao–Zhuhai footprint spans both places. Retain its written statistical group.
   function flagCode(row) { return String(row.city_id)==="11460" ? "" : row.iso3; }
@@ -36,6 +37,23 @@ const rankingGraphic = (() => {
     if (value > 0 && value*100 < .05) return "<"+fmt(.1);
     if (value < 1 && value*100 > 99.95) return ">"+fmt(99.9);
     return fmt(value*100);
+  }
+  function fractions(row) {
+    return [Number(row.cold_fraction??row.below_target_fraction),
+      Number(row.neutral_fraction??row.target_fraction), Number(row.heat_fraction??row.above_target_fraction)];
+  }
+  function addPlaceFlag(element,row) {
+    const code=flagCode(row);
+    if(!code) return;
+    flagsReady.then(()=>{
+      const index=flags?.index.get(code);
+      if(index==null || !element.isConnected) return;
+      const icon=document.createElement("span"), columns=flags.columns, rows=Math.ceil(flags.index.size/columns);
+      icon.className="place-flag";icon.setAttribute("aria-hidden","true");
+      icon.style.backgroundSize=columns*100+"% "+rows*100+"%";
+      icon.style.backgroundPosition=(index%columns)/(columns-1)*100+"% "+Math.floor(index/columns)/(rows-1)*100+"%";
+      element.prepend(icon);
+    });
   }
   function context() {
     const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
@@ -135,8 +153,7 @@ const rankingGraphic = (() => {
       if (info.localMonths) subtitle.push(rangeName(r.start_month,r.end_month));
       const metaWidth=cityWidth-(info.code?0:45);
       const city=wrapped(cityName(r),citySize,cityWidth,600), meta=wrapped(subtitle.join(" · "),metaSize,metaWidth,400);
-      return {r,city,meta,parts:[Number(r.cold_fraction??r.below_target_fraction),
-        Number(r.neutral_fraction??r.target_fraction),Number(r.heat_fraction??r.above_target_fraction)],
+      return {r,city,meta,parts:fractions(r),
         height:compact?74:Math.max(99,city.length*42+meta.length*29+25)};
     });
     const top=compact?245:386, footer=compact?81:168;
@@ -263,5 +280,5 @@ const rankingGraphic = (() => {
       previous=row;previousByCountry.set(row.iso3,row);
     }
   }
-  return {refresh,paint,markTies};
+  return {refresh,paint,markTies,fractions,formatPercent:pct,formatScore:score,addPlaceFlag};
 })();

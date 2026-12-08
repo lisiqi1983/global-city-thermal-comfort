@@ -5,11 +5,11 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Compare 689 urban areas in each calendar month using twenty years of local outdoor thermal exposure." name="description"/>
 <title>Calendar-month rankings · Global City Thermal Comfort</title>
-<link href="site/site.css" rel="stylesheet"/><link href="site/periods.css" rel="stylesheet"/>
-<script defer="" src="site/language.js?v=ccc8906858"></script><script defer="" src="site/ranking-graphic.js?v=d0df879566"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=0e3cb0bbaa"></script>
-<script defer="" src="site/monthly.js?v=2e1f81f4ae"></script>
+<link href="site/site.css?v=46228bdae2" rel="stylesheet"/><link href="site/periods.css?v=0da3e8eaf4" rel="stylesheet"/>
+<script defer="" src="site/language.js?v=a74034837b"></script><script defer="" src="site/ranking-graphic.js?v=99b84dfcc7"></script><script defer="" src="site/explorer.js?v=3aa7c28b45"></script><script defer="" src="site/records.js?v=14afec4dd9"></script><script defer="" src="site/periods.js?v=b0041bb616"></script>
+<script defer="" src="site/monthly.js?v=de7060163a"></script>
 
-<link href="site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" rel="canonical"/>
+<link href="site/languages.css?v=d379db116c" rel="stylesheet"/><link href="site/explorer.css?v=17d1f059db" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" hreflang="zh-Hans" rel="alternate"/>
@@ -30,20 +30,19 @@
 <meta content="Compare 689 urban areas in each calendar month using twenty years of local outdoor thermal exposure." name="twitter:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/en-monthly.png" name="twitter:image"/>
 <meta content="Share graphic for · Calendar-month rankings · Global City Thermal Comfort" name="twitter:image:alt"/></head>
-<body>
+<body data-page="monthly">
 <a class="skip" href="#results">Skip to monthly rankings</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation"><a href="./">Annual</a> <a aria-current="page" href="monthly.html">Monthly</a> <a href="seasonal.html">Seasonal</a> <a href="night.html">At night</a> <a href="method.html">Method</a></nav><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" href="monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" href="es/monthly.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation" class="sections-nav"><a href="./">Annual</a> <a aria-current="page" href="monthly.html">Monthly</a> <a href="seasonal.html">Seasonal</a> <a href="night.html">At night</a> <a href="method.html">Method</a></nav><details class="language-menu"><summary aria-label="Language · English">English</summary><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" href="monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" href="es/monthly.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 · 07:00–22:00 local time</p><h1>Calendar-month rankings</h1>
 <p class="lead">Where is outdoor thermal stress mildest in March? Compare 689 urban areas during the same month, pooling twenty years of local activity hours.</p>
-<p class="links"><a download="" href="data/calendar_rankings.csv">Download all 12 rankings (CSV)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">Cite this edition · v1.2.0</a></p>
-</section>
+<div class="hero-actions"><a class="main-action" href="#results">Compare the cities</a><details class="resources"><summary>Data and citation</summary><p class="links"><a download="" href="data/calendar_rankings.csv">Download all 12 rankings (CSV)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">Cite this edition · v1.2.0</a></p></details></div></section>
 <section class="section" id="results"><h2>Compare cities</h2>
 <div class="filters"><label>Calendar month<select id="month"></select></label>
 <label>Country or area<select id="country"><option value="">Worldwide</option></select></label>
 <label>City, seat or country<input id="query" placeholder="Search cities or places" type="search"/></label></div>
 <p aria-live="polite" id="summary">Loading rankings…</p>
-<details data-kind="monthly" hidden="" id="ranking-graphic"><summary>Chart this page of results</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Global rank</th><th hidden="" id="country-rank">Country or area rank</th><th>City / climate area</th><th>Country or area</th><th>Score / 100</th><th>No-stress hours</th><th>Cold hours</th><th>Hot hours</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="view-tools"><div aria-label="Ranking display" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">Visual ranking</button><button aria-pressed="false" data-view="data" type="button">Data table</button></div><div class="exposure-key"><span class="cold">Cold</span><span class="band">Comfort band</span><span class="hot">Hot</span></div><details data-kind="monthly" hidden="" id="ranking-graphic"><summary>Chart this page of results</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">Scroll across for all columns.</p><div class="tablebox"><table class="ranking-table"><thead><tr><th data-field="world" scope="col">Global rank</th><th data-field="local" hidden="" id="country-rank" scope="col">Country or area rank</th><th data-field="city" scope="col">City / climate area</th><th data-field="country" scope="col">Country or area</th><th data-field="score" scope="col">Score / 100</th><th data-field="band" scope="col">No-stress hours</th><th data-field="cold" scope="col">Cold hours</th><th data-field="hot" scope="col">Hot hours</th><th class="composition-col" data-field="exposure" scope="col">Share of valid hours</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Select a city to see all twelve months.</span><div><button disabled="" id="prev">Previous</button> <button disabled="" id="next">Next</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

@@ -5,11 +5,11 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="description"/>
 <title>全球城市户外热舒适度 · 逐月榜</title>
-<link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=ccc8906858"></script><script defer="" src="../site/ranking-graphic.js?v=d0df879566"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=0e3cb0bbaa"></script>
-<script defer="" src="../site/monthly.js?v=2e1f81f4ae"></script>
+<link href="../site/site.css?v=46228bdae2" rel="stylesheet"/><link href="../site/periods.css?v=0da3e8eaf4" rel="stylesheet"/>
+<script defer="" src="../site/language.js?v=a74034837b"></script><script defer="" src="../site/ranking-graphic.js?v=99b84dfcc7"></script><script defer="" src="../site/explorer.js?v=3aa7c28b45"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=b0041bb616"></script>
+<script defer="" src="../site/monthly.js?v=de7060163a"></script>
 
-<link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" rel="canonical"/>
+<link href="../site/languages.css?v=d379db116c" rel="stylesheet"/><link href="../site/explorer.css?v=17d1f059db" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" hreflang="zh-Hans" rel="alternate"/>
@@ -30,20 +30,19 @@
 <meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="twitter:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/zh-hans-monthly.png" name="twitter:image"/>
 <meta content="分享图 · 全球城市户外热舒适度 · 逐月榜" name="twitter:image:alt"/></head>
-<body>
+<body data-page="monthly">
 <a class="skip" href="#results">跳至逐月排名</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="主导航"><a href="./">全年榜</a> <a aria-current="page" href="monthly.html">逐月榜</a> <a href="seasonal.html">暖冬凉夏榜</a> <a href="night.html">夜间榜</a> <a href="method.html">评分方法</a></nav><nav aria-label="切换语言" class="languages"><a data-language="en" href="../monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>全球城市热舒适度</a><nav aria-label="主导航" class="sections-nav"><a href="./">全年榜</a> <a aria-current="page" href="monthly.html">逐月榜</a> <a href="seasonal.html">避寒避暑榜</a> <a href="night.html">夜间榜</a> <a href="method.html">评分方法</a></nav><details class="language-menu"><summary aria-label="切换语言 · 简体中文">简体中文</summary><nav aria-label="切换语言" class="languages"><a data-language="en" href="../monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 年 · 当地时间 07:00–22:00</p><h1>逐月热舒适度排名</h1>
 <p class="lead">例如，哪些城市的三月户外体感最舒适？选择月份，比较 689 个城市地区在二十年里该月的当地活动时段。</p>
-<p class="links"><a download="" href="../data/calendar_rankings.csv">下载全部 12 个月的排名（CSV）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">引用此版本 · v1.2.0</a></p>
-</section>
+<div class="hero-actions"><a class="main-action" href="#results">比较城市</a><details class="resources"><summary>数据与引用</summary><p class="links"><a download="" href="../data/calendar_rankings.csv">下载全部 12 个月的排名（CSV）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">引用此版本 · v1.2.0</a></p></details></div></section>
 <section class="section" id="results"><h2>比较城市</h2>
 <div class="filters"><label>月份<select id="month"></select></label>
 <label>国家或地区<select id="country"><option value="">全球</option></select></label>
 <label>城市、政府驻地或国家<input id="query" placeholder="搜索城市或地区" type="search"/></label></div>
 <p aria-live="polite" id="summary">正在加载排名…</p>
-<details data-kind="monthly" hidden="" id="ranking-graphic"><summary>查看本页榜图</summary><div><button type="button">下载本页榜图（PNG）</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>全球排名</th><th hidden="" id="country-rank">国家或地区内排名</th><th>城市 / 体感评估区</th><th>国家或地区</th><th>得分 / 100</th><th>无热应激小时占比</th><th>偏冷小时占比</th><th>偏热小时占比</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="view-tools"><div aria-label="榜单显示方式" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">图形榜单</button><button aria-pressed="false" data-view="data" type="button">完整数据</button></div><div class="exposure-key"><span class="cold">偏冷</span><span class="band">舒适区</span><span class="hot">偏热</span></div><details data-kind="monthly" hidden="" id="ranking-graphic"><summary>查看本页榜图</summary><div><button type="button">下载本页榜图（PNG）</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">左右滑动表格可查看全部指标。</p><div class="tablebox"><table class="ranking-table"><thead><tr><th data-field="world" scope="col">全球排名</th><th data-field="local" hidden="" id="country-rank" scope="col">国家或地区内排名</th><th data-field="city" scope="col">城市 / 体感评估区</th><th data-field="country" scope="col">国家或地区</th><th data-field="score" scope="col">得分 / 100</th><th data-field="band" scope="col">无热应激小时占比</th><th data-field="cold" scope="col">偏冷小时占比</th><th data-field="hot" scope="col">偏热小时占比</th><th class="composition-col" data-field="exposure" scope="col">有效时段占比</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>选择城市，查看全年各月表现。</span><div><button disabled="" id="prev">上一页</button> <button disabled="" id="next">下一页</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

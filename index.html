@@ -7,12 +7,12 @@
 <meta content="#183e37" name="theme-color"/>
 <meta content="Explore outdoor thermal comfort in 689 million-plus urban areas across 128 countries and areas, using hourly climate data from 2006 to 2025." name="description"/>
 <title>Global City Thermal Comfort · City rankings</title>
-<link href="site/site.css" rel="stylesheet"/>
+<link href="site/site.css?v=46228bdae2" rel="stylesheet"/>
 <!-- Update the script's Git blob ID when its contents change. -->
-<script defer="" src="site/language.js?v=ccc8906858"></script><script defer="" src="site/ranking-graphic.js?v=d0df879566"></script><script defer="" src="site/records.js?v=14afec4dd9"></script>
-<script defer="" src="site/site.js?v=9b03fd6c2c"></script>
+<script defer="" src="site/language.js?v=a74034837b"></script><script defer="" src="site/ranking-graphic.js?v=99b84dfcc7"></script><script defer="" src="site/explorer.js?v=3aa7c28b45"></script><script defer="" src="site/records.js?v=14afec4dd9"></script>
+<script defer="" src="site/site.js?v=2e82f2b5ff"></script>
 
-<link href="site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" rel="canonical"/>
+<link href="site/languages.css?v=d379db116c" rel="stylesheet"/><link href="site/explorer.css?v=17d1f059db" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/" hreflang="zh-Hans" rel="alternate"/>
@@ -33,21 +33,16 @@
 <meta content="Explore outdoor thermal comfort in 689 million-plus urban areas across 128 countries and areas, using hourly climate data from 2006 to 2025." name="twitter:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/en-annual.png" name="twitter:image"/>
 <meta content="Share graphic for · Global City Thermal Comfort · City rankings" name="twitter:image:alt"/></head>
-<body>
+<body data-page="index">
 <a class="skip" href="#rankings">Skip to rankings</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation"><a aria-current="page" href="./">Annual</a> <a href="#charts">Charts</a> <a href="monthly.html">Monthly</a> <a href="seasonal.html">Seasonal</a> <a href="night.html">At night</a> <a href="method.html">Method</a></nav><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" href="./" hreflang="en" lang="en">English</a> <a data-language="es" href="es/" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation" class="sections-nav"><a aria-current="page" href="./">Annual</a> <a href="monthly.html">Monthly</a> <a href="seasonal.html">Seasonal</a> <a href="night.html">At night</a> <a href="method.html">Method</a></nav><details class="language-menu"><summary aria-label="Language · English">English</summary><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" href="./" hreflang="en" lang="en">English</a> <a data-language="es" href="es/" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section aria-labelledby="title" class="hero">
 <div><p class="period">2006–2025 <span> / </span> 07:00–22:00 local time</p>
 <h1 id="title">Outdoor thermal comfort<br/>in million-plus cities</h1>
 <p class="lead">Compare 689 urban areas across 128 countries and areas. The score reflects how often people may encounter heat or cold outdoors and how intense those conditions are.</p>
-</div>
-<div class="distribution" id="distribution">
-<h2>Worldwide score distribution</h2>
-<div aria-label="Distribution of city scores" id="bins"></div>
-<p class="distnote" id="bin-note">City counts by 10-point score interval.</p>
-</div>
-</section>
+<div class="hero-actions"><a class="main-action" href="#rankings">Browse rankings</a><a class="second-action" href="#charts">Download charts</a></div></div>
+<details class="map-panel" open=""><summary>Sample coverage</summary><figure><img alt="World map of the urban areas in this study. Dots mark their weighted weather-grid locations." height="485" src="site/coverage-map.png" width="1080"/><figcaption>Urban areas studied</figcaption></figure></details></section>
 <noscript><p>This interactive view needs JavaScript. <a href="figures/rankings/global/complete.png">View the full global chart</a> or <a href="data/ranking.csv">download the rankings CSV</a>.</p></noscript>
 <p class="error" hidden="" id="error" role="alert">Could not load the ranking. <a href="./">Reload the page</a> or <a href="data/ranking.csv">open the published CSV</a>.</p>
 <section aria-labelledby="rank-title" class="section" id="rankings">
@@ -58,13 +53,17 @@
 <button class="plain" hidden="" id="reset" type="button">Clear filters</button>
 </div>
 <p aria-live="polite" class="muted" id="summary">Loading rankings…</p>
-<details data-kind="annual" hidden="" id="ranking-graphic"><summary>Chart this page of results</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><caption class="sr">City comfort scores and shares of valid hours without thermal stress</caption>
-<thead><tr><th scope="col">Global rank</th><th class="localcol" hidden="" scope="col">Local rank</th><th scope="col">City / urban area</th><th class="place" scope="col">Country / area</th><th class="number" scope="col">Score / 100</th><th class="number" scope="col">No-stress hours</th></tr></thead>
+<div class="view-tools"><div aria-label="Ranking display" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">Visual ranking</button><button aria-pressed="false" data-view="data" type="button">Data table</button></div><div class="exposure-key"><span class="cold">Cold</span><span class="band">Comfort band</span><span class="hot">Hot</span></div><details data-kind="annual" hidden="" id="ranking-graphic"><summary>Chart this page of results</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">Scroll across for all columns.</p><div class="tablebox"><table class="ranking-table"><caption class="sr">City comfort scores and shares of valid hours without thermal stress</caption>
+<thead><tr><th data-field="world" scope="col">Global rank</th><th class="localcol" data-field="local" hidden="" scope="col">Local rank</th><th data-field="city" scope="col">City / urban area</th><th class="place" data-field="country" scope="col">Country / area</th><th class="number" data-field="score" scope="col">Score / 100</th><th class="number" data-field="band" scope="col">No-stress hours</th><th class="composition-col" data-field="exposure" scope="col">Share of valid hours</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
 <div class="pager"><span id="page-label"></span><div><button disabled="" id="prev" type="button">← Previous</button> <button disabled="" id="next" type="button">Next →</button></div></div>
 </section>
-<section aria-labelledby="charts-title" class="section" id="charts">
+<div class="distribution" id="distribution">
+<h2>Worldwide score distribution</h2>
+<div aria-label="Distribution of city scores" id="bins"></div>
+<p class="distnote" id="bin-note">City counts by 10-point score interval.</p>
+</div><section aria-labelledby="charts-title" class="section" id="charts">
 <div class="sectionhead"><h2 id="charts-title">Charts for download</h2></div>
 <div class="chart-layout"><div>
 <label>Choose a chart edition<select id="chart-country"><option value="">Worldwide</option></select></label>

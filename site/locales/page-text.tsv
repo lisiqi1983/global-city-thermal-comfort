@@ -6,7 +6,7 @@ Annual	Anual	全年榜
 Monthly	Mensual	逐月榜
 Charts	Gráficos	图表
 Method	Método	评分方法
-Seasonal	Estacional	暖冬凉夏榜
+Seasonal	Estacional	避寒避暑榜
 07:00–22:00 local time	07:00–22:00, hora local	当地时间 07:00–22:00
 Outdoor thermal comfort	Confort térmico al aire libre	百万人口城市
 in million-plus cities	en ciudades de más de un millón de habitantes	户外热舒适度全年榜
@@ -169,3 +169,21 @@ Data and interpretation	Datos e interpretación	数据来源与解读
 The analysis uses ERA5 weather from Copernicus/ECMWF and radiation from NASA POWER/CERES. Grid averages can miss street shade and local terrain. The rankings describe climate over twenty years and do not predict the weather on a particular day.	El análisis utiliza datos meteorológicos ERA5 de Copernicus/ECMWF y radiación de NASA POWER/CERES. Las medias de las celdas pueden pasar por alto la sombra en una calle o el relieve local. Las clasificaciones describen veinte años de clima; para un día concreto se requiere un pronóstico.	分析使用 Copernicus/ECMWF 的 ERA5 气象数据和 NASA POWER/CERES 辐射数据。网格平均值难以反映街道树荫或局部地形。排名描述二十年气候，具体某天的天气需要看预报。
 Technical method and reproduction (English)	Método técnico y reproducción (inglés)	详细技术方法与复算（英文）
 Source credits and licences (English)	Fuentes y licencias (inglés)	数据来源与许可（英文）
+Browse rankings	Ver clasificación	查看排名
+Download charts	Descargar gráficos	下载榜图
+Sample coverage	Cobertura de la muestra	样本分布
+Urban areas studied	Áreas urbanas estudiadas	入选城市地区
+World map of the urban areas in this study. Dots mark their weighted weather-grid locations.	Mapa mundial de las áreas urbanas estudiadas. Los puntos indican la ubicación ponderada de sus celdas meteorológicas.	全球入选城市地区分布，圆点为各城市气候网格的加权位置。
+Visual ranking	Clasificación gráfica	图形榜单
+Data table	Tabla de datos	完整数据
+Share of valid hours	Porcentaje de horas válidas	有效时段占比
+Cold	Frío	偏冷
+Comfort band	Confort	舒适区
+Hot	Calor	偏热
+Ranking display	Vista de la clasificación	榜单显示方式
+Scroll across for all columns.	Desplaza la tabla para ver todas las columnas.	左右滑动表格可查看全部指标。
+Data and citation	Datos y cita	数据与引用
+Compare the cities	Comparar las ciudades	比较城市
+Local exposure window	Horario local del estudio	当地计分时段
+Next day	Día siguiente	次日
+City coverage	Ciudades estudiadas	城市覆盖范围

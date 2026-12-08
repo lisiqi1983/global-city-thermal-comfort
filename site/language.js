@@ -4,6 +4,8 @@ const localeIndex = {en: 0, es: 1, "zh-Hans": 2}[locale];
 const projectRoot = new URL("../", document.currentScript.src);
 const asset = path => new URL(path, projectRoot).href;
 const messages = {
+  illustratedPoster: ["Illustrated top 20 (PNG)", "Los 20 primeros en un gráfico (PNG)", "全球前 20 名长图（PNG）"],
+  annualCard: ["Annual top four", "Los cuatro primeros del año", "全年榜前四名"],
   loading: ["Loading rankings…", "Cargando la clasificación…", "正在加载排名…"],
   error: ["The ranking could not be loaded. Reload the page or use the CSV download.", "No se pudo cargar la clasificación. Recarga la página o descarga el CSV.", "排名加载失败。请刷新页面或下载 CSV。"],
   worldwide: ["Worldwide", "Todo el mundo", "全球"],

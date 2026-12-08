@@ -88,7 +88,7 @@ function drawTable() {
     const alternate = display !== r.city ? r.city : places.cities[r.city_id]?.local;
     if (alternate && alternate !== display) add(name, "small", alternate).dir = "auto";
     if (r.iso3 === "CHN") {
-      add(name, "small", [r.province, r.climate_area !== r.city ? tr("seat", {name:areaName(r)}) : ""].filter(Boolean).join(" · "));
+      add(name, "small", [provinceName(r), r.climate_area !== r.city ? tr("seat", {name:areaName(r)}) : ""].filter(Boolean).join(" · "));
     }
     const mobile = add(name, "small", countryName(r), "mobile-country");
     mobile.style.display = "none";
@@ -105,6 +105,7 @@ function drawTable() {
     : tr("empty");
   byId("page-label").textContent = total ? tr("page", {n:state.page,total:pages}) : "";
   rankingGraphic.refresh(visible, offset, total, state.countries.get(code)?.count);
+  explorerUI.present(visible);
   byId("prev").disabled = state.page <= 1;
   byId("next").disabled = state.page >= pages;
   byId("reset").hidden = !code && !byId("search").value;
@@ -119,17 +120,19 @@ function drawCharts() {
   const englishFull = enPath + "complete.png";
   const base = byId("chart-links");
   base.replaceChildren();
+  const edition=locale.toLowerCase()+"-annual.png";
+  if (!country) link(base,tr("illustratedPoster"),"figures/editions/v1.4.2/"+edition);
   link(base, tr(code ? "englishChart" : "poster"), englishFull);
   if (country) link(base, tr("local") + " (" + country.lang + ")", localPath + ".png");
   else link(base, tr("top") + " (PNG)", "figures/top-10.png");
   const count = country ? country.count : state.rows.length;
   const displayName = country ? country.name : tr("worldwide");
   byId("chart-info").textContent = displayName + " · " + tr("entries", {n:count});
-  const preview = country ? localPath + (count > 40 ? "-01.png" : ".png") : "figures/top-10.png";
+  const preview = country ? localPath + (count > 40 ? "-01.png" : ".png") : "site/share/v1.4.2/"+edition;
   byId("preview").src = asset(preview);
-  byId("preview").alt = country ? tr("chartAlt", {name:displayName}) : tr("top");
+  byId("preview").alt = country ? tr("chartAlt", {name:displayName}) : tr("annualCard");
   byId("preview-link").href = asset(preview);
-  byId("preview-label").textContent = (country ? tr("local") + (count > 40 ? " · " + tr("first") : "") : tr("top")) + " · " + tr("full");
+  byId("preview-label").textContent = (country ? tr("local") + (count > 40 ? " · " + tr("first") : "") : tr("annualCard")) + " · " + tr("full");
   const holder = byId("chart-pages");
   holder.replaceChildren();
   if (count > 40) {

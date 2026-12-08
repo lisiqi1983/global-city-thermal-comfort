@@ -7,12 +7,12 @@
 <meta content="#183e37" name="theme-color"/>
 <meta content="Explora el confort térmico al aire libre en 689 áreas urbanas de 128 países y territorios con datos horarios de 2006 a 2025." name="description"/>
 <title>Clasificación anual de confort térmico · Global City Thermal Comfort</title>
-<link href="../site/site.css" rel="stylesheet"/>
+<link href="../site/site.css?v=46228bdae2" rel="stylesheet"/>
 <!-- Update the script's Git blob ID when its contents change. -->
-<script defer="" src="../site/language.js?v=ccc8906858"></script><script defer="" src="../site/ranking-graphic.js?v=d0df879566"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script>
-<script defer="" src="../site/site.js?v=9b03fd6c2c"></script>
+<script defer="" src="../site/language.js?v=a74034837b"></script><script defer="" src="../site/ranking-graphic.js?v=99b84dfcc7"></script><script defer="" src="../site/explorer.js?v=3aa7c28b45"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script>
+<script defer="" src="../site/site.js?v=2e82f2b5ff"></script>
 
-<link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/" rel="canonical"/>
+<link href="../site/languages.css?v=d379db116c" rel="stylesheet"/><link href="../site/explorer.css?v=17d1f059db" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/" hreflang="zh-Hans" rel="alternate"/>
@@ -33,21 +33,16 @@
 <meta content="Explora el confort térmico al aire libre en 689 áreas urbanas de 128 países y territorios con datos horarios de 2006 a 2025." name="twitter:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/es-annual.png" name="twitter:image"/>
 <meta content="Gráfico para compartir · Clasificación anual de confort térmico · Global City Thermal Comfort" name="twitter:image:alt"/></head>
-<body>
+<body data-page="index">
 <a class="skip" href="#rankings">Ir a la clasificación</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Navegación principal"><a aria-current="page" href="./">Anual</a> <a href="#charts">Gráficos</a> <a href="monthly.html">Mensual</a> <a href="seasonal.html">Estacional</a> <a href="night.html">De noche</a> <a href="method.html">Método</a></nav><nav aria-label="Idioma" class="languages"><a data-language="en" href="../" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Confort Térmico Urbano</a><nav aria-label="Navegación principal" class="sections-nav"><a aria-current="page" href="./">Anual</a> <a href="monthly.html">Mensual</a> <a href="seasonal.html">Estacional</a> <a href="night.html">De noche</a> <a href="method.html">Método</a></nav><details class="language-menu"><summary aria-label="Idioma · Español">Español</summary><nav aria-label="Idioma" class="languages"><a data-language="en" href="../" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section aria-labelledby="title" class="hero">
 <div><p class="period">2006–2025 <span> / </span> 07:00–22:00, hora local</p>
 <h1 id="title">Confort térmico al aire libre<br/>en ciudades de más de un millón de habitantes</h1>
 <p class="lead">Compara 689 áreas urbanas de 128 países y territorios. La puntuación refleja con qué frecuencia se experimenta frío o calor al aire libre y con qué intensidad.</p>
-</div>
-<div class="distribution" id="distribution">
-<h2>Distribución mundial de las puntuaciones</h2>
-<div aria-label="Distribución de las puntuaciones" id="bins"></div>
-<p class="distnote" id="bin-note">Número de áreas urbanas por tramo de 10 puntos.</p>
-</div>
-</section>
+<div class="hero-actions"><a class="main-action" href="#rankings">Ver clasificación</a><a class="second-action" href="#charts">Descargar gráficos</a></div></div>
+<details class="map-panel" open=""><summary>Cobertura de la muestra</summary><figure><img alt="Mapa mundial de las áreas urbanas estudiadas. Los puntos indican la ubicación ponderada de sus celdas meteorológicas." height="485" src="../site/coverage-map.png" width="1080"/><figcaption>Áreas urbanas estudiadas</figcaption></figure></details></section>
 <noscript><p>Esta vista interactiva requiere JavaScript. <a href="../figures/rankings/global/complete.png">Ver el gráfico mundial completo</a> o <a href="../data/ranking.csv">descargar la clasificación en CSV</a>.</p></noscript>
 <p class="error" hidden="" id="error" role="alert">No se pudo cargar la clasificación. <a href="./">Volver a cargar la página</a> o <a href="../data/ranking.csv">abrir el CSV publicado</a>.</p>
 <section aria-labelledby="rank-title" class="section" id="rankings">
@@ -58,13 +53,17 @@
 <button class="plain" hidden="" id="reset" type="button">Borrar filtros</button>
 </div>
 <p aria-live="polite" class="muted" id="summary">Cargando la clasificación…</p>
-<details data-kind="annual" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><caption class="sr">Puntuaciones y porcentaje de horas válidas sin estrés térmico</caption>
-<thead><tr><th scope="col">Puesto mundial</th><th class="localcol" hidden="" scope="col">Puesto local</th><th scope="col">Ciudad o área urbana</th><th class="place" scope="col">País o territorio</th><th class="number" scope="col">Puntuación / 100</th><th class="number" scope="col">Horas sin estrés térmico (%)</th></tr></thead>
+<div class="view-tools"><div aria-label="Vista de la clasificación" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">Clasificación gráfica</button><button aria-pressed="false" data-view="data" type="button">Tabla de datos</button></div><div class="exposure-key"><span class="cold">Frío</span><span class="band">Confort</span><span class="hot">Calor</span></div><details data-kind="annual" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">Desplaza la tabla para ver todas las columnas.</p><div class="tablebox"><table class="ranking-table"><caption class="sr">Puntuaciones y porcentaje de horas válidas sin estrés térmico</caption>
+<thead><tr><th data-field="world" scope="col">Puesto mundial</th><th class="localcol" data-field="local" hidden="" scope="col">Puesto local</th><th data-field="city" scope="col">Ciudad o área urbana</th><th class="place" data-field="country" scope="col">País o territorio</th><th class="number" data-field="score" scope="col">Puntuación / 100</th><th class="number" data-field="band" scope="col">Horas sin estrés térmico (%)</th><th class="composition-col" data-field="exposure" scope="col">Porcentaje de horas válidas</th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
 <div class="pager"><span id="page-label"></span><div><button disabled="" id="prev" type="button">← Anterior</button> <button disabled="" id="next" type="button">Siguiente →</button></div></div>
 </section>
-<section aria-labelledby="charts-title" class="section" id="charts">
+<div class="distribution" id="distribution">
+<h2>Distribución mundial de las puntuaciones</h2>
+<div aria-label="Distribución de las puntuaciones" id="bins"></div>
+<p class="distnote" id="bin-note">Número de áreas urbanas por tramo de 10 puntos.</p>
+</div><section aria-labelledby="charts-title" class="section" id="charts">
 <div class="sectionhead"><h2 id="charts-title">Gráficos para descargar</h2></div>
 <div class="chart-layout"><div>
 <label>Elegir una edición<select id="chart-country"><option value="">Todo el mundo</option></select></label>

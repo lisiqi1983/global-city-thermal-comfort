@@ -59,6 +59,7 @@ async function selectProfile(reset = true) {
   field("download").href = asset(path);
   activeTables = new Map();
   field("rows").replaceChildren();
+  explorerUI.present([]);
   rankingGraphic.refresh([], 0, 0);
   field("prev").disabled = field("next").disabled = true;
   renderSelection(reset);

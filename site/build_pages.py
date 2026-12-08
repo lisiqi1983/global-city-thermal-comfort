@@ -34,17 +34,17 @@ def navigation(page, lang, translate):
     for target, label in PAGES.items():
         current = ' aria-current="page"' if target == page else ""
         nav.append(f'<a href="{route(target) or "./"}"{current}>{translate(label)}</a>')
-        if target == "index" and page == "index":
-            nav.append(f'<a href="#charts">{translate("Charts")}</a>')
     switches = []
     for code, (directory, name, _) in LANGS.items():
         current = ' aria-current="true"' if code == lang else ""
         href = prefix + directory + route(page) or "./"
         switches.append(f'<a data-language="{code}" lang="{code}" hreflang="{code}" href="{href}"{current}>{name}</a>')
     title = {"en":"Language", "es":"Idioma", "zh-Hans":"切换语言"}[lang]
-    return (f'<header><div class="wrap nav"><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Global City Thermal Comfort</a>'
-            f'<nav aria-label="{translate("Main navigation")}">{" ".join(nav)}</nav>'
-            f'<nav class="languages" aria-label="{title}">{" ".join(switches)}</nav></div></header>')
+    brand = {"en":"Global City Thermal Comfort", "es":"Confort Térmico Urbano", "zh-Hans":"全球城市热舒适度"}[lang]
+    return (f'<header><div class="wrap nav"><a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>{brand}</a>'
+            f'<nav class="sections-nav" aria-label="{translate("Main navigation")}">{" ".join(nav)}</nav>'
+            f'<details class="language-menu"><summary aria-label="{title} · {LANGS[lang][1]}">{LANGS[lang][1]}</summary>'
+            f'<nav class="languages" aria-label="{title}">{" ".join(switches)}</nav></details></div></header>')
 
 
 def metadata(page, lang, title, description):
@@ -78,7 +78,7 @@ def build(source, page, lang, translations):
     doc.html["lang"] = lang
     doc.title.string = title
     doc.select_one('meta[name="description"]')["content"] = description
-    for tag in doc.select('meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[src*="language.js"],script[src*="ranking-graphic.js"],#ranking-graphic,link[href$="languages.css"]'):
+    for tag in doc.select('meta[property^="og:"],meta[name^="twitter:"],link[rel="canonical"],link[hreflang],script[src*="language.js"],script[src*="explorer.js"],script[src*="ranking-graphic.js"],#ranking-graphic,link[href*="languages.css"],link[href*="explorer.css"]'):
         tag.decompose()
     for tag in doc.body.find_all(string=True):
         if isinstance(tag, Comment) or tag.find_parent("header"):
@@ -102,6 +102,8 @@ def build(source, page, lang, translations):
         existing.insert_before(language_script)
     else:
         doc.head.append(language_script)
+    explorer = doc.new_tag("script", src="site/explorer.js", defer="")
+    language_script.insert_after(explorer)
     if page != "method":
         graphic = doc.new_tag("script", src="site/ranking-graphic.js", defer="")
         language_script.insert_after(graphic)
@@ -110,12 +112,13 @@ def build(source, page, lang, translations):
             f'<summary>{translate("Chart this page of results")}</summary><div>'
             f'<button type="button">{translate("Download chart (PNG)")}</button></div>'
             f'<canvas role="img"></canvas></details>', "html.parser").details
-        doc.select_one("#rows").find_parent("table").find_parent("div").insert_before(panel)
+        doc.select_one(".view-tools").append(panel)
     doc.head.append(doc.new_tag("link", rel="stylesheet", href="site/languages.css"))
+    doc.head.append(doc.new_tag("link", rel="stylesheet", href="site/explorer.css"))
     for tag in doc.select("[href],[src]"):
         attr = "href" if "href" in tag.attrs else "src"
         value = tag[attr]
-        if attr == "src" and value.startswith("site/") and ".js" in value:
+        if value.startswith("site/") and value.split("?")[0].endswith((".js", ".css")):
             path = value.split("?")[0]
             checksum = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()[:10]
             value = f"{path}?v={checksum}"

@@ -28,7 +28,7 @@ async function showMonthly() {
       const button = document.createElement("button");
       button.setAttribute("aria-pressed", String(month.value === r.calendar_month));
       button.append(node("span", months[Number(r.calendar_month)-1]), node("strong", tr("points", {n:points(r.comfort_score)})), node("small", tr("rank", {n:r.rank})));
-      if (country.value) button.append(document.createElement("br"), node("small", rankHeader.textContent + " · " + r.countryRank));
+      if (country.value) button.append(document.createElement("br"), node("small", rankHeader.getAttribute("aria-label") + " · " + r.countryRank));
       button.onclick = () => { month.value = r.calendar_month; update(); };
       return button;
     }));

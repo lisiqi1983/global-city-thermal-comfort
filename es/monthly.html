@@ -5,11 +5,11 @@
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Compara 689 áreas urbanas en cada mes del año con veinte años de datos de exposición térmica al aire libre." name="description"/>
 <title>Clasificación por mes · Global City Thermal Comfort</title>
-<link href="../site/site.css" rel="stylesheet"/><link href="../site/periods.css" rel="stylesheet"/>
-<script defer="" src="../site/language.js?v=ccc8906858"></script><script defer="" src="../site/ranking-graphic.js?v=d0df879566"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=0e3cb0bbaa"></script>
-<script defer="" src="../site/monthly.js?v=2e1f81f4ae"></script>
+<link href="../site/site.css?v=46228bdae2" rel="stylesheet"/><link href="../site/periods.css?v=0da3e8eaf4" rel="stylesheet"/>
+<script defer="" src="../site/language.js?v=a74034837b"></script><script defer="" src="../site/ranking-graphic.js?v=99b84dfcc7"></script><script defer="" src="../site/explorer.js?v=3aa7c28b45"></script><script defer="" src="../site/records.js?v=14afec4dd9"></script><script defer="" src="../site/periods.js?v=b0041bb616"></script>
+<script defer="" src="../site/monthly.js?v=de7060163a"></script>
 
-<link href="../site/languages.css" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" rel="canonical"/>
+<link href="../site/languages.css?v=d379db116c" rel="stylesheet"/><link href="../site/explorer.css?v=17d1f059db" rel="stylesheet"/><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/monthly.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/monthly.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" hreflang="zh-Hans" rel="alternate"/>
@@ -30,20 +30,19 @@
 <meta content="Compara 689 áreas urbanas en cada mes del año con veinte años de datos de exposición térmica al aire libre." name="twitter:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.2/es-monthly.png" name="twitter:image"/>
 <meta content="Gráfico para compartir · Clasificación por mes · Global City Thermal Comfort" name="twitter:image:alt"/></head>
-<body>
+<body data-page="monthly">
 <a class="skip" href="#results">Ir a la clasificación mensual</a>
-<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Navegación principal"><a href="./">Anual</a> <a aria-current="page" href="monthly.html">Mensual</a> <a href="seasonal.html">Estacional</a> <a href="night.html">De noche</a> <a href="method.html">Método</a></nav><nav aria-label="Idioma" class="languages"><a data-language="en" href="../monthly.html" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></div></header>
+<header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Confort Térmico Urbano</a><nav aria-label="Navegación principal" class="sections-nav"><a href="./">Anual</a> <a aria-current="page" href="monthly.html">Mensual</a> <a href="seasonal.html">Estacional</a> <a href="night.html">De noche</a> <a href="method.html">Método</a></nav><details class="language-menu"><summary aria-label="Idioma · Español">Español</summary><nav aria-label="Idioma" class="languages"><a data-language="en" href="../monthly.html" hreflang="en" lang="en">English</a> <a aria-current="true" data-language="es" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 · 07:00–22:00, hora local</p><h1>Clasificación por mes</h1>
 <p class="lead">¿Dónde es más suave el clima al aire libre en marzo? Compara las 689 áreas urbanas en un mismo mes con las horas de actividad local de veinte años.</p>
-<p class="links"><a download="" href="../data/calendar_rankings.csv">Descargar las doce clasificaciones (CSV)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">Citar esta edición · v1.2.0</a></p>
-</section>
+<div class="hero-actions"><a class="main-action" href="#results">Comparar las ciudades</a><details class="resources"><summary>Datos y cita</summary><p class="links"><a download="" href="../data/calendar_rankings.csv">Descargar las doce clasificaciones (CSV)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">Citar esta edición · v1.2.0</a></p></details></div></section>
 <section class="section" id="results"><h2>Comparar ciudades</h2>
 <div class="filters"><label>Mes del año<select id="month"></select></label>
 <label>País o territorio<select id="country"><option value="">Todo el mundo</option></select></label>
 <label>Ciudad, sede administrativa o país<input id="query" placeholder="Buscar una ciudad o un lugar" type="search"/></label></div>
 <p aria-live="polite" id="summary">Cargando la clasificación…</p>
-<details data-kind="monthly" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details><div class="tablebox"><table><thead><tr><th>Puesto mundial</th><th hidden="" id="country-rank">Puesto en el país o territorio</th><th>Ciudad / zona evaluada</th><th>País o territorio</th><th>Puntuación / 100</th><th>Horas sin estrés térmico (%)</th><th>Horas de frío (%)</th><th>Horas de calor (%)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="view-tools"><div aria-label="Vista de la clasificación" class="view-switch" role="group"><button aria-pressed="true" data-view="visual" type="button">Clasificación gráfica</button><button aria-pressed="false" data-view="data" type="button">Tabla de datos</button></div><div class="exposure-key"><span class="cold">Frío</span><span class="band">Confort</span><span class="hot">Calor</span></div><details data-kind="monthly" hidden="" id="ranking-graphic"><summary>Ver gráfico de esta página de resultados</summary><div><button type="button">Descargar el gráfico (PNG)</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">Desplaza la tabla para ver todas las columnas.</p><div class="tablebox"><table class="ranking-table"><thead><tr><th data-field="world" scope="col">Puesto mundial</th><th data-field="local" hidden="" id="country-rank" scope="col">Puesto en el país o territorio</th><th data-field="city" scope="col">Ciudad / zona evaluada</th><th data-field="country" scope="col">País o territorio</th><th data-field="score" scope="col">Puntuación / 100</th><th data-field="band" scope="col">Horas sin estrés térmico (%)</th><th data-field="cold" scope="col">Horas de frío (%)</th><th data-field="hot" scope="col">Horas de calor (%)</th><th class="composition-col" data-field="exposure" scope="col">Porcentaje de horas válidas</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="pager"><span>Selecciona una ciudad para ver sus doce meses.</span><div><button disabled="" id="prev">Anterior</button> <button disabled="" id="next">Siguiente</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>

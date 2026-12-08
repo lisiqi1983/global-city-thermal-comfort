@@ -30,3 +30,5 @@ Run `python rank.py --check`, `python calendar_rankings.py --check`, `python sea
 For a night-window change, compare the evening-start month across midnight, both study edges, fractional UTC offsets and clock changes. Test one-month, all-year and December–February travel ranges against the CLI export. Confirm exact ties share the same worldwide and within-country ranks before rounding.
 
 For an exhaustive check of the interactive travel range, install Playwright for Python, run `python -m playwright install chromium`, then run `python site/check_night_ranges.py`. It compares all 144 browser month ranges to the Python exporter, including full-precision ranks and all exposure metrics.
+
+The responsive ranking rows and downloads share the published exposure fractions, place flags and score display rules. Run `python site/check_explorer_ui.py` with Playwright to check the two views, scoped results, phones and wide screens. The coverage map can be rebuilt with `python site/build_coverage_map.py` (Pillow and access to the pinned Natural Earth land outline). The map uses the released weather-grid weights.
