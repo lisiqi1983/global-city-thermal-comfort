@@ -96,41 +96,52 @@ def draw(path, chinese, rows, labels, groups):
     plt.close(fig)
 
 
-def save(directory, rows, labels, groups, package_directory, chinese=False):
+def save(directory, rows, labels, groups, chinese=False):
     directory.mkdir(parents=True, exist_ok=True)
     with (directory / "data.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     draw(directory / "chart.png", chinese, rows, labels, groups)
-    if package_directory is not None:
-        package_directory.mkdir(parents=True, exist_ok=True)
-        page = "https://lisiqi1983.github.io/global-city-thermal-comfort/" + directory.relative_to(ROOT).as_posix() + "/"
-        credit = (
-            f"{'昆明与曲靖' if chinese else 'Cape Town and Durban'}\n{page}\n\n"
-            f"Siqi Li, Global City Thermal Comfort, data {VERSION} (2006–2025).\n"
-            f"https://doi.org/{DOI}\n"
-            "Original chart and derived statistics: CC BY 4.0.\n"
-            "https://creativecommons.org/licenses/by/4.0/\n"
-            "Credit the source and note changes. Third-party inputs retain their source terms.\n"
-            f"https://github.com/lisiqi1983/global-city-thermal-comfort/blob/{VERSION}/SOURCES.md\n\n"
-            "The CSV gives weighted hours and fractions from 0 to 1. The graphic shows percentages.\n"
-        )
-        with ZipFile(package_directory / f"{directory.name}.zip", "w", compression=ZIP_DEFLATED) as out:
-            for name in ("chart.png", "data.csv"):
-                out.write(directory / name, name)
-            out.writestr("README.txt", credit)
+
+
+def package(directory, package_directory, chinese):
+    package_directory.mkdir(parents=True, exist_ok=True)
+    page = "https://lisiqi1983.github.io/global-city-thermal-comfort/" + directory.relative_to(ROOT).as_posix() + "/"
+    credit = (
+        f"{'昆明与曲靖' if chinese else 'Cape Town and Durban'}\n{page}\n\n"
+        f"Siqi Li, Global City Thermal Comfort, data {VERSION} (2006–2025).\n"
+        f"https://doi.org/{DOI}\n"
+        "Original chart and derived statistics: CC BY 4.0.\n"
+        "https://creativecommons.org/licenses/by/4.0/\n"
+        "Credit the source and note changes. Third-party inputs retain their source terms.\n"
+        f"https://github.com/lisiqi1983/global-city-thermal-comfort/blob/{VERSION}/SOURCES.md\n\n"
+        "data.csv contains the four headline observations. monthly.csv covers all twelve calendar months.\n"
+        "The CSVs give weighted hours and fractions from 0 to 1. The graphic shows percentages.\n"
+    )
+    with ZipFile(package_directory / f"{directory.name}.zip", "w", compression=ZIP_DEFLATED) as out:
+        for name in ("chart.png", "data.csv", "monthly.csv"):
+            out.write(directory / name, name)
+        out.writestr("README.txt", credit)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--packages", type=Path, help="also write the two redistributable ZIP bundles here")
+    parser.add_argument("--packages-only", action="store_true", help="package the published files without redrawing the figures")
     args = parser.parse_args()
+    if args.packages_only and args.packages is None:
+        parser.error("--packages-only requires --packages")
+    cape, yunnan_page = ROOT / "cape-town-durban", ROOT / "zh-hans/kunming-qujing"
     south_africa = ("413", "5227")
     yunnan = ("530100", "530300")
-    save(ROOT / "cape-town-durban",
-         select_rows(DAY, 12, south_africa) + select_rows(NIGHT, 12, south_africa),
-         ("Cape Town", "Durban"), ("07:00–22:00", "20:00–02:00"), args.packages)
-    save(ROOT / "zh-hans" / "kunming-qujing",
-         select_rows(DAY, 10, yunnan) + select_rows(DAY, 1, yunnan),
-         ("昆明", "曲靖"), ("十月", "一月"), args.packages, chinese=True)
+    if not args.packages_only:
+        save(cape,
+             select_rows(DAY, 12, south_africa) + select_rows(NIGHT, 12, south_africa),
+             ("Cape Town", "Durban"), ("07:00–22:00", "20:00–02:00"))
+        save(yunnan_page,
+             select_rows(DAY, 10, yunnan) + select_rows(DAY, 1, yunnan),
+             ("昆明", "曲靖"), ("十月", "一月"), chinese=True)
+    if args.packages:
+        package(cape, args.packages, chinese=False)
+        package(yunnan_page, args.packages, chinese=True)
