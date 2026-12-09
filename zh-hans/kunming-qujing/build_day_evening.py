@@ -72,9 +72,9 @@ def render(data):
         tables.append(f'<table><caption>{caption}（%）</caption><thead><tr><th scope="col">城区</th>{heading}</tr></thead>'
                       f'<tbody>{"".join(body)}</tbody></table>')
     svg.extend(['<text x="30" y="402" font-size="16">2006–2025 年有效时段，按人口加权；舒适区为 UTCI 9–26 °C。</text>',
-                '<text x="30" y="437" font-size="15">李思奇 · Global City Thermal Comfort v1.4.7 · CC BY 4.0 · doi.org/10.5281/zenodo.24990309</text>',
+                '<text x="30" y="437" font-size="15">Siqi Li · Global City Thermal Comfort v1.4.7 · CC BY 4.0 · doi.org/10.5281/zenodo.24990309</text>',
                 '</g></svg>'])
-    (HERE / "evening-calendar.svg").write_text("\n".join(svg)+"\n", encoding="utf-8")
+    (HERE / "evening-calendar.svg").write_text("\n".join(svg)+"\n", encoding="utf-8", newline="\n")
     gap = []
     for month in range(5, 10):
         d = share(DAY, month, "530300") - share(DAY, month, "530100")
