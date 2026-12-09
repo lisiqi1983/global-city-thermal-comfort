@@ -1,0 +1,45 @@
+#comparison { align-items: start; }
+.za-story-text { max-width: 72ch; }
+.za-story-text p { margin: .85rem 0; line-height: 1.7; }
+.za-composition { margin-top: 1.6rem; border-top: 2px solid var(--dark); padding-top: 1.05rem; }
+.za-composition figcaption strong, .za-seasons caption { font: 600 clamp(1.15rem,2vw,1.5rem)/1.35 var(--serif); }
+.za-composition figcaption span { display: block; color: var(--muted); font-size: .86rem; margin: .2rem 0 .65rem; }
+.za-composition table, .za-seasons { width:100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.za-composition th,.za-composition td,.za-seasons th,.za-seasons td { padding: .6rem .45rem; text-align:right; white-space:nowrap; border-bottom:1px solid var(--rule); }
+.za-composition thead th,.za-seasons thead th { color:var(--muted); font-size:.78rem; line-height:1.3; }
+.za-composition th:first-child, .za-seasons th:first-child { text-align:left; }
+.za-composition th small, .za-seasons th small { display:block; font-weight:450; color:var(--muted); font-size:.76rem; }
+.za-composition table { font-size:.95rem; }
+.za-bar-cell { width:48%; }
+.za-composition th.za-bar-cell { text-align:left; }
+.za-bar { display:flex; width:100%; height:1.25rem; overflow:hidden; background:#e1e4d9; }
+.za-bar i { display:block; }
+.za-swatch { display:inline-block; width:.65em; height:.65em; margin-right:.3em; }
+.za-cool { background:#315a9b; }
+.za-comfort { background:#13725b; }
+.za-warm { background:#a8431d; }
+.za-composition tbody tr:nth-child(3) > * { border-top:2px solid var(--dark); }
+.za-note { font-size:.8rem; line-height:1.6; margin:.6rem 0 0; color:var(--muted); }
+.za-season-layout { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:start; gap: clamp(1.4rem,4.6vw,4rem); }
+.za-seasons caption { text-align:left; padding-bottom:.65rem; }
+.za-seasons thead tr:first-child th:not(:first-child) { text-align:center; border-left:1px solid var(--rule); }
+.za-seasons thead tr:nth-child(2) th { text-align:right; white-space:normal; }
+.za-seasons thead tr:nth-child(2) th:nth-child(odd), .za-seasons td:nth-child(even) { border-left:1px solid var(--rule); }
+.za-local { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem 3rem; margin:1rem 0 0; }
+.za-local h3 { font:600 1.28rem/1.3 var(--serif); margin-bottom:.5rem; }
+.za-local p { line-height:1.7; }
+@media(max-width:800px) {
+  .za-season-layout { grid-template-columns:minmax(0,1fr); }
+}
+@media(max-width:600px) {
+  .za-local { grid-template-columns:minmax(0,1fr); }
+  .za-bar-cell { width:21%; }
+  .za-composition td,.za-composition th,.za-seasons td,.za-seasons th { padding:.48rem .22rem; font-size:.84rem; }
+  .za-composition thead th { white-space:normal; }
+  .za-seasons th small,.za-composition th small { font-size:.7rem; }
+}
+@media(max-width:360px) {
+  .za-composition td,.za-composition th { font-size:.73rem; }
+  .za-composition thead .za-swatch { display:block; margin:0 0 .2rem auto; }
+  .za-seasons td,.za-seasons th { font-size:.76rem; }
+}

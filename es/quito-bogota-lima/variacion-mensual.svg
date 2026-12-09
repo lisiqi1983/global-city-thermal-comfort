@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 214" role="img" aria-labelledby="title desc">
+<title id="title">Diferencia entre el mes con más horas de confort y el mes con menos</title>
+<desc id="desc">Amplitud en puntos porcentuales para Quito, Bogotá y Lima, entre las 07:00 y las 22:00, 2006–2025.</desc>
+<rect width="530" height="214" fill="#faf8f2"/>
+<g font-family="system-ui, sans-serif" fill="#243b34">
+<path d="M91.0 25v145" stroke="#d1d5c7"/><text x="91.0" y="195" text-anchor="middle" font-size="15">0</text>
+<path d="M167.5 25v145" stroke="#d1d5c7"/><text x="167.5" y="195" text-anchor="middle" font-size="15">10</text>
+<path d="M244.0 25v145" stroke="#d1d5c7"/><text x="244.0" y="195" text-anchor="middle" font-size="15">20</text>
+<path d="M320.5 25v145" stroke="#d1d5c7"/><text x="320.5" y="195" text-anchor="middle" font-size="15">30</text>
+<path d="M397.0 25v145" stroke="#d1d5c7"/><text x="397.0" y="195" text-anchor="middle" font-size="15">40</text>
+<path d="M473.5 25v145" stroke="#d1d5c7"/><text x="473.5" y="195" text-anchor="middle" font-size="15">50</text>
+<text x="4" y="54" font-size="20">Quito</text>
+<rect x="91" y="40" width="69.982" height="16" fill="#18546f"/>
+<text x="167.982" y="54" font-size="18" font-weight="600">9,1</text>
+<text x="4" y="107" font-size="20">Bogotá</text>
+<rect x="91" y="93" width="96.279" height="16" fill="#824a70"/>
+<text x="194.279" y="107" font-size="18" font-weight="600">12,6</text>
+<text x="4" y="160" font-size="20">Lima</text>
+<rect x="91" y="146" width="323.253" height="16" fill="#98600d"/>
+<text x="421.253" y="160" font-size="18" font-weight="600">42,3</text>
+</g></svg>

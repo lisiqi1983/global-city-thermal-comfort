@@ -107,6 +107,8 @@ def save(directory, rows, labels, groups, chinese=False):
 
 def package(directory, package_directory, chinese):
     package_directory.mkdir(parents=True, exist_ok=True)
+    supplement = (("evening-calendar.svg", "day-evening.csv") if chinese else
+                  ("december-comfort-bands.svg", "seasonal-comparison.csv"))
     page = "https://lisiqi1983.github.io/global-city-thermal-comfort/" + directory.relative_to(ROOT).as_posix() + "/"
     credit = (
         f"{'昆明与曲靖' if chinese else 'Cape Town and Durban'}\n{page}\n\n"
@@ -117,10 +119,11 @@ def package(directory, package_directory, chinese):
         "Credit the source and note changes. Third-party inputs retain their source terms.\n"
         f"https://github.com/lisiqi1983/global-city-thermal-comfort/blob/{VERSION}/SOURCES.md\n\n"
         "data.csv contains the four headline observations. monthly.csv covers all twelve calendar months.\n"
-        "The CSVs give weighted hours and fractions from 0 to 1. The graphic shows percentages.\n"
+        "The charts show percentages. Share units are identified in the individual CSV headers.\n"
+        f"Supplementary figure: {supplement[0]}. Additional table: {supplement[1]}.\n"
     )
     with ZipFile(package_directory / f"{directory.name}.zip", "w", compression=ZIP_DEFLATED) as out:
-        for name in ("chart.png", "data.csv", "monthly.csv"):
+        for name in ("chart.png", "data.csv", "monthly.csv", *supplement):
             out.write(directory / name, name)
         out.writestr("README.txt", credit)
 
