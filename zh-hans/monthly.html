@@ -3,7 +3,7 @@
 <html data-city-catalog="site/locales/city/v1.4.7/zh-Hans.json" data-locale-fallback="en" data-root="../" dir="ltr" lang="zh-Hans">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="description"/>
+<meta content="同样是二月，重庆和别的城市比起来怎么样？可以选任意一个月，查看 689 个参评城市地区的排名和冷热情况。" name="description"/>
 <title>全球城市户外热舒适度 · 逐月榜</title>
 <style>:root {
   color-scheme: light; --ink:#193b35; --green:#006858; --muted:#49635c; --rule:#cbd8cf;
@@ -346,7 +346,7 @@ footer {margin-top:26px;background:var(--pine)}
 <meta content="zh_CN" property="og:locale"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/monthly.html" property="og:url"/>
 <meta content="全球城市户外热舒适度 · 逐月榜" property="og:title"/>
-<meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" property="og:description"/>
+<meta content="同样是二月，重庆和别的城市比起来怎么样？可以选任意一个月，查看 689 个参评城市地区的排名和冷热情况。" property="og:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.4/zh-hans-monthly.png" property="og:image"/>
 <meta content="image/png" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
@@ -354,7 +354,7 @@ footer {margin-top:26px;background:var(--pine)}
 <meta content="分享图 · 全球城市户外热舒适度 · 逐月榜" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="全球城市户外热舒适度 · 逐月榜" name="twitter:title"/>
-<meta content="汇总二十年的户外热暴露数据，逐月比较 689 个城市地区。" name="twitter:description"/>
+<meta content="同样是二月，重庆和别的城市比起来怎么样？可以选任意一个月，查看 689 个参评城市地区的排名和冷热情况。" name="twitter:description"/>
 <meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/site/share/v1.4.4/zh-hans-monthly.png" name="twitter:image"/>
 <meta content="分享图 · 全球城市户外热舒适度 · 逐月榜" name="twitter:image:alt"/></head>
 <body data-page="monthly">
@@ -362,7 +362,7 @@ footer {margin-top:26px;background:var(--pine)}
 <header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>全球城市热舒适度</a><nav aria-label="主导航" class="sections-nav"><a href="./">全年榜</a> <a aria-current="page" href="monthly.html">逐月榜</a> <a href="seasonal.html">避寒避暑榜</a> <a href="night.html">夜生活榜</a> <a href="method.html">评分方法</a></nav><details class="language-menu"><summary aria-label="切换语言 · 简体中文">简体中文</summary><nav aria-label="切换语言" class="languages"><a data-language="en" dir="ltr" href="../monthly.html" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="../es/monthly.html" hreflang="es" lang="es">Español</a> <a aria-current="true" data-language="zh-Hans" dir="ltr" href="../zh-hans/monthly.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
 <section class="intro"><p class="period">2006–2025 年 · 当地时间 07:00–22:00</p><h1>逐月热舒适度排名</h1>
-<p class="lead">重庆二月排全球第 20。虽然有 36.0% 的日间时段偏冷，低温却只扣了 1.81 分。选一个月，就能看 689 个城市地区在同一个月的排名。</p>
+<p class="lead">二月的重庆，早七点到晚十点有三成多的时间偏冷，怎么还能排全球第 20？月榜也看冷到什么程度。重庆这部分平均只扣了 1.81 分，偏热的时间也很少。</p>
 </section>
 <section class="section" id="results"><div class="sectionhead comparison-heading"><h2>比较城市</h2><details class="resources"><summary>数据与引用</summary><p class="links"><a download="" href="../data/calendar_rankings.csv">下载全部 12 个月的排名（CSV）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.2.0">引用此版本 · v1.2.0</a></p></details></div>
 <div class="filters"><label>月份<select id="month"></select></label>
@@ -373,7 +373,7 @@ footer {margin-top:26px;background:var(--pine)}
 <div class="pager"><span>选择城市，查看全年各月表现。</span><div><button disabled="" id="prev">上一页</button> <button disabled="" id="next">下一页</button></div></div>
 </section>
 <section class="section" hidden="" id="profile"><h2 id="profile-title"></h2><p id="profile-area"></p><div class="calendar" id="calendar"></div></section>
-<section class="section"><h2>如何理解月榜</h2><p class="explain">以二月为例，榜单汇总 2006–2025 年所有二月的有效时段，并按人口加权。舒适时段占比看的是有多长时间落在 9–26 °C UTCI 之间。打分还要看其余时段有多冷、多热。用未舍入的分数排名，同分并列。</p>
+<section class="section"><h2>如何理解月榜</h2><p class="explain">看二月榜，比的就是每座城在这二十个二月里的天气。居民住得多的地方所占的分量更大。舒适时间只数 UTCI 在 9–26 °C 之间的有效时段，得分还要看其余时间有多冷、多热。排名用四舍五入前的得分，完全相同才并列。</p>
 <p class="links"><a href="method.html#monthly">评分方法与复算</a></p></section>
 </main><footer><div class="wrap">Global City Thermal Comfort contributors · 逐月榜 v1.2.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
 </body></html>
