@@ -1,0 +1,49 @@
+﻿city_id,city,calendar_month,local_time_window,valid_weighted_hours,cold_fraction,comfort_fraction,heat_fraction,data_version,source_url
+413,Cape Town,1,07:00–22:00,9300.000000000002,0.03785190691845321,0.7694427284756093,0.19270536460593732,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,1,07:00–22:00,9299.999999999998,0.001034685771402149,0.4988137667968519,0.500151547431746,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,2,07:00–22:00,8475.000000000002,0.03547857606830216,0.7586546708850221,0.20586675304667562,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,2,07:00–22:00,8474.999999999998,0.0004577235826445023,0.4579030859196261,0.5416391904977295,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,3,07:00–22:00,9300.000000000002,0.07252292205638873,0.7701094750835514,0.1573676028600598,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,3,07:00–22:00,9299.999999999998,0.003961655221570594,0.5208714282257977,0.4751669165526318,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,4,07:00–22:00,9000.000000000002,0.17432381754717619,0.7298341175066927,0.09584206494613104,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,4,07:00–22:00,8999.999999999998,0.023089785999323664,0.6774757046614459,0.29943450933923055,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,5,07:00–22:00,9300.000000000002,0.27913959136143196,0.6783346140083683,0.04252579463019969,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,5,07:00–22:00,9299.999999999998,0.04250223624148396,0.7320029582168295,0.2254948055416867,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,6,07:00–22:00,9000.000000000002,0.45553929496503315,0.5337940106789605,0.010666694356006302,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,6,07:00–22:00,8999.999999999998,0.11099597892839894,0.7608909672543818,0.12811305381721938,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,7,07:00–22:00,9300.000000000002,0.4788620876248799,0.5138257771500789,0.00731213522504111,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,7,07:00–22:00,9299.999999999998,0.1486992696746111,0.7517602736052237,0.0995404567201653,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,8,07:00–22:00,9300.000000000002,0.4469266217002678,0.5413510119764414,0.011722366323290727,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,8,07:00–22:00,9299.999999999998,0.11664763684922456,0.7721395238452505,0.11121283930552502,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,9,07:00–22:00,9000.000000000002,0.3313522405419559,0.6423648236057508,0.026282935852293392,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,9,07:00–22:00,8999.999999999998,0.08302231425687014,0.7691562673786013,0.14782141836452867,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,10,07:00–22:00,9300.000000000002,0.20146865726203853,0.7402528803750189,0.05827846236294259,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,10,07:00–22:00,9299.999999999998,0.04570153791730629,0.768588884129293,0.18570957795340076,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,11,07:00–22:00,9000.000000000002,0.14795942024200934,0.7862215100885821,0.06581906966940847,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,11,07:00–22:00,8999.999999999998,0.018532364219569084,0.7324192450744567,0.24904839070597432,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,12,07:00–22:00,9300.000000000002,0.06570046636191762,0.8039030176762362,0.13039651596184615,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,12,07:00–22:00,9299.999999999998,0.003804077600321868,0.6202219857451259,0.37597393665455237,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,1,20:00–02:00,3720.0000000000005,0.2819165005634194,0.7178735214028517,0.00020997803372878226,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,1,20:00–02:00,3719.9999999999995,0.005023512256057702,0.9782237587972523,0.016752728946689832,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,2,20:00–02:00,3390.0000000000005,0.23408344010708826,0.7657909645043347,0.00012559538857714777,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,2,20:00–02:00,3390.0,0.0019118458766879162,0.9761794084865825,0.021908745636729614,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,3,20:00–02:00,3720.0000000000005,0.35700177477315387,0.6429533901665082,4.4835060337772254e-05,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,3,20:00–02:00,3719.9999999999995,0.011357418388602951,0.9810640837927208,0.007578497818676271,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,4,20:00–02:00,3600.0000000000005,0.5714600229732224,0.42853997702677754,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,4,20:00–02:00,3599.9999999999995,0.06699469397168151,0.9328569345562981,0.0001483714720204321,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,5,20:00–02:00,3720.0000000000005,0.6870167286280692,0.3129832713719308,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,5,20:00–02:00,3719.9999999999995,0.13703902414891064,0.8629609758510894,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,6,20:00–02:00,3600.0000000000005,0.8531370236725987,0.14686297632740114,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,6,20:00–02:00,3599.9999999999995,0.44811342331501225,0.5518865766849878,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,7,20:00–02:00,3720.0000000000005,0.9159164177278177,0.08408358227218238,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,7,20:00–02:00,3719.9999999999995,0.507149004997059,0.4928509950029411,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,8,20:00–02:00,3720.0000000000005,0.9084929775286471,0.09150702247135307,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,8,20:00–02:00,3719.9999999999995,0.38008963007638336,0.6199103699236167,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,9,20:00–02:00,3600.0000000000005,0.8612740703965398,0.13872592960346003,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,9,20:00–02:00,3599.9999999999995,0.23574092905197055,0.7642590709480295,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,10,20:00–02:00,3720.0000000000005,0.7744787784010384,0.22552122159896165,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,10,20:00–02:00,3719.9999999999995,0.14971435650076528,0.8502856434992347,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,11,20:00–02:00,3600.0000000000005,0.6889913524330913,0.3110086475669086,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,11,20:00–02:00,3599.9999999999995,0.06422167324096123,0.9347123597930453,0.0010659669659933216,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+413,Cape Town,12,20:00–02:00,3720.0000000000005,0.42172974425425286,0.5782702557457472,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,12,20:00–02:00,3719.9999999999995,0.0167975430572342,0.9758934453878956,0.00730901155487027,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
