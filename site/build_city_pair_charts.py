@@ -107,11 +107,11 @@ def save(directory, rows, labels, groups, chinese=False):
 
 def package(directory, package_directory, chinese):
     package_directory.mkdir(parents=True, exist_ok=True)
-    supplement = (("evening-calendar.svg", "day-evening.csv") if chinese else
+    supplement = (("evening-calendar.svg", "day-evening.csv", "mainland-top-ten.png", "mainland-top-ten.csv") if chinese else
                   ("december-comfort-bands.svg", "seasonal-comparison.csv"))
     page = "https://lisiqi1983.github.io/global-city-thermal-comfort/" + directory.relative_to(ROOT).as_posix() + "/"
     credit = (
-        f"{'昆明与曲靖' if chinese else 'Cape Town and Durban'}\n{page}\n\n"
+        f"{'云南八席与昆明、曲靖的逐月比较' if chinese else 'Cape Town and Durban'}\n{page}\n\n"
         f"Siqi Li, Global City Thermal Comfort, data {VERSION} (2006–2025).\n"
         f"https://doi.org/{DOI}\n"
         "Original chart and derived statistics: CC BY 4.0.\n"
@@ -119,9 +119,11 @@ def package(directory, package_directory, chinese):
         "Credit the source and note changes. Third-party inputs retain their source terms.\n"
         f"https://github.com/lisiqi1983/global-city-thermal-comfort/blob/{VERSION}/SOURCES.md\n\n"
         "data.csv contains the four headline observations. monthly.csv covers all twelve calendar months.\n"
-        "The charts show percentages. Share units are identified in the individual CSV headers.\n"
+        "The two-city charts show percentages. Share units are identified in the individual CSV headers.\n"
         f"Supplementary figure: {supplement[0]}. Additional table: {supplement[1]}.\n"
     )
+    if chinese:
+        credit += "mainland-top-ten.png and mainland-top-ten.csv show annual scores out of 100 and mainland/global ranks.\n"
     with ZipFile(package_directory / f"{directory.name}.zip", "w", compression=ZIP_DEFLATED) as out:
         for name in ("chart.png", "data.csv", "monthly.csv", *supplement):
             out.write(directory / name, name)

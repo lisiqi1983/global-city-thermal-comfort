@@ -25,5 +25,6 @@ jobs:
       - run: python es/quito-bogota-lima/build_contrastes.py
       - run: python cape-town-durban/build_field_guide.py
       - run: python zh-hans/kunming-qujing/build_day_evening.py
+      - run: python zh-hans/kunming-qujing/build_mainland_top_ten.py
       - run: python site/check_locales.py
       - run: git diff --exit-code
