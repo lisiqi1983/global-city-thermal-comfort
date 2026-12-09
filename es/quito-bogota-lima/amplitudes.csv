@@ -1,0 +1,4 @@
+city,min_month,min_percent,max_month,max_percent,range_percentage_points,data_version
+Quito,9,88.05456459,11,97.20247487,9.14791029,v1.4.7
+Bogotá,2,77.76427118,7,90.34973836,12.58546718,v1.4.7
+Lima,2,52.10340591,6,94.35871502,42.25530911,v1.4.7

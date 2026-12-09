@@ -56,18 +56,22 @@ def labels(zh):
     }
 
 
-def render_trend(rows, text, names, window, zh):
+def render_trend(rows, text, names, window, zh, *, month_labels=None, caption=None, percent="%"):
     hours = WINDOWS[window][0]
     linework = []
-    for city, cls in enumerate(("a", "b")):
+    for city in range(len(names)):
+        cls = chr(ord("a") + city)
         coords = [f"{10 * i},{100 - 100 * float(pair[city]['comfort_fraction']):.3f}" for i, pair in enumerate(rows)]
         linework.append(f'<polyline class="px-line px-line-{cls}" points="{" ".join(coords)}"/>')
         marks = " ".join(f"M{coord}h.01" for coord in coords)
         linework.append(f'<path class="px-points px-points-{cls}" d="{marks}"/>')
-    ticks = "".join(f'<span>{n}%</span>' for n in (100, 75, 50, 25, 0))
+    ticks = "".join(f'<span>{n}{percent}</span>' for n in (100, 75, 50, 25, 0))
     grid = "".join(f'<line class="px-gridline" x1="0" x2="110" y1="{n}" y2="{n}"/>' for n in (0, 25, 50, 75, 100))
-    months = "".join(f'<span><b>{i + 1}</b><i>{str(i + 1) + "月" if zh else calendar.month_abbr[i + 1]}</i></span>' for i in range(12))
-    caption = "和".join(names) + "一到十二月舒适区时段占比" if zh else f"Monthly share of hours in the comfort band in {names[0]} and {names[1]}"
+    if month_labels is None:
+        month_labels = [str(i) + "月" if zh else calendar.month_abbr[i] for i in range(1, 13)]
+    months = "".join(f'<span><b>{i}</b><i>{label}</i></span>' for i, label in enumerate(month_labels, 1))
+    if caption is None:
+        caption = "和".join(names) + "一到十二月舒适区时段占比" if zh else f"Monthly share of hours in the comfort band in {names[0]} and {names[1]}"
     return f'''<figure class="px-trend" data-window="{window}">
   <figcaption>{text["axis"]} <span>· {hours}</span></figcaption>
   <div class="px-frame"><div class="px-y" aria-hidden="true">{ticks}</div><div class="px-plot">
