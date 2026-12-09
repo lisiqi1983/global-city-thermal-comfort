@@ -1,0 +1,5 @@
+﻿city_id,city,calendar_month,local_time_window,valid_weighted_hours,comfort_fraction,cold_fraction,heat_fraction,data_version,source_url
+530100,Kunming,10,07:00–22:00,9300.0,0.8595055708083454,0.06526663310077116,0.07522779609088344,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+530300,Qujing,10,07:00–22:00,9300.0,0.8348387096774194,0.12924731182795698,0.035913978494623654,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+530100,Kunming,1,07:00–22:00,9299.999999999998,0.47714774557154055,0.5228522544284596,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+530300,Qujing,1,07:00–22:00,9300.0,0.3161290322580645,0.6838709677419355,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
