@@ -4,7 +4,9 @@ Live rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comf
 
 Quito leads the annual ranking with **99.73 out of 100**, followed by Bogotá (98.69) and Lima (98.44). The study covers 689 urban areas in **128 countries and areas**. It uses hourly weather from **2006 through 2025**, between **07:00 and 22:00 local time**.
 
-[Spanish feature: Quito, Bogotá and Lima through the seasons](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/) · [Download the versioned CSV (v1.1.0)](https://raw.githubusercontent.com/lisiqi1983/global-city-thermal-comfort/v1.1.0/data/ranking.csv) · [Full-size ranking graphic](figures/top-10.png) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
+City comparisons with downloadable charts and data: [Cape Town and Durban in December](https://lisiqi1983.github.io/global-city-thermal-comfort/cape-town-durban/), [Kunming and Qujing in October and January (Chinese)](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/kunming-qujing/), and [Quito, Bogotá and Lima through the seasons (Spanish)](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/).
+
+[Download the versioned CSV (v1.1.0)](https://raw.githubusercontent.com/lisiqi1983/global-city-thermal-comfort/v1.1.0/data/ranking.csv) · [Full-size ranking graphic](figures/top-10.png) · [Three ways to help improve the rankings](CONTRIBUTING.md#choose-a-first-contribution)
 
 **Million-plus city charts** · [Full global poster](figures/rankings/global/complete.png) · [English gallery](figures/rankings/README.md) · [Local-language gallery for all 128 countries and areas](figures/local/README.md) · [English PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.1/million-plus-city-charts.zip) · [Local-language PNG bundle](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/download/v1.1.2/local-language-city-charts.zip). These static sheets use the v1.1.0 annual scores, and country or area charts place local and global ranks side by side.
 

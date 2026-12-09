@@ -19,3 +19,12 @@
 .assets { display:flex; gap:.7rem; flex-wrap:wrap; margin:1.1rem 0; }
 .assets a { display:inline-block; padding:.55rem .85rem; border:1px solid var(--green); border-radius:4px; font-weight:650; text-decoration:none; }
 .assets a:hover { background:var(--pale); }
+.story-home {color:inherit; font-size:.9rem; white-space:nowrap}
+.city-pair h1 {max-width:24ch}
+:lang(zh-Hans) .city-pair h1 {line-height:1.2; max-width:15em}
+.city-pair table :is(th,td) {white-space:normal}
+@media (max-width:540px) {
+  .city-pair {width:92%; margin-top:1.8rem}
+  .city-pair h1 {font-size:2.45rem}
+  .city-pair table :is(th,td) {padding:7px 3px; font-size:.8rem}
+}

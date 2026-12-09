@@ -1,0 +1,5 @@
+﻿city_id,city,calendar_month,local_time_window,valid_weighted_hours,comfort_fraction,cold_fraction,heat_fraction,data_version,source_url
+413,Cape Town,12,07:00–22:00,9300.000000000002,0.8039030176762362,0.06570046636191762,0.13039651596184615,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+5227,Durban,12,07:00–22:00,9299.999999999998,0.6202219857451259,0.003804077600321868,0.37597393665455237,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/calendar_rankings.csv
+413,Cape Town,12,20:00–02:00,3720.0000000000005,0.5782702557457472,0.42172974425425286,0.0,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv
+5227,Durban,12,20:00–02:00,3719.9999999999995,0.9758934453878956,0.0167975430572342,0.00730901155487027,v1.4.7,https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/data/night_rankings.csv

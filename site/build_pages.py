@@ -130,7 +130,7 @@ def build(source, page, lang, places, assets):
     for tag in doc.select("[href],[src],[data-src]"):
         for attr in ("href", "src", "data-src"):
             value = tag.get(attr,"")
-            if value.startswith(("site/","data/","figures/","es/quito-bogota-lima/")):
+            if value.startswith(("site/","data/","figures/","es/quito-bogota-lima/","cape-town-durban/","zh-hans/kunming-qujing/")):
                 tag[attr] = prefix + value
     styles = ["site"] + ([] if page == "index" else ["periods"]) + ["languages","explorer"]
     style = doc.new_tag("style")

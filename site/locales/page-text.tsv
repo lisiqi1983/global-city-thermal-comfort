@@ -70,9 +70,10 @@ downloads.edition	Choose a chart edition	Elegir una edición	选择图表版本
 downloads.availability	Full-resolution English charts, with local-language editions for all 128 countries and areas.	Gráficos en inglés a resolución completa y ediciones locales de los 128 países y territorios.	可下载英文高清图和 128 个国家或地区的当地语言版。
 downloads.poster	Global poster (PNG)	Cartel mundial (PNG)	全球排名长图（PNG）
 downloads.preview	Global top ten · Open full-size image	Diez primeros del mundo · Ver imagen completa	全球前十 · 查看原图
-annual.featureTitle	Quito, Bogotá and Lima through the seasons	Quito, Bogotá y Lima a lo largo del año	基多、波哥大和利马的四季
-annual.featureLead	The three capitals lead the annual ranking. In Lima, the share of hours without thermal stress rises from 52.1% in February to 94.4% in June.	Las tres capitales encabezan la clasificación anual. En Lima, las horas sin estrés térmico pasan del 52,1 % en febrero al 94,4 % en junio.	三座首都包揽全年榜前三。利马的无热应激小时占比从 2 月的 52.1% 升至 6 月的 94.4%。
-annual.featureLink	Read the feature in Spanish ↗	Leer el especial ↗	阅读西语专题 ↗
+annual.featureTitle	City comparisons	Ciudades en detalle	城市对比
+annual.featureCape	Cape Town and Durban on December evenings	Ciudad del Cabo y Durban en las noches de diciembre (inglés)	开普敦和德班的十二月夜晚（英文）
+annual.featureYunnan	Kunming and Qujing in October and January (Chinese)	Kunming y Qujing en octubre y enero (chino)	昆明和曲靖，十月与一月
+annual.featureLink	Quito, Bogotá and Lima through the seasons (Spanish)	Quito, Bogotá y Lima a lo largo del año	基多、波哥大和利马的四季（西语）
 annual.howToRead	How to read the results	Cómo interpretar los resultados	如何理解排名
 annual.perfectScore	What earns 100?	¿Cuándo se obtienen 100 puntos?	一个小时怎样得满分？
 annual.perfectExplanation	An hour at 9–26 °C on the Universal Thermal Climate Index (UTCI) earns 100 points. The index combines air temperature, humidity, wind and radiation. Colder or hotter hours earn progressively fewer points. The project defines the score scale.	Una hora entre 9 y 26 °C en el Índice Universal de Clima Térmico (UTCI) recibe 100 puntos. El índice combina temperatura, humedad, viento y radiación. Fuera de ese intervalo, la puntuación disminuye según aumenta el frío o el calor. El proyecto define la escala de puntos.	通用热气候指数（UTCI）综合气温、湿度、风和辐射。在本项目的计分规则下，9–26 °C UTCI 的小时得 100 分。偏离区间越远，得分越低。
