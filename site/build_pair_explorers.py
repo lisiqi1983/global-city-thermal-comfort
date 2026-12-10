@@ -89,7 +89,7 @@ def render_detail(rows, names, text):
         numbers = [pct(row, field) for field in FRACTIONS]
         bars = "".join(f'<span class="px-{cls}" style="width:{values}"></span>'
                        for cls, values in zip(("cold", "comfortable", "hot"), numbers))
-        data = "".join(f'<div><dt><i class="px-swatch px-{cls}"></i>{name}</dt><dd>{value}</dd></div>'
+        data = "".join(f'<div><dt><i class="px-swatch px-{cls}" aria-hidden="true"></i>{name}</dt><dd>{value}</dd></div>'
                        for name, cls, value in zip(text["bands"], ("cold", "comfortable", "hot"), numbers))
         cards.append(f'<div class="px-card"><strong>{name}</strong><div class="px-strip" aria-hidden="true">{bars}</div><dl>{data}</dl></div>')
     return "".join(cards)
@@ -140,7 +140,7 @@ def build(slug, ids, names, default, month, zh, output):
     fragment = render(all_rows, default, month, names, zh)
     if output:
         output.mkdir(parents=True, exist_ok=True)
-        (output / (folder.name + "_embed.html")).write_text(fragment + "\n", encoding="utf-8")
+        (output / (folder.name + "_embed.html")).write_text(fragment + "\n", encoding="utf-8", newline="\n")
     else:
         page = folder / "index.html"
         html = page.read_text(encoding="utf-8")
@@ -148,7 +148,7 @@ def build(slug, ids, names, default, month, zh, output):
             raise ValueError(f"Missing unique explorer boundaries in {page}")
         before, inside = html.split(BEGIN)
         _, after = inside.split(END)
-        page.write_text(before + BEGIN + "\n" + fragment + "\n" + END + after, encoding="utf-8")
+        page.write_text(before + BEGIN + "\n" + fragment + "\n" + END + after, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

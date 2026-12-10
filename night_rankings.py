@@ -12,7 +12,7 @@ from seasonal_rankings import quarter_temperatures
 
 def read_inputs(path=DATA / "night_inputs.csv"):
     cities = pd.read_csv(DATA / "cities.csv", keep_default_na=False).set_index("city_id")
-    inputs = pd.read_csv(path, float_precision="round_trip")
+    inputs = pd.read_csv(path)
     sums = inputs.set_index(["city_id", "calendar_month"]).sort_index()
     expected = pd.MultiIndex.from_product([cities.index.sort_values(), range(1, 13)], names=sums.index.names)
     pd.testing.assert_index_equal(sums.index, expected, exact=False)

@@ -40,7 +40,7 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path, default=PROJECT / "recomputed-night-inputs.csv")
     args = cli.parse_args()
     cities = pd.read_csv(PROJECT / "data/cities.csv")
-    weights = pd.read_csv(PROJECT / "data/grid_weights.csv", float_precision="round_trip")
+    weights = pd.read_csv(PROJECT / "data/grid_weights.csv")
     points = weights[GRID].drop_duplicates().sort_values(GRID).to_numpy()
     totals = np.zeros((len(cities), 240, len(MEASURES)))
     for year in range(2006, 2026):

@@ -51,9 +51,10 @@ def bundle(name, parts):
 
 def bundles(places):
     script = lambda name: read("site/" + name + ".js")
+    analytics = ["const analyticsConfig=" + json_text(json.loads(read("site/analytics-config.json"))), script("analytics")]
     sources = {"shared":bundle("shared", ["const webPlaces=" + json_text(places), script("language"),
-                                          script("ranking-graphic"), script("explorer"), script("records")]),
-               "method":bundle("method", [script("language"), script("explorer")])}
+                                          script("ranking-graphic"), script("explorer"), script("records"), *analytics]),
+               "method":bundle("method", [script("language"), script("explorer"), *analytics])}
     with (ROOT / "figures/localization/editions.tsv").open(encoding="utf-8", newline="") as fp:
         editions = {r["iso3"]:r["language"] for r in csv.DictReader(fp, delimiter="\t")}
     # The annual chart, search, country ranks and histogram hydrate with a single deferred resource.

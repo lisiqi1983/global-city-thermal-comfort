@@ -111,7 +111,7 @@ def build(fragment_dir=None):
     fragment = render(rows)
     if fragment_dir:
         fragment_dir.mkdir(parents=True, exist_ok=True)
-        (fragment_dir / "quito-bogota-lima_embed.html").write_text(fragment + "\n", encoding="utf-8")
+        (fragment_dir / "quito-bogota-lima_embed.html").write_text(fragment + "\n", encoding="utf-8", newline="\n")
         return
     page = FEATURE / "index.html"
     html = page.read_text(encoding="utf-8")
@@ -119,7 +119,7 @@ def build(fragment_dir=None):
         raise ValueError(f"Missing unique explorer boundaries in {page}")
     before, inner = html.split(BEGIN)
     _, after = inner.split(END)
-    page.write_text(before + BEGIN + "\n" + fragment + "\n" + END + after, encoding="utf-8")
+    page.write_text(before + BEGIN + "\n" + fragment + "\n" + END + after, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
