@@ -58,7 +58,7 @@ def figure(count, rows):
         name = row["city_zh"]
         label = escape(SHORT_NAMES.get(name, name.removesuffix("市")))
         seat = row["scored_area_zh"]
-        short_seat = {"昆明市呈贡区": "呈贡", "曲靖市麒麟区": "麒麟", "大理市下关城区": "下关"}.get(seat, seat)
+        short_seat = {"昆明市呈贡区": "呈贡", "大理市下关城区": "下关"}.get(seat, seat)
         seat_label = f'<small class="yn-seat">{escape(short_seat)}</small>' if seat != name else ""
         province = escape(row["province_zh"])
         region = ' class="yn-local"' if province == "云南" else ""

@@ -243,7 +243,7 @@ city_id	release_name	seat_note	local_name
 12126	Taichung		臺中
 12128	Taipei		臺北
 12135	Kaohsiung		高雄
-110000	Beijing	驻地城区：北京市通州区	北京市
+110000	Beijing		北京市
 120000	Tianjin		天津市
 130100	Shijiazhuang		石家庄市
 130200	Tangshan		唐山市
@@ -469,7 +469,7 @@ city_id	release_name	seat_note	local_name
 522600	Qiandongnan Miao and Dong Autonomous Prefecture	驻地城区：凯里	黔东南苗族侗族自治州
 522700	Qiannan Bouyei and Miao Autonomous Prefecture	驻地城区：都匀	黔南布依族苗族自治州
 530100	Kunming	驻地城区：昆明市呈贡区	昆明市
-530300	Qujing	驻地城区：曲靖市麒麟区	曲靖市
+530300	Qujing		曲靖市
 530400	Yuxi		玉溪市
 530600	Zhaotong		昭通市
 532300	Chuxiong Yi Autonomous Prefecture	驻地城区：楚雄	楚雄彝族自治州
