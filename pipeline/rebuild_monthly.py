@@ -75,7 +75,7 @@ def main():
     cli.add_argument("--out", type=Path)
     args = cli.parse_args()
     cities = pd.read_csv(PROJECT / "data/cities.csv")
-    weights = pd.read_csv(PROJECT / "data/grid_weights.csv", float_precision="round_trip")
+    weights = pd.read_csv(PROJECT / "data/grid_weights.csv")
     points = weights[GRID].drop_duplicates().sort_values(GRID).to_numpy()
     names = SEASONAL_MEASURES if args.seasonal else MEASURES
     totals = np.zeros((len(cities), 240, len(names)), dtype=np.float64)

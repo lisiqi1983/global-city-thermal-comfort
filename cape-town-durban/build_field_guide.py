@@ -60,7 +60,7 @@ def december_chart(data):
             rows.append(f'<tr><th scope="row">{city}<small>{window}</small></th><td class="za-bar-cell"><span class="za-bar" aria-hidden="true">{"".join(segments)}</span></td>{"".join(values)}</tr>')
     return f'''<figure class="za-composition">
   <figcaption><strong>Where December hours fall</strong><span>Share of valid hours in each city and time window, 2006–2025.</span></figcaption>
-  <table><thead><tr><th scope="col">City and local time</th><th class="za-bar-cell" scope="col">Share of hours</th><th scope="col"><i class="za-swatch za-cool"></i>Cool</th><th scope="col"><i class="za-swatch za-comfort"></i>Comfort</th><th scope="col"><i class="za-swatch za-warm"></i>Hot</th></tr></thead>
+  <table><thead><tr><th scope="col">City and local time</th><th class="za-bar-cell" scope="col">Share of hours</th><th scope="col"><i class="za-swatch za-cool" aria-hidden="true"></i>Cool</th><th scope="col"><i class="za-swatch za-comfort" aria-hidden="true"></i>Comfort</th><th scope="col"><i class="za-swatch za-warm" aria-hidden="true"></i>Hot</th></tr></thead>
   <tbody>{"".join(rows)}</tbody></table>
   <p class="za-note">Cool: UTCI below 9 °C. Hot: above 26 °C. Percentages are rounded independently. <a href="december-comfort-bands.svg" download>Save this chart (SVG)</a> · <a href="data.csv" download>December figures (CSV)</a></p>
 </figure>'''

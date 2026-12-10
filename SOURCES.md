@@ -44,7 +44,7 @@ The v1.1.2 gallery uses Unicode CLDR territory display names exposed by Babel 2.
 
 ## How to credit a reuse
 
-For a chart based on this release, a suitable credit is: “Source: Global City Thermal Comfort contributors, v1.1.2 (2026), CC BY 4.0. Weather: Copernicus C3S/ECMWF via Open-Meteo and NASA POWER/CERES. Population and footprints: UN DESA, EC-JRC/GHSL and China's Seventh National Population Census.” Link to the repository and the licence and indicate your changes, for example, “Selected ten cities and rounded to one decimal.” Preserve the relevant provider notices when using third-party fields or their source datasets.
+For a chart based on this release, a suitable credit is: “Source: Global City Thermal Comfort contributors, v1.4.7 (2026), CC BY 4.0. Weather: Copernicus C3S/ECMWF via Open-Meteo and NASA POWER/CERES. Population and footprints: UN DESA, EC-JRC/GHSL and China's Seventh National Population Census.” Link to the repository and the licence and indicate your changes, for example, “Selected ten cities and rounded to one decimal.” Preserve the relevant provider notices when using third-party fields or their source datasets.
 
 ## Calendar and seasonal editions
 
