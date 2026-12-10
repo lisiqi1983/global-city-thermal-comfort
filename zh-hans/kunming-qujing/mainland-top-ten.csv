@@ -1,6 +1,6 @@
 ﻿mainland_rank,global_rank,city_id,city_zh,province_zh,scored_area,scored_area_zh,comfort_score
 1,12,530100,昆明市,云南,"Chenggong, Kunming",昆明市呈贡区,96.52173506255522
-2,17,530300,曲靖市,云南,"Qilin, Qujing",曲靖市麒麟区,95.9050724642853
+2,17,530300,曲靖市,云南,Qujing,曲靖市,95.9050724642853
 3,18,513400,凉山彝族自治州,四川,Xichang,西昌,95.86556283885609
 4,19,530400,玉溪市,云南,Yuxi,玉溪市,95.77922136565616
 5,20,520200,六盘水市,贵州,Liupanshui,六盘水市,95.58511925200027

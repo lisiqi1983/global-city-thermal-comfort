@@ -438,7 +438,7 @@ city_id,city,country_or_area,iso3,province,climate_area,footprint,timezone,weath
 12126,Taichung,"China, Taiwan Province of China",TWN,,Taichung,wup_urban_centre,Asia/Taipei,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
 12128,Taipei,"China, Taiwan Province of China",TWN,,Taipei,wup_urban_centre,Asia/Taipei,7,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
 12135,Kaohsiung,"China, Taiwan Province of China",TWN,,Kaohsiung,wup_urban_centre,Asia/Taipei,4,wup_urban_centre,2025,https://population.un.org/wup/assets/Download/Cities/WUP2025-F21-DEGURBA-Cities_Pop.xlsx
-110000,Beijing,China,CHN,Beijing,"Tongzhou, Beijing",seat_urban_centre,Asia/Shanghai,10,administrative_urban_residents,2020,https://chinacensus.org/zh/census/beijing-1088/
+110000,Beijing,China,CHN,Beijing,Beijing,seat_urban_centre,Asia/Shanghai,10,administrative_urban_residents,2020,https://chinacensus.org/zh/census/beijing-1088/
 120000,Tianjin,China,CHN,Tianjin,Tianjin,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tianjin-1094/
 130100,Shijiazhuang,China,CHN,Hebei,Shijiazhuang,seat_urban_centre,Asia/Shanghai,4,administrative_urban_residents,2020,https://chinacensus.org/zh/census/shijiazhuang-1983/
 130200,Tangshan,China,CHN,Hebei,Tangshan,seat_urban_centre,Asia/Shanghai,5,administrative_urban_residents,2020,https://chinacensus.org/zh/census/tangshan-2045/
@@ -664,7 +664,7 @@ city_id,city,country_or_area,iso3,province,climate_area,footprint,timezone,weath
 522600,Qiandongnan Miao and Dong Autonomous Prefecture,China,CHN,Guizhou,Kaili,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qiandongnan-1169/
 522700,Qiannan Bouyei and Miao Autonomous Prefecture,China,CHN,Guizhou,Duyun,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qiannan-1175/
 530100,Kunming,China,CHN,Yunnan,"Chenggong, Kunming",seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/kunming-2103/
-530300,Qujing,China,CHN,Yunnan,"Qilin, Qujing",seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qujing-2197/
+530300,Qujing,China,CHN,Yunnan,Qujing,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/qujing-2197/
 530400,Yuxi,China,CHN,Yunnan,Yuxi,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/yuxi-2109/
 530600,Zhaotong,China,CHN,Yunnan,Zhaotong,seat_urban_centre,Asia/Shanghai,2,administrative_urban_residents,2020,https://chinacensus.org/zh/census/zhaotong-2115/
 532300,Chuxiong Yi Autonomous Prefecture,China,CHN,Yunnan,Chuxiong,seat_urban_centre,Asia/Shanghai,1,administrative_urban_residents,2020,https://chinacensus.org/zh/census/chuxiong-2164/
