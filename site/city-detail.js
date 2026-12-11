@@ -171,7 +171,18 @@ function pairedAnnual(row, data, pair) {
     block.append(el("h4", tr(name)), stats);
   }
   const targetMethod = document.body.dataset.annualMethod === "li13" ? "index" : "li13";
-  const other = document.querySelector(`[data-annual-switch="${targetMethod}"]`).cloneNode(true);
+  const existing = document.querySelector(`[data-annual-switch="${targetMethod}"]`);
+  let other;
+  if (existing) {
+    other = existing.cloneNode(true);
+  } else {
+    other = el("a", tr(targetMethod === "li13" ? "li.short" : "li.original"));
+    const url = new URL((document.body.dataset.localeRoot || "./") + (targetMethod === "li13" ? "li-13/" : ""), location.href);
+    url.search = location.search;
+    for (const k of ["page", "unit", "low", "high", "start", "end", "slope", "cw", "hw", "years"]) url.searchParams.delete(k);
+    url.hash = location.hash;
+    other.href = url.href;
+  }
   block.append(other, el("p",tr("li.originalMonths"),"city-note"));
   return block;
 }

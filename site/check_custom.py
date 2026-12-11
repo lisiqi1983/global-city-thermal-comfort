@@ -61,9 +61,18 @@ def check(browser, base, screenshot_dir=None):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
 
+    if screenshot_dir:
+        Path(screenshot_dir).mkdir(parents=True, exist_ok=True)
+        page.goto(base, wait_until="domcontentloaded")
+        expect(page.locator("#rows tr")).to_have_count(20, timeout=60000)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
+        page.screenshot(path=str(Path(screenshot_dir) / "home_en_1280.png"))
+
     for lang, config in LOCALES.items():
         home = urljoin(base, config["path"])
         custom_url = urljoin(home, "custom/")
+        page.set_viewport_size({"width": 1280, "height": 900})
         page.goto(custom_url, wait_until="domcontentloaded")
         wait_custom_ready(page)
         assert page.locator("#rows tr").evaluate_all("ns => ns.map(n => n.dataset.cityId)") == base_top20
@@ -72,13 +81,30 @@ def check(browser, base, screenshot_dir=None):
         # Verify Belgrade (#176) & Maputo (#177) exact baseline ranks are preserved on default 9-26C
         assert page.evaluate("""() => state.rows.every((r, idx) =>
             Number(r.rank) === r.origRank && r.rankDelta === 0)""")
-        expect(page.locator('.annual-methods [aria-current]')).to_have_attribute("data-annual-switch", "custom")
+        expect(page.locator('.sections-nav a[aria-current="page"]')).to_have_attribute("href", "./")
+        assert page.locator(".annual-methods").count() == 0
+        assert page.locator(".map-panel").count() == 0
+        assert page.locator("section.intro").count() == 1
+        assert page.evaluate("() => [getComputedStyle(document.getElementById('custom-low')).height, getComputedStyle(document.getElementById('custom-high')).height]") == ["28px", "28px"]
 
-        # Test Li-13 preset matches published data/li13/v1/ranking.csv top-20
+        for width, height in ((1280, 900), (1024, 768)):
+            page.set_viewport_size({"width": width, "height": height})
+            check_width(page)
+            ys = page.locator(".custom-quick-months button").evaluate_all("els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+            assert len(ys) == 5 and max(ys) - min(ys) <= 2, (lang, width, ys)
+            if screenshot_dir:
+                page.evaluate("window.scrollTo(0, 0)")
+                page.wait_for_timeout(150)
+                page.screenshot(path=str(Path(screenshot_dir) / f"custom_{lang.lower()}_{width}.png"))
+
+        page.set_viewport_size({"width": 1280, "height": 900})
+        # Test Li-13 preset matches published data/li13/v1/ranking.csv top-20 & caption spacing
         page.locator('[data-preset="li13"]').click()
         assert page.locator("#rows tr").evaluate_all("ns => ns.map(n => n.dataset.cityId)") == li13_top20
         assert page.locator(".rank-delta").count() == 20
-        print(f"[{lang}] default & li13 preset matched published rankings.", flush=True)
+        caption = page.locator(".custom-band-caption").first.text_content()
+        assert " · " in caption and not any(ch != " " and caption[i:i+2] == "· " for i, ch in enumerate(caption[1:]) if caption[i-1] != " "), caption
+        print(f"[{lang}] default, layout & li13 preset matched published rankings.", flush=True)
 
     # Test unit toggle F <-> C recomputes live & matches direct URL reload
     page.goto(base + "custom/", wait_until="domcontentloaded")
@@ -126,18 +152,18 @@ def check(browser, base, screenshot_dir=None):
     page.locator("#ranking-graphic summary").click()
 
     if screenshot_dir:
-        page.evaluate("window.scrollTo(0, 230)")
-        page.wait_for_timeout(250)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(200)
         page.screenshot(path=str(Path(screenshot_dir) / "custom_en_55_85F_desktop.png"))
     print("[en] 55-85 F live scores, °F canvas & deep-link modal verified vs Python reference.", flush=True)
 
     # Mobile check (worldwide & scoped CHN) + screenshot on 55-85 F
-    for width in (320, 390, 768, 1280):
+    for width in (320, 390, 768, 1024, 1280):
         page.set_viewport_size({"width": width, "height": 844})
         check_width(page)
         if width == 390 and screenshot_dir:
             page.evaluate("window.scrollTo(0, 0)")
-            page.wait_for_timeout(250)
+            page.wait_for_timeout(200)
             page.screenshot(path=str(Path(screenshot_dir) / "custom_en_55_85F_mobile.png"))
     page.set_viewport_size({"width": 390, "height": 844})
     page.locator("#country").select_option("CHN")
@@ -188,8 +214,8 @@ def check(browser, base, screenshot_dir=None):
     assert qs["low"] == ["15"] and qs["high"] == ["28"] and qs["start"] == ["12"] and qs["end"] == ["2"]
     assert qs["country"] == ["CHN"] and qs["slope"] == ["steep"] and qs["cw"] == ["1.5"]
     if screenshot_dir:
-        page.evaluate("window.scrollTo(0, 230)")
-        page.wait_for_timeout(250)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(200)
         page.screenshot(path=str(Path(screenshot_dir) / "custom_zh_winter_desktop.png"))
 
     # CSV download from .sectionhead button
@@ -208,20 +234,37 @@ def check(browser, base, screenshot_dir=None):
     assert page.locator("#custom-low").input_value() == "43"
     assert page.locator("#custom-high").input_value() == "86"
 
-    # Switch back to Original tab -> custom params (including years) stripped, country preserved
+    # Navigation between Custom, modal annualPair link, Homepage custom-entry, and Annual nav link
+    page.goto(base + "custom/?country=CHN&low=15&high=28&years=2021-2025#city-530100", wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    expect(page.locator("dialog[open] .annual-pair a")).to_be_visible(timeout=30000)
+    page.locator("dialog[open] .annual-pair a").click()
+    expect(page.locator("body")).to_have_attribute("data-annual-method", "li13")
+    assert page.url.endswith("#city-530100"), page.url
+    qs_pair = parse_qs(urlsplit(page.url).query)
+    assert qs_pair.get("country") == ["CHN"]
+    assert not any(k in qs_pair for k in ("low", "high", "unit", "start", "end", "slope", "cw", "hw", "years")), qs_pair
+
+    page.goto(base + "?country=CHN", wait_until="domcontentloaded")
+    expect(page.locator("#country")).to_have_value("CHN")
+    page.locator(".hero-sublinks .custom-entry").click()
+    wait_custom_ready(page)
+    expect(page.locator("#country")).to_have_value("CHN")
+    assert parse_qs(urlsplit(page.url).query).get("country") == ["CHN"]
+
     page.goto(base + "custom/?country=CHN&low=15&high=28&years=2021-2025", wait_until="domcontentloaded")
     wait_custom_ready(page)
-    page.locator('[data-annual-switch="index"]').click()
+    page.locator(".sections-nav a").first.click()
     expect(page.locator("body")).to_have_attribute("data-annual-method", "original")
     qs_back = parse_qs(urlsplit(page.url).query)
-    assert qs_back.get("country") == ["CHN"]
-    assert not any(k in qs_back for k in ("low", "high", "unit", "start", "end", "slope", "cw", "hw", "years")), qs_back
+    assert not any(k in qs_back for k in ("low", "high", "unit", "start", "end", "slope", "cw", "hw", "years", "country")), qs_back
 
-    # Test recent 5-year (2021-2025) block lazy-load + deep-link + graphic + 2-block merge (2016-2025)
+    # Test recent 5-year (2021-2025) block lazy-load + hero year sync + deep-link + graphic + 2-block merge (2016-2025)
     page.set_viewport_size({"width": 1280, "height": 900})
     page.goto(base + "custom/?years=2021-2025#city-3883", wait_until="domcontentloaded")
     wait_custom_ready(page)
     expect(page.locator("#custom-years")).to_have_value("2021-2025")
+    expect(page.locator("#custom-hero-years")).to_have_text("2021–2025")
     js_ids_r5 = page.locator("#rows tr").evaluate_all("ns => ns.map(n => Number(n.dataset.cityId))")
     assert js_ids_r5 == list(ref_recent5.city_id[:20]), (js_ids_r5[:5], list(ref_recent5.city_id[:5]))
     expect(page.locator("dialog[open] .city-context h3")).to_contain_text("2021–2025")
@@ -239,14 +282,14 @@ def check(browser, base, screenshot_dir=None):
     assert "2021–2025" in y_labels, y_labels[:8]
     page.locator("#ranking-graphic summary").click()
     if screenshot_dir:
-        page.evaluate("window.scrollTo(0, 230)")
-        page.wait_for_timeout(200)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(150)
         page.screenshot(path=str(Path(screenshot_dir) / "custom_en_2021_2025_desktop.png"))
     page.set_viewport_size({"width": 390, "height": 844})
     check_width(page)
     if screenshot_dir:
         page.evaluate("window.scrollTo(0, 0)")
-        page.wait_for_timeout(200)
+        page.wait_for_timeout(150)
         page.screenshot(path=str(Path(screenshot_dir) / "custom_en_2021_2025_mobile.png"))
 
     # Switch dynamically via #custom-years to 2016-2025 (2-block merge) and verify top-20 match Python reference

@@ -1,3 +1,10 @@
+body[data-annual-method="custom"] .intro {
+  margin:14px 0 16px;
+  padding:18px clamp(20px,2.8vw,32px) 20px;
+}
+body[data-annual-method="custom"] .intro .period {margin:0 0 6px}
+body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.85rem,2.9vw,2.55rem)}
+body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;line-height:1.5;max-width:78ch}
 .custom-panel {
   background:#f5f6ee;
   border:1px solid #d9dfd3;
@@ -80,7 +87,7 @@
 }
 .custom-spectrum {
   display:grid;
-  gap:5px;
+  gap:6px;
 }
 .custom-spectrum-head {
   display:flex;
@@ -147,6 +154,9 @@
   inset:0;
   width:100%;
   height:28px;
+  min-height:0;
+  border:0;
+  border-radius:0;
   margin:0;
   padding:0;
   background:transparent;
@@ -199,6 +209,7 @@
 .custom-ticks {
   display:flex;
   justify-content:space-between;
+  margin-top:2px;
   font-size:.73rem;
   color:var(--muted);
   font-variant-numeric:tabular-nums;
@@ -275,12 +286,14 @@
 }
 .custom-quick-months {
   display:flex;
-  flex-wrap:wrap;
-  gap:5px;
+  flex-wrap:nowrap;
+  gap:4px;
 }
 .custom-quick-months button {
-  padding:3px 8px;
-  font-size:.75rem;
+  flex:1 1 auto;
+  white-space:nowrap;
+  padding:3px 6px;
+  font-size:.74rem;
   min-height:27px;
 }
 .custom-footer-row {
@@ -349,6 +362,10 @@
   width:100%;
   accent-color:var(--pine);
   height:24px;
+  min-height:0;
+  border:0;
+  padding:0;
+  background:transparent;
   margin:0;
   cursor:pointer;
 }
@@ -440,6 +457,8 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   .custom-months {border-inline-start:0;padding-inline-start:0;border-top:1px solid #d5ddd0;padding-top:10px}
 }
 @media(max-width:760px) {
+  body[data-annual-method="custom"] .intro {margin:10px 0 12px;padding:14px 15px 15px}
+  body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.6rem,6.8vw,2.1rem)}
   .custom-panel {padding:11px;gap:9px;margin-bottom:10px}
   .custom-presets {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .custom-presets::-webkit-scrollbar {display:none}
@@ -468,4 +487,7 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   .head-action-btn {flex:1 1 auto;font-size:.78rem;padding:5px 9px}
   [data-layout="visual"].is-scoped .ranking-table tr {grid-template-columns:3.1rem 2.3rem minmax(0,1fr) auto}
   td[data-field="world"] .rank-delta {font-size:.67rem}
+}
+@media(max-width:440px) {
+  .custom-quick-months {flex-wrap:wrap}
 }

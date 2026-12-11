@@ -37,7 +37,7 @@ def check_catalogs():
 
 def check_pages():
     pages = 0
-    for name in [*PAGES, "li13", "custom"]:
+    for name in [*PAGES, "li13"]:
         alternates = {code: PUBLIC + entry["path"] + route(name) for code, entry in i18n.LOCALES.items()}
         alternates["x-default"] = alternates["en"]
         for code, config in i18n.LOCALES.items():
@@ -72,6 +72,7 @@ def check_pages():
                     expected = [row["city_id"] for row in list(csv.DictReader(fp))[:20]]
                 assert [row["data-city-id"] for row in doc.select("#rows tr")] == expected
                 assert doc.select_one(".annual-methods [aria-current]")["data-annual-switch"] == name
+                assert doc.select_one(".hero-sublinks .custom-entry") is not None
             if name == "li13":
                 assert doc.h1.get_text(strip=True) == i18n.page_label("li.title", code)
                 assert doc.select_one('th[data-field="band"]').get_text(strip=True) == i18n.page_label("li.bandHours", code)
@@ -79,7 +80,11 @@ def check_pages():
             if name == "custom":
                 assert doc.h1.get_text(strip=True) == i18n.page_label("custom.title", code)
                 assert doc.select_one('th[data-field="band"]').get_text(strip=True) == i18n.page_label("custom.bandHours", code)
-                assert doc.select_one(".annual-methods [aria-current]")["data-annual-switch"] == "custom"
+                assert doc.select_one('.sections-nav a[aria-current="page"]').get_text(strip=True) == i18n.page_label("nav.custom", code)
+                assert doc.select_one("section.intro") is not None
+                assert doc.select_one(".map-panel") is None
+                assert doc.select_one(".annual-methods") is None
+                assert doc.select_one("#custom-hero-years") is not None
                 assert doc.select_one("#custom-controls") is not None
             pages += 1
     print(f"Verified {pages} localized pages, catalogs, canonical URLs and reciprocal language links.")

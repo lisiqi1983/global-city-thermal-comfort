@@ -2,8 +2,10 @@
 .hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
 .hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
 .hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
-.hero .annual-methods .compare-methods {padding-inline:4px;text-underline-offset:.2em}
-@media(min-width:761px){.hero .annual-methods .compare-methods {flex-basis:100%;padding-inline:0;padding-top:2px;font-size:.84rem;opacity:.92}}
+.hero .hero-sublinks {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:.65rem 0 0}
+.hero .hero-sublinks a {color:#f5f8ef;font-weight:600;font-size:.86rem;opacity:.94;text-underline-offset:.22em}
+.hero .hero-sublinks .custom-entry {color:var(--gold);text-decoration:none;font-weight:650}
+.hero .hero-sublinks .custom-entry:hover {text-decoration:underline}
 .li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
 .li13-downloads a:last-child {flex-basis:100%}
 .li13-downloads img {width:min(100%,640px);height:auto}

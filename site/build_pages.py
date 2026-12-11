@@ -14,7 +14,7 @@ from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_ch
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
 PUBLIC = "https://lisiqi1983.github.io/global-city-thermal-comfort/"
-PAGES = {"index":"nav.annual", "monthly":"nav.monthly", "seasonal":"nav.seasonal", "night":"nav.night", "method":"nav.method"}
+PAGES = {"index":"nav.annual", "monthly":"nav.monthly", "seasonal":"nav.seasonal", "night":"nav.night", "custom":"nav.custom", "method":"nav.method"}
 ANNUAL_FILES = {"index":"data/ranking.csv", "li13":"data/li13/v1/ranking.csv"}
 DEFAULT_SLICES = {
     "monthly":"monthly/01.csv", "night":"night/annual.csv",
@@ -78,8 +78,9 @@ def navigation(page, lang, translate, messages, prefix):
     nav, switches = [], []
     local = "../" if page in ("li13", "custom") else ""
     for target, label in PAGES.items():
-        current = ' aria-current="page"' if target == page or (page in ("li13", "custom") and target == "index") else ""
-        nav.append(f'<a href="{local + route(target) or "./"}"{current}>{escape(translate(label))}</a>')
+        current = ' aria-current="page"' if target == page or (page == "li13" and target == "index") else ""
+        href = "./" if target == page == "custom" else (local + route(target) or "./")
+        nav.append(f'<a href="{href}"{current}>{escape(translate(label))}</a>')
     for code, config in LOCALES.items():
         current = ' aria-current="true"' if code == lang else ""
         href = prefix + config["path"] + route(page) or "./"
@@ -133,25 +134,44 @@ def annual_controls(doc, page, lang, translate, messages):
     menu["aria-label"] = translate("li.switchLabel")
     menu["role"] = "group"
     for key, href, label in [("index", local or "./", "li.original"),
-                             ("li13", "./" if li13 else local + "li-13/", "li.short"),
-                             ("custom", "./" if custom else local + "custom/", "custom.tab")]:
+                             ("li13", "./" if li13 else local + "li-13/", "li.short")]:
         link = doc.new_tag("a", href=href, attrs={"data-annual-switch":key})
         link.string = translate(label)
         if key == page:
             link["aria-current"] = "page"
         menu.append(link)
-    compare = doc.new_tag("a", href=local + "method.html#annual-methods", attrs={"class":"compare-methods"})
-    compare.string = translate("li.compare")
-    menu.append(compare)
     if not custom:
+        sublinks = doc.new_tag("div", attrs={"class":"hero-sublinks"})
+        compare = doc.new_tag("a", href=local + "method.html#annual-methods", attrs={"class":"compare-methods"})
+        compare.string = translate("li.compare")
         download = doc.new_tag("a", href="#charts")
         download.string = translate("annual.download")
-        menu.append(download)
+        custom_entry = doc.new_tag("a", href=local + "custom/", attrs={"class":"custom-entry", "data-preserve-filter":""})
+        custom_entry.string = translate("annual.customLink")
+        sublinks.extend([compare, download, custom_entry])
+        menu.insert_after(sublinks)
     doc.select_one(".lead").string = translate("custom.lead" if custom else ("li.lead" if li13 else "li.baseLead"))
     band = doc.new_tag("small")
     band.string = "13–26 °C UTCI" if li13 else "9–26 °C UTCI"
     doc.select_one(".exposure-key").append(band)
     if custom:
+        hero = doc.select_one(".hero")
+        hero["class"] = ["intro"]
+        hero.attrs.pop("aria-labelledby", None)
+        map_panel = hero.select_one(".map-panel")
+        if map_panel:
+            map_panel.decompose()
+        menu.decompose()
+        if hero.div:
+            hero.div.unwrap()
+        period = hero.select_one(".period")
+        if period and period.contents:
+            first_text = str(period.contents[0])
+            if "2006–2025" in first_text:
+                years_tag = doc.new_tag("time", id="custom-hero-years")
+                years_tag.string = "2006–2025"
+                period.contents[0].replace_with(years_tag)
+                years_tag.insert_after(first_text.replace("2006–2025", "", 1))
         doc.h1.string = translate("custom.title")
         controls = doc.new_tag("section", id="custom-controls", attrs={"class":"custom-panel", "aria-label":messages["custom.controlsLabel"]})
         doc.select_one("#rankings .filters").insert_before(controls)
@@ -268,7 +288,7 @@ if __name__ == "__main__":
     build_city_catalogs()
     places = json.loads(read("site/locales/places.json"))
     assets = bundles(places)
-    for page in [*PAGES, "li13", "custom"]:
+    for page in [*PAGES, "li13"]:
         name = "index.html" if page in ("li13", "custom") else page + ".html"
         source = read("site/templates/" + name)
         for code, config in LOCALES.items():

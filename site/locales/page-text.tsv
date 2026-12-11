@@ -29,6 +29,7 @@ rankings.countryRank	Country or area rank	Puesto en el país o territorio	国家
 chart.show	Chart this page of results	Ver gráfico de esta página de resultados	查看本页榜图
 chart.download	Download chart (PNG)	Descargar el gráfico (PNG)	下载本页榜图（PNG）
 nav.night	Nightlife	Vida nocturna	夜生活榜
+nav.custom	Custom	Personalizado	自定义榜
 night.heading	Outdoor comfort for nightlife	Confort al aire libre para la vida nocturna	城市夜生活舒适榜
 night.title	Outdoor comfort for nightlife · Global City Thermal Comfort	Confort al aire libre para la vida nocturna · Global City Thermal Comfort	城市夜生活舒适榜 · 全球城市户外热舒适度
 night.description	Compare the weather for a night out in 689 urban areas, from 8 p.m. to 2 a.m. local time. See the full year, a month, your travel dates by month or each city’s cold and warm seasons.	Compara el tiempo para salir de noche en 689 áreas urbanas, de 20:00 a 02:00, hora local. Elige todo el año, un mes, los meses de tu viaje o la época más fría o cálida de cada ciudad.	看 689 个城市地区晚 8 点到次日凌晨 2 点出门有多舒服。可以看全年、单月、各地冷暖季，也可以选自己出行的月份。
@@ -251,9 +252,10 @@ li.rem32	Identical level-1 heat penalty under both methods	Idéntica penalizaci�
 li.credit	13°C scores and charts · v1.5.0 ·	Puntuaciones y gráficos de 13°C · v1.5.0 ·	13°C 榜得分与图表 · v1.5.0 ·
 li.bandHours	Hours at 13–26°C (%)	Horas entre 13 y 26°C (%)	13–26°C 小时占比
 custom.tab	Custom	Personalizado	自定义榜
+annual.customLink	Custom band & years →	Franja y años a medida →	自定义区间与年份 →
 custom.title	Custom outdoor comfort ranking	Clasificación personalizada de confort térmico	自定义体感舒适榜
 custom.description	Choose your own comfort band (°C or °F) and months to rank 689 urban areas using twenty years of daytime climate data (2006–2025).	Elige tu intervalo de confort (°C o °F) y los meses que prefieras para comparar 689 áreas urbanas con veinte años de datos climáticos (2006–2025).	自选舒适温度范围（°C 或 °F）和月份，用 2006–2025 年日间气象数据重新比较全球 689 个城市地区的户外体感。
-custom.lead	Not everyone agrees on 9–26 °C. Choose your own comfort band and months to score all 689 urban areas and see how each moves from the annual ranking.	No todo el mundo coincide con los 9–26 °C. Elige tu intervalo de confort y los meses que quieras para puntuar las 689 áreas urbanas y ver cuánto cambia cada ciudad respecto a la lista anual.	每个人对冷热的接受度不同。自选舒适温度范围和月份，看看 689 个城市地区会怎么排，以及各自较全年 9–26 °C 榜升降了几名。
+custom.lead	Not everyone agrees on 9–26 °C or a 20-year average. Set your own comfort band, months and years to score all 689 urban areas and see how each moves from the annual ranking.	No todo el mundo coincide con los 9–26 °C ni con una media de 20 años. Ajusta el intervalo de confort, los meses y los años para puntuar las 689 áreas urbanas y ver cuánto cambia cada ciudad respecto a la lista anual.	每个人对冷热的接受度不同。自选舒适温度范围、月份和年份，重新给 689 个城市地区打分，并对照原版全年榜看名次升降。
 custom.bandHours	Hours in chosen band	Horas en tu intervalo (%)	自选舒适区占比
 custom.csv	Download current CSV ↓	Descargar el CSV actual ↓	下载当前榜单 CSV ↓
 custom.utciNote	UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F).	El UTCI mide cómo se siente el tiempo al aire libre con sol, viento y humedad, no la temperatura a la sombra. Al sol, una tarde de 24 °C puede acercarse a 29 °C UTCI; con viento, una mañana de 13 °C puede bajar a 9 °C.	UTCI 是综合气温、湿度、风和日晒算出的户外体感温度，不是阴凉处测得的气温。晴天 24 °C 在太阳下，UTCI 可接近 29 °C；13 °C 遇上刮风，会降到 9 °C 左右。
