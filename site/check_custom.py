@@ -18,7 +18,7 @@ if str(SITE) not in sys.path:
     sys.path.insert(0, str(SITE))
 
 from i18n import LOCALES
-from pipeline.build_utci_hist import load_binary, score_from_hist
+from pipeline.build_utci_hist import YEAR_BLOCKS, load_binary, score_from_hist, score_from_hists
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -52,6 +52,10 @@ def check(browser, base, screenshot_dir=None):
 
     ref_warm_f = score_from_hist(hist, (55.0 - 32.0) * 5.0 / 9.0, (85.0 - 32.0) * 5.0 / 9.0)
     ref_winter = score_from_hist(hist, 15.0, 28.0, slope="steep", cold_weight=1.5, start_month=12, end_month=2)
+    h16 = load_binary(YEAR_BLOCKS[2][3])
+    h21 = load_binary(YEAR_BLOCKS[3][3])
+    ref_recent5 = score_from_hist(h21, 9.0, 26.0)
+    ref_recent10 = score_from_hists([h16, h21], 9.0, 26.0)
 
     page = browser.new_page(viewport={"width": 1280, "height": 900})
     errors = []
@@ -204,14 +208,55 @@ def check(browser, base, screenshot_dir=None):
     assert page.locator("#custom-low").input_value() == "43"
     assert page.locator("#custom-high").input_value() == "86"
 
-    # Switch back to Original tab -> custom params stripped, country preserved
-    page.goto(base + "custom/?country=CHN&low=15&high=28", wait_until="domcontentloaded")
+    # Switch back to Original tab -> custom params (including years) stripped, country preserved
+    page.goto(base + "custom/?country=CHN&low=15&high=28&years=2021-2025", wait_until="domcontentloaded")
     wait_custom_ready(page)
     page.locator('[data-annual-switch="index"]').click()
     expect(page.locator("body")).to_have_attribute("data-annual-method", "original")
     qs_back = parse_qs(urlsplit(page.url).query)
     assert qs_back.get("country") == ["CHN"]
-    assert not any(k in qs_back for k in ("low", "high", "unit", "start", "end", "slope", "cw", "hw")), qs_back
+    assert not any(k in qs_back for k in ("low", "high", "unit", "start", "end", "slope", "cw", "hw", "years")), qs_back
+
+    # Test recent 5-year (2021-2025) block lazy-load + deep-link + graphic + 2-block merge (2016-2025)
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.goto(base + "custom/?years=2021-2025#city-3883", wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    expect(page.locator("#custom-years")).to_have_value("2021-2025")
+    js_ids_r5 = page.locator("#rows tr").evaluate_all("ns => ns.map(n => Number(n.dataset.cityId))")
+    assert js_ids_r5 == list(ref_recent5.city_id[:20]), (js_ids_r5[:5], list(ref_recent5.city_id[:5]))
+    expect(page.locator("dialog[open] .city-context h3")).to_contain_text("2021–2025")
+    page.keyboard.press("Escape")
+    expect(page.locator("dialog[open]")).to_have_count(0)
+    page.locator("#ranking-graphic summary").click()
+    page.locator("#ranking-graphic canvas[data-flags-ready]").wait_for(timeout=60000)
+    y_labels = page.evaluate("""() => {
+      const c = document.createElement('canvas'), ctx = c.getContext('2d');
+      const out = [], f = ctx.fillText.bind(ctx);
+      ctx.fillText = (...a) => { out.push(String(a[0])); f(...a); };
+      rankingGraphic.paint(c);
+      return out;
+    }""")
+    assert "2021–2025" in y_labels, y_labels[:8]
+    page.locator("#ranking-graphic summary").click()
+    if screenshot_dir:
+        page.evaluate("window.scrollTo(0, 230)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(Path(screenshot_dir) / "custom_en_2021_2025_desktop.png"))
+    page.set_viewport_size({"width": 390, "height": 844})
+    check_width(page)
+    if screenshot_dir:
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(Path(screenshot_dir) / "custom_en_2021_2025_mobile.png"))
+
+    # Switch dynamically via #custom-years to 2016-2025 (2-block merge) and verify top-20 match Python reference
+    page.set_viewport_size({"width": 1280, "height": 900})
+    page.locator("#custom-years").select_option("2016-2025")
+    wait_custom_ready(page)
+    page.wait_for_function("() => state.params.years === '2016-2025' && state.rows.length === 689 && state.rows[0].years === '2016-2025'")
+    js_ids_r10 = page.locator("#rows tr").evaluate_all("ns => ns.map(n => Number(n.dataset.cityId))")
+    assert js_ids_r10 == list(ref_recent10.city_id[:20]), (js_ids_r10[:5], list(ref_recent10.city_id[:5]))
+    print("[en] 2021-2025 & merged 2016-2025 year-block checks passed.", flush=True)
 
     # Simulated .zbin 404 -> #error shown & controls disabled cleanly
     err_page = browser.new_page()

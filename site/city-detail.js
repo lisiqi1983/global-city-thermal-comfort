@@ -28,9 +28,12 @@ function context(row) {
   if (kind === "seasonal") selection = [selected("aim"), monthRange(row.start_month,row.end_month), selected("profile")];
   if (night) selection = [selected("view"),monthRange(row.start_month,row.end_month)];
   if (kind === "index" && document.body.dataset.annualMethod === "custom" && row.start_month) {
-    selection = [Number(row.start_month) === 1 && Number(row.end_month) === 12
+    const parts = [];
+    if (row.years && row.years !== "2006-2025") parts.push(row.years.replace("-", "–"));
+    parts.push(Number(row.start_month) === 1 && Number(row.end_month) === 12
       ? tr("custom.allMonths")
-      : monthRange(row.start_month, row.end_month)];
+      : monthRange(row.start_month, row.end_month));
+    selection = parts;
   }
   const method = document.body.dataset.annualMethod;
   const title = method === "li13" ? tr("li.title") : method === "custom" ? tr("custom.title") : label(kind === "index" ? "annual" : kind);

@@ -249,12 +249,11 @@ def build(source, page, lang, places, assets):
         render_first_rows(doc, ROOT / ANNUAL_FILES.get(page, "data/ranking.csv"), lang, places, messages)
         # Never present worldwide default rows as a filtered, paged or data-table result.
         style.string += '\nhtml[data-query] :is(#summary,#rows){visibility:hidden}'
-        keys = ["country","q","page","layout"] + (["low","high","unit","start","end","cw","hw","slope"] if page == "custom" else [])
+        keys = ["country","q","page","layout"] + (["low","high","unit","start","end","cw","hw","slope","years"] if page == "custom" else [])
         head_script(doc, f'if ({json.dumps(keys)}.some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";')
     if page == "custom":
-        preload = doc.new_tag("link", rel="preload", href=prefix + "site/custom-data/v1.5.1/utci-monthly-1c.zbin",
-                              attrs={"as":"fetch", "crossorigin":"anonymous"})
-        doc.head.append(preload)
+        hist_url = prefix + "site/custom-data/v1.5.1/utci-monthly-1c.zbin"
+        head_script(doc, 'if (!new URLSearchParams(location.search).get("years")) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href=' + json_text(hist_url) + ';document.head.append(p); }')
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]
         head_script(doc, 'if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href='+json_text(url)+';document.head.append(p); }')

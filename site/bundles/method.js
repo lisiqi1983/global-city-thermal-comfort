@@ -57,7 +57,7 @@ function updateLanguageLinks() {
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw"]) target.searchParams.delete(k);
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;
@@ -399,6 +399,9 @@ const analyticsConfig={"goatcounter_code":"lisiqi00","allowed_hosts":["lisiqi198
     if (sel && sel.value) track("event/filter-country/" + sel.value, "Filter country " + sel.value);
   });
 
+  window.addEventListener("custom:years", event => {
+    if (event.detail) track("event/custom-years/" + event.detail, "Custom years " + event.detail);
+  });
   window.addEventListener("custom:preset", event => {
     if (event.detail) track("event/custom-preset/" + event.detail, "Custom preset " + event.detail);
   });
