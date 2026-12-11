@@ -54,7 +54,12 @@ function updateLanguageLinks() {
   for (const link of document.querySelectorAll("[data-language],[data-annual-switch]")) {
     const target = new URL(link.href);
     target.search = location.search;
-    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) target.searchParams.delete("page");
+    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
+      target.searchParams.delete("page");
+      if (link.dataset.annualSwitch !== "custom") {
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw"]) target.searchParams.delete(k);
+      }
+    }
     target.hash = location.hash;
     link.href = target.href;
   }
@@ -170,7 +175,7 @@ const explorerUI = (() => {
   cityDialog.className = "city-dialog";
   cityDialog.setAttribute("aria-labelledby", "city-dialog-title");
   document.body.append(cityDialog);
-  let cityLinks = new Map(), currentCity = "", returnFocus, cityGeneration = 0;
+  let cityLinks = new Map(), currentCity = "", currentRow = null, returnFocus, cityGeneration = 0;
   function hideCity() {
     if (history.state?.cityDialog === location.hash) {
       history.back();
@@ -204,6 +209,7 @@ const explorerUI = (() => {
     if (!match) {
       const previousId = currentCity;
       currentCity = "";
+      currentRow = null;
       cityGeneration++;
       if (cityDialog.open) {
         cityDialog.close();
@@ -211,10 +217,11 @@ const explorerUI = (() => {
       }
       return;
     }
-    if (currentCity === id && cityDialog.open) return;
-    currentCity = id;
-    const generation = ++cityGeneration;
     const {row, link} = match;
+    if (currentCity === id && currentRow === row && cityDialog.open) return;
+    currentCity = id;
+    currentRow = row;
+    const generation = ++cityGeneration;
     returnFocus = link;
     const title = document.createElement("h2"), close = document.createElement("button");
     title.id = "city-dialog-title";
@@ -242,7 +249,7 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=1.5.0")), file, cityText()]).then(async ([detail, data, labels]) => {
+    Promise.all([import(asset("site/city-detail.js?v=1.5.1")), file, cityText()]).then(async ([detail, data, labels]) => {
       const pair = document.body.dataset.annualMethod ? await detail.annualPair(id) : null;
       if (generation !== cityGeneration) return;
       detail.render(body, row, data, labels, pair);
@@ -250,7 +257,7 @@ const explorerUI = (() => {
       if (generation !== cityGeneration) return;
       const retry = document.createElement("button");
       retry.textContent = tr("retry"); retry.type = "button";
-      retry.onclick = () => { currentCity = ""; syncCity(); };
+      retry.onclick = () => { currentCity = ""; currentRow = null; syncCity(); };
       body.textContent = tr("cityLoadError")+" ";
       body.append(retry);
     });
@@ -281,7 +288,7 @@ const explorerUI = (() => {
     const scoped=!!document.getElementById("country").value;
     body.classList.toggle("is-scoped",scoped);
     const sample=rows[0];
-    limits.textContent=sample ? (sample.target_low_c??9)+"–"+(sample.target_high_c??26)+" °C UTCI" : "";
+    limits.textContent=sample ? (sample.target_band_label || ((sample.target_low_c??9)+"–"+(sample.target_high_c??26)+" °C UTCI")) : "";
     headingBand.textContent=limits.textContent;
     const headers=[...table.tHead.rows[0].cells].filter(h=>!h.hidden && h.dataset.field!=="exposure");
     const rendered=table.tBodies[0].rows;
@@ -379,7 +386,7 @@ const analyticsConfig={"goatcounter_code":"lisiqi00","allowed_hosts":["lisiqi198
       track("event/export-png/" + page, "Export PNG " + page);
       return;
     }
-    const dl = event.target.closest("a[download]");
+    const dl = event.target.closest("a[download]:not([data-custom-csv])");
     if (dl) {
       const href = (dl.getAttribute("href") || "").split("?")[0].split("#")[0];
       const base = href.split("/").pop();
@@ -391,6 +398,12 @@ const analyticsConfig={"goatcounter_code":"lisiqi00","allowed_hosts":["lisiqi198
     const sel = event.target.closest("select#country");
     if (sel && sel.value) track("event/filter-country/" + sel.value, "Filter country " + sel.value);
   });
+
+  window.addEventListener("custom:preset", event => {
+    if (event.detail) track("event/custom-preset/" + event.detail, "Custom preset " + event.detail);
+  });
+  window.addEventListener("custom:share", () => track("event/custom-share", "Custom share link"));
+  window.addEventListener("custom:csv", () => track("event/custom-csv", "Custom CSV download"));
 
   schedule();
 })();

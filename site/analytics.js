@@ -45,7 +45,7 @@
       track("event/export-png/" + page, "Export PNG " + page);
       return;
     }
-    const dl = event.target.closest("a[download]");
+    const dl = event.target.closest("a[download]:not([data-custom-csv])");
     if (dl) {
       const href = (dl.getAttribute("href") || "").split("?")[0].split("#")[0];
       const base = href.split("/").pop();
@@ -57,6 +57,12 @@
     const sel = event.target.closest("select#country");
     if (sel && sel.value) track("event/filter-country/" + sel.value, "Filter country " + sel.value);
   });
+
+  window.addEventListener("custom:preset", event => {
+    if (event.detail) track("event/custom-preset/" + event.detail, "Custom preset " + event.detail);
+  });
+  window.addEventListener("custom:share", () => track("event/custom-share", "Custom share link"));
+  window.addEventListener("custom:csv", () => track("event/custom-csv", "Custom CSV download"));
 
   schedule();
 })();

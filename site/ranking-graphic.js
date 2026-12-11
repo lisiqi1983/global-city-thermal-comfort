@@ -10,7 +10,7 @@ const rankingGraphic = (() => {
     cold:"#81b6e1", coldLine:"#47769b", middle:"#135746", hot:"#b8522f", gold:"#ebc77d", light:"#fffdf7"};
   const fonts = '"Segoe UI", "Noto Sans", "Microsoft YaHei", sans-serif';
   const serif = 'Georgia, "Noto Serif SC", "Songti SC", serif';
-  const editions = {annual:"1.1.0",li13:"1.5.0",monthly:"1.2.0",seasonal:"1.3.0",night:"1.4.0"};
+  const editions = {annual:"1.1.0",li13:"1.5.0",custom:"1.5.1",monthly:"1.2.0",seasonal:"1.3.0",night:"1.4.0"};
   let flags, flagsTask, coldPattern;
   async function loadFlagAtlas() {
     const response = await fetch(asset("site/flags/v7.6.0/atlas.json"));
@@ -84,10 +84,12 @@ const rankingGraphic = (() => {
   function context() {
     const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
     let title, period, headline;
-    if (kind === "annual" || kind === "li13") {
-      title = tr(kind === "li13" ? "li.title" : "chart.annualTitle");
-      period = tr("chart.fullYear");
-      headline = tr(kind === "li13" ? "li.chartHeadline" : "chart.annualHeadline");
+    if (kind === "annual" || kind === "li13" || kind === "custom") {
+      title = tr(kind === "li13" ? "li.title" : kind === "custom" ? "custom.chartTitle" : "chart.annualTitle");
+      period = kind === "custom" && sample && (Number(sample.start_month) !== 1 || Number(sample.end_month) !== 12)
+        ? rangeName(sample.start_month, sample.end_month)
+        : tr("chart.fullYear");
+      headline = tr(kind === "li13" ? "li.chartHeadline" : kind === "custom" ? "custom.chartHeadline" : "chart.annualHeadline");
     } else if (kind === "monthly") {
       title = tr("chart.monthlyTitle");
       period = pick("month");
@@ -104,10 +106,15 @@ const rankingGraphic = (() => {
     }
     const code = el("country").value;
     const scope = code ? countryName(sample) : tr("chart.worldwide");
+    const fmtWeight = v => Number(v).toLocaleString(locale);
+    const customWeights = kind === "custom" && sample && (Number(sample.cold_weight) !== 1 || Number(sample.heat_weight) !== 1);
     return {title,headline,period,scope,code,night,seasonal,
-      limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : kind === "li13" ? "13–26" : "9–26",
+      limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : kind === "custom" && sample ? sample.target_low_c+"–"+sample.target_high_c : kind === "li13" ? "13–26" : "9–26",
+      bandLabel:kind === "custom" && sample ? sample.target_band_label : "",
+      bandSlug:kind === "custom" && sample ? sample.band_slug : "",
+      steepCold:kind === "custom" && sample && sample.cold_slope === "steep",
       localMonths:seasonal || (night && el("view").value.startsWith("local-")),
-      weights:seasonal ? tr("chart.coldLoss")+" ×"+sample.cold_weight+" / "+tr("chart.heatLoss")+" ×"+sample.heat_weight : ""};
+      weights:seasonal || customWeights ? tr("chart.coldLoss")+" ×"+fmtWeight(sample.cold_weight)+" / "+tr("chart.heatLoss")+" ×"+fmtWeight(sample.heat_weight) : ""};
   }
   function paint(canvas, compact=false, count=pageRows.length) {
     if (!pageRows.length) return;
@@ -256,15 +263,18 @@ const rankingGraphic = (() => {
     const fy=H-footer;box(0,fy,width,footer,"#e5eadd");
     const valid=tr("chart.validHours");
     const ruleText=tr("chart.ties");
-    const bandType=info.seasonal || kind === "li13" ? tr("chart.selectedBand") :
+    const bandType=info.seasonal || kind === "li13" || kind === "custom" ? tr("chart.selectedBand") :
       tr(info.night ? "chart.band" : "chart.noStressBand");
-    const band=valid+"  ·  "+bandType+" "+info.limits+" °C"+tr("chart.utci")+(info.weights?"  ·  "+info.weights:"");
+    const bandDetail=info.bandLabel
+      ? bandType+" "+info.bandLabel+(info.steepCold ? "  ·  "+tr("custom.graphicSteep") : "")
+      : bandType+" "+info.limits+" °C"+tr("chart.utci");
+    const band=valid+"  ·  "+bandDetail+(info.weights?"  ·  "+info.weights:"");
     const credit="Global City Thermal Comfort contributors  ·  CC BY 4.0  ·  flag-icons (MIT)";
     if(!compact) {
       label(edge,fy+29,band,25,colors.ink,600,"left",width-2*edge);
       label(edge,fy+63,ruleText,23,colors.ink,450);
       label(edge,fy+103,credit,23,colors.muted,450);
-      const route = kind === "li13" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"li-13/" : "";
+      const route = kind === "li13" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"li-13/" : kind === "custom" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"custom/" : "";
       label(edge,fy+139,"lisiqi1983.github.io/global-city-thermal-comfort/"+route,23,colors.muted,450);
     } else {
       label(edge,fy+16,band,19,colors.ink,600,"left",width-2*edge);
@@ -299,7 +309,7 @@ const rankingGraphic = (() => {
     await loadFlagsAfterPaint();
     if (!pageRows.length) return;
     paint(canvas);
-    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,panel.dataset.artEdition].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
+    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.bandSlug||"",info.code||"world",info.period,first+1,locale,panel.dataset.artEdition].filter(Boolean).join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
     canvas.toBlob(blob=>{
       if(!blob) return;
       const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download=filename+".png";a.click();

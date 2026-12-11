@@ -27,7 +27,13 @@ function context(row) {
   if (kind === "monthly") selection = [selected("month")];
   if (kind === "seasonal") selection = [selected("aim"), monthRange(row.start_month,row.end_month), selected("profile")];
   if (night) selection = [selected("view"),monthRange(row.start_month,row.end_month)];
-  const title = document.body.dataset.annualMethod === "li13" ? tr("li.title") : label(kind === "index" ? "annual" : kind);
+  if (kind === "index" && document.body.dataset.annualMethod === "custom" && row.start_month) {
+    selection = [Number(row.start_month) === 1 && Number(row.end_month) === 12
+      ? tr("custom.allMonths")
+      : monthRange(row.start_month, row.end_month)];
+  }
+  const method = document.body.dataset.annualMethod;
+  const title = method === "li13" ? tr("li.title") : method === "custom" ? tr("custom.title") : label(kind === "index" ? "annual" : kind);
   return [title, ...selection,
     night ? label("dark") : label("day")].filter(Boolean).join(" · ");
 }
@@ -44,7 +50,7 @@ function current(row, data) {
   else stats.append(metric(label("local",{country}),rank(local,row.graphicLocalTie)+" / "+data.count));
   block.append(stats);
   const info = el("p",null,"city-band-label");
-  info.textContent = label("periods")+" · "+label("band")+" "+(row.target_low_c ?? 9)+"–"+(row.target_high_c ?? 26)+" °C UTCI";
+  info.textContent = label("periods")+" · "+label("band")+" "+(row.target_band_label || ((row.target_low_c ?? 9)+"–"+(row.target_high_c ?? 26)+" °C UTCI"));
   const bar = el("div",null,"exposure-bar"), values = el("div",null,"exposure-key city-key");
   bar.setAttribute("aria-hidden","true");
   ["cold","band","hot"].forEach((key,index) => {
@@ -59,8 +65,17 @@ function current(row, data) {
   const coldLoss = row.cold_loss ?? (Number(row.cold_penalty) * 100 / 16425);
   const heatLoss = row.heat_loss ?? (Number(row.heat_penalty) * 100 / 16425);
   if (Number.isFinite(Number(coldLoss)) && Number.isFinite(Number(heatLoss))) {
-    const loss = el("p",label("coldLoss")+" −"+decimal(coldLoss,2)+" · "+
-      label("hotLoss")+" −"+decimal(heatLoss,2), "city-note");
+    const lossParts = [
+      label("coldLoss")+" −"+decimal(coldLoss,2),
+      label("hotLoss")+" −"+decimal(heatLoss,2),
+    ];
+    if (document.body.dataset.annualMethod === "custom" && (row.cold_slope === "steep" || Number(row.cold_weight) !== 1 || Number(row.heat_weight) !== 1)) {
+      if (row.cold_slope === "steep") lossParts.push(tr("custom.slopeSteep"));
+      if (Number(row.cold_weight) !== 1 || Number(row.heat_weight) !== 1) {
+        lossParts.push(`×${Number(row.cold_weight).toLocaleString(locale)} / ×${Number(row.heat_weight).toLocaleString(locale)}`);
+      }
+    }
+    const loss = el("p", lossParts.join(" · "), "city-note");
     block.append(loss);
   }
   return block;
@@ -152,7 +167,8 @@ function pairedAnnual(row, data, pair) {
       metric(label("local",{country:countryName(row)}), pair[key+"_country_rank"]+" / "+data.count));
     block.append(el("h4", tr(name)), stats);
   }
-  const other = document.querySelector("[data-annual-switch]:not([aria-current])").cloneNode(true);
+  const targetMethod = document.body.dataset.annualMethod === "li13" ? "index" : "li13";
+  const other = document.querySelector(`[data-annual-switch="${targetMethod}"]`).cloneNode(true);
   block.append(other, el("p",tr("li.originalMonths"),"city-note"));
   return block;
 }

@@ -25,6 +25,8 @@ DEFAULT_SLICES = {
 def route(page):
     if page == "li13":
         return "li-13/"
+    if page == "custom":
+        return "custom/"
     return "" if page == "index" else page + ".html"
 
 
@@ -65,6 +67,8 @@ def bundles(places):
         sources[page] = bundle("annual" if page == "index" else "li13",
                                ["const annualCsv=" + json_text(read(file)),
                                 "const editionLanguages=" + json_text(editions), script("site")])
+    sources["custom"] = bundle("custom",
+                               ["const annualCsv=" + json_text(read("data/ranking.csv")), script("custom")])
     for page in DEFAULT_SLICES:
         sources[page] = bundle(page, [script("periods"), script("rank-slice"), script(page)])
     return sources
@@ -72,9 +76,9 @@ def bundles(places):
 
 def navigation(page, lang, translate, messages, prefix):
     nav, switches = [], []
-    local = "../" if page == "li13" else ""
+    local = "../" if page in ("li13", "custom") else ""
     for target, label in PAGES.items():
-        current = ' aria-current="page"' if target == page or (page == "li13" and target == "index") else ""
+        current = ' aria-current="page"' if target == page or (page in ("li13", "custom") and target == "index") else ""
         nav.append(f'<a href="{local + route(target) or "./"}"{current}>{escape(translate(label))}</a>')
     for code, config in LOCALES.items():
         current = ' aria-current="true"' if code == lang else ""
@@ -91,12 +95,14 @@ def navigation(page, lang, translate, messages, prefix):
 def graphic_edition(kind):
     if kind == "li13":
         return "v1.5.0"
+    if kind == "custom":
+        return "v1.5.1"
     return "v1.4.6" if kind == "night" else "v1.4.4"
 
 
 def metadata(page, lang, title, description, messages):
     url = PUBLIC + LOCALES[lang]["path"] + route(page)
-    slug = "annual" if page == "index" else page
+    slug = "annual" if page in ("index", "custom") else page
     folder = "site/share" if page == "method" else f"site/share/{graphic_edition(slug)}"
     image = PUBLIC + f"{folder}/{lang.lower()}-{slug}.png"
     parts = [f'<link rel="canonical" href="{url}">']
@@ -114,10 +120,12 @@ def metadata(page, lang, title, description, messages):
     return "\n".join(parts)
 
 
-def annual_controls(doc, page, lang, translate):
+def annual_controls(doc, page, lang, translate, messages):
+    subroute = page in ("li13", "custom")
     li13 = page == "li13"
-    local = "../" if li13 else ""
-    doc.body["data-annual-method"] = "li13" if li13 else "original"
+    custom = page == "custom"
+    local = "../" if subroute else ""
+    doc.body["data-annual-method"] = "custom" if custom else ("li13" if li13 else "original")
     doc.body["data-locale-root"] = local or "./"
     menu = doc.select_one(".hero-actions")
     menu.clear()
@@ -125,7 +133,8 @@ def annual_controls(doc, page, lang, translate):
     menu["aria-label"] = translate("li.switchLabel")
     menu["role"] = "group"
     for key, href, label in [("index", local or "./", "li.original"),
-                             ("li13", "./" if li13 else "li-13/", "li.short")]:
+                             ("li13", "./" if li13 else local + "li-13/", "li.short"),
+                             ("custom", "./" if custom else local + "custom/", "custom.tab")]:
         link = doc.new_tag("a", href=href, attrs={"data-annual-switch":key})
         link.string = translate(label)
         if key == page:
@@ -134,13 +143,33 @@ def annual_controls(doc, page, lang, translate):
     compare = doc.new_tag("a", href=local + "method.html#annual-methods", attrs={"class":"compare-methods"})
     compare.string = translate("li.compare")
     menu.append(compare)
-    download = doc.new_tag("a", href="#charts")
-    download.string = translate("annual.download")
-    menu.append(download)
-    doc.select_one(".lead").string = translate("li.lead" if li13 else "li.baseLead")
+    if not custom:
+        download = doc.new_tag("a", href="#charts")
+        download.string = translate("annual.download")
+        menu.append(download)
+    doc.select_one(".lead").string = translate("custom.lead" if custom else ("li.lead" if li13 else "li.baseLead"))
     band = doc.new_tag("small")
     band.string = "13–26 °C UTCI" if li13 else "9–26 °C UTCI"
     doc.select_one(".exposure-key").append(band)
+    if custom:
+        doc.h1.string = translate("custom.title")
+        controls = doc.new_tag("section", id="custom-controls", attrs={"class":"custom-panel", "aria-label":messages["custom.controlsLabel"]})
+        doc.select_one("#rankings .filters").insert_before(controls)
+        charts = doc.select_one("#charts")
+        if charts:
+            charts.decompose()
+        head_csv = doc.select_one("#rankings .sectionhead a")
+        if head_csv:
+            actions = doc.new_tag("div", attrs={"class":"sectionhead-actions"})
+            share_btn = doc.new_tag("button", type="button", id="custom-share", attrs={"class":"head-action-btn"})
+            share_btn.string = messages["custom.shareLink"]
+            csv_btn = doc.new_tag("button", type="button", id="custom-csv", attrs={"class":"head-action-btn head-csv-btn", "disabled":""})
+            csv_btn.string = translate("custom.csv")
+            actions.extend([share_btn, csv_btn])
+            head_csv.replace_with(actions)
+        for link in doc.select('a[href="method.html"]'):
+            link["href"] = "../method.html#annual-methods"
+        return
     if not li13:
         return
     doc.h1.string = translate("li.title")
@@ -171,15 +200,24 @@ def build(source, page, lang, places, assets):
     config = LOCALES[lang]
     messages = runtime_messages(lang)
     prefix = "../" * (config["path"] + route(page)).count("/")
-    if page == "li13":
-        for old, new in {"annual.title":"li.title", "annual.caption":"li.title",
-                         "annual.description":"li.description", "annual.fullCsv":"li.csv",
-                         "annual.credit":"li.credit", "rankings.comfortHours":"li.bandHours",
-                         "annual.perfectExplanation":"li.perfect", "annual.metricExplanation":"li.metrics"}.items():
+    annual_like = page in ANNUAL_FILES or page == "custom"
+    if page in ("li13", "custom"):
+        replaces = (
+            {"annual.title":"li.title", "annual.caption":"li.title",
+             "annual.description":"li.description", "annual.fullCsv":"li.csv",
+             "annual.credit":"li.credit", "rankings.comfortHours":"li.bandHours",
+             "annual.perfectExplanation":"li.perfect", "annual.metricExplanation":"li.metrics"}
+            if page == "li13" else
+            {"annual.title":"custom.title", "annual.caption":"custom.title",
+             "annual.description":"custom.description", "annual.fullCsv":"custom.csv",
+             "annual.credit":"custom.credit", "rankings.comfortHours":"custom.bandHours",
+             "annual.perfectExplanation":"custom.perfect", "annual.metricExplanation":"custom.metrics"}
+        )
+        for old, new in replaces.items():
             source = source.replace("{{msg:" + old + "}}", "{{msg:" + new + "}}")
     doc = BeautifulSoup(render_template(source, lang), "html.parser")
-    if page in ANNUAL_FILES:
-        annual_controls(doc, page, lang, translate)
+    if annual_like:
+        annual_controls(doc, page, lang, translate, messages)
     doc.html.attrs.update({"lang":lang, "dir":config["dir"], "data-root":prefix or "./",
                            "data-locale-fallback":" ".join(fallback_chain(lang)[1:])})
     if page != "method":
@@ -199,17 +237,24 @@ def build(source, page, lang, places, assets):
             value = tag.get(attr,"")
             if value.startswith(("site/","data/","figures/","es/quito-bogota-lima/","cape-town-durban/","zh-hans/kunming-qujing/")):
                 tag[attr] = prefix + value
-    styles = ["site"] + ([] if page in ANNUAL_FILES else ["periods"]) + ["languages","explorer"]
-    if page in ANNUAL_FILES or page == "method":
+    styles = ["site"] + ([] if annual_like else ["periods"]) + ["languages","explorer"]
+    if annual_like or page == "method":
         styles.append("annual-methods")
+    if page == "custom":
+        styles.append("custom")
     style = doc.new_tag("style")
     style.string = "\n".join(read("site/"+name+".css") for name in styles)
     doc.head.append(style)
-    if page in ANNUAL_FILES:
-        render_first_rows(doc, ROOT / ANNUAL_FILES[page], lang, places, messages)
+    if annual_like:
+        render_first_rows(doc, ROOT / ANNUAL_FILES.get(page, "data/ranking.csv"), lang, places, messages)
         # Never present worldwide default rows as a filtered, paged or data-table result.
         style.string += '\nhtml[data-query] :is(#summary,#rows){visibility:hidden}'
-        head_script(doc, 'if (["country","q","page","layout"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";')
+        keys = ["country","q","page","layout"] + (["low","high","unit","start","end","cw","hw","slope"] if page == "custom" else [])
+        head_script(doc, f'if ({json.dumps(keys)}.some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";')
+    if page == "custom":
+        preload = doc.new_tag("link", rel="preload", href=prefix + "site/custom-data/v1.5.1/utci-monthly-1c.zbin",
+                              attrs={"as":"fetch", "crossorigin":"anonymous"})
+        doc.head.append(preload)
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]
         head_script(doc, 'if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href='+json_text(url)+';document.head.append(p); }')
@@ -224,10 +269,11 @@ if __name__ == "__main__":
     build_city_catalogs()
     places = json.loads(read("site/locales/places.json"))
     assets = bundles(places)
-    for page in [*PAGES, "li13"]:
-        name = "index.html" if page == "li13" else page + ".html"
+    for page in [*PAGES, "li13", "custom"]:
+        name = "index.html" if page in ("li13", "custom") else page + ".html"
         source = read("site/templates/" + name)
         for code, config in LOCALES.items():
-            target = ROOT / config["path"] / ("li-13" if page == "li13" else "") / name
+            sub = "li-13" if page == "li13" else ("custom" if page == "custom" else "")
+            target = ROOT / config["path"] / sub / name
             target.parent.mkdir(exist_ok=True, parents=True)
             target.write_text(build(source,page,code,places,assets), encoding="utf-8", newline="\n")

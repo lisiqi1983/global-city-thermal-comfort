@@ -37,11 +37,12 @@ def check_catalogs():
 
 def check_pages():
     pages = 0
-    for name in [*PAGES, "li13"]:
+    for name in [*PAGES, "li13", "custom"]:
         alternates = {code: PUBLIC + entry["path"] + route(name) for code, entry in i18n.LOCALES.items()}
         alternates["x-default"] = alternates["en"]
         for code, config in i18n.LOCALES.items():
-            file = ROOT / config["path"] / ("li-13/index.html" if name == "li13" else f"{name}.html")
+            sub = "li-13/index.html" if name == "li13" else ("custom/index.html" if name == "custom" else f"{name}.html")
+            file = ROOT / config["path"] / sub
             source = file.read_text(encoding="utf-8")
             assert "{{msg:" not in source, file
             doc = BeautifulSoup(source, "html.parser")
@@ -75,6 +76,11 @@ def check_pages():
                 assert doc.h1.get_text(strip=True) == i18n.page_label("li.title", code)
                 assert doc.select_one('th[data-field="band"]').get_text(strip=True) == i18n.page_label("li.bandHours", code)
                 assert doc.select_one('meta[property="og:image"]')["content"].endswith(code.lower()+"-li13.png")
+            if name == "custom":
+                assert doc.h1.get_text(strip=True) == i18n.page_label("custom.title", code)
+                assert doc.select_one('th[data-field="band"]').get_text(strip=True) == i18n.page_label("custom.bandHours", code)
+                assert doc.select_one(".annual-methods [aria-current]")["data-annual-switch"] == "custom"
+                assert doc.select_one("#custom-controls") is not None
             pages += 1
     print(f"Verified {pages} localized pages, catalogs, canonical URLs and reciprocal language links.")
 

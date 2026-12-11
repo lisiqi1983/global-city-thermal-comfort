@@ -56,7 +56,12 @@ function updateLanguageLinks() {
   for (const link of document.querySelectorAll("[data-language],[data-annual-switch]")) {
     const target = new URL(link.href);
     target.search = location.search;
-    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) target.searchParams.delete("page");
+    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
+      target.searchParams.delete("page");
+      if (link.dataset.annualSwitch !== "custom") {
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw"]) target.searchParams.delete(k);
+      }
+    }
     target.hash = location.hash;
     link.href = target.href;
   }
@@ -81,7 +86,7 @@ const rankingGraphic = (() => {
     cold:"#81b6e1", coldLine:"#47769b", middle:"#135746", hot:"#b8522f", gold:"#ebc77d", light:"#fffdf7"};
   const fonts = '"Segoe UI", "Noto Sans", "Microsoft YaHei", sans-serif';
   const serif = 'Georgia, "Noto Serif SC", "Songti SC", serif';
-  const editions = {annual:"1.1.0",li13:"1.5.0",monthly:"1.2.0",seasonal:"1.3.0",night:"1.4.0"};
+  const editions = {annual:"1.1.0",li13:"1.5.0",custom:"1.5.1",monthly:"1.2.0",seasonal:"1.3.0",night:"1.4.0"};
   let flags, flagsTask, coldPattern;
   async function loadFlagAtlas() {
     const response = await fetch(asset("site/flags/v7.6.0/atlas.json"));
@@ -155,10 +160,12 @@ const rankingGraphic = (() => {
   function context() {
     const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
     let title, period, headline;
-    if (kind === "annual" || kind === "li13") {
-      title = tr(kind === "li13" ? "li.title" : "chart.annualTitle");
-      period = tr("chart.fullYear");
-      headline = tr(kind === "li13" ? "li.chartHeadline" : "chart.annualHeadline");
+    if (kind === "annual" || kind === "li13" || kind === "custom") {
+      title = tr(kind === "li13" ? "li.title" : kind === "custom" ? "custom.chartTitle" : "chart.annualTitle");
+      period = kind === "custom" && sample && (Number(sample.start_month) !== 1 || Number(sample.end_month) !== 12)
+        ? rangeName(sample.start_month, sample.end_month)
+        : tr("chart.fullYear");
+      headline = tr(kind === "li13" ? "li.chartHeadline" : kind === "custom" ? "custom.chartHeadline" : "chart.annualHeadline");
     } else if (kind === "monthly") {
       title = tr("chart.monthlyTitle");
       period = pick("month");
@@ -175,10 +182,15 @@ const rankingGraphic = (() => {
     }
     const code = el("country").value;
     const scope = code ? countryName(sample) : tr("chart.worldwide");
+    const fmtWeight = v => Number(v).toLocaleString(locale);
+    const customWeights = kind === "custom" && sample && (Number(sample.cold_weight) !== 1 || Number(sample.heat_weight) !== 1);
     return {title,headline,period,scope,code,night,seasonal,
-      limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : kind === "li13" ? "13–26" : "9–26",
+      limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : kind === "custom" && sample ? sample.target_low_c+"–"+sample.target_high_c : kind === "li13" ? "13–26" : "9–26",
+      bandLabel:kind === "custom" && sample ? sample.target_band_label : "",
+      bandSlug:kind === "custom" && sample ? sample.band_slug : "",
+      steepCold:kind === "custom" && sample && sample.cold_slope === "steep",
       localMonths:seasonal || (night && el("view").value.startsWith("local-")),
-      weights:seasonal ? tr("chart.coldLoss")+" ×"+sample.cold_weight+" / "+tr("chart.heatLoss")+" ×"+sample.heat_weight : ""};
+      weights:seasonal || customWeights ? tr("chart.coldLoss")+" ×"+fmtWeight(sample.cold_weight)+" / "+tr("chart.heatLoss")+" ×"+fmtWeight(sample.heat_weight) : ""};
   }
   function paint(canvas, compact=false, count=pageRows.length) {
     if (!pageRows.length) return;
@@ -327,15 +339,18 @@ const rankingGraphic = (() => {
     const fy=H-footer;box(0,fy,width,footer,"#e5eadd");
     const valid=tr("chart.validHours");
     const ruleText=tr("chart.ties");
-    const bandType=info.seasonal || kind === "li13" ? tr("chart.selectedBand") :
+    const bandType=info.seasonal || kind === "li13" || kind === "custom" ? tr("chart.selectedBand") :
       tr(info.night ? "chart.band" : "chart.noStressBand");
-    const band=valid+"  ·  "+bandType+" "+info.limits+" °C"+tr("chart.utci")+(info.weights?"  ·  "+info.weights:"");
+    const bandDetail=info.bandLabel
+      ? bandType+" "+info.bandLabel+(info.steepCold ? "  ·  "+tr("custom.graphicSteep") : "")
+      : bandType+" "+info.limits+" °C"+tr("chart.utci");
+    const band=valid+"  ·  "+bandDetail+(info.weights?"  ·  "+info.weights:"");
     const credit="Global City Thermal Comfort contributors  ·  CC BY 4.0  ·  flag-icons (MIT)";
     if(!compact) {
       label(edge,fy+29,band,25,colors.ink,600,"left",width-2*edge);
       label(edge,fy+63,ruleText,23,colors.ink,450);
       label(edge,fy+103,credit,23,colors.muted,450);
-      const route = kind === "li13" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"li-13/" : "";
+      const route = kind === "li13" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"li-13/" : kind === "custom" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"custom/" : "";
       label(edge,fy+139,"lisiqi1983.github.io/global-city-thermal-comfort/"+route,23,colors.muted,450);
     } else {
       label(edge,fy+16,band,19,colors.ink,600,"left",width-2*edge);
@@ -370,7 +385,7 @@ const rankingGraphic = (() => {
     await loadFlagsAfterPaint();
     if (!pageRows.length) return;
     paint(canvas);
-    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.code||"world",info.period,first+1,locale,panel.dataset.artEdition].join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
+    const info=context(), filename=["comfort",info.seasonal?el("aim").value:kind,info.bandSlug||"",info.code||"world",info.period,first+1,locale,panel.dataset.artEdition].filter(Boolean).join("-").replace(/[^\p{L}\p{N}.-]+/gu,"-");
     canvas.toBlob(blob=>{
       if(!blob) return;
       const url=URL.createObjectURL(blob), a=document.createElement("a");a.href=url;a.download=filename+".png";a.click();
@@ -495,7 +510,7 @@ const explorerUI = (() => {
   cityDialog.className = "city-dialog";
   cityDialog.setAttribute("aria-labelledby", "city-dialog-title");
   document.body.append(cityDialog);
-  let cityLinks = new Map(), currentCity = "", returnFocus, cityGeneration = 0;
+  let cityLinks = new Map(), currentCity = "", currentRow = null, returnFocus, cityGeneration = 0;
   function hideCity() {
     if (history.state?.cityDialog === location.hash) {
       history.back();
@@ -529,6 +544,7 @@ const explorerUI = (() => {
     if (!match) {
       const previousId = currentCity;
       currentCity = "";
+      currentRow = null;
       cityGeneration++;
       if (cityDialog.open) {
         cityDialog.close();
@@ -536,10 +552,11 @@ const explorerUI = (() => {
       }
       return;
     }
-    if (currentCity === id && cityDialog.open) return;
-    currentCity = id;
-    const generation = ++cityGeneration;
     const {row, link} = match;
+    if (currentCity === id && currentRow === row && cityDialog.open) return;
+    currentCity = id;
+    currentRow = row;
+    const generation = ++cityGeneration;
     returnFocus = link;
     const title = document.createElement("h2"), close = document.createElement("button");
     title.id = "city-dialog-title";
@@ -567,7 +584,7 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=1.5.0")), file, cityText()]).then(async ([detail, data, labels]) => {
+    Promise.all([import(asset("site/city-detail.js?v=1.5.1")), file, cityText()]).then(async ([detail, data, labels]) => {
       const pair = document.body.dataset.annualMethod ? await detail.annualPair(id) : null;
       if (generation !== cityGeneration) return;
       detail.render(body, row, data, labels, pair);
@@ -575,7 +592,7 @@ const explorerUI = (() => {
       if (generation !== cityGeneration) return;
       const retry = document.createElement("button");
       retry.textContent = tr("retry"); retry.type = "button";
-      retry.onclick = () => { currentCity = ""; syncCity(); };
+      retry.onclick = () => { currentCity = ""; currentRow = null; syncCity(); };
       body.textContent = tr("cityLoadError")+" ";
       body.append(retry);
     });
@@ -606,7 +623,7 @@ const explorerUI = (() => {
     const scoped=!!document.getElementById("country").value;
     body.classList.toggle("is-scoped",scoped);
     const sample=rows[0];
-    limits.textContent=sample ? (sample.target_low_c??9)+"–"+(sample.target_high_c??26)+" °C UTCI" : "";
+    limits.textContent=sample ? (sample.target_band_label || ((sample.target_low_c??9)+"–"+(sample.target_high_c??26)+" °C UTCI")) : "";
     headingBand.textContent=limits.textContent;
     const headers=[...table.tHead.rows[0].cells].filter(h=>!h.hidden && h.dataset.field!=="exposure");
     const rendered=table.tBodies[0].rows;
@@ -736,7 +753,7 @@ const analyticsConfig={"goatcounter_code":"lisiqi00","allowed_hosts":["lisiqi198
       track("event/export-png/" + page, "Export PNG " + page);
       return;
     }
-    const dl = event.target.closest("a[download]");
+    const dl = event.target.closest("a[download]:not([data-custom-csv])");
     if (dl) {
       const href = (dl.getAttribute("href") || "").split("?")[0].split("#")[0];
       const base = href.split("/").pop();
@@ -748,6 +765,12 @@ const analyticsConfig={"goatcounter_code":"lisiqi00","allowed_hosts":["lisiqi198
     const sel = event.target.closest("select#country");
     if (sel && sel.value) track("event/filter-country/" + sel.value, "Filter country " + sel.value);
   });
+
+  window.addEventListener("custom:preset", event => {
+    if (event.detail) track("event/custom-preset/" + event.detail, "Custom preset " + event.detail);
+  });
+  window.addEventListener("custom:share", () => track("event/custom-share", "Custom share link"));
+  window.addEventListener("custom:csv", () => track("event/custom-csv", "Custom CSV download"));
 
   schedule();
 })();

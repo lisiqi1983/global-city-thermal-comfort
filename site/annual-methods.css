@@ -3,6 +3,7 @@
 .hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
 .hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
 .hero .annual-methods .compare-methods {padding-inline:4px;text-underline-offset:.2em}
+@media(min-width:761px){.hero .annual-methods .compare-methods {flex-basis:100%;padding-inline:0;padding-top:2px;font-size:.84rem;opacity:.92}}
 .li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
 .li13-downloads a:last-child {flex-basis:100%}
 .li13-downloads img {width:min(100%,640px);height:auto}
