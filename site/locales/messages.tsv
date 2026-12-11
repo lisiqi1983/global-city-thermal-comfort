@@ -107,3 +107,49 @@ city.tied	Tied	Empate	并列
 city.all	all months	todos los meses	全年各月
 city.scoreRank	{score} points · global rank {rank}	{score} puntos · puesto mundial {rank}	{score} 分 · 全球第 {rank} 名
 city.seasonal	Seasonal ranking	Clasificación estacional	冷暖季榜
+custom.presets	Presets	Perfiles	预设
+custom.presetStandard	Standard 9–26°C	Estándar 9–26°C	标准 9–26°C
+custom.presetLi13	Dr. Li 13–26°C	Dr. Li 13–26°C	李博士 13–26°C
+custom.presetWarm	Warm 13–29.5°C	Cálido 13–29,5°C	偏暖 13–29.5°C
+custom.presetCool	Cool 7–23°C	Fresco 7–23°C	偏凉 7–23°C
+custom.presetWinter	Winter 15–28°C (Dec–Feb)	Invierno 15–28°C (dic–feb)	暖冬 15–28°C（12–2月）
+custom.presetStandardF	Standard 48–79°F	Estándar 48–79°F	标准 48–79°F
+custom.presetLi13F	Dr. Li 55–79°F	Dr. Li 55–79°F	李博士 55–79°F
+custom.presetWarmF	Warm 55–85°F	Cálido 55–85°F	偏暖 55–85°F
+custom.presetCoolF	Cool 45–73°F	Fresco 45–73°F	偏凉 45–73°F
+custom.presetWinterF	Winter 59–82°F (Dec–Feb)	Invierno 59–82°F (dic–feb)	暖冬 59–82°F（12–2月）
+custom.unit	Temperature unit	Unidad de temperatura	温度单位
+custom.comfortBand	Comfort band	Intervalo de confort	舒适温度区间
+custom.lowLimit	Lower comfort limit	Mínimo de confort	舒适区下限
+custom.highLimit	Upper comfort limit	Máximo de confort	舒适区上限
+custom.monthsLabel	Months	Meses	计分月份
+custom.monthFrom	Start month	Mes inicial	起始月份
+custom.monthTo	End month	Mes final	结束月份
+custom.allMonths	Full year	Todo el año	全年
+custom.quickWinter	Dec–Feb	Dic–feb	12–2月
+custom.quickSpring	Mar–May	Mar–may	3–5月
+custom.quickSummer	Jun–Aug	Jun–ago	6–8月
+custom.quickAutumn	Sep–Nov	Sep–nov	9–11月
+custom.advanced	Penalty curve and weights	Curva de penalización y pesos	扣分曲线与冷热权重
+custom.coldSlope	Cold penalty curve	Curva de penalización por frío	偏冷扣分曲线
+custom.slopeStandard	Standard (0 at −40 °C)	Estándar (0 en −40 °C)	标准（−40 °C 为 0 分）
+custom.slopeSteep	Steeper · Dr. Li (0 at −27 °C)	Más severa · Dr. Li (0 en −27 °C)	更严 · 李博士（−27 °C 为 0 分）
+custom.coldWeight	Cold weight	Peso del frío	偏冷权重
+custom.heatWeight	Heat weight	Peso del calor	偏热权重
+custom.shareLink	Copy link	Copiar enlace	复制链接
+custom.copied	Link copied	Enlace copiado	已复制链接
+custom.downloadCsv	Download CSV	Descargar CSV	下载 CSV
+custom.loadingData	Loading climate data…	Cargando datos climáticos…	正在加载气象数据…
+custom.dataError	Could not load the climate data.	No se pudieron cargar los datos climáticos.	气象数据加载失败。
+custom.deltaVsOrig	{delta} vs 9–26 °C annual rank (#{orig})	{delta} frente a la lista anual de 9–26 °C (puesto {orig})	较全年 9–26 °C 榜 {delta}（原第 {orig} 名）
+custom.deltaSame	Unchanged from 9–26 °C annual rank (#{orig})	Sin cambios frente a la lista anual de 9–26 °C (puesto {orig})	与全年 9–26 °C 榜名次相同（第 {orig} 名）
+custom.chartTitle	Custom outdoor comfort	Confort térmico personalizado	自定义户外热舒适榜
+custom.chartHeadline	Which cities match your comfort band?	¿Dónde se ajusta el clima a tu gusto?	按你的标准，哪里最舒服？
+custom.resetDefaults	Reset to 9–26°C	Restablecer 9–26°C	恢复默认 9–26°C
+custom.bandReadout	Band: {band} · {period}	Intervalo: {band} · {period}	舒适区 {band} · {period}
+custom.controlsLabel	Custom comfort controls	Controles de confort personalizado	自定义体感设置
+custom.utciToggle	Why UTCI differs from air temperature	En qué se diferencia el UTCI del aire	为什么 UTCI 不等于气温？
+custom.deltaKey	vs 9–26 °C yr	vs anual	较全年原版
+custom.graphicSteep	Dr. Li cold curve (−27 °C = 0)	Curva fría Dr. Li (−27 °C = 0)	李博士冷侧曲线（−27 °C 为 0 分）
+custom.mobileOptions	Months & scoring	Meses y puntuación	月份与扣分设置
+custom.unsupportedBrowser	Your browser does not support built-in gzip decompression for custom calculations.	Tu navegador no admite la descompresión gzip integrada para el cálculo personalizado.	当前浏览器不支持内置 gzip 解压，暂无法运行自定义计算。

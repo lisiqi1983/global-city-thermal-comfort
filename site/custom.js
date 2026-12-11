@@ -1,0 +1,1148 @@
+"use strict";
+
+const byId = id => document.getElementById(id);
+const pageSize = 20;
+const DEFAULTS = {
+  unit: "C",
+  low: 9,
+  high: 26,
+  start: 1,
+  end: 12,
+  slope: "standard",
+  cw: 1,
+  hw: 1,
+};
+const C_BOUNDS = { minL: 6, maxL: 22, minH: 18, maxH: 30, gap: 3, step: 0.5 };
+const F_BOUNDS = { minL: 43, maxL: 72, minH: 64, maxH: 86, gap: 5, step: 1 };
+const cToF = c => c * 9 / 5 + 32;
+const fToC = f => (f - 32) * 5 / 9;
+const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+const monthFmt = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
+const longMonthFmt = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
+const monthShort = m => monthFmt.format(Date.UTC(2000, m - 1, 15));
+const monthLong = m => longMonthFmt.format(Date.UTC(2000, m - 1, 15));
+
+const state = {
+  rows: [],
+  baseCities: [],
+  countries: new Map(),
+  page: 1,
+  hist: null,
+  poolCache: new Map(),
+  params: { ...DEFAULTS },
+  activeThumb: "high",
+  shareTimer: 0,
+  rafId: 0,
+  urlTimer: 0,
+  graphicTimer: 0,
+  mobileExpanded: false,
+};
+
+function add(parent, tag, text, cls) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  parent.append(node);
+  return node;
+}
+
+function coldPenalty(utci, lower, slope) {
+  const d = lower - utci;
+  if (d <= 0) return 0;
+  if (slope === "steep") {
+    const span = lower + 27;
+    if (span <= 0) return 0;
+    const s1 = span * 13 / 40;
+    const s2 = s1;
+    const s3 = span * 14 / 40;
+    if (d <= s1) return d / s1;
+    if (d <= s1 + s2) return 1 + (d - s1) / s2;
+    if (d <= span) return 2 + (d - s1 - s2) / s3;
+    return 3 + (-27 - utci) / 13;
+  }
+  const span = lower + 40;
+  if (span <= 0) return 0;
+  const s1 = span * 22 / 49;
+  const s2 = span * 14 / 49;
+  const s3 = span * 13 / 49;
+  if (d <= s1) return d / s1;
+  if (d <= s1 + s2) return 1 + (d - s1) / s2;
+  if (d <= span) return 2 + (d - s1 - s2) / s3;
+  return 3 + (-40 - utci) / 13;
+}
+
+function heatPenalty(utci, upper) {
+  const d = utci - upper;
+  if (d <= 0) return 0;
+  const span = 46 - upper;
+  if (span <= 0) return 0;
+  const s1 = span * 0.3;
+  const s2 = span * 0.3;
+  const s3 = span * 0.4;
+  if (d <= s1) return d / s1;
+  if (d <= s1 + s2) return 1 + (d - s1) / s2;
+  if (d <= span) return 2 + (d - s1 - s2) / s3;
+  return 3 + (utci - 46) / 8;
+}
+
+async function loadHistogramBinary() {
+  if (typeof DecompressionStream !== "function") {
+    throw new Error(tr("custom.unsupportedBrowser"));
+  }
+  const response = await fetch(asset("site/custom-data/v1.5.1/utci-monthly-1c.zbin"));
+  if (!response.ok) throw new Error("Failed to fetch UTCI histogram binary");
+  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+  const buffer = await new Response(stream).arrayBuffer();
+  const view = new DataView(buffer);
+  const magic = String.fromCharCode(view.getUint8(0), view.getUint8(1), view.getUint8(2), view.getUint8(3));
+  if (magic !== "UTCH") throw new Error("Invalid UTCH header");
+  const version = view.getUint16(4, true);
+  if (version !== 1) throw new Error("Unsupported UTCH version " + version);
+  const nCities = view.getUint16(6, true);
+  const minBinC = view.getInt16(8, true);
+  const nBins = view.getUint16(10, true);
+  const nMonths = view.getUint16(12, true);
+  const flags = view.getUint16(14, true);
+  if (nMonths !== 12 || flags !== 0) throw new Error("Unexpected binary layout");
+
+  let off = 16;
+  const cityIds = new Uint32Array(nCities);
+  for (let i = 0; i < nCities; i++) {
+    cityIds[i] = view.getUint32(off, true);
+    off += 4;
+  }
+
+  const totalCells = nCities * nMonths;
+  const binScale = new Float32Array(totalCells);
+  const startBin = new Uint8Array(totalCells);
+  const binCount = new Uint8Array(totalCells);
+  const dataPtr = new Uint32Array(totalCells);
+
+  let totalBins = 0;
+  for (let i = 0; i < totalCells; i++) {
+    binScale[i] = view.getFloat32(off + 4, true);
+    startBin[i] = view.getUint8(off + 8);
+    binCount[i] = view.getUint8(off + 9);
+    dataPtr[i] = totalBins;
+    totalBins += binCount[i];
+    off += 12;
+  }
+
+  const weightsU16 = new Uint16Array(totalBins);
+  for (let i = 0; i < totalBins; i++) {
+    weightsU16[i] = view.getUint16(off, true);
+    off += 2;
+  }
+  if (buffer.byteLength !== off + totalBins) throw new Error("Corrupt UTCH payload size");
+  const offsetsU8 = new Uint8Array(buffer, off, totalBins);
+
+  const cityById = new Map(state.baseCities.map(c => [Number(c.city_id), c]));
+  const cityOrder = new Array(nCities);
+  for (let i = 0; i < nCities; i++) {
+    const entry = cityById.get(cityIds[i]);
+    if (!entry) throw new Error("Missing city metadata for ID " + cityIds[i]);
+    cityOrder[i] = entry;
+  }
+
+  return {
+    nCities,
+    minBinC,
+    nBins,
+    nMonths,
+    cityIds,
+    cityOrder,
+    binScale,
+    startBin,
+    binCount,
+    dataPtr,
+    weightsU16,
+    offsetsU8,
+  };
+}
+
+function getPooled(startM, endM) {
+  const key = startM + "-" + endM;
+  if (state.poolCache.has(key)) {
+    const hit = state.poolCache.get(key);
+    state.poolCache.delete(key);
+    state.poolCache.set(key, hit);
+    return hit;
+  }
+  const h = state.hist;
+  const { nCities, minBinC, nBins, binScale, startBin, binCount, dataPtr, weightsU16, offsetsU8 } = h;
+  const span = (endM - startM + 12) % 12;
+  const selMonths = [];
+  for (let m = 0; m < 12; m++) {
+    if (((m + 1) - startM + 12) % 12 <= span) selMonths.push(m);
+  }
+
+  const pooledW = new Float64Array(nCities * nBins);
+  const pooledUSum = new Float64Array(nCities * nBins);
+  const cityLo = new Uint8Array(nCities);
+  const cityHi = new Uint8Array(nCities);
+
+  for (let c = 0; c < nCities; c++) {
+    const base = c * nBins;
+    let lo = 255;
+    let hi = 0;
+    for (let mi = 0; mi < selMonths.length; mi++) {
+      const idx = c * 12 + selMonths[mi];
+      const scale = binScale[idx];
+      const cnt = binCount[idx];
+      if (!cnt || !scale) continue;
+      const sb = startBin[idx];
+      const ptr = dataPtr[idx];
+      for (let k = 0; k < cnt; k++) {
+        const w = weightsU16[ptr + k] * scale;
+        if (w <= 0) continue;
+        const b = sb + k;
+        const u = minBinC + b + offsetsU8[ptr + k] / 255;
+        pooledW[base + b] += w;
+        pooledUSum[base + b] += w * u;
+        if (b < lo) lo = b;
+        if (b > hi) hi = b;
+      }
+    }
+    cityLo[c] = lo;
+    cityHi[c] = hi;
+  }
+
+  const pooled = { pooledW, pooledUSum, cityLo, cityHi };
+  if (state.poolCache.size >= 12) {
+    state.poolCache.delete(state.poolCache.keys().next().value);
+  }
+  state.poolCache.set(key, pooled);
+  return pooled;
+}
+
+function bandBoundsC(p = state.params) {
+  return p.unit === "F"
+    ? { loC: fToC(p.low), hiC: fToC(p.high) }
+    : { loC: p.low, hiC: p.high };
+}
+
+function fmtBandNum(v) {
+  return Number.isInteger(v) ? String(v) : decimal(v, 1);
+}
+
+function bandDisplayLabel(p = state.params) {
+  const { loC, hiC } = bandBoundsC(p);
+  if (p.unit === "F") {
+    return `${p.low}–${p.high} °F UTCI (${decimal(loC, 1)}–${decimal(hiC, 1)} °C)`;
+  }
+  return `${fmtBandNum(p.low)}–${fmtBandNum(p.high)} °C UTCI`;
+}
+
+function periodText(startM, endM) {
+  if (startM === 1 && endM === 12) return tr("custom.allMonths");
+  if (startM === endM) return monthLong(startM);
+  return `${monthShort(startM)}–${monthShort(endM)}`;
+}
+
+function isDefaultParams(p = state.params) {
+  return p.unit === "C" && p.low === 9 && p.high === 26 && p.start === 1 && p.end === 12 &&
+    p.slope === "standard" && p.cw === 1 && p.hw === 1;
+}
+
+function applyBaselineRows() {
+  const bandLabel = bandDisplayLabel(DEFAULTS);
+  const scored = state.baseCities.map(r => ({
+    ...r,
+    rank: r.origRank,
+    rankDelta: 0,
+    target_low_c: "9",
+    target_high_c: "26",
+    target_band_label: bandLabel,
+    band_slug: "9-26C",
+    start_month: 1,
+    end_month: 12,
+    cold_weight: 1,
+    heat_weight: 1,
+    cold_slope: "standard",
+  }));
+  rankingGraphic.markTies(scored);
+  state.rows = scored;
+}
+
+function computeCustomRanking() {
+  if (isDefaultParams()) {
+    applyBaselineRows();
+    return;
+  }
+  if (!state.hist) return;
+  const h = state.hist;
+  const { nCities, minBinC, nBins, cityOrder } = h;
+  const { unit, low, high, start, end, slope, cw, hw } = state.params;
+  const { loC, hiC } = bandBoundsC();
+  const { pooledW, pooledUSum, cityLo, cityHi } = getPooled(start, end);
+  const bandLabel = bandDisplayLabel();
+  const loLabel = unit === "F" ? decimal(loC, 1) : fmtBandNum(low);
+  const hiLabel = unit === "F" ? decimal(hiC, 1) : fmtBandNum(high);
+  const bandSlug = `${low}-${high}${unit}-${slope}${cw !== 1 || hw !== 1 ? `-w${cw}-${hw}` : ""}`;
+
+  const scored = new Array(nCities);
+  for (let c = 0; c < nCities; c++) {
+    const base = c * nBins;
+    const loB = cityLo[c];
+    const hiB = cityHi[c];
+    let wSum = 0;
+    let coldH = 0;
+    let comfortH = 0;
+    let hotH = 0;
+    let coldPen = 0;
+    let heatPen = 0;
+
+    for (let b = loB; b <= hiB; b++) {
+      const w = pooledW[base + b];
+      if (w <= 0) continue;
+      wSum += w;
+      const a = minBinC + b;
+      const bHi = a + 1;
+      const u = pooledUSum[base + b] / w;
+
+      if (a >= loC && bHi <= hiC) {
+        comfortH += w;
+      } else if (bHi <= loC) {
+        coldH += w;
+        coldPen += w * coldPenalty(u, loC, slope);
+      } else if (a >= hiC) {
+        hotH += w;
+        heatPen += w * heatPenalty(u, hiC);
+      } else {
+        if (loC > a) {
+          const fc = Math.min(bHi, loC) - a;
+          const midC = 0.5 * (a + Math.min(bHi, loC));
+          coldH += w * fc;
+          coldPen += w * fc * coldPenalty(midC, loC, slope);
+        }
+        const c0 = Math.max(a, loC);
+        const c1 = Math.min(bHi, hiC);
+        if (c1 > c0) comfortH += w * (c1 - c0);
+        if (hiC < bHi) {
+          const fh = bHi - Math.max(a, hiC);
+          const midH = 0.5 * (Math.max(a, hiC) + bHi);
+          hotH += w * fh;
+          heatPen += w * fh * heatPenalty(midH, hiC);
+        }
+      }
+    }
+
+    const denom = 3 * wSum;
+    const coldLoss = denom ? 100 * cw * coldPen / denom : 0;
+    const heatLoss = denom ? 100 * hw * heatPen / denom : 0;
+    const score = denom ? Math.max(0, 100 - coldLoss - heatLoss) : 0;
+    const baseCity = cityOrder[c];
+
+    scored[c] = {
+      ...baseCity,
+      score,
+      comfort_score: score,
+      cold_loss: coldLoss,
+      heat_loss: heatLoss,
+      cold_fraction: wSum ? coldH / wSum : 0,
+      neutral_fraction: wSum ? comfortH / wSum : 0,
+      heat_fraction: wSum ? hotH / wSum : 0,
+      target_low_c: loLabel,
+      target_high_c: hiLabel,
+      target_band_label: bandLabel,
+      band_slug: bandSlug,
+      start_month: start,
+      end_month: end,
+      cold_weight: cw,
+      heat_weight: hw,
+      cold_slope: slope,
+    };
+  }
+
+  scored.sort((a, b) => b.score - a.score || Number(a.city_id) - Number(b.city_id));
+  const countryStats = new Map();
+  for (let i = 0; i < scored.length; i++) {
+    const r = scored[i];
+    r.rank = i > 0 && r.score === scored[i - 1].score ? scored[i - 1].rank : i + 1;
+    r.rankDelta = r.origRank - r.rank;
+    let cg = countryStats.get(r.iso3);
+    if (!cg) {
+      cg = { count: 0, rank: 1, lastScore: NaN };
+      countryStats.set(r.iso3, cg);
+    }
+    cg.count++;
+    if (cg.lastScore !== r.score) {
+      cg.rank = cg.count;
+      cg.lastScore = r.score;
+    }
+    r.localRank = cg.rank;
+  }
+
+  rankingGraphic.markTies(scored);
+  state.rows = scored;
+}
+
+function numParam(qs, key, fallback) {
+  const raw = qs.get(key);
+  if (raw === null || !raw.trim()) return fallback;
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+function sanitizeParams(raw) {
+  const unit = raw.unit === "F" ? "F" : "C";
+  const b = unit === "F" ? F_BOUNDS : C_BOUNDS;
+  let low = Number(raw.low);
+  let high = Number(raw.high);
+  if (!Number.isFinite(low)) low = unit === "F" ? 48 : 9;
+  if (!Number.isFinite(high)) high = unit === "F" ? 79 : 26;
+  const snap = v => Math.round(v / b.step) * b.step;
+  low = clamp(snap(low), b.minL, b.maxL);
+  high = clamp(snap(high), b.minH, b.maxH);
+  if (high - low < b.gap) {
+    if (high - b.gap >= b.minL) low = high - b.gap;
+    else high = low + b.gap;
+  }
+  const startN = Number(raw.start);
+  const endN = Number(raw.end);
+  const start = Number.isInteger(startN) && startN >= 1 && startN <= 12 ? startN : 1;
+  const end = Number.isInteger(endN) && endN >= 1 && endN <= 12 ? endN : 12;
+  const slope = raw.slope === "steep" ? "steep" : "standard";
+  const snapW = v => {
+    const n = Number(v);
+    return Number.isFinite(n) ? clamp(Math.round(n * 4) / 4, 0.5, 2) : 1;
+  };
+  return { unit, low, high, start, end, slope, cw: snapW(raw.cw), hw: snapW(raw.hw) };
+}
+
+function loadLocation() {
+  const qs = new URLSearchParams(location.search);
+  const code = qs.get("country") || "";
+  byId("country").value = state.countries.has(code) ? code : "";
+  byId("search").value = qs.get("q") || "";
+  state.page = Math.max(1, parseInt(qs.get("page"), 10) || 1);
+  const unit = qs.get("unit") === "F" ? "F" : "C";
+  const defLow = unit === "F" ? 48 : 9;
+  const defHigh = unit === "F" ? 79 : 26;
+  state.params = sanitizeParams({
+    unit,
+    low: numParam(qs, "low", defLow),
+    high: numParam(qs, "high", defHigh),
+    start: numParam(qs, "start", 1),
+    end: numParam(qs, "end", 12),
+    slope: qs.get("slope") ?? "standard",
+    cw: numParam(qs, "cw", 1),
+    hw: numParam(qs, "hw", 1),
+  });
+}
+
+function saveLocation(immediate = false) {
+  clearTimeout(state.urlTimer);
+  const commit = () => {
+    const url = new URL(location.href);
+    const p = state.params;
+    const entries = [
+      ["unit", p.unit !== DEFAULTS.unit ? p.unit : ""],
+      ["low", (p.unit !== "C" || p.low !== DEFAULTS.low) ? String(p.low) : ""],
+      ["high", (p.unit !== "C" || p.high !== DEFAULTS.high) ? String(p.high) : ""],
+      ["start", p.start !== DEFAULTS.start || p.end !== DEFAULTS.end ? String(p.start) : ""],
+      ["end", p.start !== DEFAULTS.start || p.end !== DEFAULTS.end ? String(p.end) : ""],
+      ["slope", p.slope !== DEFAULTS.slope ? p.slope : ""],
+      ["cw", p.cw !== DEFAULTS.cw ? String(p.cw) : ""],
+      ["hw", p.hw !== DEFAULTS.hw ? String(p.hw) : ""],
+      ["country", byId("country").value],
+      ["q", byId("search").value.trim()],
+      ["page", state.page > 1 ? String(state.page) : ""],
+    ];
+    for (const [key, value] of entries) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    saveState(url);
+  };
+  if (immediate) commit();
+  else state.urlTimer = setTimeout(commit, 180);
+}
+
+function drawHistogram() {
+  const holder = byId("bins");
+  holder.replaceChildren();
+  const counts = Array(10).fill(0);
+  for (const r of state.rows) counts[Math.min(9, Math.floor(r.score / 10))]++;
+  const max = Math.max(1, ...counts);
+  const note = byId("bin-note");
+  const reset = () => { note.textContent = tr("bins"); };
+  for (let i = counts.length - 1; i >= 0; i--) {
+    const count = counts[i];
+    if (count === 0) continue;
+    const low = i * 10;
+    const high = low + 10;
+    const label = i === 9 ? tr("lastBin") : tr("bin", { lo: low, hi: high });
+    const message = label + " · " + trCount("counts", count);
+    const bar = add(holder, "button", undefined, "bin");
+    bar.type = "button";
+    bar.setAttribute("aria-label", message);
+    bar.style.setProperty("--height", Math.max(3, Math.round(78 * count / max)) + "%");
+    add(bar, "span", undefined, "bar");
+    add(bar, "span", low + (i === 9 ? "–" : "–<") + high, "bound");
+    for (const event of ["mouseenter", "focus", "click"]) bar.addEventListener(event, () => { note.textContent = message; });
+    for (const event of ["mouseleave", "blur"]) bar.addEventListener(event, reset);
+  }
+  reset();
+}
+
+function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
+  const code = byId("country").value;
+  const terms = fold(byId("search").value).trim().split(/\s+/u).filter(Boolean);
+  const matches = state.rows.filter(r => (!code || r.iso3 === code) && terms.every(t => r.searchText.includes(t)));
+  const total = matches.length;
+  const pages = Math.max(1, Math.ceil(total / pageSize));
+  if (anchorCity) {
+    const index = matches.findIndex(row => String(row.city_id) === anchorCity);
+    if (index >= 0) state.page = Math.floor(index / pageSize) + 1;
+  }
+  state.page = Math.max(1, Math.min(pages, state.page));
+  document.querySelector("th.localcol").hidden = !code;
+  const body = byId("rows");
+  body.replaceChildren();
+  const offset = (state.page - 1) * pageSize;
+  const visible = matches.slice(offset, offset + pageSize);
+  for (const r of visible) {
+    const row = add(body, "tr");
+    row.dataset.cityId = r.city_id;
+    add(row, "td", r.rank, "rank");
+    if (code) add(row, "td", String(r.localRank), "rank");
+    const name = add(row, "td");
+    const display = cityName(r);
+    add(name, "span", display, "city");
+    const alternate = display !== r.city ? r.city : places.cities[r.city_id]?.local;
+    if (alternate && alternate !== display) add(name, "small", alternate).dir = "auto";
+    if (r.iso3 === "CHN") {
+      add(name, "small", [provinceName(r), r.climate_area !== r.city ? tr("seat", { name: areaName(r) }) : ""].filter(Boolean).join(" · "));
+    }
+    const mobile = add(name, "small", countryName(r), "mobile-country");
+    mobile.style.display = "none";
+    add(row, "td", countryName(r), "place countryname");
+    const score = add(add(row, "td", undefined, "number"), "span", undefined, "score");
+    const track = add(score, "span", undefined, "track");
+    track.setAttribute("aria-hidden", "true");
+    add(track, "i").style.width = r.score + "%";
+    add(score, "b", rankingGraphic.formatScore(r.score));
+    add(row, "td", percent(r.neutral_fraction), "number");
+  }
+  byId("summary").textContent = total
+    ? trCount("match", total) + " · " + (code ? state.countries.get(code).name : tr("worldwide"))
+    : tr("empty");
+  byId("page-label").textContent = total ? tr("page", { n: state.page, total: pages }) : "";
+
+  const groupSize = state.countries.get(code)?.count;
+  clearTimeout(state.graphicTimer);
+  if (deferGraphic && byId("ranking-graphic")?.open) {
+    state.graphicTimer = setTimeout(() => rankingGraphic.refresh(visible, offset, total, groupSize), 150);
+  } else {
+    rankingGraphic.refresh(visible, offset, total, groupSize);
+  }
+
+  explorerUI.present(visible);
+  const rankingsSection = byId("rankings");
+  rankingsSection.classList.toggle("is-default-band", isDefaultParams());
+
+  for (let i = 0; i < visible.length; i++) {
+    const r = visible[i];
+    if (r.rankDelta === undefined) continue;
+    const cell = body.rows[i].querySelector('td[data-field="world"]');
+    if (!cell) continue;
+    const d = r.rankDelta;
+    const cls = d > 0 ? "is-up" : d < 0 ? "is-down" : "is-flat";
+    const text = d > 0 ? `▲${d}` : d < 0 ? `▼${-d}` : "—";
+    const tip = d === 0
+      ? tr("custom.deltaSame", { orig: r.origRank })
+      : tr("custom.deltaVsOrig", { delta: (d > 0 ? "+" : "−") + Math.abs(d), orig: r.origRank });
+    const badge = add(cell, "span", text, `rank-delta ${cls}`);
+    badge.title = tip;
+    badge.setAttribute("aria-label", tip);
+  }
+
+  byId("prev").disabled = state.page <= 1;
+  byId("next").disabled = state.page >= pages;
+  byId("reset").hidden = !code && !byId("search").value;
+  saveLocation(!deferUrl);
+}
+
+function activePresetId() {
+  const p = state.params;
+  const near = (a, b) => Math.abs(a - b) < 1e-6;
+  if (p.start === 1 && p.end === 12 && p.cw === 1 && p.hw === 1) {
+    if (p.slope === "standard" && ((p.unit === "C" && near(p.low, 9) && near(p.high, 26)) || (p.unit === "F" && near(p.low, 48) && near(p.high, 79)))) return "standard";
+    if (p.slope === "steep" && ((p.unit === "C" && near(p.low, 13) && near(p.high, 26)) || (p.unit === "F" && near(p.low, 55) && near(p.high, 79)))) return "li13";
+    if (p.slope === "standard" && ((p.unit === "C" && near(p.low, 13) && near(p.high, 29.5)) || (p.unit === "F" && near(p.low, 55) && near(p.high, 85)))) return "warm";
+    if (p.slope === "standard" && ((p.unit === "C" && near(p.low, 7) && near(p.high, 23)) || (p.unit === "F" && near(p.low, 45) && near(p.high, 73)))) return "cool";
+  }
+  if (p.start === 12 && p.end === 2 && p.slope === "steep" && p.cw === 1.5 && p.hw === 1) {
+    if ((p.unit === "C" && near(p.low, 15) && near(p.high, 28)) || (p.unit === "F" && near(p.low, 59) && near(p.high, 82))) return "winter";
+  }
+  return "";
+}
+
+function buildControls() {
+  const worldTh = document.querySelector('.ranking-table th[data-field="world"]');
+  if (worldTh && !worldTh.querySelector(".delta-key")) {
+    add(worldTh, "small", tr("custom.deltaKey"), "delta-key");
+  }
+
+  const root = byId("custom-controls");
+  root.replaceChildren();
+
+  const top = add(root, "div", undefined, "custom-top");
+  const presets = add(top, "div", undefined, "custom-presets");
+  presets.setAttribute("role", "group");
+  presets.setAttribute("aria-label", tr("custom.presets"));
+  add(presets, "span", tr("custom.presets"), "custom-group-label");
+  const presetDefs = [
+    ["standard", "custom.presetStandard", "custom.presetStandardF"],
+    ["li13", "custom.presetLi13", "custom.presetLi13F"],
+    ["warm", "custom.presetWarm", "custom.presetWarmF"],
+    ["cool", "custom.presetCool", "custom.presetCoolF"],
+    ["winter", "custom.presetWinter", "custom.presetWinterF"],
+  ];
+  const presetButtons = new Map();
+  for (const [id, msgC, msgF] of presetDefs) {
+    const btn = add(presets, "button", tr(msgC));
+    btn.type = "button";
+    btn.dataset.preset = id;
+    btn.onclick = () => applyPreset(id);
+    presetButtons.set(id, { btn, msgC, msgF });
+  }
+
+  const unitBox = add(top, "div", undefined, "custom-unit");
+  unitBox.setAttribute("role", "group");
+  unitBox.setAttribute("aria-label", tr("custom.unit"));
+  const btnC = add(unitBox, "button", "°C");
+  btnC.type = "button";
+  btnC.dataset.unit = "C";
+  const btnF = add(unitBox, "button", "°F");
+  btnF.type = "button";
+  btnF.dataset.unit = "F";
+
+  const grid = add(root, "div", undefined, "custom-grid");
+  const spectrum = add(grid, "div", undefined, "custom-spectrum");
+  const specHead = add(spectrum, "div", undefined, "custom-spectrum-head");
+  add(specHead, "span", tr("custom.comfortBand"));
+  const bandSummary = add(specHead, "span", undefined, "custom-band-summary");
+  const bandPrimary = add(bandSummary, "span", "", "custom-band-primary");
+  const bandAlt = add(bandSummary, "span", "", "custom-band-alt");
+
+  const trackWrap = add(spectrum, "div", undefined, "custom-dual-track");
+  const bar = add(trackWrap, "div", undefined, "custom-band-bar");
+  bar.setAttribute("aria-hidden", "true");
+  const segCold = add(bar, "span", undefined, "cb-cold");
+  const segBand = add(bar, "span", undefined, "cb-band");
+  const segHot = add(bar, "span", undefined, "cb-hot");
+
+  const lowInput = add(trackWrap, "input");
+  lowInput.type = "range";
+  lowInput.id = "custom-low";
+  lowInput.setAttribute("aria-label", tr("custom.lowLimit"));
+
+  const highInput = add(trackWrap, "input");
+  highInput.type = "range";
+  highInput.id = "custom-high";
+  highInput.setAttribute("aria-label", tr("custom.highLimit"));
+
+  const ticksEl = add(spectrum, "div", undefined, "custom-ticks");
+  ticksEl.setAttribute("aria-hidden", "true");
+  const tickSpans = Array.from({ length: 5 }, () => add(ticksEl, "span", ""));
+
+  const barCaption = add(spectrum, "div", undefined, "custom-band-caption");
+  const bandReadout = add(barCaption, "span", "");
+  const statusEl = add(barCaption, "span", tr("custom.loadingData"), "custom-status");
+  statusEl.id = "custom-status";
+  statusEl.setAttribute("role", "status");
+  statusEl.setAttribute("aria-live", "polite");
+
+  const mobileToggle = add(root, "button", tr("custom.mobileOptions"), "custom-mobile-toggle");
+  mobileToggle.type = "button";
+  mobileToggle.setAttribute("aria-expanded", "false");
+  mobileToggle.onclick = () => {
+    state.mobileExpanded = !state.mobileExpanded;
+    root.classList.toggle("mobile-expanded", state.mobileExpanded);
+    mobileToggle.setAttribute("aria-expanded", String(state.mobileExpanded));
+  };
+
+  const monthsBox = add(grid, "div", undefined, "custom-months");
+  const mSelects = add(monthsBox, "div", undefined, "custom-month-selects");
+  const startLabel = add(mSelects, "label", tr("custom.monthFrom"));
+  const startSel = add(startLabel, "select");
+  startSel.id = "custom-start";
+  const endLabel = add(mSelects, "label", tr("custom.monthTo"));
+  const endSel = add(endLabel, "select");
+  endSel.id = "custom-end";
+  for (let m = 1; m <= 12; m++) {
+    startSel.add(new Option(monthLong(m), String(m)));
+    endSel.add(new Option(monthLong(m), String(m)));
+  }
+
+  const monthStrip = add(monthsBox, "div", undefined, "custom-month-strip");
+  monthStrip.setAttribute("aria-hidden", "true");
+  const monthSegs = Array.from({ length: 12 }, (_, idx) => {
+    const s = add(monthStrip, "span");
+    s.title = monthShort(idx + 1);
+    return s;
+  });
+
+  const quickM = add(monthsBox, "div", undefined, "custom-quick-months");
+  quickM.setAttribute("role", "group");
+  quickM.setAttribute("aria-label", tr("custom.monthsLabel"));
+  const quickDefs = [
+    [1, 12, "custom.allMonths"],
+    [12, 2, "custom.quickWinter"],
+    [3, 5, "custom.quickSpring"],
+    [6, 8, "custom.quickSummer"],
+    [9, 11, "custom.quickAutumn"],
+  ];
+  const quickButtons = [];
+  for (const [s, e, msg] of quickDefs) {
+    const btn = add(quickM, "button", tr(msg));
+    btn.type = "button";
+    btn.onclick = () => {
+      state.params.start = s;
+      state.params.end = e;
+      onParamsChanged(true);
+    };
+    quickButtons.push([s, e, btn]);
+  }
+
+  const footer = add(root, "div", undefined, "custom-footer-row");
+  const adv = add(footer, "details", undefined, "custom-advanced");
+  const advSummary = add(adv, "summary");
+  add(advSummary, "span", tr("custom.advanced"));
+  const advBadge = add(advSummary, "span", "", "custom-summary-note");
+  const advGrid = add(adv, "div", undefined, "custom-advanced-grid");
+
+  const slopeLbl = add(advGrid, "label", tr("custom.coldSlope"));
+  const slopeSel = add(slopeLbl, "select");
+  slopeSel.id = "custom-slope";
+  slopeSel.add(new Option(tr("custom.slopeStandard"), "standard"));
+  slopeSel.add(new Option(tr("custom.slopeSteep"), "steep"));
+
+  const cwLbl = add(advGrid, "label");
+  const cwHead = add(cwLbl, "span", undefined, "custom-slider-head");
+  add(cwHead, "span", tr("custom.coldWeight"));
+  const cwVal = add(cwHead, "span", "", "custom-val");
+  const cwInput = add(cwLbl, "input");
+  cwInput.type = "range";
+  cwInput.id = "custom-cw";
+  cwInput.min = "0.5";
+  cwInput.max = "2";
+  cwInput.step = "0.25";
+  cwInput.setAttribute("aria-label", tr("custom.coldWeight"));
+
+  const hwLbl = add(advGrid, "label");
+  const hwHead = add(hwLbl, "span", undefined, "custom-slider-head");
+  add(hwHead, "span", tr("custom.heatWeight"));
+  const hwVal = add(hwHead, "span", "", "custom-val");
+  const hwInput = add(hwLbl, "input");
+  hwInput.type = "range";
+  hwInput.id = "custom-hw";
+  hwInput.min = "0.5";
+  hwInput.max = "2";
+  hwInput.step = "0.25";
+  hwInput.setAttribute("aria-label", tr("custom.heatWeight"));
+
+  const utciDetails = add(footer, "details", undefined, "custom-utci-details");
+  add(utciDetails, "summary", tr("custom.utciToggle"));
+  add(utciDetails, "p", tr("custom.utciNote"));
+
+  const resetBtn = add(footer, "button", tr("custom.resetDefaults"), "custom-reset-btn");
+  resetBtn.type = "button";
+  resetBtn.id = "custom-reset";
+  resetBtn.onclick = () => applyPreset("standard");
+
+  const shareBtn = byId("custom-share");
+  if (shareBtn) {
+    shareBtn.onclick = async () => {
+      saveLocation(true);
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(location.href);
+        ok = true;
+      } catch {
+        const box = document.createElement("textarea");
+        box.value = location.href;
+        box.style.cssText = "position:fixed;left:-9999px;top:0";
+        document.body.append(box);
+        box.select();
+        ok = document.execCommand("copy");
+        box.remove();
+      }
+      if (ok) {
+        clearTimeout(state.shareTimer);
+        shareBtn.textContent = tr("custom.copied");
+        window.dispatchEvent(new CustomEvent("custom:share"));
+        state.shareTimer = setTimeout(() => { shareBtn.textContent = tr("custom.shareLink"); }, 1800);
+      }
+    };
+  }
+
+  const csvBtn = byId("custom-csv");
+  if (csvBtn) {
+    csvBtn.onclick = downloadCustomCsv;
+  }
+
+  function syncUI() {
+    const p = state.params;
+    const b = p.unit === "F" ? F_BOUNDS : C_BOUNDS;
+    btnC.setAttribute("aria-pressed", String(p.unit === "C"));
+    btnF.setAttribute("aria-pressed", String(p.unit === "F"));
+
+    for (const { btn, msgC, msgF } of presetButtons.values()) {
+      btn.textContent = tr(p.unit === "F" ? msgF : msgC);
+    }
+
+    lowInput.min = String(b.minL);
+    lowInput.max = String(b.maxH);
+    lowInput.step = String(b.step);
+    lowInput.value = String(p.low);
+
+    highInput.min = String(b.minL);
+    highInput.max = String(b.maxH);
+    highInput.step = String(b.step);
+    highInput.value = String(p.high);
+
+    const lowZ = (state.activeThumb === "low" || p.low >= b.maxL - b.gap) ? "4" : "2";
+    lowInput.style.zIndex = lowZ;
+    highInput.style.zIndex = lowZ === "4" ? "2" : "4";
+
+    const { loC, hiC } = bandBoundsC(p);
+    if (p.unit === "F") {
+      bandPrimary.textContent = `${p.low}–${p.high} °F`;
+      bandAlt.textContent = `(${decimal(loC, 1)}–${decimal(hiC, 1)} °C)`;
+      lowInput.setAttribute("aria-valuetext", `${p.low} °F (${decimal(loC, 1)} °C)`);
+      highInput.setAttribute("aria-valuetext", `${p.high} °F (${decimal(hiC, 1)} °C)`);
+    } else {
+      bandPrimary.textContent = `${fmtBandNum(p.low)}–${fmtBandNum(p.high)} °C`;
+      bandAlt.textContent = `(${Math.round(cToF(loC))}–${Math.round(cToF(hiC))} °F)`;
+      lowInput.setAttribute("aria-valuetext", `${fmtBandNum(p.low)} °C (${Math.round(cToF(loC))} °F)`);
+      highInput.setAttribute("aria-valuetext", `${fmtBandNum(p.high)} °C (${Math.round(cToF(hiC))} °F)`);
+    }
+
+    const totalSpan = b.maxH - b.minL;
+    const leftPct = clamp((p.low - b.minL) / totalSpan * 100, 0, 100);
+    const rightPct = clamp((b.maxH - p.high) / totalSpan * 100, 0, 100);
+    const midPct = Math.max(2, 100 - leftPct - rightPct);
+    segCold.style.flexGrow = String(leftPct);
+    segBand.style.flexGrow = String(midPct);
+    segHot.style.flexGrow = String(rightPct);
+
+    const ticks = p.unit === "F"
+      ? ["43°F", "54°F", "65°F", "75°F", "86°F"]
+      : ["6°C", "12°C", "18°C", "24°C", "30°C"];
+    tickSpans.forEach((el, i) => { el.textContent = ticks[i]; });
+
+    const pText = periodText(p.start, p.end);
+    const extraParts = [];
+    if (p.slope === "steep") extraParts.push(tr("custom.slopeSteep"));
+    if (p.cw !== 1) extraParts.push(`${tr("custom.coldWeight")} ×${p.cw.toLocaleString(locale)}`);
+    if (p.hw !== 1) extraParts.push(`${tr("custom.heatWeight")} ×${p.hw.toLocaleString(locale)}`);
+    advBadge.textContent = extraParts.length ? `· ${extraParts.join(" · ")}` : "";
+    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: pText }) + advBadge.textContent;
+    mobileToggle.textContent = `${tr("custom.mobileOptions")} · ${pText}${advBadge.textContent ? " " + advBadge.textContent : ""}`;
+
+    startSel.value = String(p.start);
+    endSel.value = String(p.end);
+    const mSpan = (p.end - p.start + 12) % 12;
+    for (let m = 0; m < 12; m++) {
+      monthSegs[m].classList.toggle("is-active", ((m + 1) - p.start + 12) % 12 <= mSpan);
+    }
+    for (const [s, e, btn] of quickButtons) {
+      btn.setAttribute("aria-pressed", String(p.start === s && p.end === e));
+    }
+
+    slopeSel.value = p.slope;
+    cwInput.value = String(p.cw);
+    hwInput.value = String(p.hw);
+    cwVal.textContent = `×${p.cw.toLocaleString(locale)}`;
+    hwVal.textContent = `×${p.hw.toLocaleString(locale)}`;
+    cwInput.setAttribute("aria-valuetext", `×${p.cw.toLocaleString(locale)}`);
+    hwInput.setAttribute("aria-valuetext", `×${p.hw.toLocaleString(locale)}`);
+
+    const activePreset = activePresetId();
+    for (const [id, item] of presetButtons) {
+      item.btn.setAttribute("aria-pressed", String(id === activePreset));
+    }
+    resetBtn.hidden = isDefaultParams(p);
+    if (csvBtn) csvBtn.disabled = !state.hist;
+  }
+
+  function applyPreset(id) {
+    if (!state.hist && id !== "standard") return;
+    const u = state.params.unit;
+    if (id === "standard") {
+      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 48 : 9, high: u === "F" ? 79 : 26 };
+    } else if (id === "li13") {
+      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 55 : 13, high: u === "F" ? 79 : 26, slope: "steep" };
+    } else if (id === "warm") {
+      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 55 : 13, high: u === "F" ? 85 : 29.5 };
+    } else if (id === "cool") {
+      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 45 : 7, high: u === "F" ? 73 : 23 };
+    } else if (id === "winter") {
+      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 59 : 15, high: u === "F" ? 82 : 28, slope: "steep", cw: 1.5, start: 12, end: 2 };
+    }
+    window.dispatchEvent(new CustomEvent("custom:preset", { detail: id }));
+    onParamsChanged(true);
+  }
+
+  function switchUnit(targetUnit) {
+    if (state.params.unit === targetUnit) return;
+    const { loC, hiC } = bandBoundsC(state.params);
+    state.params.unit = targetUnit;
+    if (targetUnit === "F") {
+      state.params.low = cToF(loC);
+      state.params.high = cToF(hiC);
+    } else {
+      state.params.low = loC;
+      state.params.high = hiC;
+    }
+    state.params = sanitizeParams(state.params);
+    onParamsChanged(true);
+  }
+
+  btnC.onclick = () => switchUnit("C");
+  btnF.onclick = () => switchUnit("F");
+
+  lowInput.addEventListener("pointerdown", () => { state.activeThumb = "low"; });
+  highInput.addEventListener("pointerdown", () => { state.activeThumb = "high"; });
+
+  lowInput.oninput = () => {
+    state.activeThumb = "low";
+    const b = state.params.unit === "F" ? F_BOUNDS : C_BOUNDS;
+    const clampedLow = clamp(Number(lowInput.value), b.minL, b.maxL);
+    state.params.low = clampedLow;
+    if (state.params.high - state.params.low < b.gap) {
+      state.params.high = clamp(state.params.low + b.gap, b.minH, b.maxH);
+      state.params.low = Math.min(state.params.low, state.params.high - b.gap);
+    }
+    state.params = sanitizeParams(state.params);
+    lowInput.value = String(state.params.low);
+    highInput.value = String(state.params.high);
+    scheduleDragUpdate();
+  };
+  highInput.oninput = () => {
+    state.activeThumb = "high";
+    const b = state.params.unit === "F" ? F_BOUNDS : C_BOUNDS;
+    const clampedHigh = clamp(Number(highInput.value), b.minH, b.maxH);
+    state.params.high = clampedHigh;
+    if (state.params.high - state.params.low < b.gap) {
+      state.params.low = clamp(state.params.high - b.gap, b.minL, b.maxL);
+      state.params.high = Math.max(state.params.high, state.params.low + b.gap);
+    }
+    state.params = sanitizeParams(state.params);
+    lowInput.value = String(state.params.low);
+    highInput.value = String(state.params.high);
+    scheduleDragUpdate();
+  };
+  lowInput.onchange = highInput.onchange = () => {
+    saveLocation(true);
+    if (byId("ranking-graphic")?.open) drawTable(undefined, false, false);
+  };
+
+  startSel.onchange = () => {
+    state.params.start = Number(startSel.value);
+    onParamsChanged(true);
+  };
+  endSel.onchange = () => {
+    state.params.end = Number(endSel.value);
+    onParamsChanged(true);
+  };
+  slopeSel.onchange = () => {
+    state.params.slope = slopeSel.value === "steep" ? "steep" : "standard";
+    onParamsChanged(true);
+  };
+  cwInput.oninput = () => {
+    state.params.cw = Number(cwInput.value);
+    scheduleDragUpdate();
+  };
+  hwInput.oninput = () => {
+    state.params.hw = Number(hwInput.value);
+    scheduleDragUpdate();
+  };
+  cwInput.onchange = hwInput.onchange = () => {
+    saveLocation(true);
+    if (byId("ranking-graphic")?.open) drawTable(undefined, false, false);
+  };
+
+  root._syncUI = syncUI;
+  syncUI();
+}
+
+function scheduleDragUpdate() {
+  const root = byId("custom-controls");
+  if (root._syncUI) root._syncUI();
+  if (!state.hist || state.rafId) return;
+  state.rafId = requestAnimationFrame(() => {
+    state.rafId = 0;
+    computeCustomRanking();
+    state.page = 1;
+    drawHistogram();
+    drawTable(undefined, true, true);
+  });
+}
+
+function onParamsChanged(recompute) {
+  const root = byId("custom-controls");
+  if (root._syncUI) root._syncUI();
+  if (!state.hist) return;
+  if (recompute) {
+    computeCustomRanking();
+    state.page = 1;
+    drawHistogram();
+    drawTable();
+  } else {
+    drawTable();
+  }
+}
+
+function disableCustomControls() {
+  const root = byId("custom-controls");
+  if (!root) return;
+  for (const el of root.querySelectorAll("button, input, select")) {
+    el.disabled = true;
+  }
+  const shareBtn = byId("custom-share");
+  const csvBtn = byId("custom-csv");
+  if (shareBtn) shareBtn.disabled = true;
+  if (csvBtn) csvBtn.disabled = true;
+}
+
+function downloadCustomCsv() {
+  if (!state.hist || !state.rows.length) return;
+  const { loC, hiC } = bandBoundsC();
+  const p = state.params;
+  const cols = [
+    "rank", "delta_vs_original", "city_id", "city", "country_or_area", "iso3", "province", "climate_area",
+    "comfort_score", "cold_loss", "heat_loss", "neutral_fraction", "cold_fraction", "heat_fraction",
+    "low_c", "high_c", "start_month", "end_month", "cold_weight", "heat_weight", "cold_slope",
+  ];
+  const quote = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
+  const lines = [cols.join(",")];
+  for (const r of state.rows) {
+    lines.push([
+      r.rank, r.rankDelta ?? 0, r.city_id, r.city, r.country_or_area, r.iso3, r.province, r.climate_area,
+      r.comfort_score.toFixed(4), r.cold_loss.toFixed(4), r.heat_loss.toFixed(4),
+      r.neutral_fraction.toFixed(6), r.cold_fraction.toFixed(6), r.heat_fraction.toFixed(6),
+      loC.toFixed(2), hiC.toFixed(2), p.start, p.end, p.cw, p.hw, p.slope,
+    ].map(quote).join(","));
+  }
+  const url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `custom-comfort-${p.low}-${p.high}${p.unit}-m${p.start}-${p.end}.csv`;
+  a.click();
+  window.dispatchEvent(new CustomEvent("custom:csv"));
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+async function start() {
+  await loadPlaces();
+  const ranking = records(annualCsv, ",");
+  state.baseCities = ranking.sort((a, b) => Number(a.rank) - Number(b.rank)).map(r => {
+    const score = Number(r.comfort_score);
+    const coldP = Number(r.cold_penalty);
+    const heatP = Number(r.heat_penalty);
+    return {
+      ...r,
+      origRank: Number(r.rank),
+      origScore: score,
+      score,
+      cold_loss: Number.isFinite(coldP) ? coldP * 100 / 16425 : 0,
+      heat_loss: Number.isFinite(heatP) ? heatP * 100 / 16425 : 0,
+      searchText: searchablePlace(r),
+      target_low_c: "9",
+      target_high_c: "26",
+      start_month: 1,
+      end_month: 12,
+      cold_weight: 1,
+      heat_weight: 1,
+      cold_slope: "standard",
+    };
+  });
+
+  applyBaselineRows();
+  for (const r of state.rows) {
+    if (!state.countries.has(r.iso3)) {
+      state.countries.set(r.iso3, { name: countryName(r), count: 0 });
+    }
+    const g = state.countries.get(r.iso3);
+    g.count++;
+    if (g.lastScore !== r.score) g.rank = g.count;
+    r.localRank = g.rank;
+    g.lastScore = r.score;
+  }
+
+  const countryPicker = byId("country");
+  for (const [code, g] of [...state.countries].sort((a, b) => a[1].name.localeCompare(b[1].name, locale))) {
+    countryPicker.add(new Option(g.name + " (" + g.count + ")", code));
+  }
+  countryPicker.addEventListener("change", () => { state.page = 1; drawTable(); });
+  byId("search").addEventListener("input", () => { state.page = 1; drawTable(); });
+  byId("reset").addEventListener("click", () => {
+    countryPicker.value = "";
+    byId("search").value = "";
+    state.page = 1;
+    drawTable();
+    byId("search").focus();
+  });
+  byId("prev").addEventListener("click", () => { state.page--; drawTable(); });
+  byId("next").addEventListener("click", () => { state.page++; drawTable(); });
+
+  loadLocation();
+  buildControls();
+  for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
+
+  const anchor = /^#city-(\d+)$/.exec(location.hash)?.[1];
+  const map = document.querySelector(".map-panel");
+  const loadMap = () => {
+    const image = map?.querySelector("img[data-src]");
+    if (map?.open && image) {
+      image.src = image.dataset.src;
+      image.removeAttribute("data-src");
+    }
+  };
+  if (map) {
+    map.addEventListener("toggle", loadMap);
+    requestAnimationFrame(() => requestAnimationFrame(loadMap));
+  }
+
+  const canPreRender = isDefaultParams(state.params);
+  if (canPreRender) {
+    drawTable(anchor);
+    drawHistogram();
+    delete document.documentElement.dataset.query;
+  }
+
+  state.hist = await loadHistogramBinary();
+  computeCustomRanking();
+  byId("custom-controls")._syncUI();
+  byId("custom-status").textContent = "";
+  if (!canPreRender) {
+    drawHistogram();
+    drawTable(anchor);
+    delete document.documentElement.dataset.query;
+  }
+
+  let prevQuery = location.search;
+  window.addEventListener("popstate", () => {
+    if (location.search === prevQuery) return;
+    prevQuery = location.search;
+    loadLocation();
+    byId("custom-controls")._syncUI();
+    computeCustomRanking();
+    drawHistogram();
+    drawTable();
+  });
+}
+
+start().catch(error => {
+  const status = byId("custom-status");
+  if (status) status.textContent = error.message || tr("custom.dataError");
+  disableCustomControls();
+  delete document.documentElement.dataset.query;
+  byId("error").hidden = false;
+  byId("summary").textContent = tr("error");
+  console.error(error);
+});

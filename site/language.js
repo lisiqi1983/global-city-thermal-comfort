@@ -54,7 +54,12 @@ function updateLanguageLinks() {
   for (const link of document.querySelectorAll("[data-language],[data-annual-switch]")) {
     const target = new URL(link.href);
     target.search = location.search;
-    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) target.searchParams.delete("page");
+    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
+      target.searchParams.delete("page");
+      if (link.dataset.annualSwitch !== "custom") {
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw"]) target.searchParams.delete(k);
+      }
+    }
     target.hash = location.hash;
     link.href = target.href;
   }
