@@ -93,8 +93,11 @@ def render_template(template, code):
 
 
 def runtime_messages(code):
-    return {key: translations[code] for key, translations in _table("messages.tsv").items()
-            if not key.startswith("city.")}
+    messages = {key: translations[code] for key, translations in _table("messages.tsv").items()
+                if not key.startswith("city.")}
+    for key in ("li.title", "li.chartHeadline", "li.cityCompare", "li.original", "li.short", "li.originalMonths"):
+        messages[key] = page_label(key, code)
+    return messages
 
 
 def city_messages(code):

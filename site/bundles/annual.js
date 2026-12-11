@@ -30,7 +30,7 @@ function loadLocation() {
   const qs = new URLSearchParams(location.search);
   const code = qs.get("country") || "";
   byId("country").value = state.countries.has(code) ? code : "";
-  byId("chart-country").value = byId("country").value;
+  if (byId("chart-country")) byId("chart-country").value = byId("country").value;
   byId("search").value = qs.get("q") || "";
   state.page = Math.max(1, parseInt(qs.get("page"), 10) || 1);
 }
@@ -69,12 +69,16 @@ function drawHistogram() {
   reset();
 }
 
-function drawTable() {
+function drawTable(anchorCity) {
   const code = byId("country").value;
   const terms = folded(byId("search").value).trim().split(/\s+/u).filter(Boolean);
   const matches = state.rows.filter(r => (!code || r.iso3 === code) && terms.every(t => r.searchText.includes(t)));
   const total = matches.length;
   const pages = Math.max(1, Math.ceil(total / pageSize));
+  if (anchorCity) {
+    const index = matches.findIndex(row => String(row.city_id) === anchorCity);
+    if (index >= 0) state.page = Math.floor(index / pageSize) + 1;
+  }
   state.page = Math.max(1, Math.min(pages, state.page));
   document.querySelector("th.localcol").hidden = !code;
   const body = byId("rows");
@@ -117,6 +121,7 @@ function drawTable() {
 }
 
 function drawCharts() {
+  if (!byId("chart-country")) return;
   const code = byId("chart-country").value;
   const country = state.countries.get(code);
   const enPath = code ? "figures/rankings/countries/" + code.toLowerCase() + "/" : "figures/rankings/global/";
@@ -159,6 +164,7 @@ async function start() {
   state.rows = ranking.sort((a,b) => Number(a.rank) - Number(b.rank));
   rankingGraphic.markTies(state.rows);
   for (const r of state.rows) {
+    if (document.body.dataset.annualMethod === "li13") r.target_low_c = 13;
     r.score = Number(r.comfort_score);
     r.searchText = searchablePlace(r);
     if (!state.countries.has(r.iso3)) state.countries.set(r.iso3, { name:countryName(r), count:0, lang:editionLanguages[r.iso3] });
@@ -167,22 +173,24 @@ async function start() {
     if (group.lastScore !== r.score) group.rank = group.count;
     r.localRank = group.rank; group.lastScore = r.score;
   }
+  const pickers = [byId("country"), byId("chart-country")].filter(Boolean);
   for (const [code, g] of [...state.countries].sort((a,b) => a[1].name.localeCompare(b[1].name, locale))) {
-    for (const id of ["country", "chart-country"]) byId(id).add(new Option(g.name + " (" + g.count + ")", code));
+    for (const picker of pickers) picker.add(new Option(g.name + " (" + g.count + ")", code));
   }
-  for (const id of ["country", "chart-country"]) byId(id).addEventListener("change", () => {
-    byId("country").value = byId("chart-country").value = byId(id).value;
+  for (const picker of pickers) picker.addEventListener("change", () => {
+    for (const other of pickers) other.value = picker.value;
     state.page = 1; drawTable(); drawCharts();
   });
   byId("search").addEventListener("input", () => { state.page = 1; drawTable(); });
   byId("reset").addEventListener("click", () => {
-    byId("country").value = byId("chart-country").value = byId("search").value = "";
+    for (const picker of pickers) picker.value = "";
+    byId("search").value = "";
     state.page = 1; drawTable(); drawCharts(); byId("search").focus();
   });
   byId("prev").addEventListener("click", () => { state.page--; drawTable(); });
   byId("next").addEventListener("click", () => { state.page++; drawTable(); });
   window.addEventListener("popstate", () => { loadLocation(); drawTable(); drawCharts(); });
-  loadLocation(); drawTable();
+  loadLocation(); drawTable(/^#city-(\d+)$/.exec(location.hash)?.[1]);
   delete document.documentElement.dataset.query;
   for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
   drawHistogram(); drawCharts();

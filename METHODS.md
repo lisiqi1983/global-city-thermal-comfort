@@ -44,6 +44,28 @@ $$C=\max\left(0,\ 100\left[1-\frac{P}{16{,}425}\right]\right).$$
 
 The denominator is 5,475 hours × 3 penalty points per hour. A city earns 100 when all its valid exposure falls within 9–26 °C and zero when its mean penalty reaches or exceeds 3. Sort the unrounded city scores in descending order and assign exact ties the minimum rank. The neutral fraction uses valid exposure as its denominator. Coverage divides valid exposure by target exposure.
 
+<a id="dr-lis-13c-annual-ranking"></a>
+
+## Dr. Li’s 13°C annual ranking
+
+Both annual rankings use the same hourly UTCI, footprints, population weights, validity filters and local 07:00–22:00 intervals from 2006 through 2025. The 13°C ranking expresses a preference for warmer conditions at the cool end of the scale. The standard UTCI no-thermal-stress category is 9–26°C.
+
+| UTCI (°C) | −40 | −27 | −13 | 0 | 9 | 13 | 26 | 32 | 38 | 46 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original penalty | 3 | 2 | 1 | 9/22 | 0 | 0 | 0 | 1 | 2 | 3 |
+| Dr. Li’s penalty | 4 | 3 | 2 | 1 | 4/13 | 0 | 0 | 1 | 2 | 3 |
+
+Interpolate linearly between adjacent anchors. Below −40°C add one penalty unit per additional 13°C drop. Above 46°C add one per additional 8°C rise. An hourly score is 100 × (1 − penalty / 3). Keep negative hourly values during aggregation and apply the zero floor to the final city score. Rank each city by its unrounded score. At 0°C the original and new hourly scores are 86.36 and 66.67. At 9°C they are 100 and 89.74. At 32°C both score 66.67.
+
+To reconstruct the supplemental city-month inputs from the weather cache described below and reproduce both published 13°C CSVs, run:
+
+```sh
+python pipeline/rebuild_monthly.py --li13 --out recomputed-li13-monthly.parquet
+python rank.py --profile li13 --li13-monthly recomputed-li13-monthly.parquet --check
+```
+
+For a check using the published monthly inputs, run `python rank.py --profile li13 --check`. The [comparison CSV](data/li13/v1/comparison.csv) includes each city's global and country or area ranks under both methods. The project's monthly, seasonal and nighttime rankings retain their own scoring definitions.
+
 ## Rebuild from hourly archives
 
 The quick route in the README starts from the released monthly sums. The following slower route starts from public weather archives and the released city footprints. It reads the published grid weights, downloads matching ERA5 and radiation subsets into the local `cache/` directory, rebuilds the monthly table and checks the overall ranks.

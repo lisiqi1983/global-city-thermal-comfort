@@ -10,8 +10,8 @@ from bs4 import BeautifulSoup
 from i18n import place_label
 
 
-def render(doc, root, lang, places, messages):
-    with (root / "data/ranking.csv").open(encoding="utf-8", newline="") as source:
+def render(doc, ranking_path, lang, places, messages):
+    with ranking_path.open(encoding="utf-8", newline="") as source:
         rows = sorted(csv.DictReader(source), key=lambda r: int(r["rank"]))
     ties = Counter(row["rank"] for row in rows)
     locale = lang.replace("-", "_")

@@ -334,7 +334,24 @@ footer {margin-top:26px;background:var(--pine)}
 @media(max-width:400px) {
   .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
 }
-</style><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area"}</script><script defer="" src="site/bundles/method.js?v=2df237f23025"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/method.html" rel="canonical"/>
+
+.annual-methods {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.9rem 0 0}
+.hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
+.hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
+.hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
+.hero .annual-methods .compare-methods {padding-inline:4px;text-underline-offset:.2em}
+.li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
+.li13-downloads a:last-child {flex-basis:100%}
+.li13-downloads img {width:min(100%,640px);height:auto}
+#annual-methods {scroll-margin-top:1rem}
+#annual-methods table {width:100%;table-layout:fixed}
+#annual-methods th {overflow-wrap:anywhere}
+#annual-methods svg {display:block;width:min(100%,600px);height:auto}
+.curve-key span::before {content:"";display:inline-block;width:1.6em;vertical-align:middle;margin-right:.4em;border-top:3px dashed #9b5329}
+.curve-key span+span::before {border-top:3px solid #176a59}
+.annual-pair .city-stats {margin-top:.35rem}
+.annual-pair h4 {margin:.75rem 0 0}
+</style><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area","li.title":"Dr. Li’s 13°C Outdoor Comfort Ranking","li.chartHeadline":"Outdoor comfort with a 13–26°C band","li.cityCompare":"Compare both annual daytime rankings","li.original":"Original 9–26°C","li.short":"Dr. Li’s 13°C","li.originalMonths":"The monthly daytime figures below use the original 9–26°C method."}</script><script defer="" src="site/bundles/method.js?v=d312dcc88790"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/method.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/method.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html" hreflang="zh-Hans" rel="alternate"/>
@@ -360,7 +377,111 @@ footer {margin-top:26px;background:var(--pine)}
 <main class="wrap methodology" id="method"><section class="intro"><h1>How the scores work</h1>
 <p class="lead">The rankings compare outdoor heat and cold during local activity hours. The Universal Thermal Climate Index (UTCI) combines air temperature, humidity, wind and radiation to measure how conditions feel outdoors, and each city’s score is calculated from hourly UTCI values.</p></section>
 <section class="section"><h2>Which urban areas are ranked?</h2><p>For 439 urban centres, the ranking uses the UN’s 2025 population estimates. Each had more than one million residents. For the 250 areas in mainland China, the 2020 census counted more than one million urban residents across the whole jurisdiction. We measure outdoor conditions in the urban area of its government seat.</p></section>
-<section class="section" id="annual"><h2>From an hour to an annual score</h2><p>Each valid hour within 9–26 °C UTCI earns 100 points. Outside that band we interpolate linearly between the anchors below. Scores can fall below zero beyond −40 °C and 46 °C. The city score averages those hourly values, weighting by population and the fraction of each hour between 07:00 and 22:00. Only the final city score has a floor of zero.</p>
+<section class="section" id="annual-methods">
+<div class="section-header">
+<h2>Annual Scoring Methods: Original 9–26°C vs. Dr. Li’s 13°C</h2>
+<p><a href="./">Original 9–26°C Annual Daytime Outdoor Comfort Ranking</a> · <a href="li-13/">Dr. Li’s 13°C Outdoor Comfort Ranking</a></p>
+</div>
+<p>The UTCI defines 9–26°C as its no-thermal-stress range. Both rankings use the same hourly UTCI. This project defines two ways to turn those readings into a city score.</p>
+<p>Both use population-weighted hours from 07:00 to 22:00 local time, 2006–2025, for the same 689 urban areas. The 13°C scoring method applies to the annual daytime ranking.</p>
+<div class="method-chart" data-chart="annual-score-curves">
+<h3>Hourly Comfort Score Curves</h3>
+<svg aria-label="Hourly Comfort Score Curves" role="img" viewbox="0 0 580 222">
+<g fill="none" stroke="#cad5ce"><path d="M50 20H548 M50 60H548 M50 100H548 M50 140H548 M50 180H548"></path></g>
+<g fill="currentColor" font-size="13" text-anchor="end"><text x="44" y="24">100</text><text x="44" y="64">66⅔</text><text x="44" y="104">33⅓</text><text x="44" y="144">0</text><text x="44" y="184">−33⅓</text></g>
+<path d="M50 140 L126 100 L207 60 L334 20 H433 L468 60 L502 100 L548 140" fill="none" stroke="#9b5329" stroke-dasharray="7 5" stroke-width="3"></path>
+<path d="M50 180 L126 140 L207 100 L282 60 L357 20 H433 L468 60 L502 100 L548 140" fill="none" stroke="#176a59" stroke-width="3"></path>
+<g fill="currentColor" font-size="13" text-anchor="middle"><text x="50" y="200">−40</text><text x="126" y="200">−27</text><text x="207" y="200">−13</text><text x="282" y="200">0</text><text x="334" y="200">9</text><text x="357" y="200">13</text><text x="433" y="200">26</text><text x="468" y="200">32</text><text x="502" y="200">38</text><text x="548" y="200">46</text><text x="295" y="220">UTCI (°C)</text></g></svg>
+<p class="curve-key"><span>Original 9–26°C</span> · <span>Dr. Li’s 13°C</span></p>
+</div>
+<div class="method-specs">
+<article class="method-card">
+<h3>Cold penalties in the 13°C ranking</h3>
+<p>UTCI anchors at 13 / 0 / −13 / −27 / −40°C correspond to penalty levels 0 / 1 / 2 / 3 / 4 with piecewise-linear interpolation between anchors; below −40°C, every additional 13°C drop adds 1 penalty level.</p>
+</article>
+<article class="method-card">
+<h3>Heat-side severity anchors (shared)</h3>
+<p>UTCI anchors at 26 / 32 / 38 / 46°C correspond to penalty levels 0 / 1 / 2 / 3 with piecewise-linear interpolation; above 46°C, every additional 8°C rise adds 1 penalty level.</p>
+</article>
+<article class="method-card">
+<h3>Hourly deduction &amp; city-level zero floor</h3>
+<p>Each penalty level deducts one-third of 100 points from an hour (level 0 = 100, level 3 = 0). Individual extreme hours above level 3 take negative scores; truncation at 0 applies only to the final aggregated city score.</p>
+</article>
+</div>
+<div class="table-wrap">
+<table class="method-table">
+<caption>Annual scoring rules</caption>
+<thead>
+<tr>
+<th scope="col">Rule dimension</th>
+<th scope="col">Original 9–26°C</th>
+<th scope="col">Dr. Li’s 13°C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">100-point penalty-free band</th>
+<td>9–26°C UTCI</td>
+<td>13–26°C UTCI</td>
+</tr>
+<tr>
+<th scope="row">Level-1 cool / warm benchmarks</th>
+<td>Asymmetric at 0°C vs. 32°C</td>
+<td>Equal penalty at 0°C and 32°C</td>
+</tr>
+<tr>
+<th scope="row">Evaluation window &amp; coverage</th>
+<td colspan="2">20-yr local 07:00–22:00, pop.-weighted, 689 urban areas (annual only)</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table class="method-table method-table--hourly">
+<caption>Same-hour UTCI score comparison</caption>
+<thead>
+<tr>
+<th scope="col">Hourly UTCI</th>
+<th scope="col">Original 9–26°C</th>
+<th scope="col">Dr. Li’s 13°C</th>
+<th scope="col">Key takeaway</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0°C</th>
+<td>86.36</td>
+<td>66.67</td>
+<td>0°C matches 32°C (level 1) in Dr. Li’s 13°C scale</td>
+</tr>
+<tr>
+<th scope="row">9°C</th>
+<td>100</td>
+<td>89.74</td>
+<td>Lower edge of standard UTCI no-thermal-stress zone</td>
+</tr>
+<tr>
+<th scope="row">13–26°C</th>
+<td>100</td>
+<td>100</td>
+<td>Full 100 points under both annual methods</td>
+</tr>
+<tr>
+<th scope="row">32°C</th>
+<td>66.67</td>
+<td>66.67</td>
+<td>Identical level-1 heat penalty under both methods</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="method-links">
+<li><a href="data/li13/v1/ranking.csv">Full 13°C ranking CSV</a></li>
+<li><a href="data/li13/v1/comparison.csv">Paired annual comparison CSV</a></li>
+<li><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.5.0/METHODS.md#dr-lis-13c-annual-ranking">Reproducibility methods, data &amp; code (GitHub)</a></li>
+</ul>
+</section>
+<section class="section" id="annual"><h2>Original 9–26°C Annual Daytime Outdoor Comfort Ranking</h2><p>Each valid hour within 9–26 °C UTCI earns 100 points. Outside that band we interpolate linearly between the anchors below. Scores can fall below zero beyond −40 °C and 46 °C. The city score averages those hourly values, weighting by population and the fraction of each hour between 07:00 and 22:00. Only the final city score has a floor of zero.</p>
 <table><caption>Hourly score anchors (rounded)</caption><thead><tr><th scope="col">UTCI (°C)</th><th scope="col">Points / 100</th></tr></thead><tbody>
 <tr><td>−40</td><td>0</td></tr><tr><td>−27</td><td>33.33</td></tr><tr><td>−13</td><td>66.67</td></tr><tr><td>9–26</td><td>100</td></tr><tr><td>32</td><td>66.67</td></tr><tr><td>38</td><td>33.33</td></tr><tr><td>46</td><td>0</td></tr></tbody></table>
 <p>Wind speeds below 0.5 m/s are set to 0.5 m/s. Valid hours must meet the UTCI input limits. The no-stress percentage divides valid exposure within the band by all valid exposure. Coverage measures the fraction of the target exposure with a valid estimate.</p></section>
@@ -372,5 +493,5 @@ footer {margin-top:26px;background:var(--pine)}
 <h3>Why does it matter where people live?</h3><p>The weather data divide each city into grid cells. If most residents live in one cell, its weather counts more toward the city’s score. These weights come from the resident population. The number of people out that night does not enter the calculation.</p><p>In Cali, the two cells account for 93.4% and 6.6% of the population in the area studied. Beni has one cell. Every hour counted in those cells fell within the comfort band, so both cities scored 100.</p>
 <h3>Which date does a night count toward?</h3><p>Each 20:00–02:00 window counts toward the local date of the evening it starts, so 00:00–02:00 on 1 January is counted under 31 December of the previous year. Clock changes can alter a night’s actual length, and scores pool all valid hours across the twenty years.</p><p>To find each city’s cold and warm seasons, we look for the three consecutive months with the lowest or highest average nighttime air temperature. For a trip, you can compare the same calendar months in every city.</p>
 <p class="links"><a href="night.html">View the nightlife rankings</a> · <a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/METHODS.md#nighttime-outdoor-thermal-comfort">Scoring and reproduction details (English)</a></p></section>
-<section class="section"><h2>Data and interpretation</h2><p>The analysis uses ERA5 weather from Copernicus/ECMWF and radiation from NASA POWER/CERES. Grid averages can miss street shade and local terrain. The rankings describe climate over twenty years and do not predict the weather on a particular day.</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/METHODS.md">Technical method and reproduction (English)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">Source credits and licences (English)</a></p></section></main>
+<section class="section"><h2>Data and interpretation</h2><p>The analysis uses ERA5 weather from Copernicus/ECMWF and radiation from NASA POWER/CERES. Grid averages can miss street shade and local terrain. The rankings describe climate over twenty years and do not predict the weather on a particular day.</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.5.0/METHODS.md">Technical method and reproduction (English)</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">Source credits and licences (English)</a></p></section></main>
 <footer><div class="wrap">Global City Thermal Comfort contributors · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer></body></html>

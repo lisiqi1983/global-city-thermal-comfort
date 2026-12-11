@@ -9,7 +9,117 @@
 <main class="wrap methodology" id="method"><section class="intro"><h1>{{msg:method.heading}}</h1>
 <p class="lead">{{msg:method.lead}}</p></section>
 <section class="section"><h2>{{msg:method.eligibility}}</h2><p>{{msg:method.eligibilityText}}</p></section>
-<section class="section" id="annual"><h2>{{msg:method.annual}}</h2><p>{{msg:method.annualText}}</p>
+<section class="section" id="annual-methods">
+  <div class="section-header">
+    <h2>{{msg:li.methodTitle}}</h2>
+    <p><a href="./">{{msg:li.originalFull}}</a> · <a href="li-13/">{{msg:li.title}}</a></p>
+  </div>
+
+  <p>{{msg:li.methodUtciNote}}</p>
+  <p>{{msg:li.methodDatasetNote}}</p>
+
+  <div class="method-chart" data-chart="annual-score-curves">
+    <h3>{{msg:li.chartTitle}}</h3>
+    <svg viewBox="0 0 580 222" role="img" aria-label="{{msg:li.chartTitle}}">
+    <g fill="none" stroke="#cad5ce"><path d="M50 20H548 M50 60H548 M50 100H548 M50 140H548 M50 180H548"/></g>
+    <g font-size="13" fill="currentColor" text-anchor="end"><text x="44" y="24">100</text><text x="44" y="64">66⅔</text><text x="44" y="104">33⅓</text><text x="44" y="144">0</text><text x="44" y="184">−33⅓</text></g>
+    <path d="M50 140 L126 100 L207 60 L334 20 H433 L468 60 L502 100 L548 140" stroke="#9b5329" stroke-width="3" fill="none" stroke-dasharray="7 5"/>
+    <path d="M50 180 L126 140 L207 100 L282 60 L357 20 H433 L468 60 L502 100 L548 140" stroke="#176a59" stroke-width="3" fill="none"/>
+    <g font-size="13" fill="currentColor" text-anchor="middle"><text x="50" y="200">−40</text><text x="126" y="200">−27</text><text x="207" y="200">−13</text><text x="282" y="200">0</text><text x="334" y="200">9</text><text x="357" y="200">13</text><text x="433" y="200">26</text><text x="468" y="200">32</text><text x="502" y="200">38</text><text x="548" y="200">46</text><text x="295" y="220">UTCI (°C)</text></g></svg>
+    <p class="curve-key"><span>{{msg:li.original}}</span> · <span>{{msg:li.short}}</span></p>
+  </div>
+
+  <div class="method-specs">
+    <article class="method-card">
+      <h3>{{msg:li.methodColdTitle}}</h3>
+      <p>{{msg:li.methodColdBody}}</p>
+    </article>
+    <article class="method-card">
+      <h3>{{msg:li.methodHeatTitle}}</h3>
+      <p>{{msg:li.methodHeatBody}}</p>
+    </article>
+    <article class="method-card">
+      <h3>{{msg:li.methodClampTitle}}</h3>
+      <p>{{msg:li.methodClampBody}}</p>
+    </article>
+  </div>
+
+  <div class="table-wrap">
+    <table class="method-table">
+      <caption>{{msg:li.tableRulesCaption}}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{msg:li.colItem}}</th>
+          <th scope="col">{{msg:li.original}}</th>
+          <th scope="col">{{msg:li.short}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{msg:li.rowBand}}</th>
+          <td>{{msg:li.valOrigBand}}</td>
+          <td>{{msg:li.band}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{msg:li.rowSymmetry}}</th>
+          <td>{{msg:li.valOrigSymmetry}}</td>
+          <td>{{msg:li.valLiSymmetry}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{msg:li.rowScope}}</th>
+          <td colspan="2">{{msg:li.valScope}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="table-wrap">
+    <table class="method-table method-table--hourly">
+      <caption>{{msg:li.tableHourlyCaption}}</caption>
+      <thead>
+        <tr>
+          <th scope="col">{{msg:li.colUtci}}</th>
+          <th scope="col">{{msg:li.original}}</th>
+          <th scope="col">{{msg:li.short}}</th>
+          <th scope="col">{{msg:li.colRemark}}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">{{msg:li.temp0}}</th>
+          <td>{{msg:li.score8636}}</td>
+          <td>{{msg:li.score6667}}</td>
+          <td>{{msg:li.rem0}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{msg:li.temp9}}</th>
+          <td>{{msg:li.score100}}</td>
+          <td>{{msg:li.score8974}}</td>
+          <td>{{msg:li.rem9}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{msg:li.temp13to26}}</th>
+          <td>{{msg:li.score100}}</td>
+          <td>{{msg:li.score100}}</td>
+          <td>{{msg:li.rem13to26}}</td>
+        </tr>
+        <tr>
+          <th scope="row">{{msg:li.temp32}}</th>
+          <td>{{msg:li.score6667}}</td>
+          <td>{{msg:li.score6667}}</td>
+          <td>{{msg:li.rem32}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="method-links">
+    <li><a href="data/li13/v1/ranking.csv">{{msg:li.csv}}</a></li>
+    <li><a href="data/li13/v1/comparison.csv">{{msg:li.pairedCsv}}</a></li>
+    <li><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.5.0/METHODS.md#dr-lis-13c-annual-ranking">{{msg:li.reproduce}}</a></li>
+  </ul>
+</section>
+<section class="section" id="annual"><h2>{{msg:li.originalFull}}</h2><p>{{msg:method.annualText}}</p>
 <table><caption>{{msg:method.anchors}}</caption><thead><tr><th scope="col">UTCI (°C)</th><th scope="col">{{msg:method.points}}</th></tr></thead><tbody>
 <tr><td>−40</td><td>0</td></tr><tr><td>−27</td><td>{{msg:method.anchorOne}}</td></tr><tr><td>−13</td><td>{{msg:method.anchorTwo}}</td></tr><tr><td>9–26</td><td>100</td></tr><tr><td>32</td><td>{{msg:method.anchorTwo}}</td></tr><tr><td>38</td><td>{{msg:method.anchorOne}}</td></tr><tr><td>46</td><td>0</td></tr></tbody></table>
 <p>{{msg:method.coverageText}}</p></section>
@@ -21,5 +131,5 @@
 <h3>{{msg:night.populationTitle}}</h3><p>{{msg:night.populationMethod}}</p><p>{{msg:night.winnersMethod}}</p>
 <h3>{{msg:night.timeTitle}}</h3><p>{{msg:night.assignDate}}</p><p>{{msg:night.chooseSeason}}</p>
 <p class="links"><a href="night.html">{{msg:night.openRankings}}</a> · <a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/METHODS.md#nighttime-outdoor-thermal-comfort">{{msg:night.method}}</a></p></section>
-<section class="section"><h2>{{msg:method.interpret}}</h2><p>{{msg:method.interpretText}}</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/METHODS.md">{{msg:method.reproduce}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">{{msg:method.sources}}</a></p></section></main>
+<section class="section"><h2>{{msg:method.interpret}}</h2><p>{{msg:method.interpretText}}</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.5.0/METHODS.md">{{msg:method.reproduce}}</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">{{msg:method.sources}}</a></p></section></main>
 <footer><div class="wrap">{{msg:method.credit}} <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer></body></html>
