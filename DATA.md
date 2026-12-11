@@ -85,3 +85,7 @@ Target endpoints are inclusive UTCI °C. `cold_weight` and `heat_weight` are pen
 | `air_degree_hours`, `air_hours` | Weighted °C·h and weighted hours with finite 2 m air temperature. Their ratio selects the coldest and warmest local quarters. |
 
 [`night_rankings.csv`](data/night_rankings.csv) has 10,335 rows keyed by `period` and `city_id`. Standard period keys are `annual`, `month-01` through `month-12`, `local-cold` and `local-hot`. Custom CSVs use `range-MM-MM` and the same fields. Inclusive `start_month` and `end_month` identify the months actually scored. `rank` is among all 689 entries and `country_rank` is within the `country_count` entries sharing the ISO3 country or area. Global and group ranks precede text filtering. Score, cold/heat deductions, exposure fractions and coverage follow the same definitions as the calendar-month table, applied only to night hours. `mean_air_c` is the selected window's mean 2 m air temperature in °C. Source IDs, geography and footprints are shared with the daytime editions.
+
+## Travel outdoors and relocation preferences
+
+The [annual table](data/outdoor/annual.csv) has one row per city. The [monthly table](data/outdoor/monthly.csv) has one row per city and calendar month. Join on the stable integer `city_id` in the city roster. A month number of 1 means January in each city's local time. The method and field guide explain the reference periods, duration and rain settings, coverage and eligibility for ranking. [Field guide and reproducibility](data/outdoor/README.md)

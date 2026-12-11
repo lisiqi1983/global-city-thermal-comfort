@@ -41,6 +41,7 @@ def check(browser, base):
         if path.startswith("zh-hans/?"):
             dialog.get_by_role("button", name="重试").click(timeout=90000)
         expect(dialog.locator("tbody tr")).to_have_count(12, timeout=90000)
+        expect(dialog.locator(".city-methods > div")).to_have_count(3)
         expect(dialog.locator(".city-stats dd").nth(0)).to_have_text(score)
         expect(dialog.locator(".city-stats dd").nth(1)).to_contain_text(rank+" / 689")
         assert sum("/city-data/" in url for url in requests) == (2 if path.startswith("zh-hans/?") else 1)

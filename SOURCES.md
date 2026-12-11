@@ -35,6 +35,15 @@ The v1.1.2 gallery uses Unicode CLDR territory display names exposed by Babel 2.
 
 [Unicode CLDR](https://cldr.unicode.org/) · [Unicode data licence](licenses/Unicode-3.0.txt) · [Local-language gallery](figures/local/README.md)
 
+## Outdoor travel and relocation inputs
+
+The outdoor travel and relocation editions add the following environmental inputs. The published tables contain resident-weighted exposure statistics and model scores.
+
+- **Satellite-derived particulate matter.** SatPM V6.GL.03 from Washington University in St. Louis provides annual near-surface PM₂.₅ estimates. The project sampled resident cells, calculated the 2020–2024 mean, transformed the concentrations into air preference points and aggregated them by urban footprint. The provider notes that some inputs have coarser effective resolution than the 0.01° output grid. Credit Shen, S., Li, C., van Donkelaar, A., Jacobs, N., Wang, C. and Martin, R. V. (2024). [Data, documentation and CC BY 4.0 licence](https://www.satpm.org/v6-gl-03) · [Algorithm](https://doi.org/10.1021/acsestair.3c00054)
+- **Terrain.** Elevations use the open Terrain Tiles collection in Terrarium encoding, assembled by Mapzen and contributors. Resident-weighted summary elevations and the derived correction factors use terrain sampled at 1 km population cells. The collection combines regional products with different licences. Required credits include the USGS (3DEP, GMTED2010 and SRTM), NOAA (ETOPO1), EU-funded Copernicus EU-DEM, the national mapping providers for Australia, Austria, Canada, Mexico, New Zealand, Norway and the United Kingdom, and the DigitalGlobe/NSF ArcticDEM contributors. [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) · [Provider credits, funding acknowledgements and licence terms](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+- **Scoring evidence.** Scientific references for air pollution, altitude and the solar position calculation appear alongside the relevant assumptions in the [outdoor methods](OUTDOOR_METHODS.md).
+- **Coastal elevation correction.** One occupied grid cell in Kitakyushu returned a terrain-tile elevation of −2,042 m. Japan's Geospatial Information Authority reports no land height at its centre. Of four points 300 m away in the cardinal directions, two have land heights (7.2 and 3.1 m). Their median, 5.15 m, is the elevation used for that cell. [Geospatial Information Authority of Japan, elevation service](https://maps.gsi.go.jp/development/elevation_s.html)
+
 ## Scientific references
 
 - Bröde et al. (2012). Deriving the operational procedure for the Universal Thermal Climate Index (UTCI). [International Journal of Biometeorology](https://doi.org/10.1007/s00484-011-0454-1)

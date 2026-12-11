@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html data-city-catalog="site/locales/city/v1.4.7/en.json" data-locale-fallback="" data-root="./" dir="ltr" lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Compare the time available for a comfortable outing and explore how long-term air quality and elevation affect a city’s score." name="description"/>
+<title>Outdoor travel and relocation rankings · Global City Thermal Comfort</title>
+<style>:root {
+  color-scheme: light; --ink:#193b35; --green:#006858; --muted:#49635c; --rule:#cbd8cf;
+  --paper:#fcfbf6; --pale:#edf3ea; --serif:Georgia,"Times New Roman",serif;
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--paper);
+}
+* {box-sizing:border-box}
+body {margin:0}
+.wrap {width:min(1170px,92%); margin:0 auto}
+header,footer {background:#193e36; color:#f8fbf3}
+.nav {min-height:68px; display:flex; justify-content:space-between; align-items:center; gap:1rem}
+a {color:var(--green); text-underline-offset:.2em}
+.brand,nav a,footer a {color:inherit}
+.brand {display:flex; align-items:center; gap:10px; font-weight:720; text-decoration:none}
+.mark {display:flex; align-items:flex-end; height:24px; gap:3px}
+.mark i {width:4px; height:48%; background:#afe6c8}
+.mark i:nth-child(2) {height:76%}.mark i:nth-child(3) {height:100%}
+nav {display:flex;gap:1.45rem} nav a {font-size:.9rem;text-decoration:none} nav a:hover {text-decoration:underline}
+.hero {display:grid; grid-template-columns:1.35fr .85fr;gap:5%;align-items:center;padding:clamp(28px,5vw,76px) 0}
+.period {color:var(--green);font-weight:700;font-size:.85rem;margin:0 0 12px;letter-spacing:.035em}
+.period span {color:#91a991;padding:0 4px}
+h1,h2,h3,p,figure {margin:0}
+h1,h2 {font-family:var(--serif);font-weight:500;line-height:1.08;letter-spacing:-.034em}
+h1 {font-size:clamp(2.6rem,4.5vw,4.4rem)}
+.lead {margin-top:18px;max-width:65ch;color:var(--muted);font-size:1.02rem}
+.distribution {background:#e8efe5;border:1px solid #d3dfd1;border-radius:7px;padding:22px 24px 15px}
+.distribution h2 {font:650 1rem/1.3 system-ui,sans-serif;letter-spacing:0}
+#bins {height:124px;display:flex;align-items:flex-end;gap:3px;margin-top:8px}
+.bin {border:0;background:transparent;color:var(--muted);font:inherit;border-radius:0;padding:0;min-width:0;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;cursor:default}
+.bin .bar {height:var(--height);background:#378671;border-radius:2px 2px 0 0;width:100%}
+.bin .bound {border-top:1px solid #819c8e;text-align:left;font-size:.67rem;padding-top:3px}
+.bin:focus .bar,.bin:hover .bar {background:#194e41}
+.distnote {font-size:.77rem;color:var(--muted);margin-top:.35rem;min-height:1.25em}
+.section {padding:32px 0 42px;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.sectionhead {display:flex;align-items:baseline;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section h2 {font-size:clamp(1.9rem,3vw,2.75rem)}
+.sectionhead>a,.links a,#chart-pages a {font-weight:600;font-size:.9rem}
+.filters {display:flex;gap:14px;align-items:flex-end}
+label {display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:620}
+.filters label {width:min(32%,340px)}
+input,select,button {font:inherit;color:var(--ink)}
+input,select {background:#fffefb;border:1px solid #9eafa4;border-radius:4px;padding:9px 12px;width:100%;min-height:43px;font-size:1rem}
+.muted,.pager,.chart-info,figcaption,.method p,footer p {color:var(--muted)}
+#summary {font-size:.88rem;margin:16px 0 9px}
+.tablebox {overflow:auto}
+table {width:100%;border-collapse:collapse;font-size:.95rem}
+th {text-align:left;font-size:.78rem;color:var(--muted);font-weight:650;border-bottom:2px solid var(--green);padding:9px 10px}
+td {padding:10px;border-bottom:1px solid #e0e7dc;vertical-align:middle}
+tbody tr:nth-child(odd) {background:#f0f4ec} tbody tr:hover {background:#e7f0e4}
+td:first-child {color:var(--green);font-weight:720}.city {font-weight:670}
+.countryname {color:var(--muted)} td small {display:block;color:var(--muted);font-size:.77rem}
+.number,.rank {font-variant-numeric:tabular-nums;white-space:nowrap}
+.number {text-align:right}
+.score {display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.track {display:inline-block;width:62px;height:6px;background:#ceded2;text-align:left}
+.track i {display:block;height:100%;background:#36836e}
+.score b {min-width:3em}
+.pager {display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px;font-size:.88rem}
+button {cursor:pointer;background:#fffefb;border:1px solid #9eafa4;border-radius:4px;padding:7px 12px}
+button:disabled {opacity:.45;cursor:default}button:hover:not(:disabled):not(.bin) {background:#e8f0e5}
+.plain {border:0;background:none;text-decoration:underline;color:var(--green)}
+.chart-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,36%);gap:6%;align-items:start}
+.chart-layout label {max-width:370px}
+.chart-info {margin:14px 0}
+.links {display:flex;gap:10px 20px;flex-wrap:wrap}
+#chart-pages details {margin-top:14px}summary {cursor:pointer;color:var(--green);font-weight:600}
+.page-links {margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 13px}
+figure {text-align:center}
+figure a {display:block;background:#e8efe5;border:1px solid var(--rule);border-radius:4px;padding:9px}
+figure img {display:block;width:100%;height:215px;object-fit:contain;object-position:top}
+figcaption {font-size:.77rem;margin-top:4px}
+.method-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin:22px 0}
+h3 {font-size:1rem}.method article p {margin-top:6px;font-size:.9rem}
+footer {padding:22px 0;font-size:.83rem} footer p {color:#d0e1d5;margin:3px 0}footer a{color:#dcf7dc}
+.error, noscript p {padding:14px;background:#fff2ce}
+:focus-visible {outline:3px solid #b45914;outline-offset:3px}
+.sr,.skip:not(:focus) {position:absolute;width:1px;height:1px;margin:-1px;clip-path:inset(50%);overflow:hidden}
+.skip:focus {position:absolute;z-index:4;background:white;padding:8px}
+[hidden] {display:none!important}
+@media(max-width:760px) {
+  .hero {grid-template-columns:1fr;gap:22px}.distribution {max-width:100%;padding:14px 16px}#bins{height:82px}
+  .filters {flex-wrap:wrap}.filters label {width:auto;flex:1 1 155px}.track{display:none}
+  .method-grid {grid-template-columns:1fr;gap:16px}.chart-layout {grid-template-columns:1fr;gap:20px}figure {max-width:430px}
+  nav {gap:10px}.brand {font-size:.94rem;gap:6px}nav a{font-size:.8rem}
+}
+@media(max-width:510px) {
+  .nav {align-items:flex-start;flex-direction:column;justify-content:center;padding:11px 0;gap:4px}
+  h1 {font-size:2.45rem}.lead{font-size:.94rem}.sectionhead{align-items:start;flex-wrap:wrap}
+  th,td{padding:7px 4px}.place{display:none}table{font-size:.85rem}th{font-size:.7rem}.mobile-country{display:block!important}
+  .score b{min-width:0}.rank{width:36px}#reset{padding:3px}.filters{gap:8px}
+}
+
+.intro {padding:44px 0 32px}
+.intro .links,.section .links {margin-top:15px}
+.section .filters {margin-top:18px;flex-wrap:wrap}
+.tablebox td {font-variant-numeric:tabular-nums}
+.tablebox td small {font-weight:400}
+.city-link {background:transparent;border:0;padding:0;text-align:left;font-weight:650;color:var(--green);text-decoration:underline;text-underline-offset:.18em}
+.calendar {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:16px}
+.calendar button {text-align:left}
+.calendar button[aria-pressed=true] {background:var(--green);color:white}
+.calendar span,.calendar strong {display:block}
+.calendar small {font-size:.76rem}
+.explain {max-width:80ch;margin-top:12px}
+nav {flex-wrap:wrap}
+@media(max-width:650px){.calendar{grid-template-columns:repeat(3,minmax(0,1fr))}.section .filters label{width:min(100%,240px)}.intro{padding:28px 0 22px}}
+
+.nav { flex-wrap:wrap; padding-block:.65rem; }
+.nav nav { flex-wrap:wrap; align-items:center; }
+#ranking-graphic { margin:.8rem 0 1rem; border-block:1px solid var(--line); padding:.65rem 0; }
+#ranking-graphic summary { cursor:pointer; color:var(--green); font-weight:650; }
+#ranking-graphic button { margin:.75rem 0; }
+#ranking-graphic canvas { display:block; width:min(100%,650px); height:auto; }
+.nav a[aria-current="page"] { text-decoration:underline; text-underline-offset:.32em; }
+.languages { gap:.2rem; }
+.languages a { padding:.18rem .4rem; border-radius:.25rem; font-size:.8rem; }
+.languages a[aria-current="true"] { color:var(--ink); background:var(--pale); }
+.methodology .section p { max-width:76ch; margin:1rem 0; }
+.methodology table { max-width:27rem; }
+.methodology caption { text-align:left; }
+.methodology .formula { font-size:clamp(.93rem,2.4vw,1.25rem); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.methodology h2 { max-width:35ch; }
+:lang(zh-Hans) h1, :lang(zh-Hans) h2 { line-height:1.22; }
+@media(max-width:760px) {
+  .nav { align-items:flex-start; gap:.4rem .75rem; }
+  .nav .languages { gap:.2rem; }
+  .nav nav a { overflow-wrap:anywhere; }
+  .nav .brand { flex-basis:100%; }
+  .nav { flex-direction:row; justify-content:flex-start; }
+}
+
+:root {
+  --ink:#19372e; --green:#14654f; --muted:#4f655c; --rule:#d3d9cc;
+  --paper:#f6f5ee; --pale:#e5eee4; --pine:#163c31; --gold:#f1cf88;
+  --cold:#81b6e1; --cold-line:#47769b; --comfortable:#135746; --hot:#b8522f;
+  --serif:Georgia,"Noto Serif SC","Songti SC",serif;
+  font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+}
+.wrap {width:min(1240px,calc(100% - 64px))}
+header {color:var(--ink);background:#fdfdf7;border-bottom:1px solid var(--rule);position:relative;z-index:5}
+.nav {min-height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:0}
+.brand {font-size:1rem;font-weight:720;letter-spacing:-.025em;justify-self:start}
+.mark {width:32px;height:32px;background:var(--pine);display:flex;align-items:center;justify-content:center;gap:2px;border-radius:50%}
+.mark i,.mark i:nth-child(2),.mark i:nth-child(3) {width:3px;border-radius:3px;background:#edcf8c;height:9px;transform:rotate(22deg)}
+.mark i:nth-child(2){height:17px}.mark i:nth-child(3){height:12px}
+.sections-nav {gap:3px;flex-wrap:nowrap}
+.sections-nav a,.language-menu summary {display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-weight:600}
+.sections-nav a {padding:0 11px;border-radius:24px;color:#425a50;white-space:nowrap}
+.sections-nav a[aria-current="page"] {background:var(--pine);color:white;text-decoration:none}
+.sections-nav a:hover:not([aria-current]) {background:var(--pale);text-decoration:none}
+.language-menu,.resources {position:relative}.language-menu {justify-self:end}
+.language-menu summary,.resources summary,.map-panel summary {list-style:none}
+summary::-webkit-details-marker {display:none}
+.language-menu summary {font-size:.85rem;gap:8px;color:var(--ink)}
+.language-menu summary::after,.resources summary::after,.map-panel summary::after {content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 3px 4px}
+.language-menu[open] summary::after,.resources[open] summary::after,.map-panel[open] summary::after {transform:rotate(225deg);margin-top:6px}
+.languages,.resources .links {position:absolute;top:calc(100% + 5px);right:0;z-index:6;display:grid;gap:2px;background:#fffef8;border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 12px 32px #173c2f23;min-width:125px}
+.languages a,.resources .links a {display:block;min-height:38px;padding:8px 11px;color:var(--ink);text-decoration:none}
+.languages a:hover,.resources .links a:hover {background:#edf3e9}
+.hero,.intro {
+  position:relative;isolation:isolate;border-radius:20px;background:#173e32;color:#fffdf1;
+  margin:24px 0 26px;padding:clamp(25px,3.3vw,48px);border:1px solid #274d40;
+  background-image:radial-gradient(ellipse at 85% 30%,#31594a 0,transparent 66%);
+}
+.hero {display:grid;grid-template-columns:1fr 1.08fr;gap:4%;align-items:center}
+.hero>div,.intro>* {min-width:0}
+.hero .period,.intro .period {display:flex;align-items:center;gap:.48em;color:#f2cf86;font-weight:650;font-size:.83rem;letter-spacing:.03em;margin:0 0 14px}
+.period span {color:#b5c4ae;padding:0}
+.hero h1,.intro h1 {font-size:clamp(2.35rem,3.9vw,3.75rem);font-weight:500;line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+:lang(zh-Hans) .hero h1,:lang(zh-Hans) .intro h1 {font-family:var(--serif);line-height:1.16;font-weight:650;letter-spacing:.015em}
+.hero .lead,.intro .lead {margin-top:13px;color:#deeadc;font-size:.98rem;max-width:63ch;line-height:1.65}
+.hero-actions {display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:20px}
+.second-action,.resources summary {display:inline-flex;min-height:40px;align-items:center;gap:9px;text-decoration:none;font-size:.87rem;font-weight:700}
+.second-action,.resources summary {color:#f5f5e9}.second-action {text-decoration:underline;text-underline-offset:4px}
+.resources .links {right:auto;left:0;min-width:min(310px,80vw);margin:0}
+.map-panel {min-width:0}.map-panel summary {display:none}
+.map-panel figure {max-width:none;text-align:left;margin:0}
+.map-panel img {display:block;width:100%;height:auto}
+.map-panel figcaption {color:#d3dfcf;font-size:.78rem;letter-spacing:.02em;display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.map-panel figcaption::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.intro {padding-block:clamp(24px,3vw,40px)}
+.intro .lead {max-width:79ch}
+body[data-page="night"] .intro {background:radial-gradient(ellipse at 100% 0,#325153,transparent 70%),#172e31}
+.section {padding:28px 0 36px}
+#rankings,#results {padding:22px 25px 18px;border:1px solid var(--rule);border-radius:15px;background:#fffef8;margin-bottom:26px}
+.sectionhead {align-items:center;margin:0 0 15px}
+.section h2,.distribution h2 {color:var(--ink);font-family:var(--serif);font-weight:550;font-size:clamp(1.55rem,2.45vw,2.3rem);letter-spacing:-.035em}
+:lang(zh-Hans) .section h2 {font-weight:650;letter-spacing:.005em}
+.sectionhead>a,.links a,.comparison-heading .resources summary {color:var(--green)}
+.comparison-heading {position:relative}
+.comparison-heading .resources {position:static}
+.comparison-heading .resources .links {inset-inline-start:auto;inset-inline-end:0}
+.filters,.section .filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));align-items:end;gap:10px 13px;margin-top:14px}
+.filters label,.section .filters label {width:100%;min-width:0;font-weight:650;font-size:.8rem}
+.filters label:has(input[type="search"]) {grid-column:span 1}
+.filters input,.filters select,.chart-layout select {height:43px;border-radius:7px;background:#fffef9;border:1px solid #a8b8a9;font-size:.94rem;font-weight:500}
+.filters .plain {justify-self:start}
+.advanced-switch,.short-rank-label {display:none}
+#summary {display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:13px 0 10px;color:var(--muted)}
+.scope-note {display:inline-flex;align-items:center;gap:5px;font-size:.82rem;font-weight:600}
+#formula,.explain {color:var(--muted);font-size:.9rem}
+.view-tools {display:flex;align-items:center;flex-wrap:wrap;gap:9px 17px;margin:10px 0 13px}
+.view-switch {display:inline-flex;background:#eeefe7;border:1px solid #d7dbcf;border-radius:8px;padding:3px;gap:2px}
+.view-switch button {border:0;background:transparent;padding:4px 11px;min-height:32px;font-size:.82rem;border-radius:5px;color:var(--muted);font-weight:650}
+.view-switch button[aria-pressed="true"],.view-switch button[aria-pressed="true"]:hover {background:var(--pine);color:white}
+.exposure-key,.exposure-values {display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.exposure-key {gap:8px 13px;flex-wrap:wrap;font-size:.81rem;font-weight:600}
+.exposure-key small {color:var(--muted);font-weight:450;font-size:.77rem}
+.exposure-key>span,.exposure-values>span {display:inline-flex;align-items:center;gap:5px}
+.exposure-key>span::before,.exposure-values>span::before,.column-key>span::before {content:"";width:8px;height:8px;border-radius:2px;flex:none;background:var(--series)}
+.column-key {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 0}
+.column-key>span {display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+th[data-field="exposure"] small {font-size:.76rem;font-weight:450;margin-left:8px}
+@media(min-width:761px){.exposure-key {display:none}}
+.cold {--series:repeating-linear-gradient(135deg,var(--cold) 0 4px,var(--cold-line) 4px 5px)}
+.band {--series:var(--comfortable)}.hot {--series:var(--hot)}
+:is(.exposure-key,.column-key,.exposure-values)>.cold::before {box-shadow:inset 0 0 0 1px var(--cold-line)}
+#ranking-graphic {margin:0 0 0 auto;padding:0;border:0}
+#ranking-graphic summary {font-size:.83rem;padding:7px 0;min-height:34px}
+#ranking-graphic[open] {flex-basis:100%;padding:10px 0;border-top:1px solid var(--rule)}
+#ranking-graphic canvas {max-width:650px;margin:0 auto}
+.tablebox {border-radius:9px;border:1px solid var(--rule)}
+.ranking-table {border-collapse:separate;border-spacing:0}
+.ranking-table th {background:#e8eee4;color:#365347;border:0;border-bottom:1px solid #ccd7c9;font-size:.79rem}
+.ranking-table td,.ranking-table th {padding:10px 13px}
+.ranking-table td {border-bottom:1px solid #e0e4d9}
+.ranking-table tbody tr {background:#fffef7}.ranking-table tbody tr:nth-child(even){background:#f7f7ef}
+.ranking-table tbody tr:hover,.ranking-table tbody tr:focus-within {background:#ebf1e7}
+.ranking-table tr:last-child td {border-bottom:0}
+[data-layout="visual"] .ranking-table :is(th,td):not([data-field="world"],[data-field="local"],[data-field="city"],[data-field="score"],[data-field="exposure"]) {display:none}
+[data-layout="visual"] .raw-value,[data-layout="data"] .visual-value,[data-layout="data"] .place-meta,
+[data-layout="data"] [data-field="exposure"],[data-layout="data"] .exposure-key {display:none}
+[data-layout="visual"] .ranking-table td[data-field="city"] small {display:none!important}
+[data-layout="visual"] [data-field="world"],[data-layout="visual"] [data-field="local"] {width:7%;font-variant-numeric:tabular-nums}
+[data-layout="visual"] td[data-field="world"],[data-layout="visual"] td[data-field="local"] {font:550 1.24rem/1.1 var(--serif);color:var(--green)}
+[data-layout="visual"] td[data-field="city"] {min-width:10rem}
+[data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-weight:700;font-size:1.03rem}
+.place-meta {display:block;color:var(--muted);font-size:.8rem;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+.flag-slot,.place-flag {display:inline-block;flex:none;width:19px;height:14px;vertical-align:-2px;margin-right:6px}
+.place-flag {background-image:var(--place-flag-sheet);background-repeat:no-repeat;box-shadow:0 0 0 1px #51645735}
+[data-layout="visual"] [data-field="score"] {text-align:right;width:13%;font-variant-numeric:tabular-nums}
+[data-layout="visual"] td[data-field="score"] {color:var(--ink);font-size:1.25rem;font-weight:740;white-space:nowrap}
+.precise-score {display:block;font-size:.72rem;color:var(--muted)}
+[data-layout="visual"] [data-field="exposure"] {width:42%;padding-left:clamp(18px,2.5vw,36px)}
+[data-layout="visual"].is-scoped td[data-field="world"] {color:var(--muted);font-size:1.05rem}
+@media(min-width:761px){[data-layout="visual"] th[data-field="world"]:lang(zh-Hans) {white-space:nowrap}}
+.exposure-bar {display:flex;overflow:hidden;height:11px;border-radius:8px;background:#e3e7dd}
+.exposure-bar>span {background:var(--series);flex-basis:0;min-width:0}
+.exposure-values {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:4px;font-size:.77rem;line-height:1.25;color:#3f5148}
+.exposure-values>span {justify-content:center}
+.value-name {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pager button,.calendar button,#ranking-graphic button,#download:not(a) {border-color:#a9b9a8;border-radius:6px;min-height:38px}
+.pager {margin-top:13px}
+.scroll-hint {display:none}
+.distribution {margin:24px 0;border:1px solid var(--rule);border-radius:14px;background:#eaf0e5;padding:20px 25px}
+.distribution h2 {font-size:1.5rem}
+.distribution #bins {max-width:650px;height:95px}
+.method-grid article {border-top:3px solid #b2c8b5;padding:16px 0 0}
+.methodology .section {max-width:880px;margin:auto}
+.methodology .formula {border-left:3px solid var(--green);padding:10px 14px;background:var(--pale)}
+footer {margin-top:26px;background:var(--pine)}
+:focus-visible {outline:3px solid #bd7317;outline-offset:3px}
+@media(max-width:1080px) {
+  .wrap {width:calc(100% - 38px)}
+  .nav {grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .sections-nav {justify-content:center;flex-wrap:wrap;gap:2px}
+  .sections-nav a {padding-inline:8px;font-size:.86rem;min-height:36px}
+  .filters,.section .filters {grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+}
+@media(max-width:760px) {
+  .wrap {width:calc(100% - 24px)}
+  .nav {min-height:0;grid-template-columns:1fr auto;grid-template-areas:"brand language" "sections sections";justify-content:normal;gap:3px;padding:8px 0 6px}
+  .nav .brand {grid-area:brand;min-height:35px;font-size:.97rem}.mark {width:27px;height:27px}
+  .language-menu {grid-area:language}.language-menu summary {min-height:35px}
+  .nav .sections-nav {grid-area:sections;display:flex;min-width:0;flex-wrap:wrap;justify-content:flex-start;gap:3px}
+  .sections-nav a {font-size:.82rem;min-height:34px;padding:4px 10px}
+  .hero,.intro {margin:12px 0 15px;border-radius:13px;padding:20px 19px}
+  .hero {display:block}
+  .hero h1,.intro h1 {font-size:clamp(1.95rem,7.7vw,2.75rem)}
+  .hero .period,.intro .period {margin-bottom:8px;font-size:.74rem}
+  .hero .lead,.intro .lead {font-size:.88rem;line-height:1.45;margin-top:9px}
+  .hero-actions {gap:9px 16px;margin-top:12px}
+  body[data-page="night"] .filters label:has(#query) {grid-column:1/-1}
+  .second-action,.resources summary {font-size:.8rem;min-height:34px}
+  .map-panel {margin-top:8px}
+  .map-panel summary {display:flex;align-items:center;gap:6px;color:#d7e3ce;font-size:.75rem;min-height:28px}
+  .map-panel figure {max-width:440px}
+  #rankings,#results {border-radius:10px;padding:13px 10px 12px}
+  .sectionhead {flex-wrap:wrap;margin-bottom:8px;gap:4px 8px}
+  .section h2 {font-size:1.43rem}.sectionhead>a {font-size:.76rem;white-space:nowrap}
+  .filters,.section .filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px;margin-top:8px}
+  .filters label,.section .filters label {width:100%;font-size:.74rem;gap:2px}
+  .filters input,.filters select {padding:5px 7px;min-height:38px;height:38px;font-size:.88rem}
+  .filters label:last-of-type:nth-of-type(odd) {grid-column:1/-1}
+  .filters:not(.advanced-open) .advanced-option {display:none}
+  .advanced-switch {display:inline-flex;align-items:center;justify-self:start;min-height:32px;border:0;background:transparent;padding:4px 0;color:var(--green);font-size:.78rem;font-weight:650;grid-column:1/-1}
+  .advanced-switch::after {content:"＋";margin-left:6px}.advanced-switch[aria-expanded="true"]::after {content:"−"}
+  #summary {font-size:.78rem;margin:9px 0 6px}
+  .view-tools {gap:5px 8px;margin:6px 0 9px;align-items:center}
+  .view-switch button {min-height:30px;padding:3px 8px;font-size:.76rem}
+  #ranking-graphic {order:1}.exposure-key {order:2;flex-basis:100%;gap:6px 10px;font-size:.73rem}
+  #ranking-graphic[open] {order:3}.exposure-key small {font-size:.7rem}
+  #results .ranking-table,.ranking-table {min-width:0}
+  [data-layout="visual"] .ranking-table,[data-layout="visual"] .ranking-table :is(thead,tbody) {display:block}
+  [data-layout="visual"] .ranking-table tr {display:grid;grid-template-columns:2.75rem minmax(0,1fr) auto;align-items:center;padding:7px 8px;column-gap:6px;border-bottom:1px solid #dce2d5}
+  [data-layout="visual"].is-scoped .ranking-table tr {grid-template-columns:2.5rem 2.5rem minmax(0,1fr) auto}
+  [data-layout="visual"] .ranking-table :is(td,th) {width:auto;min-width:0;padding:0;border:0}
+  [data-layout="visual"] .ranking-table th {white-space:normal!important;line-height:1.15;font-size:.7rem;overflow-wrap:anywhere}
+  [data-layout="visual"] .short-rank-label {display:inline}
+  [data-layout="visual"] .long-rank-label {position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+  [data-layout="visual"] .ranking-table thead tr {background:#e8eee4;min-height:30px}
+  [data-layout="visual"] .ranking-table th[data-field="exposure"] {display:none}
+  [data-layout="visual"] td[data-field="exposure"] {grid-column:2/-1;margin-top:5px}
+  [data-layout="visual"].is-scoped td[data-field="exposure"] {grid-column:2/-1}
+  [data-layout="visual"] td[data-field="city"] {min-width:0}
+  [data-layout="visual"] [data-field="city"] :is(.city,b,.city-link) {font-size:.94rem;overflow-wrap:anywhere}
+  [data-layout="visual"] td[data-field="score"] {font-size:1.06rem}
+  .place-meta {font-size:.73rem}.flag-slot,.place-flag {width:16px;height:12px}
+  .exposure-bar {height:8px}.exposure-values {margin-top:4px;font-size:.78rem}
+  .exposure-values>span {gap:3px}.exposure-values>span::before {width:6px;height:6px}
+  [data-layout="data"] #results .ranking-table {min-width:50rem}
+  [data-layout="data"] .tablebox {overflow:auto}
+  [data-layout="data"] .ranking-table td.place,[data-layout="data"] .ranking-table th.place {display:table-cell}
+  [data-layout="data"] .scroll-hint {display:block;font-size:.75rem;color:var(--muted);margin:5px 0}
+  .resources .links {left:auto;right:0}
+  .pager {font-size:.77rem}.pager button {min-height:35px}
+}
+@media(max-width:400px) {
+  .sections-nav a {padding-inline:7px}.resources .links {position:static}
+}
+@media(prefers-reduced-motion:reduce){html {scroll-behavior:auto}}
+
+@media(max-width:400px) {
+  .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
+}
+
+.annual-methods {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.9rem 0 0}
+.hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
+.hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
+.hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
+.hero .hero-sublinks {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:.65rem 0 0}
+.hero .hero-sublinks a {color:#f5f8ef;font-weight:600;font-size:.86rem;opacity:.94;text-underline-offset:.22em}
+.hero .hero-sublinks .custom-entry {color:var(--gold);text-decoration:none;font-weight:650}
+.hero .hero-sublinks .custom-entry:hover {text-decoration:underline}
+.li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
+.li13-downloads a:last-child {flex-basis:100%}
+.li13-downloads img {width:min(100%,640px);height:auto}
+#annual-methods {scroll-margin-top:1rem}
+#annual-methods table {width:100%;table-layout:fixed}
+#annual-methods th {overflow-wrap:anywhere}
+#annual-methods svg {display:block;width:min(100%,600px);height:auto}
+.curve-key span::before {content:"";display:inline-block;width:1.6em;vertical-align:middle;margin-right:.4em;border-top:3px dashed #9b5329}
+.curve-key span+span::before {border-top:3px solid #176a59}
+.annual-pair .city-stats {margin-top:.35rem}
+.annual-pair h4 {margin:.75rem 0 0}
+
+.intro .annual-methods a {border:1px solid #b8cec1;border-radius:6px;padding:6px 11px;color:#f5f8ef;font-weight:650;text-decoration:none}
+.intro .annual-methods a[aria-current] {background:#f5f8ef;color:#173a31}
+.intro .links a {color:#f1cf88}
+.out-filters [hidden] {display:none}
+.out-method {max-width:78ch}
+.out-method h3,.out-detail-content h4 {margin-top:1.3rem}
+.out-method p {margin:.5rem 0;line-height:1.6}
+.out-table {font-variant-numeric:tabular-nums;min-width:580px}
+.out-table th {padding:10px;background:#e8eee4;vertical-align:bottom}
+.out-table td {padding:11px 10px}
+.out-table td small {font-weight:400}
+.out-table .out-score {font-size:1.17rem;font-weight:720}
+.out-loss {min-width:150px}
+.out-strip {height:7px;display:flex;overflow:hidden;background:#e1e8df;border-radius:3px}
+.out-strip i,.out-key i {background:var(--loss)}
+.out-key {display:flex;gap:2px 8px;flex-wrap:wrap;margin-top:4px;color:#3b5448;font-size:.73rem}
+.out-key span {white-space:nowrap}
+.out-key i {display:inline-block;width:.55em;height:.55em;margin-inline-end:.3em}
+.part-thermal {--loss:#94714d}.part-rain {--loss:#528ba4}.part-pollution {--loss:#926481}.part-height {--loss:#426951}
+.out-table .out-details td {background:#f8faf3;color:var(--ink);font-weight:400}
+.out-detail-content {max-width:52rem;padding:6px 12px 14px}
+.out-detail-content h3 {font-size:1.1rem}
+.out-metrics,.out-three {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.65rem 1rem;margin:.45rem 0}
+.out-metrics div,.out-three>div {border-inline-start:2px solid #bed0c1;padding-inline-start:.6rem}
+.out-metrics dt,.out-three span,.out-three a {font-size:.78rem;color:var(--muted)}
+.out-metrics dd,.out-three strong {display:block;margin:.1rem 0 0;font-size:.98rem;font-weight:650}
+@media(max-width:650px){.out-table td,.out-table th {padding:8px}.out-table {min-width:510px}.out-loss {min-width:125px}}
+@media(max-width:550px){[data-page="outdoor"] .scroll-hint {display:block;font-size:.75rem;color:var(--muted);margin:4px 0}}
+@media(max-width:450px) {
+  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#rain,#time)) {grid-column:1/-1}
+}
+</style><script id="outdoor-labels" type="application/json">{"altCoverage":"Population with a usable elevation factor","fineCoverage":"Population covered by the 0.01° air grid","rainReadings":"Rain in the selected period · default activity hours and rain rule","blocked":"Days when rain removed every comfortable 2 h window","coldRain":"Rainy hours with UTCI below 13 °C","spell":"Days in persistent wet spells","losses":"Points deducted","thermal":"Thermal window","rain":"Rain","pollution":"Air","height":"Elevation","compare":"Annual scores under three methods","original":"Original thermal comfort","li13":"Dr. Li’s 13 °C","composite":"Travel / relocation","localRank":"Country rank","lossNote":"Deductions add up to the gap from 100. Travel uses temperature, rain and elevation; relocation also includes air quality.","annual":"Annual baseline","countryCount":"{region}: {ranked} of {total} ranked.","variants":"Travel score by rain preference","global":"Global rank","ranges":"Score range","methodUnavailable":"Method comparison unavailable.","city":"City and assessed area","travel":"Travel score","relocation":"Relocation score","days":"Days with a 2 h outing","pm":"PM₂.₅ (µg/m³)","elevation":"Median elevation (m)","outdoor":"Outdoor score O","air":"Air score A","details":"City indicators","above":"Population above 2,000 m","airCoverage":"Population with PM₂.₅ data","weatherCoverage":"Complete weather days (population-weighted)","bounds":"Relocation score bounds","annualChoice":"Days are annual averages over 2006–2025.","monthChoice":"Days are the average for the selected calendar month over 2006–2025.","moveChoice":"Whole year · 07:00–22:00 · occasional light rain · PM₂.₅ in 2020–2024","scope":"{ranked} of {total} participating urban areas ranked for this selection.","tie":"Scores are displayed to one decimal; ranks use the unrounded values.","matched":"Search matches: {count}.","seat":"Assessment area: {area}"}</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area","custom.presets":"Presets","custom.presetStandard":"Standard 9–26°C","custom.presetLi13":"Dr. Li 13–26°C","custom.presetWarm":"Warm 13–29.5°C","custom.presetCool":"Cool 7–23°C","custom.presetWinter":"Winter 15–28°C (Dec–Feb)","custom.presetStandardF":"Standard 48–79°F","custom.presetLi13F":"Dr. Li 55–79°F","custom.presetWarmF":"Warm 55–85°F","custom.presetCoolF":"Cool 45–73°F","custom.presetWinterF":"Winter 59–82°F (Dec–Feb)","custom.unit":"Temperature unit","custom.comfortBand":"Comfort band","custom.lowLimit":"Lower comfort limit","custom.highLimit":"Upper comfort limit","custom.monthsLabel":"Months","custom.monthFrom":"Start month","custom.monthTo":"End month","custom.allMonths":"Full year","custom.quickWinter":"Dec–Feb","custom.quickSpring":"Mar–May","custom.quickSummer":"Jun–Aug","custom.quickAutumn":"Sep–Nov","custom.advanced":"Penalty curve and weights","custom.coldSlope":"Cold penalty curve","custom.slopeStandard":"Standard (0 at −40 °C)","custom.slopeSteep":"Steeper · Dr. Li (0 at −27 °C)","custom.coldWeight":"Cold weight","custom.heatWeight":"Heat weight","custom.shareLink":"Copy link","custom.copied":"Link copied","custom.downloadCsv":"Download CSV","custom.loadingData":"Loading climate data…","custom.dataError":"Could not load the climate data.","custom.deltaVsOrig":"{delta} vs 9–26 °C annual rank (#{orig})","custom.deltaSame":"Unchanged from 9–26 °C annual rank (#{orig})","custom.chartTitle":"Custom outdoor comfort","custom.chartHeadline":"Which cities match your comfort band?","custom.resetDefaults":"Reset to 9–26°C","custom.bandReadout":"Band: {band} · {period}","custom.controlsLabel":"Custom comfort controls","custom.utciToggle":"Why UTCI differs from air temperature","custom.deltaKey":"vs 9–26 °C yr","custom.graphicSteep":"Dr. Li cold curve (−27 °C = 0)","custom.mobileOptions":"Months & scoring","custom.unsupportedBrowser":"Your browser does not support built-in gzip decompression for custom calculations.","custom.years":"Years","custom.yearsAll":"2006–2025 (20 yr)","custom.yearsRecent5":"2021–2025 (recent 5 yr)","custom.yearsRecent10":"2016–2025 (recent 10 yr)","custom.years2016":"2016–2020 (5 yr)","custom.years2011":"2011–2015 (5 yr)","custom.years2006":"2006–2010 (first 5 yr)","custom.yearsEarly10":"2006–2015 (first 10 yr)","custom.yearsNote":"Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.","custom.envTitle":"Compare rain, air and elevation","custom.envBasis":"This comparison uses the years and months selected above and a fixed 13–26°C band from 07:00 to 22:00. Scores count 2-, 3- and 4-hour outings. The temperature sliders and penalty weights control the thermal table below.","custom.envRain":"Account for passing showers","custom.envAir":"Air quality · 20% (PM₂.₅, 2020–2024)","custom.envAltitude":"Elevation · F for travel, F² with air quality","custom.envCount":"{n} of {total} urban areas have sufficient coverage","custom.envRank":"Global rank","custom.envPrev":"Previous environmental results","custom.envNext":"Next environmental results","custom.envMismatch":"Your thermal band is {band}. Outdoor-window records cover 13–26°C. Keep the selected years and months and use that band to compare environmental scores.","custom.envAlign":"Use 13–26°C and keep my dates","li.title":"Dr. Li’s 13°C Outdoor Comfort Ranking","li.chartHeadline":"Outdoor comfort with a 13–26°C band","li.cityCompare":"Annual rankings under three methods","li.original":"Original 9–26°C","li.short":"Dr. Li’s 13°C","li.originalMonths":"The monthly daytime figures below use the original 9–26°C method.","custom.tab":"Custom","custom.title":"Custom outdoor comfort ranking","custom.utciNote":"UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F).","nav.outdoor":"Travel & relocation","out.travel":"Outdoor travel","out.relocation":"Relocation preferences","out.field.methodUnavailable":"Method comparison unavailable."}</script><script defer="" src="site/bundles/shared.js?v=7d20c9ee31f7"></script><script defer="" src="site/bundles/outdoor.js?v=cdf225120931"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/outdoor.html" rel="canonical"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/outdoor.html" hreflang="en" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/outdoor.html" hreflang="es" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/outdoor.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://lisiqi1983.github.io/global-city-thermal-comfort/outdoor.html" hreflang="x-default" rel="alternate"/>
+<meta content="website" property="og:type"/>
+<meta content="Global City Thermal Comfort" property="og:site_name"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="https://lisiqi1983.github.io/global-city-thermal-comfort/outdoor.html" property="og:url"/>
+<meta content="Outdoor travel and relocation rankings · Global City Thermal Comfort" property="og:title"/>
+<meta content="Compare the time available for a comfortable outing and explore how long-term air quality and elevation affect a city’s score." property="og:description"/>
+<meta content="summary" name="twitter:card"/>
+<meta content="Outdoor travel and relocation rankings · Global City Thermal Comfort" name="twitter:title"/>
+<meta content="Compare the time available for a comfortable outing and explore how long-term air quality and elevation affect a city’s score." name="twitter:description"/></head><body data-page="outdoor">
+<a class="skip" href="#results">Skip to rankings</a><header><div class="wrap nav"><a class="brand" href="./"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation" class="sections-nav"><a aria-current="page" href="./">Annual</a> <a href="monthly.html">Monthly</a> <a href="seasonal.html">Seasonal</a> <a href="night.html">Nightlife</a> <a href="custom/">Custom</a> <a href="method.html">Method</a></nav><details class="language-menu"><summary aria-label="Language · English">English</summary><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" dir="ltr" href="outdoor.html" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="es/outdoor.html" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" dir="ltr" href="zh-hans/outdoor.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
+<main class="wrap">
+<section class="intro"><h1>Where to spend time outdoors or settle</h1>
+<p class="lead">For a trip, choose a month and see how often the weather allows two to four comfortable hours outside. For a move from lower elevations, compare those opportunities with long-term PM₂.₅ exposure and residential elevation.</p>
+<div aria-label="Annual scoring method" class="annual-methods" role="group"><a data-annual-switch="index" href="./">Original 9–26°C</a><a data-annual-switch="li13" href="li-13/">Dr. Li’s 13°C</a><a aria-current="page" data-annual-switch="outdoor" href="outdoor.html">Travel &amp; relocation</a></div>
+<p class="links"><a href="#method">Method</a></p></section>
+<section class="section" id="results">
+<div class="sectionhead comparison-heading"><h2>Compare cities</h2>
+<details class="resources"><summary>Data and citation</summary><p class="links"><a download="" href="data/outdoor/annual.csv">Annual results (CSV)</a><a download="" href="data/outdoor/monthly.csv">Monthly results (CSV)</a></p></details></div>
+<div class="filters out-filters">
+<label>Ranking<select id="profile"><option value="travel">Outdoor travel</option><option value="relocation">Relocation preferences</option></select></label>
+<label data-tour="">Calendar month<select id="month"><option value="0">Whole year</option></select></label>
+<label data-tour="">Rain during an outing<select id="rain"><option value="shower">Occasional light rain</option><option value="dry">Dry throughout</option><option value="light">Allow steady light rain</option></select></label>
+<label data-tour="">Activity hours<select id="time"><option value="activity">07:00–22:00 local time</option><option value="daylight">Daylight within 07:00–22:00</option></select></label>
+<label>Country or area<select id="country"><option value="">Worldwide</option></select></label>
+<label>City, seat or country<input id="query" placeholder="Search cities or places" type="search"/></label>
+</div><p class="explain" id="out-scenario"></p>
+<p aria-live="polite" id="summary">Loading rankings…</p>
+<noscript><p>Download the results to compare cities with JavaScript turned off. <a href="data/outdoor/annual.csv">Annual results (CSV)</a> · <a href="data/outdoor/monthly.csv">Monthly results (CSV)</a></p></noscript>
+<p class="scroll-hint">Scroll across for all columns.</p>
+<div aria-label="Compare cities" class="tablebox" role="region" tabindex="0">
+<table class="out-table"><thead><tr id="out-head"></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="out-page"></span><div><button disabled="" id="prev" type="button">Previous</button> <button disabled="" id="next" type="button">Next</button></div></div>
+</section>
+<section class="section out-method" id="method"><h2>How the scores work</h2>
+<h3>When an outing counts</h3><p>For each local day in 2006–2025 we look for a continuous two-, three- or four-hour outing with UTCI between 13 and 26 °C throughout, including both endpoints. The outdoor score O is the mean of the three percentages of complete days with a qualifying outing. A four-hour window counts toward all three lengths.</p><p>Dry hours have less than 0.1 mm of liquid rain; light rain is at least 0.1 and below 0.5 mm in an hour. The default allows light rain only when at least half the hours are dry and no two rainy hours are consecutive. The other choices require every hour to be dry or accept every hour below 0.5 mm.</p><p>The activity period runs from 07:00 to 22:00 local time. The daylight option also requires the Sun to be above the horizon at the midpoint of every hour in the outing. Clouds and sunshine duration are separate from this astronomical test.</p>
+<h3>Air, elevation and the two scores</h3><p>For each residential grid cell, travel = O × F. Relocation = (0.8 × O + 0.2 × A) × F². City scores are population-weighted averages of these grid-cell scores. Relocation always uses the full year, 07:00–22:00 and occasional light rain.</p><p>The elevation factor F equals 1 through 2,000 m, then declines on a curve calibrated with published oxygen and aerobic-capacity data. At 4,000 m F is about 0.836 and F² about 0.699. Squaring F expresses a stronger preference for lower elevations when moving. These scores describe environmental preferences, with no individual medical prognosis.</p><p>A uses the mean annual PM₂.₅ concentration C for 2020–2024 (µg/m³). A = 100 × 1.095^(−max(C−5, 0)/10). The full-score reference of 5 µg/m³ comes from the WHO annual guideline. The factor 1.095 comes from a meta-analysis of long-term exposure and all-cause mortality. Mapping it to points is a scoring choice.</p>
+<p class="links"><a href="https://www.satpm.org/v6-gl-03">PM₂.₅ data (SatPM)</a><a href="https://www.who.int/publications/i/item/9789240034433">WHO air quality guidelines</a><a href="https://doi.org/10.3389/ijph.2024.1607683">Long-term PM₂.₅ study</a><a href="https://pubmed.ncbi.nlm.nih.gov/34939827/">Study at 600 and 2,000 m</a></p>
+<h3>Coverage and interpretation</h3><p>Scores describe the urban area used in the project’s population grid. In mainland China this is the urban area around the government seat, which may cover only part of the named city. A dash indicates an unavailable value. Unranked cities remain searchable. When some air data are missing, the relocation bounds assign 0 and 100 air points to the uncovered population.</p><p>A weather score requires at least 90% complete days after population weighting, with at least one complete day in every inhabited weather cell. Elevations above 5,100 m fall outside the model. For missing elevation or insufficient weather coverage, the CSV also supplies conservative relocation bounds.</p><p>Persistent wet days count days in spells of at least three consecutive days. Each day must have at least six rainy activity hours and no comfortable two-hour outing under the default rain rule. This diagnostic is already reflected in outdoor opportunities and carries no separate penalty.</p>
+<p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md">Full equations and reconstruction guide</a><a href="method.html#annual-methods">Annual Scoring Methods: Original 9–26°C vs. Dr. Li’s 13°C</a></p>
+</section></main>
+<footer><div class="wrap">Siqi Li · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body></html>

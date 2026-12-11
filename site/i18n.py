@@ -96,7 +96,8 @@ def runtime_messages(code):
     messages = {key: translations[code] for key, translations in _table("messages.tsv").items()
                 if not key.startswith("city.")}
     for key in ("li.title", "li.chartHeadline", "li.cityCompare", "li.original", "li.short", "li.originalMonths",
-                "custom.tab", "custom.title", "custom.utciNote"):
+                "custom.tab", "custom.title", "custom.utciNote", "nav.outdoor", "out.travel", "out.relocation",
+                "out.field.methodUnavailable"):
         messages[key] = page_label(key, code)
     return messages
 

@@ -237,8 +237,8 @@ def check(browser, base, screenshot_dir=None):
     # Navigation between Custom, modal annualPair link, Homepage custom-entry, and Annual nav link
     page.goto(base + "custom/?country=CHN&low=15&high=28&years=2021-2025#city-530100", wait_until="domcontentloaded")
     wait_custom_ready(page)
-    expect(page.locator("dialog[open] .annual-pair a")).to_be_visible(timeout=30000)
-    page.locator("dialog[open] .annual-pair a").click()
+    expect(page.locator("dialog[open] .annual-pair a[data-compare-thermal]")).to_be_visible(timeout=30000)
+    page.locator("dialog[open] .annual-pair a[data-compare-thermal]").click()
     expect(page.locator("body")).to_have_attribute("data-annual-method", "li13")
     assert page.url.endswith("#city-530100"), page.url
     qs_pair = parse_qs(urlsplit(page.url).query)

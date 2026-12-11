@@ -37,7 +37,7 @@ def check_catalogs():
 
 def check_pages():
     pages = 0
-    for name in [*PAGES, "li13"]:
+    for name in [*PAGES, "li13", "outdoor"]:
         alternates = {code: PUBLIC + entry["path"] + route(name) for code, entry in i18n.LOCALES.items()}
         alternates["x-default"] = alternates["en"]
         for code, config in i18n.LOCALES.items():

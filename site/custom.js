@@ -547,6 +547,7 @@ function drawHistogram() {
 }
 
 function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
+  if (state.refreshEnvironment) state.refreshEnvironment();
   const code = byId("country").value;
   const terms = fold(byId("search").value).trim().split(/\s+/u).filter(Boolean);
   const matches = state.rows.filter(r => (!code || r.iso3 === code) && terms.every(t => r.searchText.includes(t)));
@@ -1198,6 +1199,49 @@ async function start() {
 
   loadLocation();
   buildControls();
+  const comparison = document.createElement("details");
+  comparison.className = "custom-panel outdoor-comparison";
+  comparison.id = "custom-environment";
+  add(comparison, "summary", tr("custom.envTitle"));
+  byId("custom-controls").after(comparison);
+  let moduleReady;
+  comparison.addEventListener("toggle", async () => {
+    if (!comparison.open) {
+      const url = new URL(location.href);
+      url.searchParams.delete("environment");
+      saveState(url);
+      return;
+    }
+    try {
+      moduleReady ??= import(new URL(asset("site/outdoor-custom.js"), document.baseURI).href).catch(error => {
+        moduleReady = null;
+        throw error;
+      });
+      const module = await moduleReady;
+      if (!comparison.open) return;
+      if (!state.refreshEnvironment) {
+        state.refreshEnvironment = module.mount(comparison, {
+          tr, asset, locale, cityName, countryName, fold, saveState, bandDisplayLabel,
+          matchBand: () => {
+            Object.assign(state.params, {unit:"C", low:13, high:26});
+            onParamsChanged(true);
+            if (!state.activeHists) state.refreshEnvironment(true);
+            saveLocation(true);
+          },
+          cities: state.baseCities,
+          selection: () => ({ ...state.params, country: byId("country").value, query: byId("search").value }),
+        });
+      }
+      state.refreshEnvironment(true);
+    } catch (error) {
+      let notice = comparison.querySelector("[data-load-error]");
+      if (!notice) {
+        notice = add(comparison, "p", tr("custom.dataError"));
+        notice.dataset.loadError = "";
+      }
+    }
+  });
+  comparison.open = /^[0-7]$/.test(new URL(location.href).searchParams.get("environment") || "");
   for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
 
   const anchor = /^#city-(\d+)$/.exec(location.hash)?.[1];
@@ -1223,6 +1267,7 @@ async function start() {
     if (location.search === prevQuery) return;
     prevQuery = location.search;
     loadLocation();
+    comparison.open = /^[0-7]$/.test(new URL(location.href).searchParams.get("environment") || "");
     byId("custom-controls")._syncUI();
     ensureYearsLoaded(state.params.years).then(current => {
       if (!current) return;

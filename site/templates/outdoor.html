@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="{{msg:out.description}}"/>
+<title>{{msg:out.title}}</title>
+</head><body data-page="outdoor">
+<a class="skip" href="#results">{{msg:annual.skip}}</a><header></header>
+<main class="wrap">
+<section class="intro"><h1>{{msg:out.heading}}</h1>
+<p class="lead">{{msg:out.lead}}</p>
+<div class="annual-methods" role="group" aria-label="{{msg:li.switchLabel}}"><a href="./" data-annual-switch="index">{{msg:li.original}}</a><a href="li-13/" data-annual-switch="li13">{{msg:li.short}}</a><a href="outdoor.html" data-annual-switch="outdoor" aria-current="page">{{msg:nav.outdoor}}</a></div>
+<p class="links"><a href="#method">{{msg:nav.method}}</a></p></section>
+<section id="results" class="section">
+<div class="sectionhead comparison-heading"><h2>{{msg:rankings.compare}}</h2>
+<details class="resources"><summary>{{msg:common.resources}}</summary><p class="links"><a download href="data/outdoor/annual.csv">{{msg:out.annualCsv}}</a><a download href="data/outdoor/monthly.csv">{{msg:out.monthCsv}}</a></p></details></div>
+<div class="filters out-filters">
+<label>{{msg:out.profile}}<select id="profile"><option value="travel">{{msg:out.travel}}</option><option value="relocation">{{msg:out.relocation}}</option></select></label>
+<label data-tour>{{msg:monthly.month}}<select id="month"><option value="0">{{msg:out.allYear}}</option></select></label>
+<label data-tour>{{msg:out.rain}}<select id="rain"><option value="shower">{{msg:out.shower}}</option><option value="dry">{{msg:out.dry}}</option><option value="light">{{msg:out.light}}</option></select></label>
+<label data-tour>{{msg:out.clock}}<select id="time"><option value="activity">{{msg:out.activity}}</option><option value="daylight">{{msg:out.daylight}}</option></select></label>
+<label>{{msg:filters.country}}<select id="country"><option value="">{{msg:common.worldwide}}</option></select></label>
+<label>{{msg:filters.searchLabel}}<input id="query" type="search" placeholder="{{msg:filters.searchHint}}"/></label>
+</div><p id="out-scenario" class="explain"></p>
+<p id="summary" aria-live="polite">{{msg:rankings.loading}}</p>
+<noscript><p>{{msg:out.noJs}} <a href="data/outdoor/annual.csv">{{msg:out.annualCsv}}</a> · <a href="data/outdoor/monthly.csv">{{msg:out.monthCsv}}</a></p></noscript>
+<p class="scroll-hint">{{msg:view.scroll}}</p>
+<div class="tablebox" tabindex="0" role="region" aria-label="{{msg:rankings.compare}}">
+<table class="out-table"><thead><tr id="out-head"></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="pager"><span id="out-page"></span><div><button type="button" disabled id="prev">{{msg:pager.previous}}</button> <button type="button" disabled id="next">{{msg:pager.next}}</button></div></div>
+</section>
+<section class="section out-method" id="method"><h2>{{msg:out.how}}</h2>
+<h3>{{msg:out.weatherHeading}}</h3><p>{{msg:out.weatherText}}</p><p>{{msg:out.weatherRules}}</p><p>{{msg:out.weatherHours}}</p>
+<h3>{{msg:out.scoreHeading}}</h3><p>{{msg:out.scoreText}}</p><p>{{msg:out.altitudeText}}</p><p>{{msg:out.airText}}</p>
+<p class="links"><a href="https://www.satpm.org/v6-gl-03">{{msg:out.pmSource}}</a><a href="https://www.who.int/publications/i/item/9789240034433">{{msg:out.who}}</a><a href="https://doi.org/10.3389/ijph.2024.1607683">{{msg:out.airStudy}}</a><a href="https://pubmed.ncbi.nlm.nih.gov/34939827/">{{msg:out.altStudy}}</a></p>
+<h3>{{msg:out.coverageHeading}}</h3><p>{{msg:out.coverageText}}</p><p>{{msg:out.coverageRule}}</p><p>{{msg:out.wetText}}</p>
+<p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md">{{msg:out.fullMethod}}</a><a href="method.html#annual-methods">{{msg:li.methodTitle}}</a></p>
+</section></main>
+<footer><div class="wrap">Siqi Li · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
+</body></html>

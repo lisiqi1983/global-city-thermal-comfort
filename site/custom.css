@@ -491,3 +491,10 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
 @media(max-width:440px) {
   .custom-quick-months {flex-wrap:wrap}
 }
+.outdoor-comparison {display:block; margin:0 0 16px}
+.outdoor-comparison summary {font-weight:700; cursor:pointer}
+.outdoor-comparison fieldset {border:0; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.5rem 1rem}
+.outdoor-comparison table {border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums}
+.outdoor-comparison :is(td,th) {padding:.32rem .55rem; text-align:start; border-bottom:1px solid #d9dfd3}
+.outdoor-comparison p {margin:.6rem 0}
+.outdoor-comparison .env-pager {display:flex; align-items:center; gap:.7rem; margin-top:.6rem}

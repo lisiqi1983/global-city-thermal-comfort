@@ -9,7 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from first_rows import render as render_first_rows
-from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_chain, page_label, render_template, runtime_messages
+from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_chain, page_label, page_text, render_template, runtime_messages
 
 SITE = Path(__file__).resolve().parent
 ROOT = SITE.parent
@@ -69,6 +69,7 @@ def bundles(places):
                                 "const editionLanguages=" + json_text(editions), script("site")])
     sources["custom"] = bundle("custom",
                                ["const annualCsv=" + json_text(read("data/ranking.csv")), script("custom")])
+    sources["outdoor"] = bundle("outdoor", [script("outdoor")])
     for page in DEFAULT_SLICES:
         sources[page] = bundle(page, [script("periods"), script("rank-slice"), script(page)])
     return sources
@@ -78,7 +79,7 @@ def navigation(page, lang, translate, messages, prefix):
     nav, switches = [], []
     local = "../" if page in ("li13", "custom") else ""
     for target, label in PAGES.items():
-        current = ' aria-current="page"' if target == page or (page == "li13" and target == "index") else ""
+        current = ' aria-current="page"' if target == page or (page in ("li13", "outdoor") and target == "index") else ""
         href = "./" if target == page == "custom" else (local + route(target) or "./")
         nav.append(f'<a href="{href}"{current}>{escape(translate(label))}</a>')
     for code, config in LOCALES.items():
@@ -104,7 +105,7 @@ def graphic_edition(kind):
 def metadata(page, lang, title, description, messages):
     url = PUBLIC + LOCALES[lang]["path"] + route(page)
     slug = "annual" if page in ("index", "custom") else page
-    folder = "site/share" if page == "method" else f"site/share/{graphic_edition(slug)}"
+    folder = "site/share" if page in ("method", "outdoor") else f"site/share/{graphic_edition(slug)}"
     image = PUBLIC + f"{folder}/{lang.lower()}-{slug}.png"
     parts = [f'<link rel="canonical" href="{url}">']
     for code, config in LOCALES.items():
@@ -112,11 +113,14 @@ def metadata(page, lang, title, description, messages):
     parts.append(f'<link rel="alternate" hreflang="x-default" href="{PUBLIC}{route(page)}">')
     alt = messages["shareGraphic"] + " · " + title
     og = {"type":"website", "site_name":"Global City Thermal Comfort", "locale":LOCALES[lang]["og"], "url":url,
-          "title":title, "description":description, "image":image, "image:type":"image/png",
-          "image:width":"1200", "image:height":"630", "image:alt":alt}
+          "title":title, "description":description}
+    twitter = {"card":"summary","title":title,"description":description}
+    if page != "outdoor":
+        og.update({"image":image, "image:type":"image/png", "image:width":"1200", "image:height":"630", "image:alt":alt})
+        twitter.update({"card":"summary_large_image","image":image,"image:alt":alt})
     for key, val in og.items():
         parts.append(f'<meta property="og:{key}" content="{escape(val, quote=True)}">')
-    for key, val in {"card":"summary_large_image","title":title,"description":description,"image":image,"image:alt":alt}.items():
+    for key, val in twitter.items():
         parts.append(f'<meta name="twitter:{key}" content="{escape(val, quote=True)}">')
     return "\n".join(parts)
 
@@ -134,7 +138,8 @@ def annual_controls(doc, page, lang, translate, messages):
     menu["aria-label"] = translate("li.switchLabel")
     menu["role"] = "group"
     for key, href, label in [("index", local or "./", "li.original"),
-                             ("li13", "./" if li13 else local + "li-13/", "li.short")]:
+                             ("li13", "./" if li13 else local + "li-13/", "li.short"),
+                             ("outdoor", local + "outdoor.html", "nav.outdoor")]:
         link = doc.new_tag("a", href=href, attrs={"data-annual-switch":key})
         link.string = translate(label)
         if key == page:
@@ -245,7 +250,7 @@ def build(source, page, lang, places, assets):
     title = doc.title.get_text(strip=True)
     description = doc.select_one('meta[name="description"]')["content"]
     doc.header.replace_with(BeautifulSoup(navigation(page,lang,translate,messages,prefix), "html.parser").header)
-    if page != "method":
+    if page not in ("method", "outdoor"):
         kind = "annual" if page == "index" else page
         panel = BeautifulSoup(f'<details id="ranking-graphic" data-kind="{kind}" data-art-edition="{graphic_edition(kind)}" hidden>'
             f'<summary>{translate("chart.show")}</summary><div>'
@@ -258,10 +263,12 @@ def build(source, page, lang, places, assets):
             if value.startswith(("site/","data/","figures/","es/quito-bogota-lima/","cape-town-durban/","zh-hans/kunming-qujing/")):
                 tag[attr] = prefix + value
     styles = ["site"] + ([] if annual_like else ["periods"]) + ["languages","explorer"]
-    if annual_like or page == "method":
+    if annual_like or page in ("method", "outdoor"):
         styles.append("annual-methods")
     if page == "custom":
         styles.append("custom")
+    if page == "outdoor":
+        styles.append("outdoor")
     style = doc.new_tag("style")
     style.string = "\n".join(read("site/"+name+".css") for name in styles)
     doc.head.append(style)
@@ -277,6 +284,10 @@ def build(source, page, lang, places, assets):
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]
         head_script(doc, 'if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href='+json_text(url)+';document.head.append(p); }')
+    if page == "outdoor":
+        labels = {key.removeprefix("out.field."): value[lang] for key, value in page_text().items()
+                  if key.startswith("out.field.")}
+        head_script(doc, json_text(labels), type="application/json", id="outdoor-labels")
     head_script(doc, json_text(messages), type="application/json", id="locale-messages")
     for name in (["method"] if page=="method" else ["shared",page]):
         doc.head.append(doc.new_tag("script", src=prefix+assets[name], defer=""))
@@ -288,7 +299,7 @@ if __name__ == "__main__":
     build_city_catalogs()
     places = json.loads(read("site/locales/places.json"))
     assets = bundles(places)
-    for page in [*PAGES, "li13"]:
+    for page in [*PAGES, "li13", "outdoor"]:
         name = "index.html" if page in ("li13", "custom") else page + ".html"
         source = read("site/templates/" + name)
         for code, config in LOCALES.items():

@@ -3,6 +3,7 @@
 // The table owns the selection, pagination and ranks. The graphic only lays out its rows.
 const rankingGraphic = (() => {
   const panel = document.getElementById("ranking-graphic");
+  if (!panel) return {};
   const kind = panel.dataset.kind;
   const el = id => document.getElementById(id);
   const pick = id => el(id).selectedOptions[0].textContent;

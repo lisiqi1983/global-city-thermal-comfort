@@ -1,0 +1,31 @@
+.intro .annual-methods a {border:1px solid #b8cec1;border-radius:6px;padding:6px 11px;color:#f5f8ef;font-weight:650;text-decoration:none}
+.intro .annual-methods a[aria-current] {background:#f5f8ef;color:#173a31}
+.intro .links a {color:#f1cf88}
+.out-filters [hidden] {display:none}
+.out-method {max-width:78ch}
+.out-method h3,.out-detail-content h4 {margin-top:1.3rem}
+.out-method p {margin:.5rem 0;line-height:1.6}
+.out-table {font-variant-numeric:tabular-nums;min-width:580px}
+.out-table th {padding:10px;background:#e8eee4;vertical-align:bottom}
+.out-table td {padding:11px 10px}
+.out-table td small {font-weight:400}
+.out-table .out-score {font-size:1.17rem;font-weight:720}
+.out-loss {min-width:150px}
+.out-strip {height:7px;display:flex;overflow:hidden;background:#e1e8df;border-radius:3px}
+.out-strip i,.out-key i {background:var(--loss)}
+.out-key {display:flex;gap:2px 8px;flex-wrap:wrap;margin-top:4px;color:#3b5448;font-size:.73rem}
+.out-key span {white-space:nowrap}
+.out-key i {display:inline-block;width:.55em;height:.55em;margin-inline-end:.3em}
+.part-thermal {--loss:#94714d}.part-rain {--loss:#528ba4}.part-pollution {--loss:#926481}.part-height {--loss:#426951}
+.out-table .out-details td {background:#f8faf3;color:var(--ink);font-weight:400}
+.out-detail-content {max-width:52rem;padding:6px 12px 14px}
+.out-detail-content h3 {font-size:1.1rem}
+.out-metrics,.out-three {display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.65rem 1rem;margin:.45rem 0}
+.out-metrics div,.out-three>div {border-inline-start:2px solid #bed0c1;padding-inline-start:.6rem}
+.out-metrics dt,.out-three span,.out-three a {font-size:.78rem;color:var(--muted)}
+.out-metrics dd,.out-three strong {display:block;margin:.1rem 0 0;font-size:.98rem;font-weight:650}
+@media(max-width:650px){.out-table td,.out-table th {padding:8px}.out-table {min-width:510px}.out-loss {min-width:125px}}
+@media(max-width:550px){[data-page="outdoor"] .scroll-hint {display:block;font-size:.75rem;color:var(--muted);margin:4px 0}}
+@media(max-width:450px) {
+  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#rain,#time)) {grid-column:1/-1}
+}

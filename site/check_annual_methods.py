@@ -61,13 +61,13 @@ def check(browser, base):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (url, width)
         page.goto(home + "?country=CHN&q=Qujing&layout=data#city-530300")
         pair = page.locator("dialog[open] .annual-pair")
-        expect(pair.locator("dl")).to_have_count(2)
+        expect(pair.locator("dl")).to_have_count(3)
         for stats, values in zip(pair.locator("dl").all(), [("95.91","17 / 689","2 / 250"),("91.17","36 / 689","9 / 250")]):
             score, world, local = values
             assert stats.locator("dd").all_text_contents() == [score.replace(".",",") if lang=="es" else score,world,local]
-        pair.locator("a").click()
+        pair.locator("a[data-compare-thermal]").click()
         expect(page.locator("body")).to_have_attribute("data-annual-method","li13")
-        expect(pair.locator("dl")).to_have_count(2)
+        expect(pair.locator("dl")).to_have_count(3)
         assert page.url.startswith(urljoin(home, "li-13/")) and page.url.endswith("#city-530300")
         expect(page.locator("#country")).to_have_value("CHN")
         expect(page.locator("#search")).to_have_value("Qujing")
@@ -76,12 +76,12 @@ def check(browser, base):
         other = next(k for k in LOCALES if k != lang)
         page.locator(".city-languages select").select_option(other)
         expect(page.locator("html")).to_have_attribute("lang",other)
-        expect(pair.locator("dl")).to_have_count(2)
+        expect(pair.locator("dl")).to_have_count(3)
         expect(page.locator("body")).to_have_attribute("data-annual-method","li13")
         page.goto(home + "#city-530300")
-        expect(pair.locator("a")).to_be_visible()
-        pair.locator("a").click()
-        expect(pair.locator("dl")).to_have_count(2)
+        expect(pair.locator("a[data-compare-thermal]")).to_be_visible()
+        pair.locator("a[data-compare-thermal]").click()
+        expect(pair.locator("dl")).to_have_count(3)
         assert "page=2" in page.url and page.url.endswith("#city-530300"), page.url
         print(lang, "annual routes, downloads, 320/390/1280px, city and language switches", flush=True)
     static.close()
