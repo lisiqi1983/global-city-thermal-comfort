@@ -51,8 +51,19 @@ function searchablePlace(row) {
   return searchById.get(row.city_id);
 }
 function updateLanguageLinks() {
-  for (const link of document.querySelectorAll("[data-language],[data-annual-switch]")) {
+  for (const link of document.querySelectorAll("[data-language],[data-annual-switch],[data-preserve-filter]")) {
     const target = new URL(link.href);
+    if (link.hasAttribute("data-preserve-filter")) {
+      const current = new URLSearchParams(location.search);
+      target.search = "";
+      for (const k of ["country", "q", "layout"]) {
+        const val = current.get(k);
+        if (val) target.searchParams.set(k, val);
+      }
+      target.hash = "";
+      link.href = target.href;
+      continue;
+    }
     target.search = location.search;
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
@@ -249,7 +260,7 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=1.5.1")), file, cityText()]).then(async ([detail, data, labels]) => {
+    Promise.all([import(asset("site/city-detail.js?v=1.5.2")), file, cityText()]).then(async ([detail, data, labels]) => {
       const pair = document.body.dataset.annualMethod ? await detail.annualPair(id) : null;
       if (generation !== cityGeneration) return;
       detail.render(body, row, data, labels, pair);

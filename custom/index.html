@@ -132,14 +132,14 @@ footer {padding:22px 0;font-size:.83rem} footer p {color:#d0e1d5;margin:3px 0}fo
 }
 .wrap {width:min(1240px,calc(100% - 64px))}
 header {color:var(--ink);background:#fdfdf7;border-bottom:1px solid var(--rule);position:relative;z-index:5}
-.nav {min-height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;padding:0}
+.nav {min-height:66px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:0}
 .brand {font-size:1rem;font-weight:720;letter-spacing:-.025em;justify-self:start}
 .mark {width:32px;height:32px;background:var(--pine);display:flex;align-items:center;justify-content:center;gap:2px;border-radius:50%}
 .mark i,.mark i:nth-child(2),.mark i:nth-child(3) {width:3px;border-radius:3px;background:#edcf8c;height:9px;transform:rotate(22deg)}
 .mark i:nth-child(2){height:17px}.mark i:nth-child(3){height:12px}
 .sections-nav {gap:3px;flex-wrap:nowrap}
 .sections-nav a,.language-menu summary {display:inline-flex;align-items:center;justify-content:center;min-height:40px;font-weight:600}
-.sections-nav a {padding:0 12px;border-radius:24px;color:#425a50;white-space:nowrap}
+.sections-nav a {padding:0 11px;border-radius:24px;color:#425a50;white-space:nowrap}
 .sections-nav a[aria-current="page"] {background:var(--pine);color:white;text-decoration:none}
 .sections-nav a:hover:not([aria-current]) {background:var(--pale);text-decoration:none}
 .language-menu,.resources {position:relative}.language-menu {justify-self:end}
@@ -254,8 +254,11 @@ th[data-field="exposure"] small {font-size:.76rem;font-weight:450;margin-left:8p
 .methodology .formula {border-left:3px solid var(--green);padding:10px 14px;background:var(--pale)}
 footer {margin-top:26px;background:var(--pine)}
 :focus-visible {outline:3px solid #bd7317;outline-offset:3px}
-@media(max-width:1000px) {
-  .wrap {width:calc(100% - 38px)}.nav {gap:6px}.sections-nav a {padding-inline:8px}
+@media(max-width:1080px) {
+  .wrap {width:calc(100% - 38px)}
+  .nav {grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+  .sections-nav {justify-content:center;flex-wrap:wrap;gap:2px}
+  .sections-nav a {padding-inline:8px;font-size:.86rem;min-height:36px}
   .filters,.section .filters {grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
 }
 @media(max-width:760px) {
@@ -263,7 +266,7 @@ footer {margin-top:26px;background:var(--pine)}
   .nav {min-height:0;grid-template-columns:1fr auto;grid-template-areas:"brand language" "sections sections";justify-content:normal;gap:3px;padding:8px 0 6px}
   .nav .brand {grid-area:brand;min-height:35px;font-size:.97rem}.mark {width:27px;height:27px}
   .language-menu {grid-area:language}.language-menu summary {min-height:35px}
-  .nav .sections-nav {grid-area:sections;display:flex;min-width:0;flex-wrap:wrap;gap:3px}
+  .nav .sections-nav {grid-area:sections;display:flex;min-width:0;flex-wrap:wrap;justify-content:flex-start;gap:3px}
   .sections-nav a {font-size:.82rem;min-height:34px;padding:4px 10px}
   .hero,.intro {margin:12px 0 15px;border-radius:13px;padding:20px 19px}
   .hero {display:block}
@@ -329,8 +332,10 @@ footer {margin-top:26px;background:var(--pine)}
 .hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
 .hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
 .hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
-.hero .annual-methods .compare-methods {padding-inline:4px;text-underline-offset:.2em}
-@media(min-width:761px){.hero .annual-methods .compare-methods {flex-basis:100%;padding-inline:0;padding-top:2px;font-size:.84rem;opacity:.92}}
+.hero .hero-sublinks {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:.65rem 0 0}
+.hero .hero-sublinks a {color:#f5f8ef;font-weight:600;font-size:.86rem;opacity:.94;text-underline-offset:.22em}
+.hero .hero-sublinks .custom-entry {color:var(--gold);text-decoration:none;font-weight:650}
+.hero .hero-sublinks .custom-entry:hover {text-decoration:underline}
 .li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
 .li13-downloads a:last-child {flex-basis:100%}
 .li13-downloads img {width:min(100%,640px);height:auto}
@@ -343,6 +348,13 @@ footer {margin-top:26px;background:var(--pine)}
 .annual-pair .city-stats {margin-top:.35rem}
 .annual-pair h4 {margin:.75rem 0 0}
 
+body[data-annual-method="custom"] .intro {
+  margin:14px 0 16px;
+  padding:18px clamp(20px,2.8vw,32px) 20px;
+}
+body[data-annual-method="custom"] .intro .period {margin:0 0 6px}
+body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.85rem,2.9vw,2.55rem)}
+body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;line-height:1.5;max-width:78ch}
 .custom-panel {
   background:#f5f6ee;
   border:1px solid #d9dfd3;
@@ -425,7 +437,7 @@ footer {margin-top:26px;background:var(--pine)}
 }
 .custom-spectrum {
   display:grid;
-  gap:5px;
+  gap:6px;
 }
 .custom-spectrum-head {
   display:flex;
@@ -492,6 +504,9 @@ footer {margin-top:26px;background:var(--pine)}
   inset:0;
   width:100%;
   height:28px;
+  min-height:0;
+  border:0;
+  border-radius:0;
   margin:0;
   padding:0;
   background:transparent;
@@ -544,6 +559,7 @@ footer {margin-top:26px;background:var(--pine)}
 .custom-ticks {
   display:flex;
   justify-content:space-between;
+  margin-top:2px;
   font-size:.73rem;
   color:var(--muted);
   font-variant-numeric:tabular-nums;
@@ -620,12 +636,14 @@ footer {margin-top:26px;background:var(--pine)}
 }
 .custom-quick-months {
   display:flex;
-  flex-wrap:wrap;
-  gap:5px;
+  flex-wrap:nowrap;
+  gap:4px;
 }
 .custom-quick-months button {
-  padding:3px 8px;
-  font-size:.75rem;
+  flex:1 1 auto;
+  white-space:nowrap;
+  padding:3px 6px;
+  font-size:.74rem;
   min-height:27px;
 }
 .custom-footer-row {
@@ -694,6 +712,10 @@ footer {margin-top:26px;background:var(--pine)}
   width:100%;
   accent-color:var(--pine);
   height:24px;
+  min-height:0;
+  border:0;
+  padding:0;
+  background:transparent;
   margin:0;
   cursor:pointer;
 }
@@ -785,6 +807,8 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   .custom-months {border-inline-start:0;padding-inline-start:0;border-top:1px solid #d5ddd0;padding-top:10px}
 }
 @media(max-width:760px) {
+  body[data-annual-method="custom"] .intro {margin:10px 0 12px;padding:14px 15px 15px}
+  body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.6rem,6.8vw,2.1rem)}
   .custom-panel {padding:11px;gap:9px;margin-bottom:10px}
   .custom-presets {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
   .custom-presets::-webkit-scrollbar {display:none}
@@ -814,8 +838,11 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   [data-layout="visual"].is-scoped .ranking-table tr {grid-template-columns:3.1rem 2.3rem minmax(0,1fr) auto}
   td[data-field="world"] .rank-delta {font-size:.67rem}
 }
+@media(max-width:440px) {
+  .custom-quick-months {flex-wrap:wrap}
+}
 
-html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country", "q", "page", "layout", "low", "high", "unit", "start", "end", "cw", "hw", "slope", "years"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script>if (!new URLSearchParams(location.search).get("years")) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../site/custom-data/v1.5.1/utci-monthly-1c.zbin";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area","custom.presets":"Presets","custom.presetStandard":"Standard 9–26°C","custom.presetLi13":"Dr. Li 13–26°C","custom.presetWarm":"Warm 13–29.5°C","custom.presetCool":"Cool 7–23°C","custom.presetWinter":"Winter 15–28°C (Dec–Feb)","custom.presetStandardF":"Standard 48–79°F","custom.presetLi13F":"Dr. Li 55–79°F","custom.presetWarmF":"Warm 55–85°F","custom.presetCoolF":"Cool 45–73°F","custom.presetWinterF":"Winter 59–82°F (Dec–Feb)","custom.unit":"Temperature unit","custom.comfortBand":"Comfort band","custom.lowLimit":"Lower comfort limit","custom.highLimit":"Upper comfort limit","custom.monthsLabel":"Months","custom.monthFrom":"Start month","custom.monthTo":"End month","custom.allMonths":"Full year","custom.quickWinter":"Dec–Feb","custom.quickSpring":"Mar–May","custom.quickSummer":"Jun–Aug","custom.quickAutumn":"Sep–Nov","custom.advanced":"Penalty curve and weights","custom.coldSlope":"Cold penalty curve","custom.slopeStandard":"Standard (0 at −40 °C)","custom.slopeSteep":"Steeper · Dr. Li (0 at −27 °C)","custom.coldWeight":"Cold weight","custom.heatWeight":"Heat weight","custom.shareLink":"Copy link","custom.copied":"Link copied","custom.downloadCsv":"Download CSV","custom.loadingData":"Loading climate data…","custom.dataError":"Could not load the climate data.","custom.deltaVsOrig":"{delta} vs 9–26 °C annual rank (#{orig})","custom.deltaSame":"Unchanged from 9–26 °C annual rank (#{orig})","custom.chartTitle":"Custom outdoor comfort","custom.chartHeadline":"Which cities match your comfort band?","custom.resetDefaults":"Reset to 9–26°C","custom.bandReadout":"Band: {band} · {period}","custom.controlsLabel":"Custom comfort controls","custom.utciToggle":"Why UTCI differs from air temperature","custom.deltaKey":"vs 9–26 °C yr","custom.graphicSteep":"Dr. Li cold curve (−27 °C = 0)","custom.mobileOptions":"Months & scoring","custom.unsupportedBrowser":"Your browser does not support built-in gzip decompression for custom calculations.","custom.years":"Years","custom.yearsAll":"2006–2025 (20 yr)","custom.yearsRecent5":"2021–2025 (recent 5 yr)","custom.yearsRecent10":"2016–2025 (recent 10 yr)","custom.years2016":"2016–2020 (5 yr)","custom.years2011":"2011–2015 (5 yr)","custom.years2006":"2006–2010 (first 5 yr)","custom.yearsEarly10":"2006–2015 (first 10 yr)","custom.yearsNote":"Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.","li.title":"Dr. Li’s 13°C Outdoor Comfort Ranking","li.chartHeadline":"Outdoor comfort with a 13–26°C band","li.cityCompare":"Compare both annual daytime rankings","li.original":"Original 9–26°C","li.short":"Dr. Li’s 13°C","li.originalMonths":"The monthly daytime figures below use the original 9–26°C method.","custom.tab":"Custom","custom.title":"Custom outdoor comfort ranking","custom.utciNote":"UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F)."}</script><script defer="" src="../site/bundles/shared.js?v=26912645712a"></script><script defer="" src="../site/bundles/custom.js?v=65d66bd4f8bd"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" rel="canonical"/>
+html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country", "q", "page", "layout", "low", "high", "unit", "start", "end", "cw", "hw", "slope", "years"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script>if (!new URLSearchParams(location.search).get("years")) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../site/custom-data/v1.5.1/utci-monthly-1c.zbin";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area","custom.presets":"Presets","custom.presetStandard":"Standard 9–26°C","custom.presetLi13":"Dr. Li 13–26°C","custom.presetWarm":"Warm 13–29.5°C","custom.presetCool":"Cool 7–23°C","custom.presetWinter":"Winter 15–28°C (Dec–Feb)","custom.presetStandardF":"Standard 48–79°F","custom.presetLi13F":"Dr. Li 55–79°F","custom.presetWarmF":"Warm 55–85°F","custom.presetCoolF":"Cool 45–73°F","custom.presetWinterF":"Winter 59–82°F (Dec–Feb)","custom.unit":"Temperature unit","custom.comfortBand":"Comfort band","custom.lowLimit":"Lower comfort limit","custom.highLimit":"Upper comfort limit","custom.monthsLabel":"Months","custom.monthFrom":"Start month","custom.monthTo":"End month","custom.allMonths":"Full year","custom.quickWinter":"Dec–Feb","custom.quickSpring":"Mar–May","custom.quickSummer":"Jun–Aug","custom.quickAutumn":"Sep–Nov","custom.advanced":"Penalty curve and weights","custom.coldSlope":"Cold penalty curve","custom.slopeStandard":"Standard (0 at −40 °C)","custom.slopeSteep":"Steeper · Dr. Li (0 at −27 °C)","custom.coldWeight":"Cold weight","custom.heatWeight":"Heat weight","custom.shareLink":"Copy link","custom.copied":"Link copied","custom.downloadCsv":"Download CSV","custom.loadingData":"Loading climate data…","custom.dataError":"Could not load the climate data.","custom.deltaVsOrig":"{delta} vs 9–26 °C annual rank (#{orig})","custom.deltaSame":"Unchanged from 9–26 °C annual rank (#{orig})","custom.chartTitle":"Custom outdoor comfort","custom.chartHeadline":"Which cities match your comfort band?","custom.resetDefaults":"Reset to 9–26°C","custom.bandReadout":"Band: {band} · {period}","custom.controlsLabel":"Custom comfort controls","custom.utciToggle":"Why UTCI differs from air temperature","custom.deltaKey":"vs 9–26 °C yr","custom.graphicSteep":"Dr. Li cold curve (−27 °C = 0)","custom.mobileOptions":"Months & scoring","custom.unsupportedBrowser":"Your browser does not support built-in gzip decompression for custom calculations.","custom.years":"Years","custom.yearsAll":"2006–2025 (20 yr)","custom.yearsRecent5":"2021–2025 (recent 5 yr)","custom.yearsRecent10":"2016–2025 (recent 10 yr)","custom.years2016":"2016–2020 (5 yr)","custom.years2011":"2011–2015 (5 yr)","custom.years2006":"2006–2010 (first 5 yr)","custom.yearsEarly10":"2006–2015 (first 10 yr)","custom.yearsNote":"Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.","li.title":"Dr. Li’s 13°C Outdoor Comfort Ranking","li.chartHeadline":"Outdoor comfort with a 13–26°C band","li.cityCompare":"Compare both annual daytime rankings","li.original":"Original 9–26°C","li.short":"Dr. Li’s 13°C","li.originalMonths":"The monthly daytime figures below use the original 9–26°C method.","custom.tab":"Custom","custom.title":"Custom outdoor comfort ranking","custom.utciNote":"UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F)."}</script><script defer="" src="../site/bundles/shared.js?v=673c71a29138"></script><script defer="" src="../site/bundles/custom.js?v=1c8e2afc6263"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/custom/" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/custom/" hreflang="zh-Hans" rel="alternate"/>
@@ -838,14 +865,14 @@ html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["cou
 <meta content="Share graphic for · Custom outdoor comfort ranking" name="twitter:image:alt"/></head>
 <body data-annual-method="custom" data-layout="visual" data-locale-root="../" data-page="index">
 <a class="skip" href="#rankings">Skip to rankings</a>
-<header><div class="wrap nav"><a class="brand" href="../"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation" class="sections-nav"><a aria-current="page" href="../">Annual</a> <a href="../monthly.html">Monthly</a> <a href="../seasonal.html">Seasonal</a> <a href="../night.html">Nightlife</a> <a href="../method.html">Method</a></nav><details class="language-menu"><summary aria-label="Language · English">English</summary><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" dir="ltr" href="../custom/" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="../es/custom/" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" dir="ltr" href="../zh-hans/custom/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
+<header><div class="wrap nav"><a class="brand" href="../"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Global City Thermal Comfort</a><nav aria-label="Main navigation" class="sections-nav"><a href="../">Annual</a> <a href="../monthly.html">Monthly</a> <a href="../seasonal.html">Seasonal</a> <a href="../night.html">Nightlife</a> <a aria-current="page" href="./">Custom</a> <a href="../method.html">Method</a></nav><details class="language-menu"><summary aria-label="Language · English">English</summary><nav aria-label="Language" class="languages"><a aria-current="true" data-language="en" dir="ltr" href="../custom/" hreflang="en" lang="en">English</a> <a data-language="es" dir="ltr" href="../es/custom/" hreflang="es" lang="es">Español</a> <a data-language="zh-Hans" dir="ltr" href="../zh-hans/custom/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></nav></details></div></header>
 <main class="wrap">
-<section aria-labelledby="title" class="hero">
-<div><p class="period">2006–2025 <span> / </span> 07:00–22:00 local time</p>
+<section class="intro">
+<p class="period"><time id="custom-hero-years">2006–2025</time> <span> / </span> 07:00–22:00 local time</p>
 <h1 id="title">Custom outdoor comfort ranking</h1>
-<p class="lead">Not everyone agrees on 9–26 °C. Choose your own comfort band and months to score all 689 urban areas and see how each moves from the annual ranking.</p>
-<div aria-label="Annual scoring method" class="annual-methods" role="group"><a data-annual-switch="index" href="../">Original 9–26°C</a><a data-annual-switch="li13" href="../li-13/">Dr. Li’s 13°C</a><a aria-current="page" data-annual-switch="custom" href="./">Custom</a><a class="compare-methods" href="../method.html#annual-methods">Compare scoring methods</a></div></div>
-<details class="map-panel" open=""><summary>Map of ranked urban areas</summary><figure><img alt="World map of the ranked urban areas. Each dot marks a location calculated from the area’s weighted weather-grid cells." data-src="../site/coverage-map.png" fetchpriority="low" height="485" loading="lazy" width="1080"/><figcaption>Ranked urban areas</figcaption></figure></details></section>
+<p class="lead">Not everyone agrees on 9–26 °C or a 20-year average. Set your own comfort band, months and years to score all 689 urban areas and see how each moves from the annual ranking.</p>
+
+</section>
 <noscript><p>This interactive view needs JavaScript. <a href="../figures/rankings/global/complete.png">View the full global chart</a> or <a href="../data/ranking.csv">download the rankings CSV</a>.</p></noscript>
 <p class="error" hidden="" id="error" role="alert">Could not load the ranking. <a href="./">Reload the page</a> or <a href="../data/ranking.csv">open the published CSV</a>.</p>
 <section aria-labelledby="rank-title" class="section" id="rankings">

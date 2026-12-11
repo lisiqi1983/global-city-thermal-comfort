@@ -917,8 +917,10 @@ function buildControls() {
     if (p.cw !== 1) extraParts.push(`${tr("custom.coldWeight")} ×${p.cw.toLocaleString(locale)}`);
     if (p.hw !== 1) extraParts.push(`${tr("custom.heatWeight")} ×${p.hw.toLocaleString(locale)}`);
     advBadge.textContent = extraParts.length ? `· ${extraParts.join(" · ")}` : "";
-    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: periodDisplay }) + advBadge.textContent;
+    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: periodDisplay }) + (advBadge.textContent ? " " + advBadge.textContent : "");
     mobileToggle.textContent = `${tr("custom.mobileOptions")} · ${periodDisplay}${advBadge.textContent ? " " + advBadge.textContent : ""}`;
+    const heroYears = byId("custom-hero-years");
+    if (heroYears) heroYears.textContent = p.years.replace("-", "–");
 
     yearsSel.value = p.years;
     startSel.value = String(p.start);
@@ -1199,18 +1201,6 @@ async function start() {
   for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
 
   const anchor = /^#city-(\d+)$/.exec(location.hash)?.[1];
-  const map = document.querySelector(".map-panel");
-  const loadMap = () => {
-    const image = map?.querySelector("img[data-src]");
-    if (map?.open && image) {
-      image.src = image.dataset.src;
-      image.removeAttribute("data-src");
-    }
-  };
-  if (map) {
-    map.addEventListener("toggle", loadMap);
-    requestAnimationFrame(() => requestAnimationFrame(loadMap));
-  }
 
   const canPreRender = isDefaultParams(state.params);
   if (canPreRender) {
