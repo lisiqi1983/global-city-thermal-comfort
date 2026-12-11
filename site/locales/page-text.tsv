@@ -1,4 +1,85 @@
 key	en	es	zh-Hans
+out.field.altCoverage	Population with a usable elevation factor	Población con un factor de altitud disponible	海拔系数可用的人口占比
+out.field.fineCoverage	Population covered by the 0.01° air grid	Población cubierta por la malla de aire de 0,01°	0.01° 空气数据覆盖的人口占比
+out.field.rainReadings	Rain in the selected period · default activity hours and rain rule	Lluvia en el periodo elegido · horario y regla de lluvia predeterminados	所选时段的降雨 · 采用默认活动时间与降雨规则
+out.field.blocked	Days when rain removed every comfortable 2 h window	Días en que la lluvia impidió todas las salidas cómodas de 2 h	因雨失去全部两小时舒适窗口的天数
+out.field.coldRain	Rainy hours with UTCI below 13 °C	Horas de lluvia con UTCI inferior a 13 °C	UTCI 低于 13°C 的降雨小时数
+out.field.spell	Days in persistent wet spells	Días en rachas de lluvia persistente	连续阴雨过程中的天数
+out.fullMethod	Full equations and reconstruction guide	Fórmulas completas y guía de reproducción	完整公式与复算说明
+out.coverageRule	A weather score requires at least 90% complete days after population weighting, with at least one complete day in every inhabited weather cell. Elevations above 5,100 m fall outside the model. For missing elevation or insufficient weather coverage, the CSV also supplies conservative relocation bounds.	La puntuación meteorológica requiere al menos un 90 % de días completos tras ponderar por población y al menos un día completo en cada celda meteorológica habitada. Las altitudes superiores a 5.100 m quedan fuera del modelo. Si falta altitud o la cobertura meteorológica es insuficiente, el CSV también ofrece límites conservadores para residencia.	天气得分要求各有人居住的气象网格都至少有一个完整日，且人口加权后的完整日覆盖率达到 90%。海拔超过 5,100 米超出模型范围。海拔缺失或天气覆盖不足时，CSV 也提供保守的迁居分区间。
+out.field.losses	Points deducted	Puntos descontados	分项扣分
+out.field.thermal	Thermal window	Tramo templado	体感时段
+out.field.rain	Rain	Lluvia	降雨
+out.field.pollution	Air	Aire	空气
+out.field.height	Elevation	Altitud	海拔
+out.field.compare	Annual scores under three methods	Resultados anuales con los tres métodos	三种方法的全年结果
+out.field.original	Original thermal comfort	Confort térmico original	原版体感
+out.field.li13	Dr. Li’s 13 °C	13 °C del Dr. Li	李博士 13°C
+out.field.composite	Travel / relocation	Viajes / residencia	旅游／迁居
+out.field.localRank	Country rank	Puesto en el país	国内名次
+out.field.lossNote	Deductions add up to the gap from 100. Travel uses temperature, rain and elevation; relocation also includes air quality.	Los descuentos suman la diferencia hasta 100. Para viajar se tienen en cuenta temperatura, lluvia y altitud; para residencia se añade la calidad del aire.	分项扣分之和等于总分距满分 100 的差值。旅游考虑冷热、降雨和海拔，迁居另计空气。
+out.field.annual	Annual baseline	Referencia anual	全年默认口径
+out.field.countryCount	{region}: {ranked} of {total} ranked.	{region}: {ranked} de {total} con puesto.	{region}：{total} 个参评地区中有 {ranked} 个可排名。
+out.field.variants	Travel score by rain preference	Puntos de viaje según la tolerancia a la lluvia	不同降雨偏好下的旅游分
+out.field.global	Global rank	Puesto mundial	全球名次
+out.field.ranges	Score range	Intervalo de puntuación	分数范围
+out.field.methodUnavailable	Method comparison unavailable.	La comparación entre métodos no está disponible.	方法对照暂时无法加载。
+nav.outdoor	Travel & relocation	Viajes y residencia	旅游与迁居
+out.title	Outdoor travel and relocation rankings · Global City Thermal Comfort	Clasificaciones para viajar y elegir dónde vivir · Global City Thermal Comfort	旅游户外与迁居环境偏好榜 · 全球城市户外热舒适度
+out.description	Compare the time available for a comfortable outing and explore how long-term air quality and elevation affect a city’s score.	Compara las oportunidades para salir al aire libre y consulta cómo influyen la calidad del aire a largo plazo y la altitud en la puntuación de cada ciudad.	比较各城有多少时间适合出门，查看长期空气质量和居住海拔怎样影响迁居得分。
+out.heading	Where to spend time outdoors or settle	Dónde disfrutar del aire libre o vivir	旅游户外榜与迁居环境偏好榜
+out.lead	For a trip, choose a month and see how often the weather allows two to four comfortable hours outside. For a move from lower elevations, compare those opportunities with long-term PM₂.₅ exposure and residential elevation.	Para viajar, elige un mes y consulta con qué frecuencia el tiempo permite pasar de dos a cuatro horas a gusto al aire libre. Para mudarte desde una zona de menor altitud, compara esas oportunidades junto con la exposición prolongada a PM₂.₅ y la altitud a la que vive la población.	计划旅行，可以选月份，看当地有多少天适合连续出门两到四小时。考虑从低海拔地区迁居，还可以比较各城的长期 PM₂.₅ 暴露和居民实际居住海拔。
+out.open	Explore the rankings	Consultar las clasificaciones	查看旅游与迁居榜
+out.profile	Ranking	Clasificación	榜单
+out.travel	Outdoor travel	Viajes al aire libre	旅游户外
+out.relocation	Relocation preferences	Preferencias de residencia	迁居环境偏好
+out.allYear	Whole year	Todo el año	全年
+out.rain	Rain during an outing	Lluvia durante la salida	出门时可接受的降雨
+out.shower	Occasional light rain	Lluvia débil intermitente	允许间歇弱雨
+out.dry	Dry throughout	Sin lluvia durante toda la salida	要求全程干燥
+out.light	Allow steady light rain	Admitir lluvia débil continua	允许持续弱雨
+out.clock	Activity hours	Horario de la salida	活动时段
+out.activity	07:00–22:00 local time	07:00–22:00, hora local	当地 07:00–22:00
+out.daylight	Daylight within 07:00–22:00	Horas de luz entre las 07:00 y las 22:00	07:00–22:00 内的日出后、日落前
+out.annualCsv	Annual results (CSV)	Resultados anuales (CSV)	全年结果（CSV）
+out.monthCsv	Monthly results (CSV)	Resultados mensuales (CSV)	逐月结果（CSV）
+out.noJs	Download the results to compare cities with JavaScript turned off.	Descarga los resultados para comparar ciudades con JavaScript desactivado.	关闭 JavaScript 时可下载数据比较各城。
+out.how	How the scores work	Cómo se calculan las puntuaciones	评分怎么算
+out.weatherHeading	When an outing counts	Qué condiciones permiten salir	什么样的时段适合出门
+out.weatherText	For each local day in 2006–2025 we look for a continuous two-, three- or four-hour outing with UTCI between 13 and 26 °C throughout, including both endpoints. The outdoor score O is the mean of the three percentages of complete days with a qualifying outing. A four-hour window counts toward all three lengths.	Para cada día local de 2006 a 2025 buscamos un tramo continuo de dos, tres o cuatro horas con un UTCI de 13 a 26 °C, ambos inclusive. La puntuación al aire libre O es la media de los tres porcentajes de días completos que permiten salidas de esas duraciones. Un tramo de cuatro horas cuenta para las tres.	对 2006—2025 年每个当地日，分别寻找连续 2、3、4 小时、逐小时 UTCI 都在 13–26°C（含端点）的出门时段。以资料完整的日子为分母，把三种时长的达标日百分比取平均，得到户外分 O。够四小时的日子在三项里都算达标。
+out.weatherRules	Dry hours have less than 0.1 mm of liquid rain; light rain is at least 0.1 and below 0.5 mm in an hour. The default allows light rain only when at least half the hours are dry and no two rainy hours are consecutive. The other choices require every hour to be dry or accept every hour below 0.5 mm.	Una hora seca acumula menos de 0,1 mm de lluvia líquida. La lluvia débil va de 0,1 a menos de 0,5 mm en una hora. Por defecto, al menos la mitad de las horas deben ser secas y no puede llover dos horas seguidas. Las otras opciones exigen que todas las horas sean secas o admiten cualquier tramo con menos de 0,5 mm por hora.	小时液态雨量低于 0.1 毫米算干燥，达到 0.1 且低于 0.5 毫米算弱雨。默认允许间歇弱雨，要求至少一半小时干燥，雨小时不能相邻。另两个选项分别要求全程干燥，或只要求每小时雨量均低于 0.5 毫米。
+out.weatherHours	The activity period runs from 07:00 to 22:00 local time. The daylight option also requires the Sun to be above the horizon at the midpoint of every hour in the outing. Clouds and sunshine duration are separate from this astronomical test.	El horario de actividad va de las 07:00 a las 22:00, hora local. La opción de luz diurna exige además que el Sol esté por encima del horizonte en el punto medio de cada hora de la salida. Este criterio astronómico no mide la nubosidad ni las horas de sol efectivo.	活动时段为当地 07:00–22:00。选择日照时段后，出门窗口内每个小时的中点都须在日出后、日落前。这项判断用太阳高度，实际晴天日照时数还会受到云层影响。
+out.scoreHeading	Air, elevation and the two scores	Aire, altitud y las dos puntuaciones	空气、海拔与两项总分
+out.scoreText	For each residential grid cell, travel = O × F. Relocation = (0.8 × O + 0.2 × A) × F². City scores are population-weighted averages of these grid-cell scores. Relocation always uses the full year, 07:00–22:00 and occasional light rain.	Para cada celda residencial, viajes = O × F. Residencia = (0,8 × O + 0,2 × A) × F². La puntuación de la ciudad es la media de las celdas ponderada por población. Para residencia se usa todo el año, de 07:00 a 22:00 y con lluvia débil intermitente.	每个居民网格先算旅游分 O × F，迁居分 (0.8 × O + 0.2 × A) × F²，再按人口汇总到城市。迁居榜固定使用全年、当地 07:00–22:00 和允许间歇弱雨的口径。
+out.altitudeText	The elevation factor F equals 1 through 2,000 m, then declines on a curve calibrated with published oxygen and aerobic-capacity data. At 4,000 m F is about 0.836 and F² about 0.699. Squaring F expresses a stronger preference for lower elevations when moving. These scores describe environmental preferences, with no individual medical prognosis.	El factor de altitud F vale 1 hasta 2.000 m y después disminuye según una curva calibrada con datos publicados de oxigenación y capacidad aeróbica. A 4.000 m, F es aproximadamente 0,836 y F², 0,699. Elevar F al cuadrado da más peso a una menor altitud al elegir residencia. Las puntuaciones expresan preferencias ambientales y carecen de valor pronóstico individual.	海拔在 2,000 米及以下时 F 为 1，以上按血氧与有氧体能研究标定的曲线递减。到 4,000 米时 F 约为 0.836，F² 约为 0.699。迁居榜取平方，表达从低地迁居时对居住海拔更敏感的偏好。分数用于比较环境，不能推算个人寿命或诊断健康状况。
+out.airText	A uses the mean annual PM₂.₅ concentration C for 2020–2024 (µg/m³). A = 100 × 1.095^(−max(C−5, 0)/10). The full-score reference of 5 µg/m³ comes from the WHO annual guideline. The factor 1.095 comes from a meta-analysis of long-term exposure and all-cause mortality. Mapping it to points is a scoring choice.	A utiliza la media de las concentraciones anuales de PM₂.₅ de 2020 a 2024, C (µg/m³). A = 100 × 1,095^(−máx(C−5, 0)/10). La referencia de 5 µg/m³ para la puntuación máxima procede de la guía anual de la OMS. El factor 1,095 procede de un metaanálisis de exposición prolongada y mortalidad por todas las causas. Su conversión en puntos es una decisión del índice.	空气分 A 取自 2020—2024 年 PM₂.₅ 年平均浓度的五年均值 C（µg/m³）。A = 100 × 1.095^(−max(C−5, 0)/10)。满分参考值 5 µg/m³ 来自世卫组织年均指导值。1.095 取自长期暴露与全因死亡风险的荟萃分析，把它转换为积分是本榜的设计选择。
+out.pmSource	PM₂.₅ data (SatPM)	Datos de PM₂.₅ (SatPM)	PM₂.₅ 数据（SatPM）
+out.who	WHO air quality guidelines	Guías de calidad del aire de la OMS	世卫组织空气质量指南
+out.airStudy	Long-term PM₂.₅ study	Estudio de exposición prolongada a PM₂.₅	长期 PM₂.₅ 暴露研究
+out.altStudy	Study at 600 and 2,000 m	Estudio a 600 y 2.000 m	600 米与 2,000 米海拔研究
+out.coverageHeading	Coverage and interpretation	Cobertura e interpretación	评估范围与缺测
+out.coverageText	Scores describe the urban area used in the project’s population grid. In mainland China this is the urban area around the government seat, which may cover only part of the named city. A dash indicates an unavailable value. Unranked cities remain searchable. When some air data are missing, the relocation bounds assign 0 and 100 air points to the uncovered population.	Las puntuaciones describen el área urbana de la cuadrícula de población del proyecto. En China continental se evalúa el área urbana de la sede administrativa, que puede abarcar solo parte de la ciudad. Un guion indica un dato ausente. Se pueden buscar también las ciudades sin puesto. Si faltan datos de aire, los límites del resultado de residencia asignan 0 y 100 puntos de aire a la población sin cobertura.	结果代表原项目人口网格覆盖的城区。中国内地评估政府驻地城区，范围可能只占全市一部分。横线表示缺测，未列名次的城市仍可搜索。空气数据覆盖不全时，对缺测人口分别取空气分 0 和 100，给出迁居分上下界。
+out.wetText	Persistent wet days count days in spells of at least three consecutive days. Each day must have at least six rainy activity hours and no comfortable two-hour outing under the default rain rule. This diagnostic is already reflected in outdoor opportunities and carries no separate penalty.	Los días de lluvia persistente se cuentan en rachas de al menos tres días consecutivos. En cada día debe llover al menos seis horas del horario de actividad y no haber una salida cómoda de dos horas con la regla de lluvia predeterminada. El indicador ayuda a interpretar las salidas y no añade otra penalización.	持续阴雨天数统计连续至少三天的过程，每天在活动时段内至少六小时有雨，且按默认降雨口径找不到连续两小时的舒适窗口。这个数解释出门机会，不重复扣分。
+out.field.city	City and assessed area	Ciudad y zona evaluada	城市与评估城区
+out.field.travel	Travel score	Puntos de viaje	旅游分
+out.field.relocation	Relocation score	Puntos de residencia	迁居分
+out.field.days	Days with a 2 h outing	Días con una salida de 2 h	有两小时出门窗口的天数
+out.field.pm	PM₂.₅ (µg/m³)	PM₂.₅ (µg/m³)	PM₂.₅（µg/m³）
+out.field.elevation	Median elevation (m)	Altitud mediana (m)	居民海拔中位数（米）
+out.field.outdoor	Outdoor score O	Puntos al aire libre O	户外分 O
+out.field.air	Air score A	Puntos por aire A	空气分 A
+out.field.details	City indicators	Indicadores de la ciudad	城市指标
+out.field.above	Population above 2,000 m	Población por encima de 2.000 m	海拔超过 2,000 米的人口占比
+out.field.airCoverage	Population with PM₂.₅ data	Población con datos de PM₂.₅	有 PM₂.₅ 数据的人口占比
+out.field.weatherCoverage	Complete weather days (population-weighted)	Días con datos meteorológicos completos (ponderados por población)	天气资料完整的日子占比（人口加权）
+out.field.bounds	Relocation score bounds	Límites de la puntuación de residencia	迁居分上下界
+out.field.annualChoice	Days are annual averages over 2006–2025.	Los días son promedios anuales del periodo 2006–2025.	天数为 2006—2025 年平均每年的天数。
+out.field.monthChoice	Days are the average for the selected calendar month over 2006–2025.	Los días son el promedio de ese mes del calendario durante 2006–2025.	天数为 2006—2025 年所选月份平均每月的天数。
+out.field.moveChoice	Whole year · 07:00–22:00 · occasional light rain · PM₂.₅ in 2020–2024	Todo el año · 07:00–22:00 · lluvia débil intermitente · PM₂.₅ de 2020 a 2024	全年 · 当地 07:00–22:00 · 允许间歇弱雨 · 2020—2024 年 PM₂.₅
+out.field.scope	{ranked} of {total} participating urban areas ranked for this selection.	Con esta selección se clasifican {ranked} de las {total} áreas urbanas participantes.	当前口径共有 {total} 个参评城市地区，其中 {ranked} 个可排名。
+out.field.tie	Scores are displayed to one decimal; ranks use the unrounded values.	Las puntuaciones se muestran con un decimal y los puestos se calculan antes de redondear.	得分显示一位小数，名次按未舍入数值计算。
+out.field.matched	Search matches: {count}.	Coincidencias de búsqueda: {count}.	搜索匹配 {count} 个。
+out.field.seat	Assessment area: {area}	Zona evaluada: {area}	评估城区：{area}
 annual.description	Explore outdoor thermal comfort in 689 million-plus urban areas across 128 countries and areas, using hourly climate data from 2006 to 2025.	Explora el confort térmico al aire libre en 689 áreas urbanas de 128 países y territorios con datos horarios de 2006 a 2025.	用 2006–2025 年逐小时气象数据，比较 128 个国家和地区的 689 个城市地区的户外热舒适度。
 annual.title	Global City Thermal Comfort · City rankings	Clasificación anual de confort térmico · Global City Thermal Comfort	全球城市户外热舒适度 · 全年榜
 annual.skip	Skip to rankings	Ir a la clasificación	跳至排名
@@ -210,7 +291,7 @@ li.csv	Full 13°C ranking CSV	CSV completo del ranking 13°C	本榜完整 CSV
 li.pairedCsv	Paired annual comparison CSV	CSV comparativo anual de ambos rankings	双榜年度对照 CSV
 li.card	Download the global top ten (PNG)	Descargar los diez primeros puestos del mundo (PNG)	下载全球前十图（PNG）
 li.originalFull	Original 9–26°C Annual Daytime Outdoor Comfort Ranking	Ranking Anual Diurno Original de Confort Exterior (9–26°C)	原版 9–26°C 全年日间体感舒适度榜
-li.cityCompare	Compare both annual daytime rankings	Comparación de las dos clasificaciones anuales diurnas	全年日间双榜对照
+li.cityCompare	Annual rankings under three methods	Clasificaciones anuales con los tres métodos	三种方法的全年结果
 li.originalMonths	The monthly daytime figures below use the original 9–26°C method.	Las cifras diurnas mensuales que siguen utilizan el método original de 9–26°C.	下方逐月日间得分采用原版 9–26°C 方法。
 li.reproduce	Reproducibility methods, data & code (GitHub)	Métodos de reproducibilidad, datos y código (GitHub)	复算方法、数据与代码（GitHub）
 li.chartTitle	Hourly Comfort Score Curves	Curvas de puntuación horaria	单小时舒适度得分曲线

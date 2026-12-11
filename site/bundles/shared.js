@@ -69,8 +69,11 @@ function updateLanguageLinks() {
     target.search = location.search;
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
+      if (link.dataset.annualSwitch !== "outdoor") {
+        for (const k of ["profile", "month", "time", "rain"]) target.searchParams.delete(k);
+      }
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years"]) target.searchParams.delete(k);
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;
@@ -90,6 +93,7 @@ window.addEventListener("pageshow", updateLanguageLinks);
 // The table owns the selection, pagination and ranks. The graphic only lays out its rows.
 const rankingGraphic = (() => {
   const panel = document.getElementById("ranking-graphic");
+  if (!panel) return {};
   const kind = panel.dataset.kind;
   const el = id => document.getElementById(id);
   const pick = id => el(id).selectedOptions[0].textContent;
@@ -588,7 +592,7 @@ const explorerUI = (() => {
     close.focus({preventScroll:true});
     if (!document.querySelector("link[data-city-style]")) {
       const css = document.createElement("link");
-      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=1.4.4");
+      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=outdoor1");
       css.dataset.cityStyle = ""; css.onerror = () => css.remove();
       document.head.append(css);
     }
@@ -596,8 +600,8 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=1.5.2")), file, cityText()]).then(async ([detail, data, labels]) => {
-      const pair = document.body.dataset.annualMethod ? await detail.annualPair(id) : null;
+    Promise.all([import(asset("site/city-detail.js?v=outdoor1")), file, cityText()]).then(async ([detail, data, labels]) => {
+      const pair = await detail.annualPair(id).catch(() => null);
       if (generation !== cityGeneration) return;
       detail.render(body, row, data, labels, pair);
     }).catch(() => {

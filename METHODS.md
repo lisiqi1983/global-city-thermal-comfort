@@ -117,6 +117,10 @@ python seasonal_rankings.py --inputs recomputed-seasonal-inputs.parquet --check
 
 The archive path evaluates the hourly thermal index and both one-sided curves, applies validity masks before aggregation and separately accumulates temperature degree-hours and hours. The release was checked against twenty years of locally archived ERA5 and CERES subsets and the independent study calculations. The frozen Parquet inputs allow quick reproduction when upstream archives change.
 
+## Travel outdoors and relocation preferences
+
+The travel and relocation rankings count opportunities to go outside and account for where people live. The methods cover the three rain settings, daylight and activity hours, recent particulate exposure, elevation, and how points are lost in each component. [Methods and scientific references](OUTDOOR_METHODS.md) · [Inputs and reproducibility](data/outdoor/README.md)
+
 ## Nighttime outdoor thermal comfort
 
 The explorer presents this measure as *Outdoor comfort for nightlife*. Where a city spans several weather grid cells, each cell contributes according to its share of residents in the sampled area. A more densely populated part of the city therefore has more influence on the result for the same area of land.
