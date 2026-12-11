@@ -194,3 +194,59 @@ night.populationMethod	The weather data divide each city into grid cells. If mos
 night.winnersMethod	In Cali, the two cells account for 93.4% and 6.6% of the population in the area studied. Beni has one cell. Every hour counted in those cells fell within the comfort band, so both cities scored 100.	En Cali, las dos celdas reúnen el 93,4 % y el 6,6 % de la población del área estudiada. Beni tiene una sola celda. Todas las horas incluidas en esas celdas quedaron en el intervalo de confort, por lo que ambas ciudades obtuvieron 100 puntos.	在卡利，研究区里有 93.4% 的居民住在一个气象网格里，其余 6.6% 住在另一个。贝尼只用一个网格。这三个网格的有效晚间记录全部都在舒适区，所以两座城并列满分。
 night.timeTitle	Which date does a night count toward?	¿A qué fecha corresponde cada noche?	过了午夜算哪一天？
 night.openRankings	View the nightlife rankings	Ver la clasificación de vida nocturna	查看夜生活榜
+li.title	Dr. Li’s 13°C Outdoor Comfort Ranking	Clasificación de confort térmico al aire libre del Dr. Li (13°C)	李博士 13°C 体感舒适榜
+li.short	Dr. Li’s 13°C	Dr. Li · 13°C	李博士 13°C 榜
+li.original	Original 9–26°C	Original 9–26°C	原版 9–26°C 榜
+li.compare	Compare scoring methods	Comparar los métodos	对照两种评分方法
+li.switchLabel	Annual scoring method	Método de puntuación anual	年度评分方法
+li.lead	Across 689 urban areas, Quito, Bogotá and Lima still lead in that order. Four cities enter the top ten when the penalty-free band starts at 13°C and 0°C scores the same as 32°C.	Entre 689 áreas urbanas, Quito, Bogotá y Lima siguen a la cabeza, en ese orden. Cuatro ciudades entran en los diez primeros puestos al fijar el umbral en 13°C y dar la misma puntuación a 0°C y 32°C.	当免罚区间收窄至 13–26°C、0°C 与 32°C 等罚时，基多、波哥大、利马仍依次位居 689 城前三，另有四座城市新进前十。
+li.baseLead	Quito, Bogotá and Lima rank first, second and third among 689 urban areas. See how the results change when cool hours carry a larger penalty.	Quito, Bogotá y Lima ocupan los tres primeros puestos, en ese orden, entre 689 áreas urbanas. Compara cómo cambia la clasificación al penalizar más las horas frescas.	在 689 个城市地区中，基多、波哥大、利马依次位列前三。切换到李博士版，可以看到更看重偏凉时段时，各地名次如何变化。
+li.description	Annual daytime outdoor comfort ranking across 689 urban areas using Dr. Li’s 13–26°C UTCI penalty-free band (equal penalty at 0°C and 32°C), paired with the original 9–26°C annual baseline over 20 years of local 07:00–22:00 data.	Clasificación anual diurna de confort térmico exterior en 689 áreas urbanas con la franja sin penalización de 13–26°C UTCI del Dr. Li (igual penalización a 0°C y 32°C), comparada con la base original de 9–26°C en 20 años de datos (07:00–22:00).	基于二十年当地 07:00–22:00 数据的全球 689 城全年日间体感舒适榜，采用李博士 13–26°C UTCI 免罚区间（0°C 与 32°C 等罚），并提供与原版 9–26°C 基准的双榜对照。
+li.band	13–26°C UTCI	13–26°C UTCI	13–26°C UTCI
+li.perfect	A score of 100 means every valid daytime hour (07:00–22:00) falls within 13–26°C UTCI.	Una puntuación de 100 indica que todas las horas diurnas válidas (07:00–22:00) permanecen entre 13–26°C UTCI.	100 分代表全年所有有效日间小时（07:00–22:00）均处于 13–26°C UTCI 免罚区间。
+li.metrics	The comfort-hour share counts valid daytime hours at 13–26°C UTCI. The score also reflects how far the remaining hours fall outside that band.	El porcentaje de confort cuenta las horas diurnas válidas con un UTCI de 13–26°C. La puntuación también refleja cuánto se alejan de esa franja las demás horas.	舒适小时占比统计 UTCI 处于 13–26°C 的有效日间时段。总分还计入其余时段偏离这一区间的程度。
+li.csv	Full 13°C ranking CSV	CSV completo del ranking 13°C	本榜完整 CSV
+li.pairedCsv	Paired annual comparison CSV	CSV comparativo anual de ambos rankings	双榜年度对照 CSV
+li.card	Download the global top ten (PNG)	Descargar los diez primeros puestos del mundo (PNG)	下载全球前十图（PNG）
+li.originalFull	Original 9–26°C Annual Daytime Outdoor Comfort Ranking	Ranking Anual Diurno Original de Confort Exterior (9–26°C)	原版 9–26°C 全年日间体感舒适度榜
+li.cityCompare	Compare both annual daytime rankings	Comparación de las dos clasificaciones anuales diurnas	全年日间双榜对照
+li.originalMonths	The monthly daytime figures below use the original 9–26°C method.	Las cifras diurnas mensuales que siguen utilizan el método original de 9–26°C.	下方逐月日间得分采用原版 9–26°C 方法。
+li.reproduce	Reproducibility methods, data & code (GitHub)	Métodos de reproducibilidad, datos y código (GitHub)	复算方法、数据与代码（GitHub）
+li.chartTitle	Hourly Comfort Score Curves	Curvas de puntuación horaria	单小时舒适度得分曲线
+li.chartHeadline	Outdoor comfort with a 13–26°C band	Confort térmico con una franja de 13–26°C	13–26°C 免罚区间的户外体感舒适度
+li.yunnan	Kunming, Qujing and Yuxi in the two annual rankings (Chinese)	Kunming, Qujing y Yuxi en las dos clasificaciones anuales (en chino)	云南专题：昆明、曲靖、玉溪的双榜名次
+li.methodTitle	Annual Scoring Methods: Original 9–26°C vs. Dr. Li’s 13°C	Métodos de puntuación anual: Original 9–26°C vs. 13°C del Dr. Li	年度评分方法对照：原版 9–26°C 与李博士 13°C 榜
+li.methodUtciNote	The UTCI defines 9–26°C as its no-thermal-stress range. Both rankings use the same hourly UTCI. This project defines two ways to turn those readings into a city score.	El UTCI define 9–26°C como la franja sin estrés térmico. Ambas clasificaciones emplean los mismos valores horarios de UTCI. Este proyecto define dos formas de convertirlos en una puntuación por ciudad.	标准 UTCI 将 9–26°C 定为无热应激区间。两榜使用相同的逐小时 UTCI，本项目提供两种将其换算为城市年度得分的方法。
+li.methodDatasetNote	Both use population-weighted hours from 07:00 to 22:00 local time, 2006–2025, for the same 689 urban areas. The 13°C scoring method applies to the annual daytime ranking.	Ambas utilizan horas ponderadas por población de 07:00 a 22:00, hora local, entre 2006 y 2025, para las mismas 689 áreas urbanas. El método de 13°C se aplica a la clasificación anual diurna.	两榜覆盖相同的 689 个城市地区，取 2006–2025 年当地 07:00–22:00 的有效小时，按人口加权。13°C 口径适用于全年日间排名。
+li.methodColdTitle	Cold penalties in the 13°C ranking	Penalización por frío en la clasificación de 13°C	李博士版的冷侧扣分
+li.methodColdBody	UTCI anchors at 13 / 0 / −13 / −27 / −40°C correspond to penalty levels 0 / 1 / 2 / 3 / 4 with piecewise-linear interpolation between anchors; below −40°C, every additional 13°C drop adds 1 penalty level.	Los anclajes UTCI en 13 / 0 / −13 / −27 / −40°C corresponden a los niveles de penalización 0 / 1 / 2 / 3 / 4 con interpolación lineal por tramos; por debajo de −40°C, cada descenso de 13°C suma 1 nivel adicional.	冷侧新锚点以 13 / 0 / −13 / −27 / −40°C 依次对应 0 / 1 / 2 / 3 / 4 级罚分（区间内分段线性插值），−40°C 以下每再降 13°C 增加 1 级。
+li.methodHeatTitle	Heat-side severity anchors (shared)	Anclajes de penalización por calor (compartidos)	热侧分级锚点（双榜一致）
+li.methodHeatBody	UTCI anchors at 26 / 32 / 38 / 46°C correspond to penalty levels 0 / 1 / 2 / 3 with piecewise-linear interpolation; above 46°C, every additional 8°C rise adds 1 penalty level.	Los anclajes UTCI en 26 / 32 / 38 / 46°C corresponden a los niveles de penalización 0 / 1 / 2 / 3 con interpolación lineal por tramos; por encima de 46°C, cada aumento de 8°C suma 1 nivel adicional.	热侧锚点保持不变，以 26 / 32 / 38 / 46°C 依次对应 0 / 1 / 2 / 3 级罚分（分段线性插值），超过 46°C 每升高 8°C 增加 1 级。
+li.methodClampTitle	Hourly deduction & city-level zero floor	Deducción horaria y truncamiento final por ciudad	单小时扣分与城市总分截断
+li.methodClampBody	Each penalty level deducts one-third of 100 points from an hour (level 0 = 100, level 3 = 0). Individual extreme hours above level 3 take negative scores; truncation at 0 applies only to the final aggregated city score.	Cada nivel de penalización descuenta un tercio de 100 puntos a la hora evaluada (nivel 0 = 100, nivel 3 = 0). Las horas extremas que superan el nivel 3 pueden ser negativas; el truncamiento en 0 se aplica únicamente a la puntuación anual final de la ciudad.	每增加 1 级罚分扣减三分之一个满分（0 级为 100 分，3 级为 0 分）。超过 3 级的极端单小时得分可为负值，仅在最终城市年度总分处执行 0 分下限截断。
+li.tableRulesCaption	Annual scoring rules	Reglas de puntuación anual	年度评分规则
+li.colItem	Rule dimension	Dimensión	评分维度
+li.rowBand	100-point penalty-free band	Franja de 100 puntos sin penalización	100 分免罚区间
+li.valOrigBand	9–26°C UTCI	9–26°C UTCI	9–26°C UTCI
+li.rowSymmetry	Level-1 cool / warm benchmarks	Puntos de penalización de nivel 1	1 级等罚冷热对称点
+li.valOrigSymmetry	Asymmetric at 0°C vs. 32°C	Asimétrico entre 0°C y 32°C	0°C 与 32°C 扣分不同
+li.valLiSymmetry	Equal penalty at 0°C and 32°C	Igual penalización a 0°C y 32°C	0°C 与 32°C 等同扣分
+li.rowScope	Evaluation window & coverage	Ventana temporal y cobertura	评估时段与覆盖范围
+li.valScope	20-yr local 07:00–22:00, pop.-weighted, 689 urban areas (annual only)	20 años 07:00–22:00 hora local, pond. por población, 689 áreas (solo anual)	二十年当地 07:00–22:00 人口加权有效小时，689 城市地区（仅全年榜）
+li.tableHourlyCaption	Same-hour UTCI score comparison	Comparación de puntuación en la misma hora UTCI	同小时 UTCI 得分对照
+li.colUtci	Hourly UTCI	UTCI horario	单小时 UTCI
+li.colRemark	Key takeaway	Observación clave	对照说明
+li.temp0	0°C	0°C	0°C
+li.temp9	9°C	9°C	9°C
+li.temp13to26	13–26°C	13–26°C	13–26°C
+li.temp32	32°C	32°C	32°C
+li.score8636	86.36	86,36	86.36
+li.score6667	66.67	66,67	66.67
+li.score8974	89.74	89,74	89.74
+li.score100	100	100	100
+li.rem0	0°C matches 32°C (level 1) in Dr. Li’s 13°C scale	0°C iguala la penalización de 32°C (nivel 1) en la escala 13°C	新榜在 0°C 处为 1 级罚分，与 32°C 等罚
+li.rem9	Lower edge of standard UTCI no-thermal-stress zone	Límite inferior estándar UTCI sin estrés térmico	标准 UTCI 无热应激下界，新榜已有轻度凉意扣分
+li.rem13to26	Full 100 points under both annual methods	100 puntos completos en ambos métodos anuales	两种年度算法下均为满分免罚区间
+li.rem32	Identical level-1 heat penalty under both methods	Idéntica penalización por calor (nivel 1) en ambos métodos	热侧 1 级罚分在双榜中完全一致
+li.credit	13°C scores and charts · v1.5.0 ·	Puntuaciones y gráficos de 13°C · v1.5.0 ·	13°C 榜得分与图表 · v1.5.0 ·
+li.bandHours	Hours at 13–26°C (%)	Horas entre 13 y 26°C (%)	13–26°C 小时占比

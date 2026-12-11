@@ -334,7 +334,24 @@ footer {margin-top:26px;background:var(--pine)}
 @media(max-width:400px) {
   .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
 }
-</style><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一档，柱高表示这一档有多少个城市地区。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"{n} 个城市地区参评","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"城市夜生活舒适榜","chart.nightHeadline":"夜里出门，哪里最舒服？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区"}</script><script defer="" src="../site/bundles/method.js?v=2df237f23025"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html" rel="canonical"/>
+
+.annual-methods {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.9rem 0 0}
+.hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
+.hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
+.hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
+.hero .annual-methods .compare-methods {padding-inline:4px;text-underline-offset:.2em}
+.li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
+.li13-downloads a:last-child {flex-basis:100%}
+.li13-downloads img {width:min(100%,640px);height:auto}
+#annual-methods {scroll-margin-top:1rem}
+#annual-methods table {width:100%;table-layout:fixed}
+#annual-methods th {overflow-wrap:anywhere}
+#annual-methods svg {display:block;width:min(100%,600px);height:auto}
+.curve-key span::before {content:"";display:inline-block;width:1.6em;vertical-align:middle;margin-right:.4em;border-top:3px dashed #9b5329}
+.curve-key span+span::before {border-top:3px solid #176a59}
+.annual-pair .city-stats {margin-top:.35rem}
+.annual-pair h4 {margin:.75rem 0 0}
+</style><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一档，柱高表示这一档有多少个城市地区。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"{n} 个城市地区参评","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"城市夜生活舒适榜","chart.nightHeadline":"夜里出门，哪里最舒服？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区","li.title":"李博士 13°C 体感舒适榜","li.chartHeadline":"13–26°C 免罚区间的户外体感舒适度","li.cityCompare":"全年日间双榜对照","li.original":"原版 9–26°C 榜","li.short":"李博士 13°C 榜","li.originalMonths":"下方逐月日间得分采用原版 9–26°C 方法。"}</script><script defer="" src="../site/bundles/method.js?v=d312dcc88790"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/method.html" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html" hreflang="zh-Hans" rel="alternate"/>
@@ -360,7 +377,111 @@ footer {margin-top:26px;background:var(--pine)}
 <main class="wrap methodology" id="method"><section class="intro"><h1>评分方法</h1>
 <p class="lead">同样的气温，风大不大、空气湿不湿、日晒强不强，都会影响户外体感。通用热气候指数（UTCI）把气温、湿度、风和辐射合在一起。我们按小时计算 UTCI，再算出每座城市的得分。</p></section>
 <section class="section"><h2>哪些城市地区参评？</h2><p>参评范围按两种人口口径确定。439 个城市中心采用联合国 2025 年人口估算，人口均超过 100 万。中国内地的 250 个地区采用 2020 年人口普查，全辖区城镇常住人口均超过 100 万。这 250 个地区的户外体感取政府驻地城区。</p></section>
-<section class="section" id="annual"><h2>从一个小时到全年得分</h2><p>有效小时的 UTCI 在 9–26 °C（含端点）时得 100 分，超出区间后按下表相邻节点线性计分。低于 −40 °C 或高于 46 °C 的小时允许负分。按人口和每小时落入当地 07:00–22:00 的时长加权平均，最后将城市总分的下限设为零。</p>
+<section class="section" id="annual-methods">
+<div class="section-header">
+<h2>年度评分方法对照：原版 9–26°C 与李博士 13°C 榜</h2>
+<p><a href="./">原版 9–26°C 全年日间体感舒适度榜</a> · <a href="li-13/">李博士 13°C 体感舒适榜</a></p>
+</div>
+<p>标准 UTCI 将 9–26°C 定为无热应激区间。两榜使用相同的逐小时 UTCI，本项目提供两种将其换算为城市年度得分的方法。</p>
+<p>两榜覆盖相同的 689 个城市地区，取 2006–2025 年当地 07:00–22:00 的有效小时，按人口加权。13°C 口径适用于全年日间排名。</p>
+<div class="method-chart" data-chart="annual-score-curves">
+<h3>单小时舒适度得分曲线</h3>
+<svg aria-label="单小时舒适度得分曲线" role="img" viewbox="0 0 580 222">
+<g fill="none" stroke="#cad5ce"><path d="M50 20H548 M50 60H548 M50 100H548 M50 140H548 M50 180H548"></path></g>
+<g fill="currentColor" font-size="13" text-anchor="end"><text x="44" y="24">100</text><text x="44" y="64">66⅔</text><text x="44" y="104">33⅓</text><text x="44" y="144">0</text><text x="44" y="184">−33⅓</text></g>
+<path d="M50 140 L126 100 L207 60 L334 20 H433 L468 60 L502 100 L548 140" fill="none" stroke="#9b5329" stroke-dasharray="7 5" stroke-width="3"></path>
+<path d="M50 180 L126 140 L207 100 L282 60 L357 20 H433 L468 60 L502 100 L548 140" fill="none" stroke="#176a59" stroke-width="3"></path>
+<g fill="currentColor" font-size="13" text-anchor="middle"><text x="50" y="200">−40</text><text x="126" y="200">−27</text><text x="207" y="200">−13</text><text x="282" y="200">0</text><text x="334" y="200">9</text><text x="357" y="200">13</text><text x="433" y="200">26</text><text x="468" y="200">32</text><text x="502" y="200">38</text><text x="548" y="200">46</text><text x="295" y="220">UTCI (°C)</text></g></svg>
+<p class="curve-key"><span>原版 9–26°C 榜</span> · <span>李博士 13°C 榜</span></p>
+</div>
+<div class="method-specs">
+<article class="method-card">
+<h3>李博士版的冷侧扣分</h3>
+<p>冷侧新锚点以 13 / 0 / −13 / −27 / −40°C 依次对应 0 / 1 / 2 / 3 / 4 级罚分（区间内分段线性插值），−40°C 以下每再降 13°C 增加 1 级。</p>
+</article>
+<article class="method-card">
+<h3>热侧分级锚点（双榜一致）</h3>
+<p>热侧锚点保持不变，以 26 / 32 / 38 / 46°C 依次对应 0 / 1 / 2 / 3 级罚分（分段线性插值），超过 46°C 每升高 8°C 增加 1 级。</p>
+</article>
+<article class="method-card">
+<h3>单小时扣分与城市总分截断</h3>
+<p>每增加 1 级罚分扣减三分之一个满分（0 级为 100 分，3 级为 0 分）。超过 3 级的极端单小时得分可为负值，仅在最终城市年度总分处执行 0 分下限截断。</p>
+</article>
+</div>
+<div class="table-wrap">
+<table class="method-table">
+<caption>年度评分规则</caption>
+<thead>
+<tr>
+<th scope="col">评分维度</th>
+<th scope="col">原版 9–26°C 榜</th>
+<th scope="col">李博士 13°C 榜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">100 分免罚区间</th>
+<td>9–26°C UTCI</td>
+<td>13–26°C UTCI</td>
+</tr>
+<tr>
+<th scope="row">1 级等罚冷热对称点</th>
+<td>0°C 与 32°C 扣分不同</td>
+<td>0°C 与 32°C 等同扣分</td>
+</tr>
+<tr>
+<th scope="row">评估时段与覆盖范围</th>
+<td colspan="2">二十年当地 07:00–22:00 人口加权有效小时，689 城市地区（仅全年榜）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrap">
+<table class="method-table method-table--hourly">
+<caption>同小时 UTCI 得分对照</caption>
+<thead>
+<tr>
+<th scope="col">单小时 UTCI</th>
+<th scope="col">原版 9–26°C 榜</th>
+<th scope="col">李博士 13°C 榜</th>
+<th scope="col">对照说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">0°C</th>
+<td>86.36</td>
+<td>66.67</td>
+<td>新榜在 0°C 处为 1 级罚分，与 32°C 等罚</td>
+</tr>
+<tr>
+<th scope="row">9°C</th>
+<td>100</td>
+<td>89.74</td>
+<td>标准 UTCI 无热应激下界，新榜已有轻度凉意扣分</td>
+</tr>
+<tr>
+<th scope="row">13–26°C</th>
+<td>100</td>
+<td>100</td>
+<td>两种年度算法下均为满分免罚区间</td>
+</tr>
+<tr>
+<th scope="row">32°C</th>
+<td>66.67</td>
+<td>66.67</td>
+<td>热侧 1 级罚分在双榜中完全一致</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="method-links">
+<li><a href="../data/li13/v1/ranking.csv">本榜完整 CSV</a></li>
+<li><a href="../data/li13/v1/comparison.csv">双榜年度对照 CSV</a></li>
+<li><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.5.0/METHODS.md#dr-lis-13c-annual-ranking">复算方法、数据与代码（GitHub）</a></li>
+</ul>
+</section>
+<section class="section" id="annual"><h2>原版 9–26°C 全年日间体感舒适度榜</h2><p>有效小时的 UTCI 在 9–26 °C（含端点）时得 100 分，超出区间后按下表相邻节点线性计分。低于 −40 °C 或高于 46 °C 的小时允许负分。按人口和每小时落入当地 07:00–22:00 的时长加权平均，最后将城市总分的下限设为零。</p>
 <table><caption>小时得分节点（已四舍五入）</caption><thead><tr><th scope="col">UTCI (°C)</th><th scope="col">小时得分 / 100</th></tr></thead><tbody>
 <tr><td>−40</td><td>0</td></tr><tr><td>−27</td><td>33.33</td></tr><tr><td>−13</td><td>66.67</td></tr><tr><td>9–26</td><td>100</td></tr><tr><td>32</td><td>66.67</td></tr><tr><td>38</td><td>33.33</td></tr><tr><td>46</td><td>0</td></tr></tbody></table>
 <p>风速低于 0.5 m/s 时按 0.5 m/s 计算。各输入须满足 UTCI 的适用范围。无热应激小时占比等于区间内有效暴露时长除以全部有效暴露时长；覆盖率等于有效暴露时长除以目标时长。</p></section>
@@ -372,5 +493,5 @@ footer {margin-top:26px;background:var(--pine)}
 <h3>为什么要看居民住在哪里？</h3><p>气象数据按网格记录。一座城市如果跨了几个网格，住的人多的地方，天气对全市得分的影响也更大。这里数的是当地居民。晚上有多少人出来逛街，不参与计分。</p><p>在卡利，研究区里有 93.4% 的居民住在一个气象网格里，其余 6.6% 住在另一个。贝尼只用一个网格。这三个网格的有效晚间记录全部都在舒适区，所以两座城并列满分。</p>
 <h3>过了午夜算哪一天？</h3><p>每晚按开始时的当地日期计算。比如，1 月 1 日零点到凌晨 2 点算在上一年的 12 月 31 日晚。遇到夏令时等时钟调整，一晚可能变长或变短。得分按二十年里实际有效的时长计算。</p><p>我们用夜里的平均气温，找出每座城市最冷和最热的连续三个月。计划旅行时，可以选同样的月份来比较不同城市。</p>
 <p class="links"><a href="night.html">查看夜生活榜</a> · <a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/METHODS.md#nighttime-outdoor-thermal-comfort">详细算法与复算（英文）</a></p></section>
-<section class="section"><h2>数据来源与解读</h2><p>分析使用 Copernicus/ECMWF 的 ERA5 气象数据和 NASA POWER/CERES 辐射数据。网格平均值难以反映街道树荫或局部地形。排名描述二十年气候，具体某天的天气需要看预报。</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/METHODS.md">详细技术方法与复算（英文）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">数据来源与许可（英文）</a></p></section></main>
+<section class="section"><h2>数据来源与解读</h2><p>分析使用 Copernicus/ECMWF 的 ERA5 气象数据和 NASA POWER/CERES 辐射数据。网格平均值难以反映街道树荫或局部地形。排名描述二十年气候，具体某天的天气需要看预报。</p><p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.5.0/METHODS.md">详细技术方法与复算（英文）</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">数据来源与许可（英文）</a></p></section></main>
 <footer><div class="wrap">全球城市户外热舒适度项目贡献者 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer></body></html>

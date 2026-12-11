@@ -51,9 +51,10 @@ function searchablePlace(row) {
   return searchById.get(row.city_id);
 }
 function updateLanguageLinks() {
-  for (const link of document.querySelectorAll("[data-language]")) {
+  for (const link of document.querySelectorAll("[data-language],[data-annual-switch]")) {
     const target = new URL(link.href);
     target.search = location.search;
+    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) target.searchParams.delete("page");
     target.hash = location.hash;
     link.href = target.href;
   }

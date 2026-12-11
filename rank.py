@@ -86,8 +86,43 @@ def rebuild(monthly, cities):
     return result[columns].sort_values(["rank", "city_id"]).reset_index(drop=True)
 
 
+LI13_DATA = DATA / "li13/v1"
+
+
+def li13_tables(monthly, inputs, cities):
+    original = rebuild(monthly, cities)
+    keys = ["city_id", "month"]
+    base = monthly.set_index(keys).sort_index()
+    extra = inputs.set_index(keys).sort_index()
+    pd.testing.assert_index_equal(base.index, extra.index)
+    if not np.isfinite(extra.to_numpy()).all() or (extra.to_numpy() < 0).any():
+        raise ValueError("Invalid Li-13 exposure statistics.")
+    diff = extra.cold13_sum - base.cold_sum - extra.added_penalty_9_to_13
+    if (diff < -1e-8).any() or (extra.below13_hours + 1e-8 < base.cool_hours).any():
+        raise ValueError("Li-13 cold exposure is inconsistent with the original.")
+    base["cold_sum"] = extra.cold13_sum
+    base["cool_hours"] = extra.below13_hours
+    base["comfortable_hours"] = extra.in13_26_hours
+    ranking = rebuild(base.reset_index(), cities)
+    comparison = ranking.set_index("city_id")[["city", "iso3"]].copy()
+    for name, frame in [("original", original), ("li13", ranking)]:
+        rows = frame.set_index("city_id")
+        comparison[name + "_rank"] = rows["rank"]
+        comparison[name + "_country_rank"] = rows.groupby("iso3").comfort_score.rank(
+            method="min", ascending=False).astype(int)
+        comparison[name + "_score"] = rows.comfort_score
+    comparison["rank_gain"] = comparison.original_rank - comparison.li13_rank
+    hours = base.valid_hours.groupby("city_id").sum()
+    comparison["extra_points_below_9"] = diff.groupby("city_id").sum() / hours * (100 / 3)
+    comparison["extra_points_9_to_13"] = extra.added_penalty_9_to_13.groupby("city_id").sum() / hours * (100 / 3)
+    return ranking, comparison.reset_index()
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--profile", choices=["original", "li13"], default="original")
+    cli.add_argument("--li13-monthly", type=Path, default=LI13_DATA / "monthly.parquet")
+    cli.add_argument("--comparison-out", type=Path, help="Write the paired annual CSV with --profile li13.")
     cli.add_argument("--monthly", type=Path, default=DATA / "monthly.parquet")
     cli.add_argument(
         "--out",
@@ -99,9 +134,22 @@ if __name__ == "__main__":
     )
     args = cli.parse_args()
     cities = pd.read_csv(DATA / "cities.csv", keep_default_na=False)
-    ranking = rebuild(pd.read_parquet(args.monthly), cities)
+    monthly = pd.read_parquet(args.monthly)
+    directory = DATA
+    if args.profile == "li13":
+        directory = LI13_DATA
+        ranking, comparison = li13_tables(monthly, pd.read_parquet(args.li13_monthly), cities)
+        if args.comparison_out:
+            comparison.to_csv(args.comparison_out, index=False)
+        if args.check:
+            pd.testing.assert_frame_equal(comparison, pd.read_csv(directory / "comparison.csv", keep_default_na=False),
+                                          rtol=1e-12, atol=1e-10)
+    else:
+        if args.comparison_out:
+            cli.error("--comparison-out requires --profile li13")
+        ranking = rebuild(monthly, cities)
     if args.check:
-        reference = pd.read_csv(DATA / "ranking.csv", keep_default_na=False)
+        reference = pd.read_csv(directory / "ranking.csv", keep_default_na=False)
         pd.testing.assert_frame_equal(ranking, reference, rtol=1e-12, atol=1e-10)
         weights = pd.read_csv(DATA / "grid_weights.csv")
         if (

@@ -14,6 +14,23 @@ def penalties(utci, lower=9, upper=26):
     return cold, np.where(utci > 38, 2 + (utci - 38) / 8, heat)
 
 
+LI13_MEASURES = ["cold13_sum", "below13_hours", "in13_26_hours", "added_penalty_9_to_13"]
+
+
+def li13_cold(utci):
+    """Hourly cold-penalty magnitude, including the unbounded tail."""
+    cold = np.maximum((13 - utci) / 13, 0)
+    cold = np.where(utci < -13, 2 + (-13 - utci) / 14, cold)
+    return np.where(utci < -27, 3 + (-27 - utci) / 13, cold)
+
+
+def li13_measures(air, dewpoint, wind_u, wind_v, radiant):
+    _, _, utci, valid = thermal_interval(air, dewpoint, wind_u, wind_v, radiant)
+    cold = li13_cold(utci)
+    return (np.where(valid, cold, 0), valid & (utci < 13), valid & (utci >= 13) & (utci <= 26),
+            np.where(valid & (utci >= 9) & (utci < 13), cold, 0))
+
+
 def local_window(times, timezone):
     """Assign each UTC interval its overlap in hours and its local calendar month."""
     local = times.tz_localize("UTC").tz_convert(timezone)

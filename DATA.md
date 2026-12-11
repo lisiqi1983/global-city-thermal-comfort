@@ -2,6 +2,16 @@
 
 All four files join on the integer `city_id`. The release uses UN city identifiers for the WUP group and six-digit administrative codes for mainland Chinese entries. Each key is unique within the roster. Fractions range from 0 to 1. Decimal points use a period. CSV files use UTF-8. The Parquet file uses Zstandard compression.
 
+## Supplement for Dr. Li’s 13°C annual ranking
+
+All three files are in [data/li13/v1/](data/li13/v1/). The two annual rankings share the roster, heat exposure, valid hours and target hours.
+
+| File | Contents |
+| --- | --- |
+| `monthly.parquet` | 165,360 city-months. Join to the original monthly Parquet on `city_id` and `month`. `cold13_sum` is the weighted sum of cold penalties. `below13_hours` and `in13_26_hours` give weighted valid hours below 13°C and from 13°C through 26°C inclusive. `added_penalty_9_to_13` is the additional cold penalty accumulated at 9°C ≤ UTCI < 13°C. |
+| `ranking.csv` | The annual ranking schema below, with neutral and cold fractions using the 13°C lower boundary. |
+| `comparison.csv` | One row per city, with original and 13°C annual score, global rank and rank within the same ISO group. Positive `rank_gain` means an improved global position. `extra_points_below_9` and `extra_points_9_to_13` break down the additional score deductions in points before the city-level zero floor. |
+
 ## Ranking and roster
 
 | Field | Meaning |

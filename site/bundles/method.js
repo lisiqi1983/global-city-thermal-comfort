@@ -51,9 +51,10 @@ function searchablePlace(row) {
   return searchById.get(row.city_id);
 }
 function updateLanguageLinks() {
-  for (const link of document.querySelectorAll("[data-language]")) {
+  for (const link of document.querySelectorAll("[data-language],[data-annual-switch]")) {
     const target = new URL(link.href);
     target.search = location.search;
+    if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) target.searchParams.delete("page");
     target.hash = location.hash;
     link.href = target.href;
   }
@@ -118,7 +119,7 @@ const explorerUI = (() => {
   restoreView();
   window.addEventListener("popstate",restoreView);
   const legend=document.querySelector(".exposure-key");
-  const limits=document.createElement("small");
+  const limits=legend.querySelector("small") || document.createElement("small");
   legend.append(limits);
   const categories=[...legend.querySelectorAll("span")].map(el=>el.textContent);
   const heading=table.querySelector('th[data-field="exposure"]');
@@ -241,9 +242,10 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=1.4.4")), file, cityText()]).then(([detail, data, labels]) => {
+    Promise.all([import(asset("site/city-detail.js?v=1.5.0")), file, cityText()]).then(async ([detail, data, labels]) => {
+      const pair = document.body.dataset.annualMethod ? await detail.annualPair(id) : null;
       if (generation !== cityGeneration) return;
-      detail.render(body, row, data, labels);
+      detail.render(body, row, data, labels, pair);
     }).catch(() => {
       if (generation !== cityGeneration) return;
       const retry = document.createElement("button");

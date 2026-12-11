@@ -27,7 +27,8 @@ function context(row) {
   if (kind === "monthly") selection = [selected("month")];
   if (kind === "seasonal") selection = [selected("aim"), monthRange(row.start_month,row.end_month), selected("profile")];
   if (night) selection = [selected("view"),monthRange(row.start_month,row.end_month)];
-  return [label(kind === "index" ? "annual" : kind), ...selection,
+  const title = document.body.dataset.annualMethod === "li13" ? tr("li.title") : label(kind === "index" ? "annual" : kind);
+  return [title, ...selection,
     night ? label("dark") : label("day")].filter(Boolean).join(" · ");
 }
 function current(row, data) {
@@ -85,7 +86,7 @@ function calendar(row,data) {
     const line=body.insertRow(), head=el("th"), month=monthName(i+1);
     head.scope="row";
     if (selMonth===i+1) line.className="city-selected";
-    const dest = new URL("monthly.html",location.href);
+    const dest = new URL((document.body.dataset.localeRoot || "./")+"monthly.html",location.href);
     dest.searchParams.set("month",i+1); dest.searchParams.set("city",row.city_id);
     const scope = document.getElementById("country").value;
     if (scope) dest.searchParams.set("country",scope);
@@ -133,11 +134,34 @@ function languages() {
   };
   return picker;
 }
-export function render(container,row,data,labels) {
+let pairData;
+export function annualPair(id) {
+  if (!pairData) pairData = fetch(asset("data/li13/v1/comparison.csv")).then(async response => {
+    if (!response.ok) throw Error("Annual comparison unavailable");
+    return new Map(records(await response.text(), ",").map(row => [row.city_id, row]));
+  }).catch(error => { pairData = undefined; throw error; });
+  return pairData.then(rows => rows.get(String(id)));
+}
+function pairedAnnual(row, data, pair) {
+  const block = el("section", null, "annual-pair");
+  block.append(el("h3", tr("li.cityCompare")));
+  for (const [key, name] of [["original","li.original"], ["li13","li.short"]]) {
+    const stats = el("dl", null, "city-stats");
+    stats.append(metric(label("score"), rankingGraphic.formatScore(Number(pair[key+"_score"]))),
+      metric(label("global"), pair[key+"_rank"]+" / 689"),
+      metric(label("local",{country:countryName(row)}), pair[key+"_country_rank"]+" / "+data.count));
+    block.append(el("h4", tr(name)), stats);
+  }
+  const other = document.querySelector("[data-annual-switch]:not([aria-current])").cloneNode(true);
+  block.append(other, el("p",tr("li.originalMonths"),"city-note"));
+  return block;
+}
+export function render(container,row,data,labels,pair) {
   words = labels;
   const meta=[countryName(row),provinceName(row),row.climate_area && row.climate_area!==row.city ? label("area")+" · "+areaName(row) : ""].filter(Boolean);
   const area=el("p",Array.from(new Set(meta)).join(" · "),"city-area");
   container.removeAttribute("aria-live");
-  container.replaceChildren(area,current(row,data),calendar(row,data),seasons(data),languages());
+  container.replaceChildren(area,current(row,data),...(pair ? [pairedAnnual(row,data,pair)] : []),
+    calendar(row,data),seasons(data),languages());
   rankingGraphic.addPlaceFlag(area,row);
 }

@@ -2,7 +2,11 @@
 
 Live rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comfort/), [Spanish](https://lisiqi1983.github.io/global-city-thermal-comfort/es/) and [Simplified Chinese](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/) · [All 689 scores (CSV)](data/ranking.csv) · [Method](METHODS.md) · [Sources and reuse](SOURCES.md)
 
-Quito leads the annual ranking with **99.73 out of 100**, followed by Bogotá (98.69) and Lima (98.44). The study covers 689 urban areas in **128 countries and areas**. It uses hourly weather from **2006 through 2025**, between **07:00 and 22:00 local time**.
+Quito leads the original 9–26°C annual ranking with **99.73 out of 100**, followed by Bogotá (98.69) and Lima (98.44). The study covers 689 urban areas in **128 countries and areas**. It uses hourly weather from **2006 through 2025**, between **07:00 and 22:00 local time**.
+
+**Dr. Li’s 13°C Outdoor Comfort Ranking** is a second annual daytime view of the same hours and cities. It gives full points at 13–26°C UTCI and the same hourly score at 0°C and 32°C. Quito, Bogotá and Lima keep the first three places. Four cities enter the top ten. Kunming moves from 12th to 15th worldwide and Qujing from 17th to 36th. Open a city on either annual page to see both scores and both sets of ranks.
+
+[English](https://lisiqi1983.github.io/global-city-thermal-comfort/li-13/) · [Español](https://lisiqi1983.github.io/global-city-thermal-comfort/es/li-13/) · [简体中文](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/li-13/) · [Compare the methods](https://lisiqi1983.github.io/global-city-thermal-comfort/method.html#annual-methods) · [13°C ranking CSV](data/li13/v1/ranking.csv) · [Side-by-side results for all cities](data/li13/v1/comparison.csv)
 
 Three city features follow the changes from month to month. In [Cape Town and Durban](https://lisiqi1983.github.io/global-city-thermal-comfort/cape-town-durban/), the city with the higher comfort share depends on the season and the hours you spend outdoors. The [Yunnan feature (Chinese)](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/kunming-qujing/) opens with the ten highest-scoring mainland Chinese areas, eight in Yunnan, then compares Kunming and Qujing month by month. For [Quito, Bogotá and Lima (Spanish)](https://lisiqi1983.github.io/global-city-thermal-comfort/es/quito-bogota-lima/), choose any two months and compare all three cities. Each feature includes downloadable charts and data.
 
@@ -58,6 +62,7 @@ From the repository root, use Python 3.12 and install the dependencies. The quic
 ```sh
 python -m pip install -r requirements.txt
 python rank.py --check
+python rank.py --profile li13 --check
 python calendar_rankings.py --check
 python seasonal_rankings.py --check
 python night_rankings.py --check
@@ -76,7 +81,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.4.7.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.4.7) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.5.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.5.0) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 

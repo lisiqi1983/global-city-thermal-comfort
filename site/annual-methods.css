@@ -1,0 +1,16 @@
+.annual-methods {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.9rem 0 0}
+.hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
+.hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
+.hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
+.hero .annual-methods .compare-methods {padding-inline:4px;text-underline-offset:.2em}
+.li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
+.li13-downloads a:last-child {flex-basis:100%}
+.li13-downloads img {width:min(100%,640px);height:auto}
+#annual-methods {scroll-margin-top:1rem}
+#annual-methods table {width:100%;table-layout:fixed}
+#annual-methods th {overflow-wrap:anywhere}
+#annual-methods svg {display:block;width:min(100%,600px);height:auto}
+.curve-key span::before {content:"";display:inline-block;width:1.6em;vertical-align:middle;margin-right:.4em;border-top:3px dashed #9b5329}
+.curve-key span+span::before {border-top:3px solid #176a59}
+.annual-pair .city-stats {margin-top:.35rem}
+.annual-pair h4 {margin:.75rem 0 0}

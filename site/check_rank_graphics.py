@@ -147,12 +147,22 @@ def check(browser, base):
             social = page.locator('meta[property="og:image"]').get_attribute("content")
             edition = graphic_edition(name)
             assert f"/share/{edition}/" in social
-            for root, shape in [(ROOT/"figures"/"editions"/edition, None), (ROOT/"site"/"share"/edition,(1200,630))]:
+            poster_shape = None
+            if name == "li13":
+                labels = capture(page)
+                assert any(runtime_messages(code)["li.title"] in s for s in labels)
+                assert any("13–26" in s for s in labels)
+                poster_shape = tuple(page.evaluate("""() => {
+                    const poster = document.createElement('canvas');
+                    rankingGraphic.paint(poster, false, 10);
+                    return [poster.width, poster.height];
+                }"""))
+            for root, shape in [(ROOT/"figures"/"editions"/edition, poster_shape), (ROOT/"site"/"share"/edition,(1200,630))]:
                 data = (root / f"{language}-{name}.png").read_bytes()
                 size = struct.unpack(">II", data[16:24])
                 assert size == shape if shape else size[0] == 1080 and size[1] > 2000
     assert not errors, errors
-    print(f"Checked {len(LOCALES)} languages, five comparisons, colors, pagination, filtered downloads, ties and versioned assets.")
+    print(f"Checked {len(LOCALES)} languages, {len(PAGES)} comparisons, colors, pagination, filtered downloads, ties and versioned assets.")
 
 
 if __name__ == "__main__":
