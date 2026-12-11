@@ -219,6 +219,24 @@
   border-inline-start:1px solid #d5ddd0;
   padding-inline-start:16px;
 }
+.custom-years-row {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:8px;
+  font-size:.79rem;
+  font-weight:650;
+  color:var(--ink);
+}
+.custom-years-row select {
+  height:36px;
+  border-radius:7px;
+  background:#fffef9;
+  border:1px solid #a8b8a9;
+  font-size:.86rem;
+  padding:4px 8px;
+  width:100%;
+}
 .custom-month-selects {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));

@@ -153,3 +153,12 @@ custom.deltaKey	vs 9–26 °C yr	vs anual	较全年原版
 custom.graphicSteep	Dr. Li cold curve (−27 °C = 0)	Curva fría Dr. Li (−27 °C = 0)	李博士冷侧曲线（−27 °C 为 0 分）
 custom.mobileOptions	Months & scoring	Meses y puntuación	月份与扣分设置
 custom.unsupportedBrowser	Your browser does not support built-in gzip decompression for custom calculations.	Tu navegador no admite la descompresión gzip integrada para el cálculo personalizado.	当前浏览器不支持内置 gzip 解压，暂无法运行自定义计算。
+custom.years	Years	Años	分析年份
+custom.yearsAll	2006–2025 (20 yr)	2006–2025 (20 años)	2006–2025（20 年）
+custom.yearsRecent5	2021–2025 (recent 5 yr)	2021–2025 (últimos 5 años)	2021–2025（近 5 年）
+custom.yearsRecent10	2016–2025 (recent 10 yr)	2016–2025 (últimos 10 años)	2016–2025（近 10 年）
+custom.years2016	2016–2020 (5 yr)	2016–2020 (5 años)	2016–2020（5 年）
+custom.years2011	2011–2015 (5 yr)	2011–2015 (5 años)	2011–2015（5 年）
+custom.years2006	2006–2010 (first 5 yr)	2006–2010 (primeros 5 años)	2006–2010（前 5 年）
+custom.yearsEarly10	2006–2015 (first 10 yr)	2006–2015 (primeros 10 años)	2006–2015（前 10 年）
+custom.yearsNote	Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.	Los períodos de cinco años reflejan el calentamiento reciente y ciclos cortos como El Niño; 2006–2025 sigue siendo la referencia climática.	五年时段更能看出近期变暖趋势，但也更容易受厄尔尼诺等短期波动影响；2006–2025 年仍为基准气候口径。

@@ -57,7 +57,7 @@ function updateLanguageLinks() {
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw"]) target.searchParams.delete(k);
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;

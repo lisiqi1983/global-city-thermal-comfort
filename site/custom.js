@@ -11,7 +11,26 @@ const DEFAULTS = {
   slope: "standard",
   cw: 1,
   hw: 1,
+  years: "2006-2025",
 };
+const YEAR_FILES = {
+  "2006-2025": ["utci-monthly-1c.zbin"],
+  "2021-2025": ["utci-2021-2025.zbin"],
+  "2016-2025": ["utci-2016-2020.zbin", "utci-2021-2025.zbin"],
+  "2016-2020": ["utci-2016-2020.zbin"],
+  "2011-2015": ["utci-2011-2015.zbin"],
+  "2006-2010": ["utci-2006-2010.zbin"],
+  "2006-2015": ["utci-2006-2010.zbin", "utci-2011-2015.zbin"],
+};
+const YEAR_OPTIONS = [
+  ["2006-2025", "custom.yearsAll"],
+  ["2021-2025", "custom.yearsRecent5"],
+  ["2016-2025", "custom.yearsRecent10"],
+  ["2016-2020", "custom.years2016"],
+  ["2011-2015", "custom.years2011"],
+  ["2006-2010", "custom.years2006"],
+  ["2006-2015", "custom.yearsEarly10"],
+];
 const C_BOUNDS = { minL: 6, maxL: 22, minH: 18, maxH: 30, gap: 3, step: 0.5 };
 const F_BOUNDS = { minL: 43, maxL: 72, minH: 64, maxH: 86, gap: 5, step: 1 };
 const cToF = c => c * 9 / 5 + 32;
@@ -27,7 +46,9 @@ const state = {
   baseCities: [],
   countries: new Map(),
   page: 1,
-  hist: null,
+  histFiles: new Map(),
+  activeHists: null,
+  loadSeq: 0,
   poolCache: new Map(),
   params: { ...DEFAULTS },
   activeThumb: "high",
@@ -85,11 +106,11 @@ function heatPenalty(utci, upper) {
   return 3 + (utci - 46) / 8;
 }
 
-async function loadHistogramBinary() {
+async function loadBinaryFile(filename) {
   if (typeof DecompressionStream !== "function") {
     throw new Error(tr("custom.unsupportedBrowser"));
   }
-  const response = await fetch(asset("site/custom-data/v1.5.1/utci-monthly-1c.zbin"));
+  const response = await fetch(asset("site/custom-data/v1.5.1/" + filename));
   if (!response.ok) throw new Error("Failed to fetch UTCI histogram binary");
   const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
   const buffer = await new Response(stream).arrayBuffer();
@@ -160,54 +181,89 @@ async function loadHistogramBinary() {
   };
 }
 
-function getPooled(startM, endM) {
-  const key = startM + "-" + endM;
+async function ensureYearsLoaded(yearsKey) {
+  const seq = ++state.loadSeq;
+  const files = YEAR_FILES[yearsKey] || YEAR_FILES["2006-2025"];
+  const allCached = files.every(f => state.histFiles.has(f));
+  const status = byId("custom-status");
+  if (status && !allCached) status.textContent = tr("custom.loadingData");
+  const promises = files.map(f => {
+    if (!state.histFiles.has(f)) {
+      state.histFiles.set(f, loadBinaryFile(f).catch(err => {
+        state.histFiles.delete(f);
+        throw err;
+      }));
+    }
+    return state.histFiles.get(f);
+  });
+  const hists = await Promise.all(promises);
+  if (seq !== state.loadSeq) return false;
+  state.activeHists = hists;
+  if (status) status.textContent = "";
+  return true;
+}
+
+function getPooled(yearsKey, startM, endM) {
+  const key = yearsKey + ":" + startM + "-" + endM;
   if (state.poolCache.has(key)) {
     const hit = state.poolCache.get(key);
     state.poolCache.delete(key);
     state.poolCache.set(key, hit);
     return hit;
   }
-  const h = state.hist;
-  const { nCities, minBinC, nBins, binScale, startBin, binCount, dataPtr, weightsU16, offsetsU8 } = h;
+  const hists = state.activeHists;
+  const nCities = hists[0].nCities;
+  let globalMin = hists[0].minBinC;
+  let globalMax = hists[0].minBinC + hists[0].nBins;
+  for (let i = 1; i < hists.length; i++) {
+    globalMin = Math.min(globalMin, hists[i].minBinC);
+    globalMax = Math.max(globalMax, hists[i].minBinC + hists[i].nBins);
+  }
+  const totalBins = globalMax - globalMin;
+
   const span = (endM - startM + 12) % 12;
   const selMonths = [];
   for (let m = 0; m < 12; m++) {
     if (((m + 1) - startM + 12) % 12 <= span) selMonths.push(m);
   }
 
-  const pooledW = new Float64Array(nCities * nBins);
-  const pooledUSum = new Float64Array(nCities * nBins);
-  const cityLo = new Uint8Array(nCities);
-  const cityHi = new Uint8Array(nCities);
+  const pooledW = new Float64Array(nCities * totalBins);
+  const pooledUSum = new Float64Array(nCities * totalBins);
+  const cityLo = new Uint16Array(nCities);
+  const cityHi = new Uint16Array(nCities);
 
   for (let c = 0; c < nCities; c++) {
-    const base = c * nBins;
-    let lo = 255;
+    const base = c * totalBins;
+    let lo = totalBins;
     let hi = 0;
-    for (let mi = 0; mi < selMonths.length; mi++) {
-      const idx = c * 12 + selMonths[mi];
-      const scale = binScale[idx];
-      const cnt = binCount[idx];
-      if (!cnt || !scale) continue;
-      const sb = startBin[idx];
-      const ptr = dataPtr[idx];
-      for (let k = 0; k < cnt; k++) {
-        const w = weightsU16[ptr + k] * scale;
-        if (w <= 0) continue;
-        const b = sb + k;
-        const u = minBinC + b + offsetsU8[ptr + k] / 255;
-        pooledW[base + b] += w;
-        pooledUSum[base + b] += w * u;
-        if (b < lo) lo = b;
-        if (b > hi) hi = b;
+    for (let hiIdx = 0; hiIdx < hists.length; hiIdx++) {
+      const h = hists[hiIdx];
+      const bOffset = h.minBinC - globalMin;
+      const { binScale, startBin, binCount, dataPtr, weightsU16, offsetsU8 } = h;
+      for (let mi = 0; mi < selMonths.length; mi++) {
+        const idx = c * 12 + selMonths[mi];
+        const scale = binScale[idx];
+        const cnt = binCount[idx];
+        if (!cnt || !scale) continue;
+        const sb = startBin[idx];
+        const ptr = dataPtr[idx];
+        for (let k = 0; k < cnt; k++) {
+          const w = weightsU16[ptr + k] * scale;
+          if (w <= 0) continue;
+          const b = bOffset + sb + k;
+          const u = h.minBinC + sb + k + offsetsU8[ptr + k] / 255;
+          pooledW[base + b] += w;
+          pooledUSum[base + b] += w * u;
+          if (b < lo) lo = b;
+          if (b > hi) hi = b;
+        }
       }
     }
     cityLo[c] = lo;
     cityHi[c] = hi;
   }
 
-  const pooled = { pooledW, pooledUSum, cityLo, cityHi };
+  const pooled = { minBinC: globalMin, totalBins, pooledW, pooledUSum, cityLo, cityHi };
   if (state.poolCache.size >= 12) {
     state.poolCache.delete(state.poolCache.keys().next().value);
   }
@@ -241,7 +297,7 @@ function periodText(startM, endM) {
 
 function isDefaultParams(p = state.params) {
   return p.unit === "C" && p.low === 9 && p.high === 26 && p.start === 1 && p.end === 12 &&
-    p.slope === "standard" && p.cw === 1 && p.hw === 1;
+    p.slope === "standard" && p.cw === 1 && p.hw === 1 && p.years === "2006-2025";
 }
 
 function applyBaselineRows() {
@@ -259,6 +315,7 @@ function applyBaselineRows() {
     cold_weight: 1,
     heat_weight: 1,
     cold_slope: "standard",
+    years: "2006-2025",
   }));
   rankingGraphic.markTies(scored);
   state.rows = scored;
@@ -269,20 +326,19 @@ function computeCustomRanking() {
     applyBaselineRows();
     return;
   }
-  if (!state.hist) return;
-  const h = state.hist;
-  const { nCities, minBinC, nBins, cityOrder } = h;
-  const { unit, low, high, start, end, slope, cw, hw } = state.params;
+  if (!state.activeHists) return;
+  const { nCities, cityOrder } = state.activeHists[0];
+  const { unit, low, high, start, end, slope, cw, hw, years } = state.params;
   const { loC, hiC } = bandBoundsC();
-  const { pooledW, pooledUSum, cityLo, cityHi } = getPooled(start, end);
+  const { minBinC, totalBins, pooledW, pooledUSum, cityLo, cityHi } = getPooled(years, start, end);
   const bandLabel = bandDisplayLabel();
   const loLabel = unit === "F" ? decimal(loC, 1) : fmtBandNum(low);
   const hiLabel = unit === "F" ? decimal(hiC, 1) : fmtBandNum(high);
-  const bandSlug = `${low}-${high}${unit}-${slope}${cw !== 1 || hw !== 1 ? `-w${cw}-${hw}` : ""}`;
+  const bandSlug = `${years !== "2006-2025" ? years + "-" : ""}${low}-${high}${unit}-${slope}${cw !== 1 || hw !== 1 ? `-w${cw}-${hw}` : ""}`;
 
   const scored = new Array(nCities);
   for (let c = 0; c < nCities; c++) {
-    const base = c * nBins;
+    const base = c * totalBins;
     const loB = cityLo[c];
     const hiB = cityHi[c];
     let wSum = 0;
@@ -351,6 +407,7 @@ function computeCustomRanking() {
       cold_weight: cw,
       heat_weight: hw,
       cold_slope: slope,
+      years,
     };
   }
 
@@ -407,7 +464,8 @@ function sanitizeParams(raw) {
     const n = Number(v);
     return Number.isFinite(n) ? clamp(Math.round(n * 4) / 4, 0.5, 2) : 1;
   };
-  return { unit, low, high, start, end, slope, cw: snapW(raw.cw), hw: snapW(raw.hw) };
+  const years = Object.hasOwn(YEAR_FILES, raw.years) ? raw.years : DEFAULTS.years;
+  return { unit, low, high, start, end, slope, cw: snapW(raw.cw), hw: snapW(raw.hw), years };
 }
 
 function loadLocation() {
@@ -428,6 +486,7 @@ function loadLocation() {
     slope: qs.get("slope") ?? "standard",
     cw: numParam(qs, "cw", 1),
     hw: numParam(qs, "hw", 1),
+    years: qs.get("years") ?? DEFAULTS.years,
   });
 }
 
@@ -445,6 +504,7 @@ function saveLocation(immediate = false) {
       ["slope", p.slope !== DEFAULTS.slope ? p.slope : ""],
       ["cw", p.cw !== DEFAULTS.cw ? String(p.cw) : ""],
       ["hw", p.hw !== DEFAULTS.hw ? String(p.hw) : ""],
+      ["years", p.years !== DEFAULTS.years ? p.years : ""],
       ["country", byId("country").value],
       ["q", byId("search").value.trim()],
       ["page", state.page > 1 ? String(state.page) : ""],
@@ -665,6 +725,13 @@ function buildControls() {
   };
 
   const monthsBox = add(grid, "div", undefined, "custom-months");
+  const yearsRow = add(monthsBox, "label", undefined, "custom-years-row");
+  add(yearsRow, "span", tr("custom.years"));
+  const yearsSel = add(yearsRow, "select");
+  yearsSel.id = "custom-years";
+  for (const [val, msgKey] of YEAR_OPTIONS) {
+    yearsSel.add(new Option(tr(msgKey), val));
+  }
   const mSelects = add(monthsBox, "div", undefined, "custom-month-selects");
   const startLabel = add(mSelects, "label", tr("custom.monthFrom"));
   const startSel = add(startLabel, "select");
@@ -747,11 +814,20 @@ function buildControls() {
   const utciDetails = add(footer, "details", undefined, "custom-utci-details");
   add(utciDetails, "summary", tr("custom.utciToggle"));
   add(utciDetails, "p", tr("custom.utciNote"));
+  add(utciDetails, "p", tr("custom.yearsNote"));
 
   const resetBtn = add(footer, "button", tr("custom.resetDefaults"), "custom-reset-btn");
   resetBtn.type = "button";
   resetBtn.id = "custom-reset";
-  resetBtn.onclick = () => applyPreset("standard");
+  resetBtn.onclick = () => {
+    const prevYears = state.params.years;
+    state.params = { ...DEFAULTS };
+    if (prevYears !== DEFAULTS.years) {
+      loadAndApplyYears(DEFAULTS.years);
+    } else {
+      onParamsChanged(true);
+    }
+  };
 
   const shareBtn = byId("custom-share");
   if (shareBtn) {
@@ -835,14 +911,16 @@ function buildControls() {
     tickSpans.forEach((el, i) => { el.textContent = ticks[i]; });
 
     const pText = periodText(p.start, p.end);
+    const periodDisplay = p.years !== "2006-2025" ? `${p.years.replace("-", "–")} · ${pText}` : pText;
     const extraParts = [];
     if (p.slope === "steep") extraParts.push(tr("custom.slopeSteep"));
     if (p.cw !== 1) extraParts.push(`${tr("custom.coldWeight")} ×${p.cw.toLocaleString(locale)}`);
     if (p.hw !== 1) extraParts.push(`${tr("custom.heatWeight")} ×${p.hw.toLocaleString(locale)}`);
     advBadge.textContent = extraParts.length ? `· ${extraParts.join(" · ")}` : "";
-    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: pText }) + advBadge.textContent;
-    mobileToggle.textContent = `${tr("custom.mobileOptions")} · ${pText}${advBadge.textContent ? " " + advBadge.textContent : ""}`;
+    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: periodDisplay }) + advBadge.textContent;
+    mobileToggle.textContent = `${tr("custom.mobileOptions")} · ${periodDisplay}${advBadge.textContent ? " " + advBadge.textContent : ""}`;
 
+    yearsSel.value = p.years;
     startSel.value = String(p.start);
     endSel.value = String(p.end);
     const mSpan = (p.end - p.start + 12) % 12;
@@ -866,26 +944,51 @@ function buildControls() {
       item.btn.setAttribute("aria-pressed", String(id === activePreset));
     }
     resetBtn.hidden = isDefaultParams(p);
-    if (csvBtn) csvBtn.disabled = !state.hist;
+    if (csvBtn) csvBtn.disabled = !state.activeHists;
   }
 
   function applyPreset(id) {
-    if (!state.hist && id !== "standard") return;
+    if (!state.activeHists && (id !== "standard" || state.params.years !== "2006-2025")) return;
     const u = state.params.unit;
+    const years = state.params.years;
     if (id === "standard") {
-      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 48 : 9, high: u === "F" ? 79 : 26 };
+      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 48 : 9, high: u === "F" ? 79 : 26 };
     } else if (id === "li13") {
-      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 55 : 13, high: u === "F" ? 79 : 26, slope: "steep" };
+      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 55 : 13, high: u === "F" ? 79 : 26, slope: "steep" };
     } else if (id === "warm") {
-      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 55 : 13, high: u === "F" ? 85 : 29.5 };
+      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 55 : 13, high: u === "F" ? 85 : 29.5 };
     } else if (id === "cool") {
-      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 45 : 7, high: u === "F" ? 73 : 23 };
+      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 45 : 7, high: u === "F" ? 73 : 23 };
     } else if (id === "winter") {
-      state.params = { ...DEFAULTS, unit: u, low: u === "F" ? 59 : 15, high: u === "F" ? 82 : 28, slope: "steep", cw: 1.5, start: 12, end: 2 };
+      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 59 : 15, high: u === "F" ? 82 : 28, slope: "steep", cw: 1.5, start: 12, end: 2 };
     }
     window.dispatchEvent(new CustomEvent("custom:preset", { detail: id }));
     onParamsChanged(true);
   }
+
+  function loadAndApplyYears(yearsKey) {
+    state.params.years = yearsKey;
+    syncUI();
+    saveLocation(true);
+    window.dispatchEvent(new CustomEvent("custom:years", { detail: yearsKey }));
+    ensureYearsLoaded(yearsKey).then(current => {
+      if (!current) return;
+      computeCustomRanking();
+      state.page = 1;
+      syncUI();
+      drawHistogram();
+      drawTable();
+    }).catch(error => {
+      const status = byId("custom-status");
+      if (status) status.textContent = error.message || tr("custom.dataError");
+      disableCustomControls();
+      byId("error").hidden = false;
+      byId("summary").textContent = tr("error");
+      console.error(error);
+    });
+  }
+
+  yearsSel.onchange = () => loadAndApplyYears(yearsSel.value);
 
   function switchUnit(targetUnit) {
     if (state.params.unit === targetUnit) return;
@@ -973,7 +1076,7 @@ function buildControls() {
 function scheduleDragUpdate() {
   const root = byId("custom-controls");
   if (root._syncUI) root._syncUI();
-  if (!state.hist || state.rafId) return;
+  if (!state.activeHists || state.rafId) return;
   state.rafId = requestAnimationFrame(() => {
     state.rafId = 0;
     computeCustomRanking();
@@ -986,7 +1089,7 @@ function scheduleDragUpdate() {
 function onParamsChanged(recompute) {
   const root = byId("custom-controls");
   if (root._syncUI) root._syncUI();
-  if (!state.hist) return;
+  if (!state.activeHists) return;
   if (recompute) {
     computeCustomRanking();
     state.page = 1;
@@ -1010,13 +1113,13 @@ function disableCustomControls() {
 }
 
 function downloadCustomCsv() {
-  if (!state.hist || !state.rows.length) return;
+  if (!state.activeHists || !state.rows.length) return;
   const { loC, hiC } = bandBoundsC();
   const p = state.params;
   const cols = [
     "rank", "delta_vs_original", "city_id", "city", "country_or_area", "iso3", "province", "climate_area",
     "comfort_score", "cold_loss", "heat_loss", "neutral_fraction", "cold_fraction", "heat_fraction",
-    "low_c", "high_c", "start_month", "end_month", "cold_weight", "heat_weight", "cold_slope",
+    "low_c", "high_c", "start_month", "end_month", "cold_weight", "heat_weight", "cold_slope", "years",
   ];
   const quote = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
   const lines = [cols.join(",")];
@@ -1025,13 +1128,13 @@ function downloadCustomCsv() {
       r.rank, r.rankDelta ?? 0, r.city_id, r.city, r.country_or_area, r.iso3, r.province, r.climate_area,
       r.comfort_score.toFixed(4), r.cold_loss.toFixed(4), r.heat_loss.toFixed(4),
       r.neutral_fraction.toFixed(6), r.cold_fraction.toFixed(6), r.heat_fraction.toFixed(6),
-      loC.toFixed(2), hiC.toFixed(2), p.start, p.end, p.cw, p.hw, p.slope,
+      loC.toFixed(2), hiC.toFixed(2), p.start, p.end, p.cw, p.hw, p.slope, p.years,
     ].map(quote).join(","));
   }
   const url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = `custom-comfort-${p.low}-${p.high}${p.unit}-m${p.start}-${p.end}.csv`;
+  a.download = `custom-comfort-${p.years}-${p.low}-${p.high}${p.unit}-m${p.start}-${p.end}.csv`;
   a.click();
   window.dispatchEvent(new CustomEvent("custom:csv"));
   setTimeout(() => URL.revokeObjectURL(url), 5000);
@@ -1059,6 +1162,7 @@ async function start() {
       cold_weight: 1,
       heat_weight: 1,
       cold_slope: "standard",
+      years: "2006-2025",
     };
   });
 
@@ -1115,10 +1219,9 @@ async function start() {
     delete document.documentElement.dataset.query;
   }
 
-  state.hist = await loadHistogramBinary();
+  await ensureYearsLoaded(state.params.years);
   computeCustomRanking();
   byId("custom-controls")._syncUI();
-  byId("custom-status").textContent = "";
   if (!canPreRender) {
     drawHistogram();
     drawTable(anchor);
@@ -1131,9 +1234,13 @@ async function start() {
     prevQuery = location.search;
     loadLocation();
     byId("custom-controls")._syncUI();
-    computeCustomRanking();
-    drawHistogram();
-    drawTable();
+    ensureYearsLoaded(state.params.years).then(current => {
+      if (!current) return;
+      computeCustomRanking();
+      byId("custom-controls")._syncUI();
+      drawHistogram();
+      drawTable();
+    });
   });
 }
 

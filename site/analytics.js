@@ -58,6 +58,9 @@
     if (sel && sel.value) track("event/filter-country/" + sel.value, "Filter country " + sel.value);
   });
 
+  window.addEventListener("custom:years", event => {
+    if (event.detail) track("event/custom-years/" + event.detail, "Custom years " + event.detail);
+  });
   window.addEventListener("custom:preset", event => {
     if (event.detail) track("event/custom-preset/" + event.detail, "Custom preset " + event.detail);
   });

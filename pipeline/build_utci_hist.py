@@ -16,6 +16,13 @@ PIPELINE = Path(__file__).resolve().parent
 REPO = PIPELINE.parent
 
 OUT_PATH = REPO / "site/custom-data/v1.5.1/utci-monthly-1c.zbin"
+DATA_DIR = OUT_PATH.parent
+YEAR_BLOCKS = [
+    ("2006-2010", 2006, 2010, DATA_DIR / "utci-2006-2010.zbin"),
+    ("2011-2015", 2011, 2015, DATA_DIR / "utci-2011-2015.zbin"),
+    ("2016-2020", 2016, 2020, DATA_DIR / "utci-2016-2020.zbin"),
+    ("2021-2025", 2021, 2025, DATA_DIR / "utci-2021-2025.zbin"),
+]
 MAGIC = b"UTCH"
 VERSION = 1
 RAW_MIN_C = -100
@@ -129,8 +136,8 @@ def _accumulate_year(job):
         idx, zone = city_index[row.city_id]
         cells[(row.grid_lat, row.grid_lon)].append((idx, zone, float(row.weight)))
 
-    hours_acc = np.zeros((len(cities), 12, RAW_N_BINS), dtype=np.float64)
-    utci_acc = np.zeros((len(cities), 12, RAW_N_BINS), dtype=np.float64)
+    hours_acc = np.zeros((len(cities), 4, 12, RAW_N_BINS), dtype=np.float64)
+    utci_acc = np.zeros((len(cities), 4, 12, RAW_N_BINS), dtype=np.float64)
 
     for i, point in enumerate(points):
         _, _, utci, valid = thermal_interval(*(field[i] for field in met), radiant[i])
@@ -141,22 +148,35 @@ def _accumulate_year(job):
                 continue
             u = utci[take][ok]
             w_h = weight * hours[ok]
-            cal_m = months[ok] % 12
+            m_ok = months[ok]
+            blk = m_ok // 60
+            cal_m = m_ok % 12
             b = np.floor(u).astype(np.int32) - RAW_MIN_C
             if b.min() < 0 or b.max() >= RAW_N_BINS:
                 raise ValueError(f"UTCI out of raw bin bounds: {u.min()} .. {u.max()}")
-            flat = cal_m * RAW_N_BINS + b
-            hours_acc[idx] += np.bincount(flat, weights=w_h, minlength=12 * RAW_N_BINS).reshape(12, RAW_N_BINS)
-            utci_acc[idx] += np.bincount(flat, weights=w_h * u, minlength=12 * RAW_N_BINS).reshape(12, RAW_N_BINS)
+            flat = (blk * 12 + cal_m) * RAW_N_BINS + b
+            hours_acc[idx] += np.bincount(flat, weights=w_h, minlength=48 * RAW_N_BINS).reshape(4, 12, RAW_N_BINS)
+            utci_acc[idx] += np.bincount(flat, weights=w_h * u, minlength=48 * RAW_N_BINS).reshape(4, 12, RAW_N_BINS)
 
     return cities.city_id.to_numpy(), hours_acc, utci_acc
+
+
+def _trim_bins(hours_arr, utci_arr):
+    nonzero_bins = np.where(hours_arr.sum(axis=(0, 1)) > 0)[0]
+    first_idx = int(nonzero_bins[0])
+    last_idx = int(nonzero_bins[-1])
+    min_bin_c = RAW_MIN_C + first_idx
+    n_bins = last_idx - first_idx + 1
+    if n_bins > 255:
+        raise ValueError(f"Active bin span {n_bins} exceeds 255")
+    return min_bin_c, hours_arr[:, :, first_idx : last_idx + 1], utci_arr[:, :, first_idx : last_idx + 1]
 
 
 def build_histograms(*, local_root=None, workers=6):
     cities = pd.read_csv(REPO / "data/cities.csv")
     ids = pd.Index(cities.city_id)
-    hours_total = np.zeros((len(ids), 12, RAW_N_BINS), dtype=np.float64)
-    utci_total = np.zeros((len(ids), 12, RAW_N_BINS), dtype=np.float64)
+    hours_blocks = np.zeros((len(ids), 4, 12, RAW_N_BINS), dtype=np.float64)
+    utci_blocks = np.zeros((len(ids), 4, 12, RAW_N_BINS), dtype=np.float64)
     local_root_str = str(local_root) if local_root is not None else ""
     jobs = [(year, inland, local_root_str) for year in range(2006, 2026) for inland in (False, True)]
 
@@ -164,24 +184,24 @@ def build_histograms(*, local_root=None, workers=6):
         for idx_job, (city_ids, h_acc, u_acc) in enumerate(pool.map(_accumulate_year, jobs), 1):
             pos = ids.get_indexer(city_ids)
             assert (pos >= 0).all()
-            hours_total[pos] += h_acc
-            utci_total[pos] += u_acc
+            hours_blocks[pos] += h_acc
+            utci_blocks[pos] += u_acc
             year, inland, _ = jobs[idx_job - 1]
             print(f"[{idx_job}/{len(jobs)}] UTC {year} ({'mainland' if inland else 'overseas'})", flush=True)
 
-    nonzero_bins = np.where(hours_total.sum(axis=(0, 1)) > 0)[0]
-    first_idx = int(nonzero_bins[0])
-    last_idx = int(nonzero_bins[-1])
-    min_bin_c = RAW_MIN_C + first_idx
-    n_bins = last_idx - first_idx + 1
-    if n_bins > 255:
-        raise ValueError(f"Active bin span {n_bins} exceeds 255")
+    hours_total = hours_blocks.sum(axis=1)
+    utci_total = utci_blocks.sum(axis=1)
+    assert np.allclose(hours_total, hours_blocks.sum(axis=1), atol=1e-10)
+    assert np.allclose(utci_total, utci_blocks.sum(axis=1), atol=1e-10)
+    full_min_c, full_h, full_u = _trim_bins(hours_total, utci_total)
+    blocks = []
+    for bi in range(4):
+        blocks.append(_trim_bins(hours_blocks[:, bi], utci_blocks[:, bi]))
 
     return (
         cities.city_id.to_numpy(dtype=np.uint32),
-        min_bin_c,
-        hours_total[:, :, first_idx : last_idx + 1],
-        utci_total[:, :, first_idx : last_idx + 1],
+        (full_min_c, full_h, full_u),
+        blocks,
     )
 
 
@@ -256,13 +276,11 @@ def load_binary(path=OUT_PATH):
     }
 
 
-def score_from_hist(hist, lower_c, upper_c, *, slope="standard", cold_weight=1.0, heat_weight=1.0, start_month=1, end_month=12):
-    """Evaluate 689 cities from the decoded histogram binary."""
-    city_ids = hist["city_ids"]
-    min_bin_c = hist["min_bin_c"]
-    directory = hist["directory"]
-    weights_u16 = hist["weights_u16"]
-    offsets_u8 = hist["offsets_u8"]
+def score_from_hists(hists, lower_c, upper_c, *, slope="standard", cold_weight=1.0, heat_weight=1.0, start_month=1, end_month=12):
+    """Evaluate 689 cities by pooling one or more decoded monthly histogram binaries."""
+    city_ids = hists[0]["city_ids"]
+    for h in hists[1:]:
+        assert np.array_equal(h["city_ids"], city_ids), "Block city roster mismatch"
 
     span = (end_month - start_month + 12) % 12
     sel_months = [m for m in range(12) if ((m + 1) - start_month + 12) % 12 <= span]
@@ -271,21 +289,23 @@ def score_from_hist(hist, lower_c, upper_c, *, slope="standard", cold_weight=1.0
     for c, cid in enumerate(city_ids):
         bin_w = {}
         bin_u_sum = {}
-        valid_total = 0.0
-        for m in sel_months:
-            valid, scale, s_bin, cnt, ptr = directory[c][m]
-            valid_total += valid
-            if cnt == 0 or scale == 0.0:
-                continue
-            for k in range(cnt):
-                w = weights_u16[ptr + k] * scale
-                if w <= 0.0:
+        for h in hists:
+            min_bin_c = h["min_bin_c"]
+            directory = h["directory"]
+            weights_u16 = h["weights_u16"]
+            offsets_u8 = h["offsets_u8"]
+            for m in sel_months:
+                _, scale, s_bin, cnt, ptr = directory[c][m]
+                if cnt == 0 or scale == 0.0:
                     continue
-                b = s_bin + k
-                edge = min_bin_c + b
-                u = edge + offsets_u8[ptr + k] / 255.0
-                bin_w[b] = bin_w.get(b, 0.0) + w
-                bin_u_sum[b] = bin_u_sum.get(b, 0.0) + w * u
+                for k in range(cnt):
+                    w = weights_u16[ptr + k] * scale
+                    if w <= 0.0:
+                        continue
+                    temp_bin = min_bin_c + s_bin + k
+                    u = temp_bin + offsets_u8[ptr + k] / 255.0
+                    bin_w[temp_bin] = bin_w.get(temp_bin, 0.0) + w
+                    bin_u_sum[temp_bin] = bin_u_sum.get(temp_bin, 0.0) + w * u
 
         w_sum = sum(bin_w.values())
         cold_h = 0.0
@@ -294,10 +314,10 @@ def score_from_hist(hist, lower_c, upper_c, *, slope="standard", cold_weight=1.0
         cold_pen = 0.0
         heat_pen = 0.0
 
-        for b, w in bin_w.items():
-            a = float(min_bin_c + b)
+        for temp_bin, w in bin_w.items():
+            a = float(temp_bin)
             b_hi = a + 1.0
-            u = bin_u_sum[b] / w
+            u = bin_u_sum[temp_bin] / w
             if a >= lower_c and b_hi <= upper_c:
                 comfort_h += w
             elif b_hi <= lower_c:
@@ -349,6 +369,15 @@ def score_from_hist(hist, lower_c, upper_c, *, slope="standard", cold_weight=1.0
     df = pd.DataFrame(records).sort_values(["comfort_score", "city_id"], ascending=[False, True]).reset_index(drop=True)
     df["rank"] = df.comfort_score.rank(ascending=False, method="min").astype(int)
     return df
+
+
+def score_from_hist(hist, lower_c, upper_c, *, slope="standard", cold_weight=1.0, heat_weight=1.0, start_month=1, end_month=12):
+    """Evaluate 689 cities from a single decoded histogram binary."""
+    return score_from_hists(
+        [hist], lower_c, upper_c,
+        slope=slope, cold_weight=cold_weight, heat_weight=heat_weight,
+        start_month=start_month, end_month=end_month,
+    )
 
 
 def verify(path=OUT_PATH):
@@ -412,7 +441,47 @@ def verify(path=OUT_PATH):
         assert (df.comfort_score >= 0).all() and (df.comfort_score <= 100).all()
         fsum = df.cold_fraction + df.neutral_fraction + df.heat_fraction
         assert np.allclose(fsum, 1.0, atol=1e-6), f"{label} fractions sum off"
-    print(f"Verified utci-monthly-1c.zbin ({Path(path).stat().st_size:,} bytes): all accuracy & invariant checks passed.")
+
+    # 6. Verify 4 five-year blocks & multi-block merge vs data/monthly.parquet
+    monthly = pd.read_parquet(REPO / "data/monthly.parquet")
+    block_hists = {}
+    for label, y0, y1, bpath in YEAR_BLOCKS:
+        bh = load_binary(bpath)
+        block_hists[label] = bh
+        sub = monthly[(monthly.month >= f"{y0}-01-01") & (monthly.month <= f"{y1}-12-01")]
+        sums = sub.groupby("city_id", as_index=False)[["valid_hours", "cold_sum", "heat_sum", "cool_hours", "comfortable_hours", "warm_hours"]].sum()
+        ref = pd.DataFrame({
+            "city_id": sums.city_id.astype(int),
+            "comfort_score": (100.0 * (1.0 - (sums.cold_sum + sums.heat_sum) / (3.0 * sums.valid_hours))).clip(lower=0.0),
+            "cold_fraction": sums.cool_hours / sums.valid_hours,
+            "neutral_fraction": sums.comfortable_hours / sums.valid_hours,
+            "heat_fraction": sums.warm_hours / sums.valid_hours,
+        }).sort_values(["comfort_score", "city_id"], ascending=[False, True]).reset_index(drop=True)
+        est = score_from_hist(bh, 9.0, 26.0, slope="standard")
+        mb = ref.merge(est, on="city_id", suffixes=("_ref", "_est"))
+        sdiff = float((mb.comfort_score_ref - mb.comfort_score_est).abs().max())
+        fdiff = max(float((mb[f"{k}_ref"] - mb[f"{k}_est"]).abs().max()) for k in ("cold_fraction", "neutral_fraction", "heat_fraction"))
+        print(f"Block {label}: max |score diff| = {sdiff:.6f}, max |frac diff| = {fdiff:.6f}, size={bpath.stat().st_size:,} B")
+        assert sdiff < 0.005 and fdiff < 0.0005, (label, sdiff, fdiff)
+        assert list(ref.city_id[:25]) == list(est.city_id[:25]), f"Top 25 mismatch in {label}"
+        assert set(ref.city_id[:50]) == set(est.city_id[:50]), f"Top 50 set mismatch in {label}"
+
+    # 7. Verify 2-block merge (2016-2025) vs monthly.parquet
+    sub10 = monthly[monthly.month >= "2016-01-01"]
+    sums10 = sub10.groupby("city_id", as_index=False)[["valid_hours", "cold_sum", "heat_sum"]].sum()
+    ref10 = pd.DataFrame({
+        "city_id": sums10.city_id.astype(int),
+        "comfort_score": (100.0 * (1.0 - (sums10.cold_sum + sums10.heat_sum) / (3.0 * sums10.valid_hours))).clip(lower=0.0),
+    }).sort_values(["comfort_score", "city_id"], ascending=[False, True]).reset_index(drop=True)
+    est10 = score_from_hists([block_hists["2016-2020"], block_hists["2021-2025"]], 9.0, 26.0, slope="standard")
+    mb10 = ref10.merge(est10, on="city_id", suffixes=("_ref", "_est"))
+    sdiff10 = float((mb10.comfort_score_ref - mb10.comfort_score_est).abs().max())
+    print(f"Merged 2016-2025: max |score diff| = {sdiff10:.6f}")
+    assert sdiff10 < 0.005, sdiff10
+    assert list(ref10.city_id[:25]) == list(est10.city_id[:25]), "Top 25 mismatch in merged 2016-2025"
+    assert set(ref10.city_id[:50]) == set(est10.city_id[:50]), "Top 50 set mismatch in merged 2016-2025"
+
+    print(f"Verified utci-monthly-1c.zbin ({Path(path).stat().st_size:,} bytes) + 4 five-year blocks: all checks passed.")
 
 
 if __name__ == "__main__":
@@ -427,7 +496,7 @@ if __name__ == "__main__":
     args = cli.parse_args()
 
     if args.from_local or args.from_cache:
-        city_ids, min_bin_c, h_arr, u_arr = build_histograms(
+        city_ids, (min_bin_c, h_arr, u_arr), blocks = build_histograms(
             local_root=args.local_root if args.from_local else None,
             workers=args.workers,
         )
@@ -435,6 +504,10 @@ if __name__ == "__main__":
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_bytes(gz)
         print(f"Wrote {args.out}: raw={len(raw):,} bytes, gzip={len(gz):,} bytes, min_bin_c={min_bin_c}, n_bins={h_arr.shape[2]}")
+        for (label, _, _, bpath), (b_min, b_h, b_u) in zip(YEAR_BLOCKS, blocks):
+            b_raw, b_gz = pack_binary(city_ids, b_min, b_h, b_u)
+            bpath.write_bytes(b_gz)
+            print(f"Wrote {bpath}: raw={len(b_raw):,} bytes, gzip={len(b_gz):,} bytes, min_bin_c={b_min}, n_bins={b_h.shape[2]}")
 
     if args.check or not (args.from_local or args.from_cache):
         verify(args.out)

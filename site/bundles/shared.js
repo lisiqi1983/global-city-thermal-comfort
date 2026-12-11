@@ -59,7 +59,7 @@ function updateLanguageLinks() {
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw"]) target.searchParams.delete(k);
+        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;
@@ -185,6 +185,7 @@ const rankingGraphic = (() => {
     const fmtWeight = v => Number(v).toLocaleString(locale);
     const customWeights = kind === "custom" && sample && (Number(sample.cold_weight) !== 1 || Number(sample.heat_weight) !== 1);
     return {title,headline,period,scope,code,night,seasonal,
+      years:kind === "custom" && sample?.years ? sample.years.replace("-", "–") : "2006–2025",
       limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : kind === "custom" && sample ? sample.target_low_c+"–"+sample.target_high_c : kind === "li13" ? "13–26" : "9–26",
       bandLabel:kind === "custom" && sample ? sample.target_band_label : "",
       bandSlug:kind === "custom" && sample ? sample.band_slug : "",
@@ -270,7 +271,7 @@ const rankingGraphic = (() => {
     const H=canvas.height, edge=compact?46:52, header=compact?165:268, end=width-edge;
     box(0,0,width,H,colors.paper);box(0,0,width,header,colors.ink);
     label(edge,compact?26:39,"GLOBAL CITY THERMAL COMFORT   /   "+info.title,compact?17:22,"#c3d6c7",650,"left",width-320);
-    label(end,compact?26:39,"2006–2025",compact?20:25,colors.light,500,"right");
+    label(end,compact?26:39,info.years || "2006–2025",compact?20:25,colors.light,500,"right");
     rule(edge,compact?46:65,end,"#537568");
     label(edge,compact?87:129,info.headline,compact?48:65,colors.light,700,"left",width-250);
     const scopeY=compact?135:210;
@@ -766,6 +767,9 @@ const analyticsConfig={"goatcounter_code":"lisiqi00","allowed_hosts":["lisiqi198
     if (sel && sel.value) track("event/filter-country/" + sel.value, "Filter country " + sel.value);
   });
 
+  window.addEventListener("custom:years", event => {
+    if (event.detail) track("event/custom-years/" + event.detail, "Custom years " + event.detail);
+  });
   window.addEventListener("custom:preset", event => {
     if (event.detail) track("event/custom-preset/" + event.detail, "Custom preset " + event.detail);
   });
