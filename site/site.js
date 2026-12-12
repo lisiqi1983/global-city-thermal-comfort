@@ -18,10 +18,6 @@ function link(parent, text, path) {
   return node;
 }
 
-function folded(value) {
-  return value.normalize("NFKD").replace(/\p{Mark}/gu, "").toLowerCase();
-}
-
 function loadLocation() {
   const qs = new URLSearchParams(location.search);
   const code = qs.get("country") || "";
@@ -67,9 +63,10 @@ function drawHistogram() {
 
 function drawTable(anchorCity) {
   const code = byId("country").value;
-  const terms = folded(byId("search").value).trim().split(/\s+/u).filter(Boolean);
-  const matches = state.rows.filter(r => (!code || r.iso3 === code) && terms.every(t => r.searchText.includes(t)));
+  const query = byId("search").value;
+  const matches = state.rows.filter(r => (!code || r.iso3 === code) && matchesSearch(r.searchText, query));
   const total = matches.length;
+  updateGuideCity(total === 1 ? matches[0].city_id : null);
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (anchorCity) {
     const index = matches.findIndex(row => String(row.city_id) === anchorCity);
@@ -183,8 +180,8 @@ async function start() {
     byId("search").value = "";
     state.page = 1; drawTable(); drawCharts(); byId("search").focus();
   });
-  byId("prev").addEventListener("click", () => { state.page--; drawTable(); });
-  byId("next").addEventListener("click", () => { state.page++; drawTable(); });
+  byId("prev").addEventListener("click", () => { state.page--; drawTable(); focusResults(); });
+  byId("next").addEventListener("click", () => { state.page++; drawTable(); focusResults(); });
   window.addEventListener("popstate", () => { loadLocation(); drawTable(); drawCharts(); });
   loadLocation(); drawTable(/^#city-(\d+)$/.exec(location.hash)?.[1]);
   delete document.documentElement.dataset.query;

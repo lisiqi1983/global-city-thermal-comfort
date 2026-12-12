@@ -1,4 +1,5 @@
 """Small shortcuts for the most common Custom page selections."""
+import csv
 import gzip
 import struct
 import sys
@@ -13,17 +14,17 @@ from pipeline.build_utci_hist import load_binary, score_from_hist
 
 
 def annual_13():
-    """Use the same binned inputs as the slider, for both cold slopes."""
-    hist = load_binary()
-    def score(slope):
-        return score_from_hist(hist, 13, 26, slope=slope).set_index("city_id").sort_index()
-
-    standard = score("standard")
-    steep = score("steep")
-    common = ["heat_loss", "cold_fraction", "neutral_fraction", "heat_fraction"]
-    np.testing.assert_array_equal(standard[common], steep[common])
-    standard["steep_loss"] = steep.cold_loss
-    return standard[["cold_loss", "steep_loss", *common]].T.to_dict("list")
+    """Use published Li scores verbatim. The gentler custom curve still uses bins."""
+    standard = score_from_hist(load_binary(), 13, 26, slope="standard").set_index("city_id").sort_index()
+    fractions = ["cold_fraction", "neutral_fraction", "heat_fraction"]
+    fields = ["comfort_score", "cold_penalty", "heat_penalty", *fractions]
+    with (ROOT / "data/li13/v1/ranking.csv").open(encoding="utf-8", newline="") as stream:
+        # Parse the decimal strings as float64 without pandas' default CSV rounding.
+        published = {int(row["city_id"]): [float(row[key]) for key in fields] for row in csv.DictReader(stream)}
+    if set(standard.index) != published.keys():
+        raise ValueError("Custom and published 13°C city sets differ")
+    return {"standard": standard[["cold_loss", "heat_loss", *fractions]].T.to_dict("list"),
+            "steep": published}
 
 
 def build_full_period():

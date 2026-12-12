@@ -57,11 +57,18 @@ function rankWithinCountries(orderedRows) {
     row.countryRank = group.rank;
   }
 }
-function paginate(getRows, makeRow) {
+function paginate(getRows, makeRow, selectedCity = () => null) {
   let page = Math.max(0, (parseInt(new URLSearchParams(location.search).get("page"), 10) || 1) - 1);
+  let anchor = /^#city-(\d+)$/.exec(location.hash)?.[1];
   function render(reset = true) {
     if (reset) page = 0;
     const rows = getRows();
+    if (anchor) {
+      const index = rows.findIndex(row => row.city_id === anchor);
+      if (index >= 0) page = Math.floor(index / 20);
+      anchor = null;
+    }
+    updateGuideCity(rows.length === 1 ? rows[0].city_id : selectedCity());
     page = Math.min(page, Math.max(0, Math.ceil(rows.length/20)-1));
     const start = page * 20;
     const visible = rows.slice(start,start+20);
@@ -79,8 +86,8 @@ function paginate(getRows, makeRow) {
     field("prev").disabled = page === 0;
     field("next").disabled = start+20 >= rows.length;
   }
-  field("prev").onclick = () => { page--; render(false); };
-  field("next").onclick = () => { page++; render(false); };
+  field("prev").onclick = () => { page--; render(false); focusResults(); };
+  field("next").onclick = () => { page++; render(false); focusResults(); };
   return render;
 }
 function showError() {

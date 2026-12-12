@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-city-catalog="site/locales/city/v1.4.7/en.json" data-city-module="site/bundles/city-detail.js?v=a0f24eb32cfb" data-locale-fallback="" data-root="../" dir="ltr" lang="en">
+<html data-city-catalog="site/locales/city/v1.4.7/en.json" data-city-module="site/bundles/city-detail.js?v=bc3a5fbada95" data-locale-fallback="" data-root="../" dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -336,8 +336,7 @@ footer {margin-top:26px;background:var(--pine)}
   .hero .lead,.intro .lead {margin-top:8px;line-height:1.45;max-width:98ch}
   .hero .period,.intro .period {margin-bottom:6px}
   .map-panel img {max-height:200px;object-fit:contain}
-  .hero .annual-methods,.intro .annual-methods,.intro .links,.section .filters {margin-top:8px}
-  .hero .annual-methods a[data-annual-switch] {padding:6px 10px}
+  .intro .links,.section .filters {margin-top:8px}
   #rankings,#results {padding:14px 20px}
   #summary,.view-tools {margin-block:7px}
 }
@@ -349,12 +348,75 @@ footer {margin-top:26px;background:var(--pine)}
   html[lang="zh-Hans"] .nav .sections-nav {display:grid;grid-template-columns:repeat(3,1fr)}
 }
 
-.annual-methods {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.9rem 0 0}
-.hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
-.hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
-.hero .annual-methods [aria-current] {background:#f5f8ef;color:#173a31}
-.hero .hero-sublinks {display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:.65rem 0 0}
-.hero .hero-sublinks a {color:#f5f8ef;font-weight:600;font-size:.86rem;opacity:.94;text-underline-offset:.22em}
+/* Give the results room without collapsing search, the current scope or the view switch. */
+@media(min-width:761px) {
+  :is(.hero~#rankings,#results:has(.ranking-table)) {
+    display:grid;grid-template-columns:minmax(15rem,31%) minmax(0,1fr);align-items:center;column-gap:20px;padding:14px 20px;
+  }
+  :is(.hero~#rankings,#results:has(.ranking-table))>:where(:not(#summary,.view-tools)) {grid-column:1/-1}
+  :is(.hero~#rankings,#results:has(.ranking-table)) .view-tools {margin-block:9px}
+  :is(.hero~#rankings,#results:has(.ranking-table)) .view-tools:has(#ranking-graphic[open]) {grid-column:1/-1}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro {padding:16px 24px;margin:12px 0}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro h1 {font-size:clamp(1.8rem,2.75vw,2.52rem)}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro :is(.lead,.links) {margin-top:8px;line-height:1.45}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro .period {margin-bottom:5px}
+}
+@media(min-width:920px) {
+  .hero~#rankings>.sectionhead {grid-column:1;display:grid;justify-content:start;gap:6px;margin:0}
+  .hero~#rankings>.filters {grid-column:2;margin:0;grid-template-columns:1fr 1fr}
+  .hero~#rankings>.filters:has(#reset:not([hidden])) {grid-template-columns:1fr 1fr auto}
+  .hero~#rankings h2 {font-size:clamp(1.38rem,2vw,1.8rem)}
+}
+@media(max-width:760px) {
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro {margin:8px 0 10px;padding:12px 14px}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro h1 {font-size:clamp(1.35rem,5.7vw,2rem);line-height:1.18}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro .period {margin-bottom:4px}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro :is(.lead,.links) {margin-top:6px;font-size:.85rem}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro .links a {font-size:.8rem}
+  :is(.hero~#rankings,#results:has(.ranking-table)) .sectionhead h2 {font-size:1.22rem}
+  #results:has(.ranking-table) #summary {margin-top:5px}
+  #results:has(.ranking-table) .view-tools {margin-block:4px 6px}
+  #results:has(.ranking-table) .filters {margin-top:4px}
+  #results:has(.ranking-table) .comparison-heading {margin-bottom:4px}
+  [data-page="seasonal"] #formula {margin-top:4px;font-size:.79rem}
+}
+@media(max-width:560px) {
+  :is(html[lang="en"],html[lang="es"]) .nav .sections-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(html[lang="en"],html[lang="es"]) .sections-nav a {padding-inline:2px}
+}
+@media(max-width:365px) {
+  html[lang="en"] .nav .brand {font-size:.83rem}
+  html[lang="es"] .sections-nav a {font-size:.77rem}
+}
+
+.annual-methods {
+  display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));width:max-content;max-width:100%;
+  gap:3px;background:#eeefe7;border:1px solid #d7dbcf;border-radius:8px;padding:3px;
+}
+.annual-methods a {
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  text-decoration:none;line-height:1.32;font-size:.85rem;padding:6px 9px;min-height:34px;
+  color:var(--green);font-weight:650;border-radius:5px;text-wrap:balance;
+}
+.annual-methods a:hover {background:#dde8da}
+.annual-methods a[aria-current] {background:var(--pine);color:#fff}
+@media(max-width:760px) {
+  .hero~#rankings>.sectionhead {flex-wrap:nowrap;gap:6px}
+  .annual-methods {flex:1 1 auto;min-width:0}
+  .annual-methods a {font-size:.77rem;padding:4px 3px}
+}
+@media(min-width:920px) and (max-width:1160px) {
+  .annual-methods a {font-size:.79rem;padding-inline:4px}
+}
+:is(.hero,.intro) .annual-purposes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:5px;max-width:33rem;margin-top:12px}
+:is(.hero,.intro) .annual-purposes a[data-annual-switch] {
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;min-height:40px;
+  color:#f5f8ef;font-weight:650;font-size:.93rem;line-height:1.25;text-wrap:balance;
+  border:1px solid #c1d9ce;border-radius:6px;text-decoration:none;
+}
+:is(.hero,.intro) .annual-purposes a[aria-current] {background:#f5f8ef;color:#173a31}
+.hero .hero-sublinks {display:flex;flex-wrap:wrap;align-items:center;gap:5px 16px;margin:9px 0 0}
+.hero .hero-sublinks a {display:flex;align-items:center;min-height:26px;color:#f5f8ef;font-weight:600;font-size:.86rem;opacity:.94;text-underline-offset:.22em}
 .hero .hero-sublinks .custom-entry {color:var(--gold);text-decoration:none;font-weight:650}
 .hero .hero-sublinks .custom-entry:hover {text-decoration:underline}
 .li13-downloads {display:flex;flex-wrap:wrap;gap:1rem;align-items:start}
@@ -368,6 +430,47 @@ footer {margin-top:26px;background:var(--pine)}
 .curve-key span+span::before {border-top:3px solid #176a59}
 .annual-pair .city-stats {margin-top:.35rem}
 .annual-pair h4 {margin:.75rem 0 0}
+
+/* The two methods for each purpose stay next to the filters. */
+.hero h1:lang(zh-Hans) span {display:inline-block}
+@media(min-width:761px) {
+  .hero {grid-template-columns:1.45fr 1fr;gap:0 3%;padding:16px 24px;margin:12px 0}
+  .hero h1 {font-size:clamp(1.8rem,2.75vw,2.52rem);line-height:1.13}
+  .hero .period {margin-bottom:6px}
+  .hero .lead {margin-top:8px;font-size:.94rem;line-height:1.45}
+  .hero .map-panel img {max-height:178px;object-fit:contain}
+  @supports selector(details::details-content) {
+    .hero>div,.hero .map-panel[open],.hero .map-panel[open]::details-content {display:contents}
+    .hero .lead {grid-column:1;grid-row:3}
+    .hero .map-panel figure {grid-column:2;grid-row:1/6}
+  }
+}
+@media(max-width:980px) {
+  :is(.hero,.intro) .annual-purposes a[data-annual-switch] {font-size:.81rem;padding:5px 3px}
+  .hero .hero-sublinks {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+  .hero .hero-sublinks a {min-height:30px;font-size:.8rem;line-height:1.3}
+}
+@media(min-width:761px) and (max-width:919px) {
+  .hero {padding:14px 18px;grid-template-columns:1.6fr 1fr}
+  .hero h1 {font-size:1.62rem}
+  .hero .lead {font-size:.88rem}
+  .hero~#rankings>.sectionhead {margin-bottom:0}
+}
+@media(max-width:760px) {
+  .hero {padding:12px 14px 8px;margin:8px 0 10px}
+  .hero .period {margin-bottom:4px}
+  .hero h1 {font-size:clamp(1.25rem,5.3vw,2rem);line-height:1.18}
+  :is(.hero,.intro) .annual-purposes {margin-top:10px}
+  .hero .hero-sublinks {margin-top:6px;text-wrap:balance}
+  .hero .map-panel {margin-top:3px;border-top:1px solid #ffffff38}
+  .hero .map-panel summary {min-height:32px;color:#deeadc;font-size:.8rem}
+  .hero .lead {margin:3px 0 8px}
+}
+@media(max-width:365px) {
+  :is(.hero,.intro) .annual-purposes a[data-annual-switch] {font-size:.78rem}
+  :is(.hero,.intro) .annual-purposes {grid-template-columns:1.25fr 1fr 1fr;gap:3px}
+  .hero .hero-sublinks a {font-size:.76rem}
+}
 
 body[data-annual-method="custom"] .intro {
   margin:14px 0 16px;
@@ -804,9 +907,34 @@ body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;
   opacity:.55;
   cursor:wait;
 }
+.custom-preset-picker {display:none}
 .custom-mobile-toggle {
-  display:none;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  border:0;
+  border-top:1px solid #d5ddd0;
+  background:transparent;
+  padding:7px 0 1px;
+  color:var(--green);
+  font-weight:700;
+  font-size:.86rem;
+  cursor:pointer;
 }
+.custom-mobile-toggle span {flex:none}
+.custom-mobile-toggle small {color:#435f54;font-size:.83rem;font-weight:500;line-height:1.4;text-align:start}
+.custom-mobile-toggle::after {content:"＋";margin-left:auto;font-size:1rem}
+.custom-panel.mobile-expanded .custom-mobile-toggle::after {content:"−"}
+.custom-panel:not(.mobile-expanded) :is(.custom-spectrum,.custom-months,.custom-footer-row),
+#rankings:not(.is-outdoor) .custom-panel:not(.mobile-expanded) .custom-grid {display:none}
+#rankings.is-outdoor .custom-mobile-toggle {padding-top:0;border:0}
+#rankings.is-outdoor .custom-panel:not(.mobile-expanded) .custom-grid {grid-template-columns:1fr}
+#rankings.is-outdoor .custom-panel:not(.mobile-expanded) .environment-controls {gap:8px}
+#custom-filtered-csv[hidden] {display:none}
+#custom-filtered-csv:not(:disabled) {background:var(--pine);color:white}
+#custom-filtered-csv:not(:disabled):hover {background:var(--green)}
+#custom-filtered-csv:disabled {cursor:default}
 th[data-field="world"] .delta-key {
   display:block;
   font-size:.68rem;
@@ -844,33 +972,16 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   body[data-annual-method="custom"] .intro {margin:10px 0 12px;padding:14px 15px 15px}
   body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.6rem,6.8vw,2.1rem)}
   .custom-panel {padding:11px;gap:9px;margin-bottom:10px}
-  .custom-top {position:relative;display:block}
-  .custom-unit {position:absolute;right:0;top:0}
-  .custom-presets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
-  .custom-presets .custom-group-label {grid-column:1/-1;display:flex;align-items:center;min-height:35px;padding-right:84px}
-  .custom-presets button {font-size:.77rem;line-height:1.3;white-space:normal;padding:5px;min-height:36px}
-  .custom-presets button:last-child {grid-column:1/-1}
+  .custom-top {gap:7px}
+  .custom-presets {display:none}
+  .custom-preset-picker {display:block;min-width:0;width:100%;min-height:38px;padding:5px 6px;font-size:.86rem;font-weight:650}
+  .custom-unit button {min-height:32px}
   .custom-month-selects select,.custom-advanced select {height:38px;font-size:.86rem}
-  .custom-mobile-toggle {
-    display:inline-flex;
-    align-items:center;
-    justify-content:space-between;
-    width:100%;
-    border:0;
-    border-top:1px solid #d5ddd0;
-    background:transparent;
-    padding:7px 0 1px;
-    color:var(--green);
-    font-size:.79rem;
-    font-weight:650;
-    cursor:pointer;
-  }
-  .custom-mobile-toggle::after {content:"＋";margin-left:8px}
-  .custom-panel.mobile-expanded .custom-mobile-toggle::after {content:"−"}
-  .custom-panel:not(.mobile-expanded) .custom-months,
-  .custom-panel:not(.mobile-expanded) .custom-footer-row {display:none}
+  .custom-mobile-toggle {font-size:.8rem;gap:8px}
+  .custom-mobile-toggle small {font-size:.76rem}
   .sectionhead-actions {width:100%}
-  .head-action-btn {flex:1 1 auto;font-size:.78rem;padding:5px 9px}
+  .head-action-btn {flex:1 1 auto;font-size:.78rem;padding:5px 7px}
+  #rankings .sectionhead-actions {gap:5px}
   [data-layout="visual"].is-scoped .ranking-table tr {grid-template-columns:3.1rem 2.3rem minmax(0,1fr) auto}
   td[data-field="world"] .rank-delta {font-size:.67rem}
 }
@@ -939,9 +1050,14 @@ td .env-impacts>div {border-radius:5px;padding:5px 1px}
 }
 @media(max-width:760px) {
   body[data-annual-method="custom"] .intro .lead,.custom-band-caption {display:none}
-  body[data-annual-method="custom"] .intro .links {margin-top:4px}
+  body[data-annual-method="custom"] .intro {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:10px 13px;margin-block:7px}
+  body[data-annual-method="custom"] .intro .period {grid-column:1/-1;margin:0}
+  body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.33rem,5.7vw,1.65rem)}
+  body[data-annual-method="custom"] .intro .links {margin:0;max-width:13ch;font-size:.78rem;line-height:1.25;text-align:end}
+  #rankings .sectionhead {gap:6px;margin-bottom:8px}
+  #custom-controls {gap:6px;padding:8px 10px}
   .custom-modes {width:100%}
-  .custom-modes button {padding:7px 9px;font-size:.92rem}
+  .custom-modes button {padding:6px 8px;font-size:.9rem}
   .custom-modes small {font-size:.72rem}
   .environment-controls {gap:9px}
   .environment-controls p {font-size:.83rem}
@@ -987,7 +1103,7 @@ td .env-impacts>div {border-radius:5px;padding:5px 1px}
   :is(#summary, dialog [aria-live], #custom-controls [role="status"], #custom-environment [role="status"])[aria-busy="true"]::before {animation:none}
 }
 
-html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country", "q", "page", "layout", "environment", "low", "high", "unit", "start", "end", "cw", "hw", "slope", "years"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script>{
+html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country", "q", "page", "layout", "environment", "low", "high", "unit", "display", "start", "end", "cw", "hw", "slope", "years"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script>{
           const q = new URLSearchParams(location.search);
           if (/^[0-7]$/.test(q.get("environment")) &&
               (q.get("years")||"2006-2025")==="2006-2025") {
@@ -997,7 +1113,7 @@ html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["cou
               document.head.append(p);
             }
           }
-        }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area","custom.presets":"Presets","custom.presetStandard":"Standard 9–26°C","custom.presetLi13":"Dr. Li 13–26°C","custom.presetWarm":"Warm 13–29.5°C","custom.presetCool":"Cool 7–23°C","custom.presetWinter":"Winter 15–28°C (Dec–Feb)","custom.presetStandardF":"Standard 48–79°F","custom.presetLi13F":"Dr. Li 55–79°F","custom.presetWarmF":"Warm 55–85°F","custom.presetCoolF":"Cool 45–73°F","custom.presetWinterF":"Winter 59–82°F (Dec–Feb)","custom.unit":"Temperature unit","custom.comfortBand":"Comfort band","custom.lowLimit":"Lower comfort limit","custom.highLimit":"Upper comfort limit","custom.monthsLabel":"Months","custom.monthFrom":"Start month","custom.monthTo":"End month","custom.allMonths":"Full year","custom.quickWinter":"Dec–Feb","custom.quickSpring":"Mar–May","custom.quickSummer":"Jun–Aug","custom.quickAutumn":"Sep–Nov","custom.advanced":"Penalty curve and weights","custom.coldSlope":"Cold penalty curve","custom.slopeStandard":"Standard (0 at −40 °C)","custom.slopeSteep":"Steeper · Dr. Li (0 at −27 °C)","custom.coldWeight":"Cold weight","custom.heatWeight":"Heat weight","custom.shareLink":"Copy link","custom.copied":"Link copied","custom.downloadCsv":"Download CSV","custom.loadingData":"Loading climate data…","custom.dataError":"Could not load the climate data.","custom.deltaVsOrig":"{delta} vs 9–26 °C annual rank (#{orig})","custom.deltaSame":"Unchanged from 9–26 °C annual rank (#{orig})","custom.chartTitle":"Custom outdoor comfort","custom.chartHeadline":"Which cities match your comfort band?","custom.resetDefaults":"Reset to 9–26°C","custom.bandReadout":"Band: {band} · {period}","custom.controlsLabel":"Ranking settings","custom.utciToggle":"Why UTCI differs from air temperature","custom.deltaKey":"vs 9–26 °C yr","custom.graphicSteep":"Dr. Li cold curve (−27 °C = 0)","custom.mobileOptions":"Months & scoring","custom.unsupportedBrowser":"Your browser does not support built-in gzip decompression for custom calculations.","custom.years":"Years","custom.yearsAll":"2006–2025 (20 yr)","custom.yearsRecent5":"2021–2025 (recent 5 yr)","custom.yearsRecent10":"2016–2025 (recent 10 yr)","custom.years2016":"2016–2020 (5 yr)","custom.years2011":"2011–2015 (5 yr)","custom.years2006":"2006–2010 (first 5 yr)","custom.yearsEarly10":"2006–2015 (first 10 yr)","custom.yearsNote":"Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.","custom.mode":"Ranking method","custom.thermalMode":"Thermal comfort","custom.thermalHint":"Temperature · Cold and heat weights","custom.outdoorMode":"Outdoor opportunities","custom.outdoorHint":"Rain · Air quality · Elevation","custom.thermalTable":"Thermal comfort ranking","custom.outdoorTitle":"Outdoor opportunity ranking","custom.outdoorHeadline":"Days with time for a comfortable outing","custom.thermalCSV":"Thermal CSV ↓","custom.outdoorCSV":"Outdoor CSV ↓","custom.dateOptions":"Years and months","custom.base":"Base","custom.rain":"Rain","custom.air":"Air quality","custom.altitude":"Elevation","custom.baseOnly":"Temperature only","custom.envBasis":"The base score measures how often 13–26°C UTCI lasts for 2, 3 or 4 hours in a row.","custom.envMethod":"How the score works","custom.envFactors":"Base is the mean share of days with a qualifying 2-, 3- or 4-hour period. Each selected factor shows its change in points. A dash means it was excluded.","custom.envFormula":"Rain allows brief light showers. With air quality selected, 2020–2024 PM₂.₅ contributes 20% and outings 80%. Elevation multiplies each grid score by F, or F² when air quality is included.","custom.envQuestion":"How is the base calculated?","custom.envExample":"Between 07:00 and 22:00 local time, each duration counts at most once a day. If 90%, 75% and 60% of days qualify, the base score is 75.","custom.envChanges":"How do factors affect the score?","custom.envCount":"{n} of {total} urban areas have sufficient coverage","custom.envLoading":"Calculating outdoor opportunities…","li.title":"Dr. Li’s 13°C Outdoor Comfort Ranking","li.chartHeadline":"Outdoor comfort with a 13–26°C band","li.cityCompare":"Thermal comfort and outing opportunities · annual results","li.original":"Original 9–26°C","li.short":"Dr. Li’s 13°C","li.originalMonths":"The monthly daytime figures below use the original 9–26°C method.","custom.tab":"Custom","custom.title":"Custom comfort ranking","custom.utciNote":"UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F).","nav.outdoor":"Travel & relocation","out.travel":"Outdoor travel","out.relocation":"Relocation preferences","out.field.methodUnavailable":"Method comparison unavailable."}</script><script defer="" src="../site/bundles/shared.js?v=b0a49f4df31c"></script><script defer="" src="../site/bundles/custom.js?v=452991b1239e"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" rel="canonical"/>
+        }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"Illustrated top 20 (PNG)","annualCard":"Annual top four","loading":"Loading rankings…","error":"The ranking could not be loaded. Reload the page or use the CSV download.","worldwide":"Worldwide","empty":"No matching cities. Try another spelling or clear the filters.","page":"Page {n} of {total}","range":"{first}–{last} of {total} matching urban areas","seat":"Seat: {name}","bins":"Each bar counts urban areas in a 10-point score range.","bin":"{lo} to under {hi} points","lastBin":"90–100 points","englishChart":"Full English chart (PNG)","poster":"Global poster (PNG)","local":"Local edition","top":"Global top ten","entries":"Ranked urban areas ({n})","chartAlt":"Ranking chart · {name}","full":"Open full-size image","first":"First page","chartRanges":"Charts by rank range","english":"English","profileTitle":"{city} across the year","climateArea":"Climate area: {area}","rank":"Global rank {n}","points":"{n} points","quarter":"Local three-month season","formula":"Comfort band for this comparison: {lo}–{hi} °C UTCI · Cold loss ×{cold} · Heat loss ×{heat}","brand":"Global City Thermal Comfort","navLanguage":"Language","shareGraphic":"Share graphic for","chart.annualTitle":"Annual outdoor comfort","chart.fullYear":"Full year","chart.annualHeadline":"Which cities feel mild year-round?","chart.monthlyTitle":"Monthly outdoor comfort","chart.winterHeadline":"Where can you escape the cold?","chart.summerHeadline":"Where can you escape the heat?","chart.nightTitle":"Outdoor comfort for nightlife","chart.nightHeadline":"Where is the weather best for a night out?","chart.worldwide":"Worldwide","chart.coldLoss":"Cold loss","chart.heatLoss":"heat loss","chart.municipality":"Municipality","chart.cities":"cities","chart.world":"world","chart.nightHours":"20:00–02:00 next day","chart.dayHours":"07:00–22:00 local","chart.matchesPrefix":"Matches","chart.entriesPrefix":"Entries","chart.local":"Local","chart.rank":"Rank","chart.cityArea":"City / area","chart.scoreOutOf100":"Score / 100","chart.cold":"Cold","chart.band":"Comfort band","chart.hot":"Hot","chart.worldPrefix":"World","chart.validHours":"Share of valid hours","chart.ties":"Ranks use unrounded scores. = shared rank.","chart.selectedBand":"Selected comfort band","chart.noStressBand":"No-stress band","chart.utci":" UTCI","chart.data":"Data","chart.art":"Art","chart.monthlyHeadline":"Which cities feel mild in {period}?","chart.scoringOptions":"Period and scoring options","chart.global":"Global","cityOpen":"View comfort details for {city}","cityClose":"Close","cityLoading":"Loading city details…","cityLoadError":"The city details could not be loaded.","retry":"Try again","match.other":"{n} matching urban areas","counts.other":"{n} urban areas","match.one":"{n} matching urban area","counts.one":"{n} urban area","custom.presets":"Presets","custom.presetStandard":"Standard 9–26°C","custom.presetLi13":"Dr. Li 13–26°C","custom.presetWarm":"Warm 13–29.5°C","custom.presetCool":"Cool 7–23°C","custom.presetWinter":"Winter 15–28°C (Dec–Feb)","custom.presetStandardF":"Standard 48.2–78.8°F","custom.presetLi13F":"Dr. Li 55.4–78.8°F","custom.presetWarmF":"Warm 55.4–85.1°F","custom.presetCoolF":"Cool 44.6–73.4°F","custom.presetWinterF":"Winter 59–82.4°F (Dec–Feb)","custom.unit":"Temperature unit","custom.comfortBand":"Comfort band","custom.lowLimit":"Lower comfort limit","custom.highLimit":"Upper comfort limit","custom.monthsLabel":"Months","custom.monthFrom":"Start month","custom.monthTo":"End month","custom.allMonths":"Full year","custom.quickWinter":"Dec–Feb","custom.quickSpring":"Mar–May","custom.quickSummer":"Jun–Aug","custom.quickAutumn":"Sep–Nov","custom.advanced":"Penalty curve and weights","custom.coldSlope":"Cold penalty curve","custom.slopeStandard":"Standard (0 at −40 °C)","custom.slopeSteep":"Steeper · Dr. Li (0 at −27 °C)","custom.coldWeight":"Cold weight","custom.heatWeight":"Heat weight","custom.shareLink":"Copy link","custom.copied":"Link copied","custom.downloadCsv":"Download CSV","custom.loadingData":"Loading climate data…","custom.dataError":"Could not load the climate data.","custom.deltaVsOrig":"{delta} vs 9–26 °C annual rank (#{orig})","custom.deltaSame":"Unchanged from 9–26 °C annual rank (#{orig})","custom.chartTitle":"Custom outdoor comfort","custom.chartHeadline":"Which cities match your comfort band?","custom.resetDefaults":"Reset to 9–26°C","custom.bandReadout":"Band: {band} · {period}","custom.controlsLabel":"Ranking settings","custom.utciToggle":"Why UTCI differs from air temperature","custom.deltaKey":"vs original","custom.graphicSteep":"Dr. Li cold curve (−27 °C = 0)","custom.mobileOptions":"Adjust settings","custom.unsupportedBrowser":"Your browser does not support built-in gzip decompression for custom calculations.","custom.years":"Years","custom.yearsAll":"2006–2025 (20 yr)","custom.yearsRecent5":"2021–2025 (recent 5 yr)","custom.yearsRecent10":"2016–2025 (recent 10 yr)","custom.years2016":"2016–2020 (5 yr)","custom.years2011":"2011–2015 (5 yr)","custom.years2006":"2006–2010 (first 5 yr)","custom.yearsEarly10":"2006–2015 (first 10 yr)","custom.yearsNote":"Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.","custom.mode":"Ranking method","custom.thermalMode":"Thermal comfort","custom.thermalHint":"Temperature · Cold and heat weights","custom.outdoorMode":"Outdoor opportunities","custom.outdoorHint":"Rain · Air quality · Elevation","custom.thermalTable":"Thermal comfort ranking","custom.outdoorTitle":"Outdoor opportunity ranking","custom.outdoorHeadline":"Days with time for a comfortable outing","custom.thermalCSV":"Full CSV ({n}) ↓","custom.outdoorCSV":"Full CSV ({n}) ↓","custom.dateOptions":"Adjust dates","custom.base":"Base","custom.rain":"Rain","custom.air":"Air quality","custom.altitude":"Elevation","custom.baseOnly":"Temperature only","custom.envBasis":"The base score measures how often 13–26°C UTCI lasts for 2, 3 or 4 hours in a row.","custom.envMethod":"How the score works","custom.envFactors":"Base is the mean share of days with a qualifying 2-, 3- or 4-hour period. Each selected factor shows its change in points. A dash means it was excluded.","custom.envFormula":"Rain allows brief light showers. With air quality selected, 2020–2024 PM₂.₅ contributes 20% and outings 80%. Elevation multiplies each grid score by F, or F² when air quality is included.","custom.envQuestion":"How is the base calculated?","custom.envExample":"Between 07:00 and 22:00 local time, each duration counts at most once a day. If 90%, 75% and 60% of days qualify, the base score is 75.","custom.envChanges":"How do factors affect the score?","custom.envCount":"{n} of {total} urban areas have sufficient coverage","custom.envLoading":"Calculating outdoor opportunities…","cityTravelMonth":"Travel in {month}","cityTravelAnnual":"Year-round travel and relocation","scorePrecision":"Score ≈ {score}. Ranks use unrounded scores. Only exact ties share a rank.","custom.filteredCSV":"Filtered CSV ({n}) ↓","custom.modified":"Custom","custom.steepShort":"Dr. Li’s curve","custom.estimate":"Estimate from 1°C bins","scoreHow":"How are ties decided?","guideFor":"Compare {city} across all six rankings","li.title":"Dr. Li’s 13°C Outdoor Comfort Ranking","li.chartHeadline":"Outdoor comfort with a 13–26°C band","li.cityCompare":"Thermal comfort and outing opportunities · annual results","li.original":"Original 9–26°C","li.short":"Dr. Li’s 13°C","li.originalMonths":"The monthly daytime figures below use the original 9–26°C method.","custom.tab":"Custom","custom.title":"Custom comfort ranking","custom.utciNote":"UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F).","nav.outdoor":"Travel & relocation","out.travel":"Outdoor travel","out.relocation":"Relocation preferences","out.field.methodUnavailable":"Method comparison unavailable."}</script><script defer="" src="../site/bundles/shared.js?v=a7528dc9c01a"></script><script defer="" src="../site/bundles/custom.js?v=f186362091f6"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/custom/" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/custom/" hreflang="zh-Hans" rel="alternate"/>
@@ -1025,20 +1141,19 @@ html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["cou
 <section class="intro">
 <p class="period"><time id="custom-hero-years">2006–2025</time> <span> / </span> 07:00–22:00 local time</p>
 <h1 id="title">Custom comfort ranking</h1>
-<p class="lead">Rank 689 urban areas by how each hour feels or how often you can plan an outing.</p>
 
-<p class="links"><a class="guide-link" href="../method.html#ranking-guide">Compare six rankings</a></p></section>
+<p class="lead">Rank 689 urban areas by how each hour feels or how often you can plan an outing.</p><p class="links"><a class="guide-link" href="../method.html#ranking-guide">Compare six rankings</a></p></section>
 <noscript><p>This interactive view needs JavaScript. <a href="../figures/rankings/global/complete.png">View the full global chart</a> or <a href="../data/ranking.csv">download the rankings CSV</a>.</p></noscript>
 <p class="error" hidden="" id="error" role="alert">Could not load the ranking. <a href="./">Reload the page</a> or <a href="../data/ranking.csv">open the published CSV</a>.</p>
 <section aria-labelledby="rank-title" class="section" id="rankings">
-<div class="sectionhead"><h2 id="rank-title">Explore the rankings</h2><div class="sectionhead-actions"><button class="head-action-btn" id="custom-share" type="button">Copy link</button><button class="head-action-btn head-csv-btn" disabled="" id="custom-csv" type="button">Download thermal CSV ↓</button></div></div>
+<div class="sectionhead"><h2 id="rank-title">Explore the rankings</h2><div class="sectionhead-actions"><button class="head-action-btn" id="custom-share" type="button">Copy link</button><button class="head-action-btn head-csv-btn" disabled="" hidden="" id="custom-filtered-csv" type="button"></button><button class="head-action-btn head-csv-btn" disabled="" id="custom-csv" type="button">Full CSV ↓</button></div></div>
 <section aria-label="Ranking settings" class="custom-panel" id="custom-controls"><span aria-busy="true" role="status">Loading climate data…</span></section><div class="filters">
-<label>Find a city or government seat<input autocomplete="off" data-hydrate="" disabled="" id="search" placeholder="Quito, Kunming, 大理…" type="search"/></label>
+<label>City or seat of government<input autocomplete="off" data-hydrate="" disabled="" id="search" placeholder="Quito, Kunming, 大理…" type="search"/></label>
 <label>Country or area<select data-hydrate="" disabled="" id="country"><option value="">Worldwide</option></select></label>
 <button class="plain" hidden="" id="reset" type="button">Clear filters</button>
 </div>
 
-<div class="view-tools"><div aria-label="Ranking display" class="view-switch" role="group"><button aria-pressed="true" data-hydrate="" data-view="visual" disabled="" type="button">Visual ranking</button><button aria-pressed="false" data-hydrate="" data-view="data" disabled="" type="button">Data table</button></div><p aria-live="polite" class="muted" id="summary">689 matching urban areas · Worldwide</p><div class="exposure-key"><span class="cold">Cold</span><span class="band">Comfort band</span><span class="hot">Hot</span><small>9–26 °C UTCI</small></div><details data-art-edition="v1.5.1" data-kind="custom" hidden="" id="ranking-graphic"><summary>Chart this page of results</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">Scroll across for all columns.</p><div class="tablebox"><table class="ranking-table"><caption class="sr">Custom comfort ranking</caption>
+<div class="view-tools"><div aria-label="Ranking display" class="view-switch" role="group"><button aria-pressed="true" data-hydrate="" data-view="visual" disabled="" type="button">Visual</button><button aria-pressed="false" data-hydrate="" data-view="data" disabled="" type="button">Data table</button></div><p aria-live="polite" class="muted" id="summary">689 matching urban areas · Worldwide</p><div class="exposure-key"><span class="cold">Cold</span><span class="band">Comfort band</span><span class="hot">Hot</span><small>9–26 °C UTCI</small></div><details data-art-edition="v1.5.1" data-kind="custom" hidden="" id="ranking-graphic"><summary>This page’s chart</summary><div><button type="button">Download chart (PNG)</button></div><canvas role="img"></canvas></details></div><p class="scroll-hint">Scroll across for all columns.</p><div class="tablebox"><table class="ranking-table"><caption class="sr">Custom comfort ranking</caption>
 <thead><tr><th data-field="world" scope="col">Global rank</th><th class="localcol" data-field="local" hidden="" scope="col">Local rank</th><th data-field="city" scope="col">City / urban area</th><th class="place" data-field="country" scope="col">Country / area</th><th class="number" data-field="score" scope="col">Score / 100</th><th class="number" data-field="band" scope="col">Hours in chosen band</th><th class="composition-col" data-field="exposure" scope="col">Share of valid hours</th></tr></thead>
 <tbody id="rows"><tr data-city-id="2524"><td data-field="world"><span class="visual-value">1</span></td><td data-field="city"><a class="city-link" href="#city-2524">Quito</a><span class="place-meta">Ecuador</span></td><td data-field="score"><span class="visual-value">99.73</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.0010597097843533087"></span><span class="band" style="flex-grow:0.9424193788467535"></span><span class="hot" style="flex-grow:0.056520911368893305"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">0.1%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">94.2%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">5.7%</span></span></span></td></tr><tr data-city-id="3883"><td data-field="world"><span class="visual-value">2</span></td><td data-field="city"><a class="city-link" href="#city-3883">Bogotá</a><span class="place-meta">Colombia</span></td><td data-field="score"><span class="visual-value">98.69</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.0003137144083492892"></span><span class="band" style="flex-grow:0.8414497736882416"></span><span class="hot" style="flex-grow:0.1582365119034091"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">&lt;0.1%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">84.1%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">15.8%</span></span></span></td></tr><tr data-city-id="1987"><td data-field="world"><span class="visual-value">3</span></td><td data-field="city"><a class="city-link" href="#city-1987">Lima</a><span class="place-meta">Peru</span></td><td data-field="score"><span class="visual-value">98.44</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.02754548125680175"></span><span class="band" style="flex-grow:0.8181399425346065"></span><span class="hot" style="flex-grow:0.15431457620859187"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">2.8%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">81.8%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">15.4%</span></span></span></td></tr><tr data-city-id="648"><td data-field="world"><span class="visual-value">4</span></td><td data-field="city"><a class="city-link" href="#city-648">Cochabamba</a><span class="place-meta">Bolivia (Plurinational State of)</span></td><td data-field="score"><span class="visual-value">98.12</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.12668276128347944"></span><span class="band" style="flex-grow:0.7193451043137339"></span><span class="hot" style="flex-grow:0.15397213440278662"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">12.7%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">71.9%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">15.4%</span></span></span></td></tr><tr data-city-id="5248"><td data-field="world"><span class="visual-value">5</span></td><td data-field="city"><a class="city-link" href="#city-5248">Toluca</a><span class="place-meta">Mexico</span></td><td data-field="score"><span class="visual-value">97.91</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.10992632302666602"></span><span class="band" style="flex-grow:0.7220297372967925"></span><span class="hot" style="flex-grow:0.16804393967654135"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">11.0%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">72.2%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">16.8%</span></span></span></td></tr><tr data-city-id="197"><td data-field="world"><span class="visual-value">6</span></td><td data-field="city"><a class="city-link" href="#city-197">La Paz</a><span class="place-meta">Bolivia (Plurinational State of)</span></td><td data-field="score"><span class="visual-value">97.59</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.306070112010122"></span><span class="band" style="flex-grow:0.6872892077356862"></span><span class="hot" style="flex-grow:0.006640680254191788"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">30.6%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">68.7%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">0.7%</span></span></span></td></tr><tr data-city-id="1005"><td data-field="world"><span class="visual-value">7</span></td><td data-field="city"><a class="city-link" href="#city-1005">Auckland</a><span class="place-meta">New Zealand</span></td><td data-field="score"><span class="visual-value">97.51</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.2522999249289323"></span><span class="band" style="flex-grow:0.6822240146527027"></span><span class="hot" style="flex-grow:0.06547606041836496"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">25.2%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">68.2%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">6.5%</span></span></span></td></tr><tr data-city-id="413"><td data-field="world"><span class="visual-value">8</span></td><td data-field="city"><a class="city-link" href="#city-413">Cape Town</a><span class="place-meta">South Africa</span></td><td data-field="score"><span class="visual-value">97.21</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.22815647590598628"></span><span class="band" style="flex-grow:0.6886577219876957"></span><span class="hot" style="flex-grow:0.08318580210631787"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">22.8%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">68.9%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">8.3%</span></span></span></td></tr><tr data-city-id="217"><td data-field="world"><span class="visual-value">9</span></td><td data-field="city"><a class="city-link" href="#city-217">Lisbon</a><span class="place-meta">Portugal</span></td><td data-field="score"><span class="visual-value">96.79</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.24455596968753404"></span><span class="band" style="flex-grow:0.6680038851376211"></span><span class="hot" style="flex-grow:0.08744014517484487"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">24.5%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">66.8%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">8.7%</span></span></span></td></tr><tr data-city-id="488"><td data-field="world"><span class="visual-value">10</span></td><td data-field="city"><a class="city-link" href="#city-488">Tijuana</a><span class="place-meta">Mexico</span></td><td data-field="score"><span class="visual-value">96.78</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.11197276901399703"></span><span class="band" style="flex-grow:0.718341207468109"></span><span class="hot" style="flex-grow:0.16968602351789383"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">11.2%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">71.8%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">17.0%</span></span></span></td></tr><tr data-city-id="5439"><td data-field="world"><span class="visual-value">11</span></td><td data-field="city"><a class="city-link" href="#city-5439">Mexico City</a><span class="place-meta">Mexico</span></td><td data-field="score"><span class="visual-value">96.69</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.08991263048511822"></span><span class="band" style="flex-grow:0.6736232457518141"></span><span class="hot" style="flex-grow:0.23646412376306783"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">9.0%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">67.4%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">23.6%</span></span></span></td></tr><tr data-city-id="530100"><td data-field="world"><span class="visual-value">12</span></td><td data-field="city"><a class="city-link" href="#city-530100">Kunming</a><span class="place-meta">China · Yunnan · Chenggong, Kunming</span></td><td data-field="score"><span class="visual-value">96.52</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.17569913358826603"></span><span class="band" style="flex-grow:0.6764719630679009"></span><span class="hot" style="flex-grow:0.14782890334383306"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">17.6%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">67.6%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">14.8%</span></span></span></td></tr><tr data-city-id="1542"><td data-field="world"><span class="visual-value">13</span></td><td data-field="city"><a class="city-link" href="#city-1542">Oakland</a><span class="place-meta">United States of America</span></td><td data-field="score"><span class="visual-value">96.41</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.18366073092197507"></span><span class="band" style="flex-grow:0.6766815834787258"></span><span class="hot" style="flex-grow:0.13965768559929922"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">18.4%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">67.7%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">14.0%</span></span></span></td></tr><tr data-city-id="1233"><td data-field="world"><span class="visual-value">14</span></td><td data-field="city"><a class="city-link" href="#city-1233">San Francisco</a><span class="place-meta">United States of America</span></td><td data-field="score"><span class="visual-value">96.36</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.21155512095232615"></span><span class="band" style="flex-grow:0.6641725755716135"></span><span class="hot" style="flex-grow:0.12427230347606025"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">21.2%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">66.4%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">12.4%</span></span></span></td></tr><tr data-city-id="2295"><td data-field="world"><span class="visual-value">15</span></td><td data-field="city"><a class="city-link" href="#city-2295">San Diego</a><span class="place-meta">United States of America</span></td><td data-field="score"><span class="visual-value">96.32</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.09372458139961523"></span><span class="band" style="flex-grow:0.7033240897615349"></span><span class="hot" style="flex-grow:0.2029513288388498"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">9.4%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">70.3%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">20.3%</span></span></span></td></tr><tr data-city-id="6353"><td data-field="world"><span class="visual-value">16</span></td><td data-field="city"><a class="city-link" href="#city-6353">Addis Ababa</a><span class="place-meta">Ethiopia</span></td><td data-field="score"><span class="visual-value">96.09</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.03246569860546934"></span><span class="band" style="flex-grow:0.6830657164336652"></span><span class="hot" style="flex-grow:0.28446858496086547"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">3.2%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">68.3%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">28.4%</span></span></span></td></tr><tr data-city-id="530300"><td data-field="world"><span class="visual-value">17</span></td><td data-field="city"><a class="city-link" href="#city-530300">Qujing</a><span class="place-meta">China · Yunnan</span></td><td data-field="score"><span class="visual-value">95.91</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.24719142140086697"></span><span class="band" style="flex-grow:0.6301711156741957"></span><span class="hot" style="flex-grow:0.12263746292493725"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">24.7%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">63.0%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">12.3%</span></span></span></td></tr><tr data-city-id="513400"><td data-field="world"><span class="visual-value">18</span></td><td data-field="city"><a class="city-link" href="#city-513400">Liangshan Yi Autonomous Prefecture</a><span class="place-meta">China · Sichuan · Xichang</span></td><td data-field="score"><span class="visual-value">95.87</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.19233669247007107"></span><span class="band" style="flex-grow:0.659246376102359"></span><span class="hot" style="flex-grow:0.14841693142756984"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">19.2%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">65.9%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">14.8%</span></span></span></td></tr><tr data-city-id="530400"><td data-field="world"><span class="visual-value">19</span></td><td data-field="city"><a class="city-link" href="#city-530400">Yuxi</a><span class="place-meta">China · Yunnan</span></td><td data-field="score"><span class="visual-value">95.78</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.11764234791571772"></span><span class="band" style="flex-grow:0.6700324765670296"></span><span class="hot" style="flex-grow:0.21232517551725263"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">11.8%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">67.0%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">21.2%</span></span></span></td></tr><tr data-city-id="520200"><td data-field="world"><span class="visual-value">20</span></td><td data-field="city"><a class="city-link" href="#city-520200">Liupanshui</a><span class="place-meta">China · Guizhou</span></td><td data-field="score"><span class="visual-value">95.59</span></td><td data-field="exposure"><span aria-hidden="true" class="exposure-bar"><span class="cold" style="flex-grow:0.22767411913042832"></span><span class="band" style="flex-grow:0.6168592291443509"></span><span class="hot" style="flex-grow:0.15546665172522062"></span></span><span class="exposure-values"><span class="cold"><span class="value-name">Cold </span><span class="value-number">22.8%</span></span><span class="band"><span class="value-name">Comfort band </span><span class="value-number">61.7%</span></span><span class="hot"><span class="value-name">Hot </span><span class="value-number">15.5%</span></span></span></td></tr></tbody>
 </table></div>
@@ -1060,7 +1175,7 @@ html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["cou
 <section aria-labelledby="method-title" class="section method" id="method">
 <h2 id="method-title">How to read the results</h2><div class="method-grid">
 <article><h3>What earns 100?</h3><p>An hour inside your chosen UTCI comfort band earns 100 points; a city reaches 100 when every valid daytime hour (07:00–22:00) in the selected months stays within it.</p></article>
-<article><h3>What do the two numbers mean?</h3><p>The comfort-hour share counts valid daytime hours inside your chosen band. The score also accounts for how cold or hot the remaining hours get, reaching zero per hour at −40 °C (or −27 °C on Dr. Li’s curve) and 46 °C, calculated from 2006–2025 monthly 1 °C UTCI distributions.</p></article>
+<article><h3>What do the two numbers mean?</h3><p>The comfort share counts daytime hours in your band. The score also reflects the intensity of cold and heat. The original and Dr. Li’s presets use the published scores for the full 2006–2025 period. Other thermal settings use estimates from monthly UTCI distributions in 1°C bins.</p></article>
 <article><h3>Which urban areas are ranked?</h3><p>The ranking covers 439 urban centres with more than one million residents in the UN’s 2025 estimates. For the 250 areas in mainland China, the 2020 census counted more than one million urban residents across the whole jurisdiction. We assess the climate in the urban area of the government seat.</p></article>
 </div>
 <p class="links"><a href="../method.html#annual-methods">Full method ↗</a><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/v1.4.7/SOURCES.md">Sources and attribution ↗</a></p>

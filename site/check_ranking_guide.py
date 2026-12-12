@@ -35,6 +35,11 @@ def references():
     return city_ids, data
 
 
+def format_score(page, score):
+    return page.evaluate("""value => new Intl.NumberFormat(document.documentElement.lang,
+        {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false}).format(value)""", score)
+
+
 def check_city(page, home, city, data):
     guide = page.locator("#ranking-guide")
     expect(guide).to_be_visible()
@@ -46,9 +51,7 @@ def check_city(page, home, city, data):
         rank, score = records[city]
         assert int(rank) == 1 + sum(value > score for _, value in records.values())
         expect(row.locator(".guide-rank")).to_have_text(rank)
-        formatted = page.evaluate("""value => new Intl.NumberFormat(document.documentElement.lang,
-            {minimumFractionDigits: 1, maximumFractionDigits: 1, useGrouping: false}).format(value)""", score)
-        expect(row.locator(".guide-score")).to_have_text(formatted)
+        expect(row.locator(".guide-score")).to_have_text(format_score(page, score))
         link = row.locator("a.guide-open")
         expect(link).to_be_visible()
         links[key] = link.evaluate("a => a.href")
@@ -65,6 +68,27 @@ def check_city(page, home, city, data):
     return links
 
 
+def check_pair(page, home, data):
+    guide = page.locator("#ranking-guide")
+    expect(guide.locator("#guide-city")).to_have_value(SHANGHAI)
+    expect(guide.locator("#guide-city2")).to_have_value(KUNMING)
+    expect(guide.locator(".guide-comparison")).to_have_count(12)
+    assert parse_qs(urlsplit(page.url).query) == {"city": [SHANGHAI], "city2": [KUNMING]}, page.url
+    assert urlsplit(page.url).fragment == "ranking-guide", page.url
+    for key, records in data.items():
+        row = guide.locator(f'[data-guide-key="{key}"]')
+        for city in (SHANGHAI, KUNMING):
+            rank, score = records[city]
+            link = row.locator(f'a.guide-comparison[data-city="{city}"]')
+            expect(link).to_be_visible()
+            expect(link.locator("strong")).to_have_text(rank)
+            expect(link.locator("span[data-label]")).to_have_text(format_score(page, score))
+            path = {"original": "./", "li13": "li-13/"}.get(key, "outdoor.html?profile=" + key)
+            assert link.evaluate("a => a.href") == urljoin(home, path) + "#city-" + city
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
+    assert guide.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), page.url
+
+
 def check_destinations(page, lang, links):
     """Resolve all six links and check where the selected city actually opens."""
     for key, url in links.items():
@@ -76,7 +100,8 @@ def check_destinations(page, lang, links):
         else:
             mode = "comfort" if key.startswith("comfort-") else "windows"
             expect(page.locator(f'#out-mode [data-mode="{mode}"]')).to_have_attribute("aria-pressed", "true")
-            expect(page.locator("#profile")).to_have_value(key.removeprefix("comfort-"))
+            expect(page.locator('.annual-purposes a[aria-current="page"]')).to_have_attribute(
+                "data-annual-switch", "relocation" if key.endswith("relocation") else "outdoor")
             expect(page.locator(f"#out-details-{KUNMING}")).to_be_visible()
         assert urlsplit(page.url).fragment == f"city-{KUNMING}", page.url
         back = page.locator("dialog[open] .guide-link, .out-detail-content .guide-link")
@@ -104,8 +129,8 @@ def check(browser, base):
             assert len(options) == len(city_ids) and set(options) == city_ids, lang
             packed = page.locator("#guide-data").evaluate("el => JSON.parse(el.textContent).cities")
             assert set(packed) == city_ids
-            for cid, (name, english, values) in packed.items():
-                assert name and english
+            for cid, (name, aliases, values) in packed.items():
+                assert name and aliases
                 for key, (rank, score) in zip(SOURCES, values, strict=True):
                     source_rank, source_score = data[key][cid]
                     assert rank == int(source_rank) and abs(score-source_score) < 1e-8, (key, cid)
@@ -119,14 +144,34 @@ def check(browser, base):
                 page.set_viewport_size({"width": width, "height": 820})
                 picker.select_option(city)
                 check_city(page, home, city, data)
+            page.goto(home + "method.html?choose=1#ranking-guide")
+            expect(picker).to_have_value("")
+            expect(page.locator("#guide-table")).to_be_hidden()
+            page.locator("#guide-query").fill("Shanghai 310000")
+            check_city(page, home, SHANGHAI, data)
+            page.locator("#guide-add").click()
+            expect(page.locator("#guide-city2")).to_have_value("")
+            page.locator("#guide-query2").fill(SHANGHAI)
+            expect(page.locator("#guide-empty2")).to_be_visible()
+            check_city(page, home, SHANGHAI, data)
+            page.locator("#guide-query2").fill("云南 昆明")
+            check_pair(page, home, data)
+            page.locator("#guide-copy").click()
+            page.reload()
+            for width in [390, 768, 1280, 320]:
+                page.set_viewport_size({"width": width, "height": 820})
+                check_pair(page, home, data)
             page.locator(".language-menu summary").click()
             page.locator(f'[data-language="{other}"]').click()
             expect(page.locator("html")).to_have_attribute("lang", other)
+            check_pair(page, base + LOCALES[other]["path"], data)
+            page.locator("#guide-remove").click()
+            assert "city2" not in parse_qs(urlsplit(page.url).query)
             check_city(page, base + LOCALES[other]["path"], SHANGHAI, data)
             assert parse_qs(urlsplit(page.url).query).get("city") == [SHANGHAI], page.url
             assert urlsplit(page.url).fragment == "ranking-guide", page.url
             check_destinations(page, lang, links)
-            print(lang, "verified 689 city options, six annual comparisons and links at 320/390/1280px")
+            print(lang, "verified 689 cities, single and paired comparisons at 320/390/768/1280px")
         assert not errors, errors
 
 

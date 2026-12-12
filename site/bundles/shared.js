@@ -52,6 +52,41 @@ function searchablePlace(row) {
   }
   return searchById.get(row.city_id);
 }
+// Every ranking uses the same case- and accent-insensitive, all-terms search.
+let lastQuery, searchTerms;
+function matchesSearch(index, query) {
+  if (lastQuery !== query) {
+    lastQuery = query;
+    searchTerms = fold(query.trim()).split(/\s+/u).filter(Boolean);
+  }
+  return searchTerms.every(term => index.includes(term));
+}
+function updateGuideCity(cityId) {
+  // Update only the page entry point. Each city dialog supplies its own ID.
+  const link = document.querySelector(".intro .guide-link, .hero .guide-link");
+  if (!link) return;
+  const target = new URL(link.href);
+  target.search = "";
+  if (cityId) target.searchParams.set("city", cityId);
+  else target.searchParams.set("choose", "1");
+  target.hash = "ranking-guide";
+  link.href = target.href;
+  if (cityId && places?.cities[cityId]) {
+    const city = localized(places.cities[cityId].names);
+    link.title = tr("guideFor", {city});
+    link.setAttribute("aria-label", link.title);
+  } else {
+    link.removeAttribute("title");
+    link.removeAttribute("aria-label");
+  }
+}
+function focusResults() {
+  const table = document.getElementById("rows")?.closest("table");
+  if (!table) return;
+  table.tabIndex = -1;
+  table.focus({preventScroll:true});
+  table.scrollIntoView({block:"start", inline:"nearest", behavior:"instant"});
+}
 function updateLanguageLinks() {
   for (const link of document.querySelectorAll("[data-language],[data-annual-switch],[data-preserve-filter]")) {
     const target = new URL(link.href);
@@ -67,13 +102,25 @@ function updateLanguageLinks() {
       continue;
     }
     target.search = location.search;
+    if (link.dataset.annualSwitch === "thermal") {
+      target.hash = "rankings";
+      link.href = target.href;
+      continue;
+    }
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
-      if (link.dataset.annualSwitch !== "outdoor") {
+      const mode = target.searchParams.get("profile");
+      const wholeDay = mode === "comfort-travel" || mode === "comfort-relocation";
+      if (link.dataset.annualSwitch !== "outdoor" || !wholeDay) {
         for (const k of ["profile", "month", "time", "rain"]) target.searchParams.delete(k);
       }
+      if (link.dataset.annualSwitch === "relocation") {
+        target.searchParams.set("profile", wholeDay ? "comfort-relocation" : "relocation");
+      } else if (link.dataset.annualSwitch === "outdoor" && wholeDay) {
+        target.searchParams.set("profile", "comfort-travel");
+      }
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
+        for (const k of ["unit", "display", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;
@@ -84,6 +131,7 @@ function saveState(url) {
   history.replaceState(null, "", url);
   updateLanguageLinks();
 }
+updateGuideCity(null);
 updateLanguageLinks();
 window.addEventListener("hashchange", updateLanguageLinks);
 window.addEventListener("pageshow", updateLanguageLinks);
@@ -574,6 +622,20 @@ const explorerUI = (() => {
         event.clientY < rect.top || event.clientY > rect.bottom) hideCity();
   });
   let cityTextRequest;
+  // The month calendar and the dialog share this file. A failed request can be retried.
+  const cityRequests = new Map();
+  function cityData(id) {
+    if (!cityRequests.has(id)) {
+      const pending = fetch(asset("site/city-data/v1.4.4/"+encodeURIComponent(id)+".json"))
+        .then(response => {
+          if (!response.ok) throw Error("City data unavailable");
+          return response.json();
+        }).catch(error => { cityRequests.delete(id); throw error; });
+      if (cityRequests.size >= 12) cityRequests.delete(cityRequests.keys().next().value);
+      cityRequests.set(id, pending);
+    }
+    return cityRequests.get(id);
+  }
   function cityText() {
     if (!cityTextRequest) {
       cityTextRequest = fetch(asset(document.documentElement.dataset.cityCatalog)).then(response => {
@@ -622,16 +684,12 @@ const explorerUI = (() => {
     close.focus({preventScroll:true});
     if (!document.querySelector("link[data-city-style]")) {
       const css = document.createElement("link");
-      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=outdoor2");
+      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=rank3");
       css.dataset.cityStyle = ""; css.onerror = () => css.remove();
       document.head.append(css);
     }
-    const file = fetch(asset("site/city-data/v1.4.4/"+id+".json")).then(response => {
-      if (!response.ok) throw Error("City data unavailable");
-      return response.json();
-    });
     const modulePath = asset(document.documentElement.dataset.cityModule);
-    Promise.all([import(modulePath), file, cityText()]).then(([detail, data, labels]) => {
+    Promise.all([import(modulePath), cityData(id), cityText()]).then(([detail, data, labels]) => {
       if (generation !== cityGeneration) return;
       body.setAttribute("aria-busy","false");
       detail.render(body, row, data, labels);
@@ -649,6 +707,7 @@ const explorerUI = (() => {
   function cityLink(cell, row) {
     const old = cell.querySelector(".city,.city-link,b");
     if (!old) return;
+    const select = old.onclick;
     const link = document.createElement("a");
     link.className = "city-link";
     link.href = "#city-"+row.city_id;
@@ -658,6 +717,8 @@ const explorerUI = (() => {
     link.onclick = event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      // Retain the monthly calendar selection when enhancing the city button.
+      if (select) select();
       history.pushState({cityDialog:link.hash},"",link.hash);
       updateLanguageLinks();
       syncCity();
@@ -676,9 +737,9 @@ const explorerUI = (() => {
     const headers=[...table.tHead.rows[0].cells].filter(h=>!h.hidden && h.dataset.field!=="exposure");
     const rendered=table.tBodies[0].rows;
     for (const [i,row] of rows.entries()) {
-      const tr=rendered[i], fields={};
+      const line=rendered[i], fields={};
       headers.forEach((h,index)=>{
-        const cell=tr.cells[index], key=h.dataset.field;
+        const cell=line.cells[index], key=h.dataset.field;
         cell.dataset.field=key;
         fields[key]=cell;
       });
@@ -701,13 +762,14 @@ const explorerUI = (() => {
       const num=Number(row.comfort_score);
       rawContents(fields.score);
       const score=span("visual-value",rankingGraphic.formatScore(num));
+      let digits=6;
       if (num<100 && decimal(num,2)===decimal(100,2)) {
-        let digits=6;
         while(digits<14 && decimal(num,digits)===decimal(100,digits)) digits++;
         score.append(span("precise-score",decimal(num,digits)));
       }
+      fields.score.title = tr("scorePrecision", {score:decimal(num,digits)});
       fields.score.append(score);
-      tr.append(composition(row));
+      line.append(composition(row));
     }
     syncCity();
     if (scoped && sample) {
@@ -717,7 +779,7 @@ const explorerUI = (() => {
       rankingGraphic.addPlaceFlag(scope,sample);
     }
   }
-  return {present};
+  return {present, cityData};
 })();
 ;
 // The source CSV includes quoted names containing commas and doubled quotes.

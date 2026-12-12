@@ -25,6 +25,29 @@ def read_rows(path):
         return list(csv.DictReader(stream))
 
 
+def check_changes(row, base_key, thermal, outdoor, score, air=None):
+    """Check signed score changes against CSV stages, including air-quality gains."""
+    title = row.evaluate("(_, n) => tr('scorePrecision', {score: decimal(n, 6)})", score)
+    expect(row.locator(".out-score")).to_have_attribute("title", title)
+    blend = 0.8 * outdoor + 0.2 * air if air is not None else outdoor
+    expected = {base_key: thermal, "rain": outdoor - thermal}
+    if air is not None:
+        expected["pollution"] = blend - outdoor
+    expected["height"] = score - blend
+    parts = row.locator(".out-changes > div")
+    expect(parts).to_have_count(len(expected))
+    values = parts.evaluate_all("""els => els.map(el => [
+        el.dataset.change, el.querySelector("dd").textContent.replace(",", ".")
+    ])""")
+    assert [key for key, value in values] == list(expected), values
+    for key, value in values:
+        assert len(value.partition(".")[2]) == 2, values
+        assert abs(float(value) - expected[key]) <= 0.005001, (values, expected)
+        if key != base_key and float(value) > 0:
+            assert value.startswith("+"), values
+    assert abs(sum(float(value) for _, value in values) - score) <= len(values) * 0.005001, values
+
+
 def check_slices():
     """Compare every value in the browser files with the canonical CSVs."""
     def columns(name):
@@ -99,13 +122,12 @@ def check(browser, base, source, intercept):
                 for rain in ("dry", "shower", "light"):
                     page.locator("#rain").select_option(rain)
                     key = "travel_"+time+"_"+rain
-                    expected_score = page.evaluate("n=>decimal(n,1)", float(july[key]))
+                    expected_score = page.evaluate("n=>decimal(n,2)", float(july[key]))
                     expect(row.locator(".out-score")).to_have_text(expected_score)
                     rank = 1 + sum(float(item[key]) > float(july[key]) for item in months if item["month"]=="7" and item[key])
                     expect(row.locator("td").first).to_have_text(str(rank))
-                    expect(row.locator(".out-strip i")).to_have_count(3)
-                    losses = row.locator(".out-strip i").evaluate_all("els=>els.map(el=>parseFloat(el.style.width))")
-                    assert abs(sum(losses) + float(july[key]) - 100) < 0.001
+                    check_changes(row, "windowBase", float(july["outdoor_thermal_" + time]),
+                                  float(july["outdoor_" + time + "_" + rain]), float(july[key]))
             row.locator("button").click()
             expect(page.locator(".out-three>div")).to_have_count(3)
             assert page.url.endswith("#city-"+city_id)
@@ -117,13 +139,24 @@ def check(browser, base, source, intercept):
             expect(page.locator("#time")).to_have_value("daylight")
             expect(page.locator("#rain")).to_have_value("light")
             expect(page.locator("#month")).to_have_value("7")
-            page.locator("#profile").select_option("relocation")
+            relocation = page.locator('a[data-annual-switch="relocation"]')
+            assert parse_qs(urlsplit(relocation.get_attribute("href")).query) == {**expected, "profile": ["relocation"]}
+            relocation.click()
+            expect(relocation).to_have_attribute("aria-current", "page")
             expect(page.locator("#month")).to_be_hidden()
             expect(row.locator("td").first).to_have_text(default["rank_relocation"])
-            expect(row.locator(".out-score")).to_have_text(page.evaluate("n=>decimal(n,1)", float(default["relocation"])))
-            expect(row.locator(".out-strip i")).to_have_count(4)
-            losses = row.locator(".out-strip i").evaluate_all("els=>els.map(el=>parseFloat(el.style.width))")
-            assert abs(sum(losses) + float(default["relocation"]) - 100) < 0.001
+            expect(row.locator(".out-score")).to_have_text(page.evaluate("n=>decimal(n,2)", float(default["relocation"])))
+            check_changes(row, "windowBase", float(default["outdoor_thermal_activity"]),
+                          float(default["outdoor_activity_shower"]), float(default["relocation"]),
+                          float(default["air_score"]))
+            switch.click()
+            expect(switch).to_have_attribute("aria-current", "page")
+            expect(page.locator("#month")).to_have_value("7")
+            expect(page.locator("#time")).to_have_value("daylight")
+            expect(page.locator("#rain")).to_have_value("light")
+            expect(row.locator(".out-score")).to_have_text(page.evaluate("n=>decimal(n,2)", float(july["travel_daylight_light"])))
+            relocation.click()
+            expect(row.locator("td").first).to_have_text(default["rank_relocation"])
             assert page.locator("#results a[download]").count() == 2
             row.locator("button").click()
             page.locator(".out-three a").first.click()
@@ -135,6 +168,27 @@ def check(browser, base, source, intercept):
             expect(page.locator(".out-three")).to_be_visible()
             expect(page.locator("#query")).to_have_value("Qujing")
             assert not {"month","profile","environment"} & set(parse_qs(urlsplit(page.url).query))
+        # Keep the selected city for cross-ranking links, including multi-term queries.
+        page.goto(base + "outdoor.html?profile=relocation")
+        guide = page.locator(".intro .guide-link")
+        first = page.locator("#rows tr[data-city-id]").first
+        expect(first).to_be_in_viewport()
+        for action in ("next", "prev"):
+            page.locator("#" + action).click()
+            expect(first).to_be_in_viewport()
+        page.locator("#query").fill("Yunnan Kunming")
+        kunming = next(item for item in annual if item["city_id"] == "530100")
+        expect(page.locator("#rows tr[data-city-id]")).to_have_count(1)
+        expect(first).to_have_attribute("data-city-id", kunming["city_id"])
+        assert parse_qs(urlsplit(guide.get_attribute("href")).query) == {"city": [kunming["city_id"]]}
+        check_changes(first, "windowBase", float(kunming["outdoor_thermal_activity"]),
+                      float(kunming["outdoor_activity_shower"]), float(kunming["relocation"]),
+                      float(kunming["air_score"]))
+        page.locator("#query").fill("Yunnan")
+        expect(page.locator("#rows tr[data-city-id]").nth(1)).to_be_visible()
+        assert parse_qs(urlsplit(guide.get_attribute("href")).query) == {"choose": ["1"]}
+        first.locator("button").click()
+        assert parse_qs(urlsplit(guide.get_attribute("href")).query) == {"city": [first.get_attribute("data-city-id")]}
         # A missing score has no numeric rank; a searchable urban area remains visible.
         missing = next((r for r in annual if not r["relocation"]),None)
         if missing:
@@ -146,6 +200,7 @@ def check(browser, base, source, intercept):
             row = page.locator('#rows tr[data-city-id="'+missing_month["city_id"]+'"]')
             expect(row.locator("td").first).to_have_text("—")
             expect(row.locator(".out-score")).to_have_text("—")
+            assert row.locator(".out-score").get_attribute("title") is None
             expect(page.locator("#out-details-"+missing_month["city_id"])).to_be_visible()
         assert not errors, errors
 

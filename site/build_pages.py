@@ -134,6 +134,25 @@ def metadata(page, lang, title, description, messages):
     return "\n".join(parts)
 
 
+def annual_purposes(doc, page, translate):
+    """Keep the same three destinations above the two methods for each purpose."""
+    menu = doc.select_one(".hero-actions")
+    menu.clear()
+    menu["class"] = ["annual-purposes"]
+    menu["role"] = "group"
+    menu["aria-label"] = translate("annual.purpose")
+    local = "../" if page == "li13" else ""
+    thermal = page in ANNUAL_FILES
+    for key, href, label in [("thermal" if thermal else "index", "#rankings" if thermal else "./", "annual.thermal"),
+                             ("outdoor", local + "outdoor.html", "annual.travel"),
+                             ("relocation", local + "outdoor.html?profile=relocation", "annual.move")]:
+        link = doc.new_tag("a", href=href, attrs={"data-annual-switch":key})
+        link.string = translate(label)
+        if key == ("thermal" if thermal else "outdoor"):
+            link["aria-current"] = "page"
+        menu.append(link)
+
+
 def annual_controls(doc, page, lang, translate, messages):
     subroute = page in ("li13", "custom")
     li13 = page == "li13"
@@ -142,19 +161,19 @@ def annual_controls(doc, page, lang, translate, messages):
     doc.body["data-annual-method"] = "custom" if custom else ("li13" if li13 else "original")
     doc.body["data-locale-root"] = local or "./"
     menu = doc.select_one(".hero-actions")
-    menu.clear()
-    menu["class"] = ["annual-methods"]
-    menu["aria-label"] = translate("li.switchLabel")
-    menu["role"] = "group"
-    for key, href, label in [("index", local or "./", "li.original"),
-                             ("li13", "./" if li13 else local + "li-13/", "li.short"),
-                             ("outdoor", local + "outdoor.html", "nav.outdoor")]:
-        link = doc.new_tag("a", href=href, attrs={"data-annual-switch":key})
-        link.string = translate(label)
-        if key == page:
-            link["aria-current"] = "page"
-        menu.append(link)
     if not custom:
+        methods = doc.new_tag("div", attrs={"class":"annual-methods", "role":"group",
+                                           "aria-label":translate("li.switchLabel")})
+        for key, href, label in [("index", local or "./", "li.original"),
+                                 ("li13", "./" if li13 else "li-13/", "li.short")]:
+            link = doc.new_tag("a", href=href, attrs={"data-annual-switch":key})
+            link.string = translate(label)
+            if key == page:
+                link["aria-current"] = "page"
+            methods.append(link)
+        title = doc.select_one("#rank-title")
+        title["class"] = ["sr"]
+        title.insert_after(methods)
         sublinks = doc.new_tag("div", attrs={"class":"hero-sublinks"})
         compare = doc.new_tag("a", href=local + "method.html#annual-methods", attrs={"class":"compare-methods"})
         compare.string = translate("li.compare")
@@ -174,6 +193,8 @@ def annual_controls(doc, page, lang, translate, messages):
         hero.attrs.pop("aria-labelledby", None)
         map_panel = hero.select_one(".map-panel")
         if map_panel:
+            if lead := map_panel.select_one(".lead"):
+                map_panel.insert_before(lead)
             map_panel.decompose()
         menu.decompose()
         if hero.div:
@@ -203,7 +224,9 @@ def annual_controls(doc, page, lang, translate, messages):
             share_btn.string = messages["custom.shareLink"]
             csv_btn = doc.new_tag("button", type="button", id="custom-csv", attrs={"class":"head-action-btn head-csv-btn", "disabled":""})
             csv_btn.string = translate("custom.csv")
-            actions.extend([share_btn, csv_btn])
+            filtered = doc.new_tag("button", type="button", id="custom-filtered-csv",
+                                   attrs={"class":"head-action-btn head-csv-btn", "hidden":"", "disabled":""})
+            actions.extend([share_btn, filtered, csv_btn])
             head_csv.replace_with(actions)
         for link in doc.select('a[href="method.html"]'):
             link["href"] = "../method.html#annual-methods"
@@ -256,6 +279,8 @@ def build(source, page, lang, places, assets):
     doc = BeautifulSoup(render_template(source, lang), "html.parser")
     if annual_like:
         annual_controls(doc, page, lang, translate, messages)
+    if page in ANNUAL_FILES or page == "outdoor":
+        annual_purposes(doc, page, translate)
     if page != "method":
         local = "../" if page in ("li13", "custom") else ""
         guide = doc.new_tag("a", href=local + "method.html#ranking-guide", attrs={"class":"guide-link"})
@@ -298,6 +323,8 @@ def build(source, page, lang, places, assets):
         styles.append("outdoor")
     if page == "method":
         styles.append("ranking-guide")
+        # A direct link must not briefly show the example city while JS loads.
+        head_script(doc, 'if(location.search) document.documentElement.dataset.guideQuery="1";')
         head_script(doc, json_text(render_guide(doc, lang, places, translate)),
                     type="application/json", id="guide-data")
     if page != "method":
@@ -311,7 +338,7 @@ def build(source, page, lang, places, assets):
         render_first_rows(doc, ROOT / ANNUAL_FILES.get(page, "data/ranking.csv"), lang, places, messages)
         # Never present worldwide default rows as a filtered, paged or data-table result.
         style.string += '\nhtml[data-query] :is(#summary,#rows){visibility:hidden}'
-        keys = ["country","q","page","layout"] + (["environment","low","high","unit","start","end","cw","hw","slope","years"] if page == "custom" else [])
+        keys = ["country","q","page","layout"] + (["environment","low","high","unit","display","start","end","cw","hw","slope","years"] if page == "custom" else [])
         head_script(doc, f'if ({json.dumps(keys)}.some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";')
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]

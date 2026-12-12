@@ -124,6 +124,36 @@ def check_thermal(page, home):
     export(page, "2016-2020")
 
 
+def check_export_scope(page, base):
+    page.goto(base + "custom/?low=13&slope=steep&cw=1.5&hw=0.75")
+    ready(page)
+    filtered = page.locator("#custom-filtered-csv")
+    expect(filtered).to_be_hidden()
+    complete = page.locator("#custom-csv")
+    expect(complete).to_contain_text("689")
+    page.locator("#country").select_option("CHN")
+    page.locator("#next").click()
+    expect(filtered).to_contain_text("250")
+    with page.expect_download() as event:
+        filtered.click()
+    name = event.value.suggested_filename
+    assert "13-26C-steep-cw1.5-hw0.75" in name and name.endswith("-filtered-CHN-250.csv"), name
+    with event.value.path().open(encoding="utf-8", newline="") as stream:
+        matches = list(csv.DictReader(stream))
+    with page.expect_download() as event:
+        complete.click()
+    assert event.value.suggested_filename.endswith("-all-689.csv")
+    with event.value.path().open(encoding="utf-8", newline="") as stream:
+        all_rows = list(csv.DictReader(stream))
+    assert len(all_rows) == 689
+    assert matches == [row for row in all_rows if row["iso3"] == "CHN"]
+    page.locator("#search").fill("Kunming")
+    expect(filtered).to_contain_text("(1)")
+    page.locator("#search").fill("xyz-impossible")
+    expect(filtered).to_be_disabled()
+    expect(complete).to_be_enabled()
+
+
 def check_switch(page, home):
     """Changing mode with an in-flight request must not revive the obsolete table."""
     page.goto(home + "custom/")
@@ -230,6 +260,7 @@ def check(browser, base):
     page = browser.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
     check_thermal(page, base)
+    check_export_scope(page, base)
     check_switch(page, base)
     check_shared_link(page, base + "zh-hans/")
     page.close()

@@ -42,15 +42,45 @@ def wait_custom_ready(page):
     expect(page.locator("#rows tr")).to_have_count(20, timeout=60000)
 
 
+def show_controls(page, selector):
+    control = page.locator(selector).first
+    if not control.is_visible():
+        page.locator(".custom-mobile-toggle").click()
+    expect(control).to_be_visible()
+
+
+def ranking_snapshot(page):
+    return page.evaluate("""() => state.rows.map(r => [
+        String(r.city_id), Number(r.rank), Number(r.comfort_score), r.cold_loss, r.heat_loss,
+        r.cold_fraction, r.neutral_fraction, r.heat_fraction
+    ])""")
+
+
+def check_display_unit(page, unit, expected):
+    show_controls(page, f'[data-unit="{unit}"]')
+    before = page.evaluate("() => state.loadSeq")
+    button = page.locator(f'[data-unit="{unit}"]')
+    button.click()
+    expect(button).to_have_attribute("aria-pressed", "true")
+    assert page.evaluate("() => state.loadSeq") == before
+    assert ranking_snapshot(page) == expected
+
+
 def check(browser, base, screenshot_dir=None):
     hist = load_binary()
     with (ROOT / "data/ranking.csv").open(encoding="utf-8", newline="") as fp:
         base_rows = sorted(csv.DictReader(fp), key=lambda r: int(r["rank"]))
         base_top20 = [r["city_id"] for r in base_rows[:20]]
     with (ROOT / "data/li13/v1/ranking.csv").open(encoding="utf-8", newline="") as fp:
-        li13_top20 = [r["city_id"] for r in sorted(csv.DictReader(fp), key=lambda r: int(r["rank"]))[:20]]
+        li13_rows = sorted(csv.DictReader(fp), key=lambda r: int(r["rank"]))
+        li13_top20 = [r["city_id"] for r in li13_rows[:20]]
+        li13_expected = [[r["city_id"], int(r["rank"]), float(r["comfort_score"]),
+                          float(r["cold_penalty"]) * 100 / 16425, float(r["heat_penalty"]) * 100 / 16425,
+                          float(r["cold_fraction"]), float(r["neutral_fraction"]), float(r["heat_fraction"])]
+                         for r in li13_rows]
 
     ref_warm_f = score_from_hist(hist, (55.0 - 32.0) * 5.0 / 9.0, (85.0 - 32.0) * 5.0 / 9.0)
+    ref_13_standard = score_from_hist(hist, 13.0, 26.0, slope="standard")
     ref_winter = score_from_hist(hist, 15.0, 28.0, slope="steep", cold_weight=1.5, start_month=12, end_month=2)
     h16 = load_binary(YEAR_BLOCKS[2][3])
     h21 = load_binary(YEAR_BLOCKS[3][3])
@@ -85,6 +115,7 @@ def check(browser, base, screenshot_dir=None):
         assert page.locator(".annual-methods").count() == 0
         assert page.locator(".map-panel").count() == 0
         assert page.locator("section.intro").count() == 1
+        show_controls(page, "#custom-low")
         assert page.evaluate("() => [getComputedStyle(document.getElementById('custom-low')).height, getComputedStyle(document.getElementById('custom-high')).height]") == ["28px", "28px"]
 
         for width, height in ((1280, 900), (1024, 768)):
@@ -98,33 +129,75 @@ def check(browser, base, screenshot_dir=None):
                 page.screenshot(path=str(Path(screenshot_dir) / f"custom_{lang.lower()}_{width}.png"))
 
         page.set_viewport_size({"width": 1280, "height": 900})
-        # Test Li-13 preset matches published data/li13/v1/ranking.csv top-20 & caption spacing
+        # Check every published Li-13 rank, score, loss and hour share in both display units.
         page.locator('[data-preset="li13"]').click()
+        assert ranking_snapshot(page) == li13_expected
         assert page.locator("#rows tr").evaluate_all("ns => ns.map(n => n.dataset.cityId)") == li13_top20
         assert page.locator(".rank-delta").count() == 20
         caption = page.locator(".custom-band-caption").first.text_content()
         assert " · " in caption and not any(ch != " " and caption[i:i+2] == "· " for i, ch in enumerate(caption[1:]) if caption[i-1] != " "), caption
-        print(f"[{lang}] default, layout & li13 preset matched published rankings.", flush=True)
+        check_display_unit(page, "F", li13_expected)
+        page.set_viewport_size({"width": 390, "height": 844})
+        picker = page.locator(".custom-preset-picker")
+        expect(picker).to_be_visible()
+        expect(picker).to_have_value("li13")
+        assert "55.4–78.8°F" in picker.locator("option:checked").inner_text().replace(",", ".")
+        picker.select_option("standard")
+        assert page.evaluate("() => state.rows.every(r => r.rankDelta === 0)")
+        picker.select_option("li13")
+        assert ranking_snapshot(page) == li13_expected
+        check_display_unit(page, "C", li13_expected)
+        check_width(page)
+        print(f"[{lang}] default, layout & all published Li-13 scores matched.", flush=True)
 
-    # Test unit toggle F <-> C recomputes live & matches direct URL reload
+    # Switching display units must leave the physical band and ranking intact on reload.
+    page.set_viewport_size({"width": 1280, "height": 900})
     page.goto(base + "custom/", wait_until="domcontentloaded")
     wait_custom_ready(page)
-    page.locator('[data-unit="F"]').click()
+    baseline = ranking_snapshot(page)
+    check_display_unit(page, "F", baseline)
+    f_band = page.locator(".exposure-key small").text_content()
+    assert f_band.startswith("48.2–78.8 °F UTCI"), f_band
+    page.reload(wait_until="domcontentloaded")
     wait_custom_ready(page)
     expect(page.locator('[data-unit="F"]')).to_have_attribute("aria-pressed", "true")
-    f_band = page.locator(".exposure-key small").text_content()
-    assert f_band.startswith("48–79 °F UTCI"), f_band
-    top_after_toggle = page.locator("#rows tr").evaluate_all("ns => ns.map(n => n.dataset.cityId)")
-    toggled_url = page.url
-    page.goto(toggled_url, wait_until="domcontentloaded")
+    assert ranking_snapshot(page) == baseline
+    page.locator('[data-preset="li13"]').click()
+    assert ranking_snapshot(page) == li13_expected
+
+    page.goto(base + "custom/?unit=F&low=55.4&high=78.8&slope=steep", wait_until="domcontentloaded")
     wait_custom_ready(page)
-    assert page.locator("#rows tr").evaluate_all("ns => ns.map(n => n.dataset.cityId)") == top_after_toggle
+    assert ranking_snapshot(page) == li13_expected
+    assert not page.evaluate("() => performance.getEntriesByType('resource').some(r => r.name.includes('.zbin'))")
+
+    page.goto(base + "custom/?low=13", wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    standard13 = ranking_snapshot(page)
+    assert [int(row[0]) for row in standard13] == list(ref_13_standard.city_id)
+    assert all(abs(row[2] - score) < 1e-10 for row, score in zip(standard13, ref_13_standard.comfort_score))
+
+    page.goto(base + "custom/?low=12.5&high=27.5", wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    decimal_band = ranking_snapshot(page)
+    check_display_unit(page, "F", decimal_band)
+    page.reload(wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    expect(page.locator('[data-unit="F"]')).to_have_attribute("aria-pressed", "true")
+    check_display_unit(page, "C", decimal_band)
+    assert page.locator("#custom-low").input_value() == "12.5"
+    assert page.locator("#custom-high").input_value() == "27.5"
+
+    page.goto(base + "custom/?low=12.75&high=27.25", wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    expect(page.locator(".exposure-key small")).to_contain_text("12.75–27.25 °C")
+    assert page.locator("#custom-low").input_value() == "12.75"
+    assert page.locator("#custom-high").input_value() == "27.25"
 
     # Test 55-85 F URL state + reference accuracy + deep-link modal (#3883 Bogotá)
     page.goto(base + "custom/?low=55&high=85&unit=F#city-3883", wait_until="domcontentloaded")
     wait_custom_ready(page)
     expect(page.locator('[data-unit="F"]')).to_have_attribute("aria-pressed", "true")
-    expect(page.locator('[data-preset="warm"]')).to_have_attribute("aria-pressed", "true")
+    expect(page.locator('[data-preset="warm"]')).to_have_attribute("aria-pressed", "false")
     js_ids = page.locator("#rows tr").evaluate_all("ns => ns.map(n => Number(n.dataset.cityId))")
     assert js_ids == list(ref_warm_f.city_id[:20]), (js_ids[:5], list(ref_warm_f.city_id[:5]))
     js_scores = page.locator('#rows tr td[data-field="score"] .visual-value').all_text_contents()
@@ -167,6 +240,14 @@ def check(browser, base, screenshot_dir=None):
             page.wait_for_timeout(200)
             page.screenshot(path=str(Path(screenshot_dir) / "custom_en_55_85F_mobile.png"))
     page.set_viewport_size({"width": 390, "height": 844})
+    warm_f = ranking_snapshot(page)
+    check_display_unit(page, "C", warm_f)
+    page.reload(wait_until="domcontentloaded")
+    wait_custom_ready(page)
+    expect(page.locator('[data-unit="C"]')).to_have_attribute("aria-pressed", "true")
+    check_display_unit(page, "F", warm_f)
+    assert page.locator("#custom-low").input_value() == "55"
+    assert page.locator("#custom-high").input_value() == "85"
     page.locator("#country").select_option("CHN")
     expect(page.locator("#rows tr")).to_have_count(20)
     check_width(page)
@@ -295,6 +376,7 @@ def check(browser, base, screenshot_dir=None):
 
     # Switch dynamically via #custom-years to 2016-2025 (2-block merge) and verify top-20 match Python reference
     page.set_viewport_size({"width": 1280, "height": 900})
+    show_controls(page, "#custom-years")
     page.locator("#custom-years").select_option("2016-2025")
     wait_custom_ready(page)
     page.wait_for_function("() => state.params.years === '2016-2025' && state.rows.length === 689 && state.rows[0].years === '2016-2025'")
@@ -309,6 +391,7 @@ def check(browser, base, screenshot_dir=None):
     expect(err_page.locator("#custom-retry")).to_be_visible(timeout=30000)
     expect(err_page.locator("#custom-low")).to_be_enabled()
     expect(err_page.locator("#custom-csv")).to_be_disabled()
+    show_controls(err_page, '[data-preset="standard"]')
     err_page.locator('[data-preset="standard"]').click()
     wait_custom_ready(err_page)
     err_page.close()

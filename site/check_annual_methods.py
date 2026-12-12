@@ -56,9 +56,21 @@ def check(browser, base):
         expect(page.locator("#annual-methods")).to_contain_text("86,36" if lang == "es" else "86.36")
         for width in (320, 390, 1280):
             page.set_viewport_size({"width":width, "height":800})
-            for url in (method_url, urljoin(home, "li-13/")):
+            for url in (method_url, home, urljoin(home, "li-13/")):
                 page.goto(url)
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (url, width)
+                if url != method_url:
+                    expect(page.locator(".annual-purposes a")).to_have_count(3)
+                    tabs = page.locator(".annual-methods a, .annual-purposes a")
+                    assert tabs.evaluate_all("links => links.every(a => a.scrollWidth <= a.clientWidth+1)"), (url, width)
+        page.goto(urljoin(home, "li-13/?country=CHN&q=Qujing"))
+        page.locator('[data-annual-switch="relocation"]').click()
+        expect(page.locator('[data-annual-switch="relocation"]')).to_have_attribute("aria-current", "page")
+        expect(page.locator('#rows tr[data-city-id="530300"]')).to_have_count(1)
+        expect(page.locator("#month")).to_be_hidden()
+        page.locator('[data-annual-switch="index"]').click()
+        expect(page.locator("#search")).to_have_value("Qujing")
+        assert "profile=" not in page.url
         page.goto(home + "?country=CHN&q=Qujing&layout=data#city-530300")
         pair = page.locator("dialog[open] .annual-pair")
         expect(pair.locator("dl")).to_have_count(3)

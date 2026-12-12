@@ -54,6 +54,12 @@ function current(row, data) {
   if (localCount === 1) stats.append(metric(label("country"),label("only",{country})));
   else stats.append(metric(label("local",{country}),rank(local,row.graphicLocalTie)+" / "+localCount));
   block.append(stats);
+  const precision = el("details",null,"city-score-precision");
+  const num = Number(row.comfort_score);
+  let digits = 6;
+  while (num < 100 && digits < 14 && decimal(num,digits) === decimal(100,digits)) digits++;
+  precision.append(el("summary",tr("scoreHow")), el("p",tr("scorePrecision",{score:decimal(num,digits)})));
+  block.append(precision);
   const info = el("p",null,"city-band-label");
   if (row.environment) {
     const env = row.environment;
@@ -105,6 +111,17 @@ function highest(series) {
   const list = months.length===12 ? label("all") : new Intl.ListFormat(locale,{style:"short",type:"conjunction"}).format(months);
   return list+" · "+rankingGraphic.formatScore(maximum);
 }
+function selectedMonth(row) {
+  return Number(row.calendar_month ?? (row.start_month && Number(row.start_month) === Number(row.end_month) ? row.start_month : 0));
+}
+function withFilters(path) {
+  const url = new URL((document.body.dataset.localeRoot || "./") + path, location.href);
+  const filters = new URLSearchParams(location.search);
+  for (const key of ["country", "q", "layout"]) {
+    if (filters.get(key)) url.searchParams.set(key, filters.get(key));
+  }
+  return url;
+}
 function calendar(row,data) {
   const block = el("section",null,"city-calendar");
   block.append(el("h3",label("comparison")),el("p",label("note"),"city-note"));
@@ -115,15 +132,13 @@ function calendar(row,data) {
   for (const key of ["month","day","dark"]) {
     const header = el("th",label(key)); header.scope="col"; head.append(header);
   }
-  const selMonth = Number(row.calendar_month ?? (row.start_month && Number(row.start_month)===Number(row.end_month) ? row.start_month : 0));
+  const selMonth = selectedMonth(row);
   for (let i=0;i<12;i++) {
     const line=body.insertRow(), head=el("th"), month=monthName(i+1);
     head.scope="row";
     if (selMonth===i+1) line.className="city-selected";
-    const dest = new URL((document.body.dataset.localeRoot || "./")+"monthly.html",location.href);
+    const dest = withFilters("monthly.html");
     dest.searchParams.set("month",i+1); dest.searchParams.set("city",row.city_id);
-    const scope = document.getElementById("country").value;
-    if (scope) dest.searchParams.set("country",scope);
     dest.hash="profile";
     const link=el("a",month); link.href=dest.href; link.setAttribute("aria-label",label("see",{month}));
     head.append(link);line.append(head);
@@ -188,7 +203,7 @@ function pairedAnnual(row, data, pair) {
   for (const [key, score, rank] of [["out.travel","travel_activity_shower","rank_travel"],
                                     ["out.relocation","relocation","rank_relocation"]]) {
     const hasScore = pair[score] != null && String(pair[score]).trim() !== "";
-    scores.append(metric(tr(key), hasScore ? decimal(Number(pair[score]), 1) : "—"));
+    scores.append(metric(tr(key), hasScore ? decimal(Number(pair[score]), 2) : "—"));
     if (hasScore && pair[rank]) {
       scores.lastChild.append(el("small", label("global") + " " + pair[rank] + " / " + cityComparison.totals[rank]));
     }
@@ -200,29 +215,32 @@ function pairedAnnual(row, data, pair) {
     other = existing.cloneNode(true);
   } else {
     other = el("a", tr(targetMethod === "li13" ? "li.short" : "li.original"));
-    const url = new URL((document.body.dataset.localeRoot || "./") + (targetMethod === "li13" ? "li-13/" : ""), location.href);
-    for (const key of ["country","q","layout"]) {
-      const value = new URL(location.href).searchParams.get(key);
-      if (value) url.searchParams.set(key,value);
-    }
+    const url = withFilters(targetMethod === "li13" ? "li-13/" : "");
     url.hash = location.hash;
     other.href = url.href;
   }
-  const env = el("a",tr("nav.outdoor"));
-  const url = new URL((document.body.dataset.localeRoot || "./")+"outdoor.html",location.href);
-  for (const key of ["country","q","layout"]) {
-    const val = new URL(location.href).searchParams.get(key);
-    if (val) url.searchParams.set(key,val);
-  }
+  const env = el("a",tr("cityTravelAnnual"));
+  const url = withFilters("outdoor.html");
   url.hash = "city-"+row.city_id; env.href=url.href;
   const links = el("div", null, "links");
   other.dataset.compareThermal = ""; env.dataset.compareOutdoor = "";
   links.append(other,env);
+  const month = selectedMonth(row);
+  if (month) {
+    const trip = el("a", tr("cityTravelMonth", {month:monthName(month)}));
+    trip.dataset.compareMonth = "";
+    url.searchParams.set("month", month);
+    trip.href = url.href;
+    links.append(trip);
+  }
   const guide = document.querySelector(".guide-link")?.cloneNode(true);
   if (guide) {
     const comparison = new URL(guide.href);
+    comparison.searchParams.delete("choose");
     comparison.searchParams.set("city",row.city_id);
     guide.href = comparison.href;
+    guide.title = tr("guideFor", {city:cityName(row)});
+    guide.setAttribute("aria-label",guide.title);
     links.append(guide);
   }
   block.append(links, el("p",tr("li.originalMonths"),"city-note"));

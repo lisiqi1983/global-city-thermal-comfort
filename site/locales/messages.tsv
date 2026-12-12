@@ -3,7 +3,7 @@ illustratedPoster	Illustrated top 20 (PNG)	Los 20 primeros en un gráfico (PNG)	
 annualCard	Annual top four	Los cuatro primeros del año	全年榜前四名
 loading	Loading rankings…	Cargando la clasificación…	正在加载排名…
 error	The ranking could not be loaded. Reload the page or use the CSV download.	No se pudo cargar la clasificación. Recarga la página o descarga el CSV.	排名加载失败。请刷新页面或下载 CSV。
-worldwide	Worldwide	Todo el mundo	全球
+worldwide	Worldwide	Global	全球
 empty	No matching cities. Try another spelling or clear the filters.	No hay coincidencias. Prueba otra grafía o borra los filtros.	未找到匹配城市，可更换拼写或清除筛选。
 page	Page {n} of {total}	Página {n} de {total}	第 {n} 页，共 {total} 页
 range	{first}–{last} of {total} matching urban areas	Resultados {first}–{last} de {total} áreas urbanas	显示第 {first}–{last} 条，共 {total} 个城市地区
@@ -113,11 +113,11 @@ custom.presetLi13	Dr. Li 13–26°C	Dr. Li 13–26°C	李博士 13–26°C
 custom.presetWarm	Warm 13–29.5°C	Cálido 13–29,5°C	偏暖 13–29.5°C
 custom.presetCool	Cool 7–23°C	Fresco 7–23°C	偏凉 7–23°C
 custom.presetWinter	Winter 15–28°C (Dec–Feb)	Invierno 15–28°C (dic–feb)	暖冬 15–28°C（12–2月）
-custom.presetStandardF	Standard 48–79°F	Estándar 48–79°F	标准 48–79°F
-custom.presetLi13F	Dr. Li 55–79°F	Dr. Li 55–79°F	李博士 55–79°F
-custom.presetWarmF	Warm 55–85°F	Cálido 55–85°F	偏暖 55–85°F
-custom.presetCoolF	Cool 45–73°F	Fresco 45–73°F	偏凉 45–73°F
-custom.presetWinterF	Winter 59–82°F (Dec–Feb)	Invierno 59–82°F (dic–feb)	暖冬 59–82°F（12–2月）
+custom.presetStandardF	Standard 48.2–78.8°F	Estándar 48,2–78,8°F	标准 48.2–78.8°F
+custom.presetLi13F	Dr. Li 55.4–78.8°F	Dr. Li 55,4–78,8°F	李博士 55.4–78.8°F
+custom.presetWarmF	Warm 55.4–85.1°F	Cálido 55,4–85,1°F	偏暖 55.4–85.1°F
+custom.presetCoolF	Cool 44.6–73.4°F	Fresco 44,6–73,4°F	偏凉 44.6–73.4°F
+custom.presetWinterF	Winter 59–82.4°F (Dec–Feb)	Invierno 59–82,4°F (dic–feb)	暖冬 59–82.4°F（12–2月）
 custom.unit	Temperature unit	Unidad de temperatura	温度单位
 custom.comfortBand	Comfort band	Intervalo de confort	舒适温度区间
 custom.lowLimit	Lower comfort limit	Mínimo de confort	舒适区下限
@@ -149,9 +149,9 @@ custom.resetDefaults	Reset to 9–26°C	Restablecer 9–26°C	恢复默认 9–2
 custom.bandReadout	Band: {band} · {period}	Intervalo: {band} · {period}	舒适区 {band} · {period}
 custom.controlsLabel	Ranking settings	Ajustes de la clasificación	排名设置
 custom.utciToggle	Why UTCI differs from air temperature	En qué se diferencia el UTCI del aire	为什么 UTCI 不等于气温？
-custom.deltaKey	vs 9–26 °C yr	vs anual	较全年原版
+custom.deltaKey	vs original	vs. original	较原版
 custom.graphicSteep	Dr. Li cold curve (−27 °C = 0)	Curva fría Dr. Li (−27 °C = 0)	李博士冷侧曲线（−27 °C 为 0 分）
-custom.mobileOptions	Months & scoring	Meses y puntuación	月份与扣分设置
+custom.mobileOptions	Adjust settings	Ajustes	调整条件
 custom.unsupportedBrowser	Your browser does not support built-in gzip decompression for custom calculations.	Tu navegador no admite la descompresión gzip integrada para el cálculo personalizado.	当前浏览器不支持内置 gzip 解压，暂无法运行自定义计算。
 custom.years	Years	Años	分析年份
 custom.yearsAll	2006–2025 (20 yr)	2006–2025 (20 años)	2006–2025（20 年）
@@ -170,9 +170,9 @@ custom.outdoorHint	Rain · Air quality · Elevation	Lluvia · Aire · Altitud	�
 custom.thermalTable	Thermal comfort ranking	Clasificación de confort térmico	体感舒适榜
 custom.outdoorTitle	Outdoor opportunity ranking	Clasificación de oportunidades de salir	出门机会榜
 custom.outdoorHeadline	Days with time for a comfortable outing	Días con tiempo para una salida agradable	有多少天能舒适地出门
-custom.thermalCSV	Thermal CSV ↓	CSV térmico ↓	下载体感榜 CSV ↓
-custom.outdoorCSV	Outdoor CSV ↓	CSV de salidas ↓	下载出门机会榜 CSV ↓
-custom.dateOptions	Years and months	Años y meses	年份与月份
+custom.thermalCSV	Full CSV ({n}) ↓	CSV completo ({n}) ↓	全榜 CSV（{n}）↓
+custom.outdoorCSV	Full CSV ({n}) ↓	CSV completo ({n}) ↓	全榜 CSV（{n}）↓
+custom.dateOptions	Adjust dates	Cambiar fechas	调整时段
 custom.base	Base	Base	基础分
 custom.rain	Rain	Lluvia	降雨
 custom.air	Air quality	Aire	空气质量
@@ -187,3 +187,12 @@ custom.envExample	Between 07:00 and 22:00 local time, each duration counts at mo
 custom.envChanges	How do factors affect the score?	¿Cómo influyen los factores?	各因素如何影响得分？
 custom.envCount	{n} of {total} urban areas have sufficient coverage	{n} de {total} áreas urbanas tienen cobertura suficiente	{total} 个参评城区中有 {n} 个满足数据覆盖要求
 custom.envLoading	Calculating outdoor opportunities…	Calculando las oportunidades de salir…	正在计算出门机会…
+cityTravelMonth	Travel in {month}	Viajes en {month}	{month}旅游榜
+cityTravelAnnual	Year-round travel and relocation	Viajes y residencia todo el año	全年旅游与迁居
+scorePrecision	Score ≈ {score}. Ranks use unrounded scores. Only exact ties share a rank.	Puntuación ≈ {score}. El puesto se calcula antes del redondeo. Solo hay empate si los valores son idénticos.	得分约 {score}。按未舍入得分排名，完全相同才并列。
+custom.filteredCSV	Filtered CSV ({n}) ↓	CSV filtrado ({n}) ↓	筛选 CSV（{n}）↓
+custom.modified	Custom	Personalizado	自定
+custom.steepShort	Dr. Li’s curve	Curva del Dr. Li	李博士曲线
+custom.estimate	Estimate from 1°C bins	Estimación por intervalos de 1 °C	按 1°C 分档估算
+scoreHow	How are ties decided?	¿Cómo se decide un empate?	同分为什么名次不同？
+guideFor	Compare {city} across all six rankings	Comparar {city} en las seis clasificaciones	对照{city}的六榜名次
