@@ -22,6 +22,12 @@
 .city-dialog .city-key {display:flex;gap:.3rem 1rem;flex-wrap:wrap;margin:.4rem 0 0}
 .city-dialog .city-key>span {font-size:.78rem}
 .city-dialog .city-context .city-note {margin:.5rem 0 0}
+.city-dialog .city-environment {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+.city-dialog .city-environment>div {display:flex;flex-direction:column;justify-content:space-between;padding:.55rem;background:#fffef8;border-radius:6px}
+.city-dialog .city-environment dd {margin-top:.25rem}
+.city-dialog .city-environment .is-up dd {color:#176249}
+.city-dialog .city-environment .is-down dd {color:#964020}
+@media(max-width:550px){.city-dialog .city-environment {grid-template-columns:repeat(2,minmax(0,1fr))}}
 .city-dialog .city-peaks,.city-dialog .city-seasons dl {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .city-dialog .city-peaks>div,.city-dialog .city-seasons dl>div {background:#f1f3e9;padding:.62rem .8rem;border-radius:6px}
 .city-dialog table {width:100%;min-width:0;border-collapse:collapse;margin:.65rem 0 0;table-layout:fixed}

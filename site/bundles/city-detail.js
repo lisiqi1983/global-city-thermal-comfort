@@ -31,14 +31,15 @@ function context(row) {
   if (night) selection = [selected("view"),monthRange(row.start_month,row.end_month)];
   if (kind === "index" && document.body.dataset.annualMethod === "custom" && row.start_month) {
     const parts = [];
-    if (row.years && row.years !== "2006-2025") parts.push(row.years.replace("-", "–"));
+    if (row.years && (row.environment || row.years !== "2006-2025")) parts.push(row.years.replace("-", "–"));
     parts.push(Number(row.start_month) === 1 && Number(row.end_month) === 12
       ? tr("custom.allMonths")
       : monthRange(row.start_month, row.end_month));
     selection = parts;
   }
   const method = document.body.dataset.annualMethod;
-  const title = method === "li13" ? tr("li.title") : method === "custom" ? tr("custom.title") : label(kind === "index" ? "annual" : kind);
+  const title = row.environment ? tr("custom.outdoorTitle") : method === "li13" ? tr("li.title") :
+    method === "custom" ? tr("custom.title") : label(kind === "index" ? "annual" : kind);
   return [title, ...selection,
     night ? label("dark") : label("day")].filter(Boolean).join(" · ");
 }
@@ -48,13 +49,28 @@ function current(row, data) {
   const stats = el("dl",null,"city-stats");
   const rank = (value,tied) => (tied?label("tied")+" ":"")+value;
   const local = row.country_rank ?? row.countryRank ?? row.localRank;
+  const localCount = row.localCount ?? data.count;
   stats.append(metric(label("score"),rankingGraphic.formatScore(Number(row.comfort_score))),
-    metric(label("global"),rank(row.rank,row.graphicWorldTie)+" / 689"));
+    metric(label("global"),rank(row.rank,row.graphicWorldTie)+" / "+(row.worldCount ?? 689)));
   const country = countryName(row);
-  if (data.count === 1) stats.append(metric(label("country"),label("only",{country})));
-  else stats.append(metric(label("local",{country}),rank(local,row.graphicLocalTie)+" / "+data.count));
+  if (localCount === 1) stats.append(metric(label("country"),label("only",{country})));
+  else stats.append(metric(label("local",{country}),rank(local,row.graphicLocalTie)+" / "+localCount));
   block.append(stats);
   const info = el("p",null,"city-band-label");
+  if (row.environment) {
+    const env = row.environment;
+    info.textContent = row.target_band_label + " · " + outdoorLabel(env.mask);
+    const effects = el("dl", null, "city-environment");
+    for (const key of outdoorFields) {
+      const item = metric(tr("custom." + key), outdoorValue(env, key));
+      if (key !== "base" && Math.abs(env[key]) >= .005) {
+        item.className = env[key] > 0 ? "is-up" : "is-down";
+      }
+      effects.append(item);
+    }
+    block.append(info, effects, el("p", tr("custom.envFactors"), "city-note"));
+    return block;
+  }
   info.textContent = label("periods")+" · "+label("band")+" "+(row.target_band_label || ((row.target_low_c ?? 9)+"–"+(row.target_high_c ?? 26)+" °C UTCI"));
   const bar = el("div",null,"exposure-bar"), values = el("div",null,"exposure-key city-key");
   bar.setAttribute("aria-hidden","true");

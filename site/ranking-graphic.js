@@ -84,6 +84,7 @@ const rankingGraphic = (() => {
   }
   function context() {
     const night = kind === "night", seasonal = kind === "seasonal", sample = pageRows[0];
+    const environment = kind === "custom" && sample?.environment;
     let title, period, headline;
     if (kind === "annual" || kind === "li13" || kind === "custom") {
       title = tr(kind === "li13" ? "li.title" : kind === "custom" ? "custom.chartTitle" : "chart.annualTitle");
@@ -91,6 +92,10 @@ const rankingGraphic = (() => {
         ? rangeName(sample.start_month, sample.end_month)
         : tr("chart.fullYear");
       headline = tr(kind === "li13" ? "li.chartHeadline" : kind === "custom" ? "custom.chartHeadline" : "chart.annualHeadline");
+      if (environment) {
+        title = tr("custom.outdoorTitle");
+        headline = tr("custom.outdoorHeadline");
+      }
     } else if (kind === "monthly") {
       title = tr("chart.monthlyTitle");
       period = pick("month");
@@ -108,13 +113,13 @@ const rankingGraphic = (() => {
     const code = el("country").value;
     const scope = code ? countryName(sample) : tr("chart.worldwide");
     const fmtWeight = v => Number(v).toLocaleString(locale);
-    const customWeights = kind === "custom" && sample && (Number(sample.cold_weight) !== 1 || Number(sample.heat_weight) !== 1);
-    return {title,headline,period,scope,code,night,seasonal,
+    const customWeights = kind === "custom" && sample && !environment && (Number(sample.cold_weight) !== 1 || Number(sample.heat_weight) !== 1);
+    return {title,headline,period,scope,code,night,seasonal,environment,
       years:kind === "custom" && sample?.years ? sample.years.replace("-", "–") : "2006–2025",
       limits:seasonal ? sample.target_low_c+"–"+sample.target_high_c : kind === "custom" && sample ? sample.target_low_c+"–"+sample.target_high_c : kind === "li13" ? "13–26" : "9–26",
       bandLabel:kind === "custom" && sample ? sample.target_band_label : "",
       bandSlug:kind === "custom" && sample ? sample.band_slug : "",
-      steepCold:kind === "custom" && sample && sample.cold_slope === "steep",
+      steepCold:kind === "custom" && sample && !environment && sample.cold_slope === "steep",
       localMonths:seasonal || (night && el("view").value.startsWith("local-")),
       weights:seasonal || customWeights ? tr("chart.coldLoss")+" ×"+fmtWeight(sample.cold_weight)+" / "+tr("chart.heatLoss")+" ×"+fmtWeight(sample.heat_weight) : ""};
   }
@@ -176,7 +181,9 @@ const rankingGraphic = (() => {
       }
       ctx.restore();
     }
-    const citySize=compact?31:37, metaSize=compact?21:25, cityWidth=405;
+    const outdoor=info.environment;
+    const citySize=compact?31:outdoor?33:37, metaSize=compact?21:outdoor?23:25;
+    const cityWidth=outdoor ? (compact?375:283) : 405;
     const items=rows.map(r=>{
       const subtitle=info.code ? [] : [countryName(r)];
       if (r.province) {
@@ -188,10 +195,12 @@ const rankingGraphic = (() => {
       if (info.localMonths) subtitle.push(rangeName(r.start_month,r.end_month));
       const metaWidth=cityWidth-(info.code?0:45);
       const city=wrapped(cityName(r),citySize,cityWidth,600), meta=wrapped(subtitle.join(" · "),metaSize,metaWidth,400);
-      return {r,city,meta,parts:fractions(r),
+      return {r,city,meta,parts:outdoor ? null : fractions(r),
         height:compact?74:Math.max(99,city.length*42+meta.length*29+25)};
     });
-    const top=compact?245:386, footer=compact?81:168;
+    const notes=outdoor && !compact ? wrapped(tr("custom.envFactors"),22,width-104,450) : [];
+    const notesHeight=notes.length*29;
+    const top=compact?245:386, footer=compact?81:168+notesHeight;
     canvas.width=width; canvas.height=compact?630:top+items.reduce((n,i)=>n+i.height,0)+footer;
     const H=canvas.height, edge=compact?46:52, header=compact?165:268, end=width-edge;
     box(0,0,width,H,colors.paper);box(0,0,width,header,colors.ink);
@@ -203,9 +212,14 @@ const rankingGraphic = (() => {
     const scopeOffset=info.code && pageRows.some(flagCode)?flag(info.code,edge,scopeY,compact?36:42):0;
     label(edge+scopeOffset,scopeY,info.scope+"   /   "+info.period,compact?25:32,colors.gold,500,"left",width-245-scopeOffset);
     clock(end-(compact?59:73),compact?103:165,compact?40:59);
-    const local=info.code!=="", rankX=edge, nameX=compact?144:148, scoreX=compact?707:669, barX=compact?761:710, bw=end-barX;
+    const local=info.code!=="", rankX=edge, nameX=compact?144:148;
+    const scoreX=outdoor ? (compact?675:568) : (compact?707:669);
+    const barX=outdoor ? (compact?700:591) : (compact?761:710), bw=end-barX;
+    const column=outdoor ? bw/outdoorFields.length : 0;
     const countLabel=tr("chart.cities");
-    const sample=local?info.scope+" "+groupSize+"  /  "+tr("chart.world")+" 689":tr("chart.worldwide")+" 689 "+countLabel;
+    const worldCount=rows[0].worldCount ?? 689, localCount=rows[0].localCount ?? groupSize;
+    const sample=local ? info.scope+" "+localCount+"  /  "+tr("chart.world")+" "+worldCount :
+      tr("chart.worldwide")+" "+worldCount+" "+countLabel;
     const listing=(first+1)+"–"+(first+rows.length)+" / "+matches;
     const hours=info.night?tr("chart.nightHours"):
       tr("chart.dayHours");
@@ -216,9 +230,8 @@ const rankingGraphic = (() => {
     const legendY=top-(compact?21:27), small=compact?19:23;
     label(rankX,legendY,local?tr("chart.local"):tr("chart.rank"),small,colors.muted,600);
     label(nameX,legendY,tr("chart.cityArea"),small,colors.muted,600);
-    label(scoreX,legendY,tr("chart.scoreOutOf100"),small,colors.muted,600,"right");
-    const names=[tr("chart.cold"),tr("chart.band"),tr("chart.hot")];
-    const palette=[coldFill(ctx),colors.middle,colors.hot];
+    label(scoreX,legendY,tr("chart.scoreOutOf100"),small,colors.muted,600,"right",outdoor?130:undefined);
+    const palette=outdoor ? [] : [coldFill(ctx),colors.middle,colors.hot];
     function keyedValue(i, y, value, size, weight) {
       font(size,weight);
       const labelWidth=Math.min(ctx.measureText(value).width,bw/3-18);
@@ -229,7 +242,12 @@ const rankingGraphic = (() => {
       }
       label(left+15,y,value,size,colors.ink,weight,"left",bw/3-18);
     }
-    names.forEach((name,i)=>keyedValue(i,legendY,name,small,600));
+    if (outdoor) {
+      outdoorFields.forEach((key,i)=>label(barX+column*(i+.5),legendY,tr("custom."+key),
+        compact?18:21,colors.muted,600,"center",column-7));
+    } else {
+      [tr("chart.cold"),tr("chart.band"),tr("chart.hot")].forEach((name,i)=>keyedValue(i,legendY,name,small,600));
+    }
     let y=top;
     for (const [idx,item] of items.entries()) {
       const {r,parts,height,city,meta}=item;
@@ -252,14 +270,23 @@ const rankingGraphic = (() => {
       }
       const value=Number(r.comfort_score);
       const nearMax=value<100 && fmt(value,2)===fmt(100,2);
-      label(scoreX,nearMax?dataY:mid,score(value),compact?35:40,colors.ink,650,"right",145);
+      label(scoreX,nearMax?dataY:mid,score(value),compact?35:40,colors.ink,650,"right",outdoor?130:145);
       if(nearMax) {
         let digits=6;
         while(digits<14 && fmt(value,digits)===fmt(100,digits)) digits++;
-        label(scoreX,mid+(compact?22:26),fmt(value,digits),compact?18:21,colors.muted,500,"right",145);
+        label(scoreX,mid+(compact?22:26),fmt(value,digits),compact?18:21,colors.muted,500,"right",outdoor?130:145);
       }
-      strip(barX,dataY-(compact?9:12),bw,compact?18:25,parts);
-      parts.forEach((value,i)=>keyedValue(i,dataY+(compact?23:32),pct(value)+"%",compact?19:24,500));
+      if (outdoor) {
+        outdoorFields.forEach((key,i)=>{
+          const adjustment=r.environment[key];
+          const color=key==="base" ? colors.ink : Math.abs(adjustment)<.005 ? colors.muted :
+            adjustment>0 ? colors.middle : "#964020";
+          label(barX+column*(i+.5),mid,outdoorValue(r.environment,key),compact?24:26,color,550,"center",column-7);
+        });
+      } else {
+        strip(barX,dataY-(compact?9:12),bw,compact?18:25,parts);
+        parts.forEach((value,i)=>keyedValue(i,dataY+(compact?23:32),pct(value)+"%",compact?19:24,500));
+      }
       y+=height;
     }
     const fy=H-footer;box(0,fy,width,footer,"#e5eadd");
@@ -270,14 +297,16 @@ const rankingGraphic = (() => {
     const bandDetail=info.bandLabel
       ? bandType+" "+info.bandLabel+(info.steepCold ? "  ·  "+tr("custom.graphicSteep") : "")
       : bandType+" "+info.limits+" °C"+tr("chart.utci");
-    const band=valid+"  ·  "+bandDetail+(info.weights?"  ·  "+info.weights:"");
+    const band=outdoor ? info.bandLabel+"  ·  "+outdoorLabel(outdoor.mask)
+      : valid+"  ·  "+bandDetail+(info.weights?"  ·  "+info.weights:"");
     const credit="Global City Thermal Comfort contributors  ·  CC BY 4.0  ·  flag-icons (MIT)";
     if(!compact) {
       label(edge,fy+29,band,25,colors.ink,600,"left",width-2*edge);
-      label(edge,fy+63,ruleText,23,colors.ink,450);
-      label(edge,fy+103,credit,23,colors.muted,450);
+      notes.forEach((line,i)=>label(edge,fy+60+i*29,line,22,colors.ink,450,"left",width-2*edge));
+      label(edge,fy+63+notesHeight,ruleText,23,colors.ink,450);
+      label(edge,fy+103+notesHeight,credit,23,colors.muted,450);
       const route = kind === "li13" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"li-13/" : kind === "custom" ? (locale === "en" ? "" : locale.toLowerCase()+"/")+"custom/" : "";
-      label(edge,fy+139,"lisiqi1983.github.io/global-city-thermal-comfort/"+route,23,colors.muted,450);
+      label(edge,fy+139+notesHeight,"lisiqi1983.github.io/global-city-thermal-comfort/"+route,23,colors.muted,450);
     } else {
       label(edge,fy+16,band,19,colors.ink,600,"left",width-2*edge);
       label(edge,fy+39,ruleText,18,colors.ink,450);
@@ -285,7 +314,7 @@ const rankingGraphic = (() => {
     }
     label(end,compact?fy+63:fy+139,tr("chart.data")+" v"+editions[kind]+"  /  "+tr("chart.art")+" "+panel.dataset.artEdition,
       compact?17:21,colors.muted,500,"right");
-    canvas.setAttribute("aria-label",info.title+" · "+info.period+" · "+sample+" · "+listing);
+    canvas.setAttribute("aria-label",info.title+" · "+info.period+" · "+sample+" · "+listing+(outdoor?" · "+band:""));
   }
   const canvas=panel.querySelector("canvas");
   function refresh(rows, start, total, size) {

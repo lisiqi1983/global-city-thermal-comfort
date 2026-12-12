@@ -4,22 +4,17 @@ import csv
 from functools import partial
 from http.server import ThreadingHTTPServer
 from threading import Thread
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
-from check_outdoor_custom import Quiet, ROOT
+from check_outdoor_custom import (BOXES, OUTDOOR, ROWS, THERMAL, Quiet, ROOT,
+                                  check_mode, check_order, export_outdoor, wait_results as ready)
 from i18n import LOCALES
 
 
 ALL = "2006-2025"
 RECENT = "2021-2025"
-
-
-def ready(page):
-    expect(page.locator("#custom-csv")).to_be_enabled()
-    expect(page.locator("#custom-status")).not_to_have_attribute("aria-busy", "true")
-    expect(page.locator("#rows tr[data-city-id]")).to_have_count(20)
 
 
 def export(page, years):
@@ -67,6 +62,9 @@ def select_years(page, years):
 
 
 def pending_years(page):
+    expect(page.locator(ROWS)).to_have_count(0)
+    expect(page.locator(THERMAL)).to_be_enabled()
+    expect(page.locator(OUTDOOR)).to_be_enabled()
     expect(page.locator("#custom-status")).to_have_attribute("aria-busy", "true")
     expect(page.locator("#custom-status")).to_be_visible()
     expect(page.locator("#custom-csv")).to_be_disabled()
@@ -126,48 +124,75 @@ def check_thermal(page, home):
     export(page, "2016-2020")
 
 
+def check_switch(page, home):
+    """Changing mode with an in-flight request must not revive the obsolete table."""
+    page.goto(home + "custom/")
+    ready(page)
+    check_mode(page, None)
+    baseline = export(page, ALL)
+    pending = pause(page, f"opportunities-{ALL}.zbin")
+    page.locator(OUTDOOR).click()
+    pending_years(page)
+    expect(page.locator("#custom-environment")).to_be_visible()
+    expect(page.locator(BOXES)).to_have_count(3)
+    expect(page.locator(BOXES).first).to_be_enabled()
+    page.locator(THERMAL).click()
+    ready(page)
+    check_mode(page, None)
+    assert export(page, ALL) == baseline
+    route = pending.pop()
+    if not route.request.failure:
+        route.abort()
+    ready(page)
+    expect(page.locator("#custom-retry")).not_to_be_visible()
+    assert export(page, ALL) == baseline
+
+    # Reverse the race and let the obsolete thermal request succeed.
+    pending = pause(page, f"utci-{RECENT}.zbin")
+    select_years(page, RECENT)
+    pending_years(page)
+    page.locator(OUTDOOR).click()
+    ready(page)
+    check_mode(page, 5)
+    outdoor = export_outdoor(page, 5, RECENT)
+    route = pending.pop()
+    if not route.request.failure:
+        route.continue_()
+        response = route.request.response()
+        if response is not None:
+            response.finished()
+    check_order(page, outdoor[:20])
+    assert export_outdoor(page, 5, RECENT) == outdoor
+
+
 def check_panel(page, home):
     requested = []
     page.on("request", lambda req: requested.append(urlsplit(req.url).path))
     page.goto(home + "custom/")
     ready(page)
-    panel = page.locator("#custom-environment")
-    panel.locator("summary").click()
-    boxes = panel.locator('input[type="checkbox"]')
-    expect(boxes).to_have_count(3)
-    expect(boxes.first).to_be_disabled()
-    align = panel.locator(":scope > button")
-    expect(align).to_be_visible()
+    check_mode(page, None)
     assert not any(p.endswith("outdoor-custom.js") or "/outdoor-v1/" in p for p in requested)
-    align.click()
-    expect(boxes.first).to_be_enabled()
-    expect(panel.locator("tbody tr[data-city-id]")).to_have_count(10)
+    page.locator(OUTDOOR).click()
     ready(page)
+    check_mode(page, 5)
+    boxes = page.locator(BOXES)
     assert boxes.evaluate_all("""items => items.every(box => {
       const bounds = box.getBoundingClientRect();
       return bounds.width >= 16 && bounds.width <= 26 && bounds.height >= 16 && bounds.height <= 26 &&
         box.closest("label").getBoundingClientRect().height >= 32;
     })""")
-    thermal = pause(page, f"utci-{RECENT}.zbin")
-    outdoor = pause(page, f"opportunities-{RECENT}.zbin")
+    pending = pause(page, f"opportunities-{RECENT}.zbin")
     select_years(page, RECENT)
     pending_years(page)
-    status = panel.locator('[role="status"]')
-    expect(status).to_have_attribute("aria-busy", "true")
-    expect(status).to_be_visible()
-    assert status.inner_text().strip()
-    assert thermal and outdoor, "The two data requests should overlap"
-    thermal.pop().continue_()
-    ready(page)
-    expect(status).to_have_attribute("aria-busy", "true")
-    outdoor.pop().continue_()
-    expect(status).not_to_have_attribute("aria-busy", "true")
-    expect(panel.locator("tbody tr[data-city-id]")).to_have_count(10)
+    expect(boxes.nth(1)).to_be_enabled()
     boxes.nth(1).check()
-    expect(panel.locator("tbody tr[data-city-id]")).to_have_count(10)
-    assert parse_qs(urlsplit(page.url).query)["environment"] == ["7"]
+    pending_years(page)
+    pending.pop().continue_()
+    ready(page)
+    check_mode(page, 7)
+    check_order(page, export_outdoor(page, 7, RECENT)[:20])
+    assert not any("/utci-" in path and path.endswith(".zbin") for path in requested)
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
-    assert panel.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), page.url
 
 
 def check_shared_link(page, home):
@@ -177,24 +202,27 @@ def check_shared_link(page, home):
     pending = pause(page, name)
     page.emulate_media(reduced_motion="no-preference")
     page.goto(home + "custom/?environment=7&low=13&slope=steep", wait_until="domcontentloaded")
-    ready(page)
-    panel = page.locator("#custom-environment")
-    status = panel.locator('[role="status"]')
+    pending_years(page)
+    status = page.locator("#custom-status")
     animation = 'el => getComputedStyle(el, "::before").animationName'
-    expect(status).to_have_attribute("aria-busy", "true")
     assert status.evaluate(animation) == "weather-passing"
     page.emulate_media(reduced_motion="reduce")
     assert status.evaluate(animation) == "none"
     assert [p.split("/")[-1] for p in requests if p.endswith(".zbin")] == [name]
     pending.pop().abort()
+    retry = page.locator("#custom-retry")
+    expect(retry).to_be_visible()
     expect(status).to_have_attribute("aria-busy", "false")
-    status.locator("button").click()
-    expect(panel.locator("tbody tr[data-city-id]")).to_have_count(10)
-    expect(status).to_have_attribute("aria-busy", "false")
-    expect(panel.locator("input:checked")).to_have_count(3)
+    expect(page.locator("#custom-csv")).to_be_disabled()
+    expect(page.locator(ROWS)).to_have_count(0)
+    retry.click()
+    ready(page)
+    check_mode(page, 7)
+    expect(retry).not_to_be_visible()
+    check_order(page, export_outdoor(page, 7)[:20])
     page.locator("#search").fill("上海")
-    expect(panel.locator("tbody tr[data-city-id]")).to_have_count(1)
-    expect(page.locator("#rows tr[data-city-id]")).to_have_count(1)
+    expect(page.locator(ROWS)).to_have_count(1)
+    expect(page.locator(ROWS)).to_have_attribute("data-city-id", "310000")
 
 
 def check(browser, base):
@@ -202,6 +230,7 @@ def check(browser, base):
     page = browser.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
     check_thermal(page, base)
+    check_switch(page, base)
     check_shared_link(page, base + "zh-hans/")
     page.close()
     for lang, config in LOCALES.items():
@@ -224,4 +253,4 @@ if __name__ == "__main__":
                 check(browser, f"http://127.0.0.1:{server.server_port}/")
         finally:
             server.shutdown()
-    print("Verified cold start, CSV consistency, delayed responses, retries and the mobile panel.")
+    print("Verified cold start, CSV consistency, delayed responses, retries and single-table mode switches.")
