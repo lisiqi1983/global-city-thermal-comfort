@@ -14,6 +14,10 @@ from i18n import LOCALES
 
 KUNMING = "530100"
 SHANGHAI = "310000"
+QUJING = "530300"
+SHENZHEN = "440300"
+VALENCIA_VE = "3043"
+VALENCIA_ES = "4574"
 SOURCES = {
     "original": ("ranking.csv", "rank", "comfort_score"),
     "li13": ("li13/v1/ranking.csv", "rank", "comfort_score"),
@@ -68,25 +72,157 @@ def check_city(page, home, city, data):
     return links
 
 
-def check_pair(page, home, data):
+def check_matrix(page, home, data, selected):
+    """Check column order, values, highlight, exact URL and each city's link."""
     guide = page.locator("#ranking-guide")
-    expect(guide.locator("#guide-city")).to_have_value(SHANGHAI)
-    expect(guide.locator("#guide-city2")).to_have_value(KUNMING)
-    expect(guide.locator(".guide-comparison")).to_have_count(12)
-    assert parse_qs(urlsplit(page.url).query) == {"city": [SHANGHAI], "city2": [KUNMING]}, page.url
+    expect(guide.locator("a.guide-comparison")).to_have_count(len(SOURCES) * len(selected))
+    params = {"cities": [",".join(selected)]} if len(selected) > 2 else {
+        "city": [selected[0]], "city2": [selected[1]]}
+    assert parse_qs(urlsplit(page.url).query) == params, page.url
     assert urlsplit(page.url).fragment == "ranking-guide", page.url
-    for key, records in data.items():
-        row = guide.locator(f'[data-guide-key="{key}"]')
-        for city in (SHANGHAI, KUNMING):
-            rank, score = records[city]
-            link = row.locator(f'a.guide-comparison[data-city="{city}"]')
-            expect(link).to_be_visible()
-            expect(link.locator("strong")).to_have_text(rank)
-            expect(link.locator("span[data-label]")).to_have_text(format_score(page, score))
-            path = {"original": "./", "li13": "li-13/"}.get(key, "outdoor.html?profile=" + key)
-            assert link.evaluate("a => a.href") == urljoin(home, path) + "#city-" + city
+    chips = guide.locator("#guide-chips button[data-remove]")
+    assert chips.evaluate_all("nodes => nodes.map(n => n.dataset.remove)") == selected
+    # Batch all cells, including those outside the horizontal viewport.
+    matrix = guide.locator("[data-guide-key]").evaluate_all("""rows => rows.map(row => [
+        row.dataset.guideKey, [...row.querySelectorAll('a.guide-comparison')].map(a => [
+            a.dataset.city, a.querySelector('strong').textContent, a.querySelector('span[data-label]').textContent,
+            !!a.closest('.guide-best'), a.href, a.getBoundingClientRect().width
+        ])])""")
+    assert [key for key, cells in matrix] == list(data)
+    for key, cells in matrix:
+        records = data[key]
+        assert [cell[0] for cell in cells] == selected, (key, cells)
+        best = min(int(records[city][0]) for city in selected)
+        scores = page.evaluate("""values => {
+            const format = new Intl.NumberFormat(document.documentElement.lang,
+                {minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false});
+            return values.map(value => format.format(value));
+        }""", [records[city][1] for city in selected])
+        path = {"original": "./", "li13": "li-13/"}.get(key, "outdoor.html?profile=" + key)
+        for (city, rank, score, highlighted, href, width), expected in zip(cells, scores, strict=True):
+            assert width > 0 and rank == records[city][0] and score == expected, (city, key, rank, score)
+            assert highlighted == (int(rank) == best), (city, key, rank, best)
+            assert href == urljoin(home, path) + "#city-" + city, href
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
     assert guide.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), page.url
+    if len(selected) >= 4 and page.viewport_size["width"] <= 390:
+        scroll = guide.locator("#guide-scroll")
+        fits_four = (len(selected) == 4 and page.viewport_size["width"] == 390 and
+                     page.locator("html").get_attribute("lang") == "zh-Hans")
+        assert scroll.evaluate("el => el.scrollWidth <= el.clientWidth") == fits_four
+        last = guide.locator('a.guide-comparison').nth(len(selected) - 1)
+        last.scroll_into_view_if_needed()
+        expect(last).to_be_in_viewport()
+
+
+def check_selection(page, base, lang, other, data):
+    home = base + LOCALES[lang]["path"]
+    query = page.locator("#guide-query")
+    picker = page.locator("#guide-city")
+    add = page.locator("#guide-add")
+    add.click()
+    expect(picker).to_have_value("")
+    query.fill(SHANGHAI)
+    duplicate = page.locator("#guide-empty")
+    expect(duplicate).to_be_visible()
+    expect(duplicate).to_have_text(duplicate.get_attribute("data-duplicate"))
+    assert parse_qs(urlsplit(page.url).query) == {"city": [SHANGHAI]}
+    query.fill("云南 昆明")
+    expect(picker).to_have_value(KUNMING)
+    add.click()
+    pair = [SHANGHAI, KUNMING]
+    check_matrix(page, home, data, pair)
+    expect(query).to_have_value("")
+    query.fill("Shenzhen")
+    query.press("Enter")
+    query.fill("Qujing")
+    add.click()
+    selected = pair + [SHENZHEN, QUJING]
+    page.set_viewport_size({"width": 390, "height": 844})
+    check_matrix(page, home, data, selected)
+
+    # Both cities must be selectable, but never silently choose between namesakes.
+    query.fill("Valencia")
+    expect(picker).to_have_value("")
+    for city in [VALENCIA_ES, VALENCIA_VE]:
+        expect(picker.locator(f'option[value="{city}"]')).to_have_count(1)
+    query.press("Enter")
+    check_matrix(page, home, data, selected)
+    picker.select_option(VALENCIA_ES)
+    add.click()
+    query.fill("Valencia VEN")
+    expect(picker).to_have_value(VALENCIA_VE)
+    add.click()
+    selected += [VALENCIA_ES, VALENCIA_VE]
+    query.fill(QUJING)
+    expect(page.locator("#guide-empty")).to_be_visible()
+    query.press("Enter")
+    page.locator("#guide-cancel").click()
+    check_matrix(page, home, data, selected)
+
+    page.locator("#guide-copy").click()
+    page.wait_for_function("() => window.guideCopiedUrl === location.href")
+    shared = page.evaluate("window.guideCopiedUrl")
+    page.goto("about:blank")
+    page.goto(shared)
+    for width in [390, 768, 1280, 320]:
+        page.set_viewport_size({"width": width, "height": 820})
+        check_matrix(page, home, data, selected)
+    page.locator(".language-menu summary").click()
+    page.locator(f'[data-language="{other}"]').click()
+    expect(page.locator("html")).to_have_attribute("lang", other)
+    home = base + LOCALES[other]["path"]
+    check_matrix(page, home, data, selected)
+
+    # Removing the first or a middle column keeps the other cities in their original order.
+    for city in [SHANGHAI, QUJING, VALENCIA_ES, VALENCIA_VE]:
+        page.locator(f'#guide-chips button[data-remove="{city}"]').click()
+        selected.remove(city)
+        check_matrix(page, home, data, selected)
+    page.reload()  # Legacy two-city links must still open directly.
+    check_matrix(page, home, data, selected)
+    page.locator(f'#guide-chips button[data-remove="{SHENZHEN}"]').click()
+    check_city(page, home, KUNMING, data)
+    assert parse_qs(urlsplit(page.url).query) == {"city": [KUNMING]}
+
+    # Verify a larger shared group with both long and non-Latin place names.
+    many = [QUJING, SHANGHAI, KUNMING, SHENZHEN, "2295", "532900", "7303", "1069", "4459", "522300"]
+    page.goto(home + "method.html?cities=" + ",".join(many) + "#ranking-guide")
+    check_matrix(page, home, data, many)
+    expect(page.locator("#guide-rules")).to_be_visible()
+    page.locator("#guide-rules summary").click()
+    expect(page.locator("#guide-rules dt")).to_have_count(len(SOURCES))
+    # The last column is now in view. Scrolling through the city columns must
+    # leave the ranking names fixed, without moving the entire page sideways.
+    scroll = page.locator("#guide-scroll")
+    first_label = page.locator("[data-guide-key] th").first
+    start_x = first_label.bounding_box()["x"]
+    start_scroll = scroll.evaluate("el => el.scrollLeft")
+    page.locator("#guide-prev").click()
+    page.wait_for_function("start => document.getElementById('guide-scroll').scrollLeft < start", arg=start_scroll)
+    assert abs(first_label.bounding_box()["x"] - start_x) < 1
+    page.locator("#guide-next").click()
+    assert page.evaluate("window.scrollX") == 0
+    add.click()
+    query.fill("Suzhou")
+    expect(picker).to_have_value("")
+    options = [picker.locator(f'option[value="{cid}"]').text_content() for cid in ("320500", "341300")]
+    assert options[0] != options[1], options
+    page.locator("#guide-reset").click()
+    check_city(page, home, QUJING, data)
+    assert parse_qs(urlsplit(page.url).query) == {"city": [QUJING]}
+    assert urlsplit(page.url).fragment == "ranking-guide"
+
+    # Mistyped URLs must never silently supply the default example.
+    page.goto(home + f"method.html?city2={SHENZHEN}#ranking-guide")
+    assert picker.input_value() in ("", SHENZHEN)
+    expect(page.locator(f'#guide-chips [data-remove="{KUNMING}"]')).to_have_count(0)
+    page.goto(home + "method.html?cities=unknown,0,invalid#ranking-guide")
+    expect(picker).to_have_value("")
+    expect(page.locator("#guide-table")).to_be_hidden()
+    page.goto(home + f"method.html?cities={SHENZHEN},unknown,{SHENZHEN},{QUJING},{KUNMING}#ranking-guide")
+    page.locator("#guide-copy").click()
+    check_matrix(page, home, data, [SHENZHEN, QUJING, KUNMING])
 
 
 def check_destinations(page, lang, links):
@@ -115,6 +251,10 @@ def check(browser, base):
     city_ids, data = references()
     errors = []
     with browser.new_context() as context:
+        # Exercise the copy action without touching the system clipboard.
+        context.add_init_script("""Object.defineProperty(navigator, 'clipboard', {
+            value: {writeText: async url => { window.guideCopiedUrl = url; }}
+        })""")
         page = context.new_page()
         page.on("pageerror", lambda error: errors.append(str(error)))
         languages = list(LOCALES)
@@ -129,6 +269,7 @@ def check(browser, base):
             assert len(options) == len(city_ids) and set(options) == city_ids, lang
             packed = page.locator("#guide-data").evaluate("el => JSON.parse(el.textContent).cities")
             assert set(packed) == city_ids
+            assert len({name for name, _, _ in packed.values()}) == len(city_ids), lang
             for cid, (name, aliases, values) in packed.items():
                 assert name and aliases
                 for key, (rank, score) in zip(SOURCES, values, strict=True):
@@ -149,29 +290,9 @@ def check(browser, base):
             expect(page.locator("#guide-table")).to_be_hidden()
             page.locator("#guide-query").fill("Shanghai 310000")
             check_city(page, home, SHANGHAI, data)
-            page.locator("#guide-add").click()
-            expect(page.locator("#guide-city2")).to_have_value("")
-            page.locator("#guide-query2").fill(SHANGHAI)
-            expect(page.locator("#guide-empty2")).to_be_visible()
-            check_city(page, home, SHANGHAI, data)
-            page.locator("#guide-query2").fill("云南 昆明")
-            check_pair(page, home, data)
-            page.locator("#guide-copy").click()
-            page.reload()
-            for width in [390, 768, 1280, 320]:
-                page.set_viewport_size({"width": width, "height": 820})
-                check_pair(page, home, data)
-            page.locator(".language-menu summary").click()
-            page.locator(f'[data-language="{other}"]').click()
-            expect(page.locator("html")).to_have_attribute("lang", other)
-            check_pair(page, base + LOCALES[other]["path"], data)
-            page.locator("#guide-remove").click()
-            assert "city2" not in parse_qs(urlsplit(page.url).query)
-            check_city(page, base + LOCALES[other]["path"], SHANGHAI, data)
-            assert parse_qs(urlsplit(page.url).query).get("city") == [SHANGHAI], page.url
-            assert urlsplit(page.url).fragment == "ranking-guide", page.url
+            check_selection(page, base, lang, other, data)
             check_destinations(page, lang, links)
-            print(lang, "verified 689 cities, single and paired comparisons at 320/390/768/1280px")
+            print(lang, "verified 689 cities, 1–10 city comparisons at 320/390/768/1280px")
         assert not errors, errors
 
 

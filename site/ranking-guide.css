@@ -1,12 +1,13 @@
 .methodology .section#ranking-guide,.methodology .section#period-guide {max-width:1080px}
 #ranking-guide,#period-guide {scroll-margin-top:10px}
 /* Keep the static example for script-free browsers, but never flash it on a city link. */
-html[data-guide-query] #guide-controls[hidden] ~ #guide-table {visibility:hidden}
+html[data-guide-query] #guide-controls[hidden] ~ #guide-scroll {visibility:hidden}
 .guide-caption {font-size:.9rem;line-height:1.6;color:var(--muted);margin-top:.65rem}
 .guide-picker {display:grid;grid-template-columns:1fr 1.6fr;gap:.6rem 1rem;align-items:end;margin-top:.8rem}
 .guide-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
 .guide-actions button {min-height:40px;font-size:.87rem;font-weight:650;color:var(--green)}
-.guide-actions #guide-add {background:var(--pale)}
+.guide-actions #guide-add {background:var(--pine);color:white;border-color:var(--pine)}
+.guide-actions #guide-add:hover:not(:disabled) {background:var(--green)}
 #guide-controls label {display:grid;gap:.25rem;min-width:0;font-size:.8rem;font-weight:650}
 #guide-controls :is(input,select) {min-width:0;border-radius:6px;font-weight:450}
 #guide-table {margin-top:.85rem;table-layout:fixed;font-size:.9rem;max-width:none}
@@ -34,47 +35,105 @@ html[data-guide-query] #guide-controls[hidden] ~ #guide-table {visibility:hidden
 .guide-more dt,.guide-example a {font-weight:680}
 .guide-more dd {margin:0}
 .guide-example,#guide-controls p[role=status] {margin-top:.6rem;background:var(--pale);border-inline-start:3px solid var(--green);padding:.6rem .8rem}
-#guide-table.guide-pair th:first-child {width:18%}
-#guide-table.guide-pair th:nth-child(3) {width:15%}
-#guide-table.guide-pair th:nth-child(n+4) {width:17%}
-#guide-table.guide-pair #guide-current {font-size:.9rem;padding:.5rem .85rem}
-#guide-table.guide-pair :is(.guide-score,.guide-rank) {white-space:normal;font-weight:400}
-.guide-comparison {display:grid;gap:.2rem;font-size:.92rem;text-decoration:none;line-height:1.35;color:var(--ink)}
-.guide-comparison strong {font-size:1.1rem;color:var(--green);text-decoration:underline;text-underline-offset:.15em}
-.guide-comparison [data-label]::before {content:attr(data-label);font-size:.73rem;font-weight:500;color:var(--muted);margin-inline-end:.35em}
-.guide-comparison .guide-place {display:none}
+/* A single scrolling surface keeps the city headings and all six rows aligned. */
+#guide-scroll {
+  --board-width:10.8rem;
+  --column-min:132px;
+  max-width:100%;
+  overflow-x:auto;
+  scroll-padding-inline-start:var(--board-width);
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+}
+.guide-selection-head,#guide-legend {display:flex;gap:.5rem;align-items:center;justify-content:space-between}
+.guide-selection-head {font-size:.85rem;margin:.45rem 0 .3rem}
+#guide-reset {background:transparent;padding:.3rem 0;border:0;color:var(--green);text-decoration:underline;text-underline-offset:3px}
+#guide-chips {display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;max-height:7.5rem;overflow:auto}
+#guide-chips button {
+  display:flex;gap:.45rem;align-items:center;max-width:100%;min-height:34px;
+  padding:.3rem .65rem;background:#eef4e9;color:var(--pine);border:1px solid #c2d5c5;
+  font-size:.82rem;line-height:1.3;border-radius:1.2rem;overflow-wrap:anywhere;text-align:start;
+}
+#guide-chips button span {font-size:1.1rem;line-height:1}
+#guide-chips button:hover {background:#ffeddf;border-color:#e4b894}
+#guide-legend {
+  margin-top:.8rem;padding:.4rem .65rem;font-size:.82rem;line-height:1.4;
+  background:var(--pine);color:white;border-radius:8px 8px 0 0;min-height:44px;
+}
+.guide-direction {display:flex;gap:5px}
+.guide-direction button {width:38px;min-height:34px;padding:0;font-size:1.16rem;color:var(--pine)}
+.guide-direction button:disabled {opacity:.52}
+#guide-table.guide-matrix {
+  margin:0;min-width:100%;
+  width:calc(var(--board-width) + (100% - var(--board-width)) / var(--visible,2) * var(--cities));
+  border-collapse:separate;border-spacing:0;line-height:1.3;
+}
+#guide-table.guide-matrix caption {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0}
+#guide-table.guide-matrix th {width:auto;text-align:center;padding:.65rem .4rem;color:var(--ink);font-size:.92rem}
+#guide-table.guide-matrix th:first-child {
+  text-align:left;position:sticky;left:0;z-index:1;width:var(--board-width);
+  padding-inline:.75rem;background:#eff3ea;border-right:1px solid #c6d8cc;
+}
+#guide-table.guide-matrix thead th:first-child {font-size:.8rem;background:#e5eee3;text-wrap:balance}
+#guide-table.guide-matrix thead th:not(:first-child) {scroll-snap-align:start;text-wrap:balance}
+#guide-table.guide-matrix th small {display:block;color:var(--muted);font-size:.78rem;font-weight:500;margin-top:.18rem}
+#guide-table.guide-matrix td {padding:.22rem;text-align:center}
+.guide-comparison {
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  padding:.35rem .1rem;gap:.13rem;min-height:54px;font-size:.87rem;line-height:1.2;
+  color:var(--muted);text-decoration:none;border-radius:6px;font-variant-numeric:tabular-nums;
+}
+.guide-comparison strong {position:relative;font-size:1.12rem;color:var(--green);text-decoration:underline;text-underline-offset:.16em}
+.guide-comparison.guide-best {background:#dfeedc;color:#264c38}
+.guide-comparison.guide-best strong::before {content:"★";position:absolute;right:calc(100% + .32em);top:.18em;color:#896009;font-size:.72em}
+.guide-comparison:hover,.guide-comparison:focus-visible {outline:2px solid var(--green);outline-offset:-2px;background:#d4ecdf}
+#guide-rules {margin-top:.8rem}
+#guide-rules summary {font-weight:650;color:var(--green);cursor:pointer}
+#guide-rules dl {margin:.65rem 0}
+#guide-rules dd {padding:.25rem 0 .75rem}
+#guide-rules dt {font-weight:650;color:var(--pine)}
 @media(max-width:950px) {
   #guide-table :is(th,td) {padding:8px}
-  .guide-comparison [data-label]::before {display:block}
+  #guide-scroll {--board-width:8.5rem;--column-min:112px}
 }
 @media(max-width:760px) {
-  #guide-table:not([hidden]),#guide-current,#guide-results {display:block;width:100%}
-  #guide-table thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
-  #guide-results tr {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem .75rem;align-items:center;padding:.85rem;border-bottom:1px solid var(--rule)}
-  #guide-table #guide-results tr :is(th,td) {width:auto;text-align:start;padding:0;border:0}
-  #guide-table #guide-results tr :is(.guide-score,.guide-rank) {text-align:end;font-size:1rem;grid-row:1}
+  #guide-table:not(.guide-matrix):not([hidden]),#guide-current,#guide-table:not(.guide-matrix) #guide-results {display:block;width:100%}
+  #guide-table:not(.guide-matrix) thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+  #guide-table:not(.guide-matrix) #guide-results tr {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem .75rem;align-items:center;padding:.85rem;border-bottom:1px solid var(--rule)}
+  #guide-table:not(.guide-matrix) #guide-results tr :is(th,td) {width:auto;text-align:start;padding:0;border:0}
+  #guide-table:not(.guide-matrix) #guide-results tr :is(.guide-score,.guide-rank) {text-align:end;font-size:1rem;grid-row:1}
   .guide-score {grid-column:2}
   .guide-rank {grid-column:3}
-  #guide-table:not(.guide-pair) #guide-results [data-label]::before {display:block;content:attr(data-label);color:var(--muted);font-size:.69rem;line-height:1.2;white-space:normal;font-weight:500;max-width:4.6rem}
+  #guide-table:not(.guide-matrix) #guide-results [data-label]::before {display:block;content:attr(data-label);color:var(--muted);font-size:.69rem;line-height:1.2;white-space:normal;font-weight:500;max-width:4.6rem}
   .guide-rule,.guide-factor {grid-column:1/-1}
   .guide-notes,.guide-more>div {grid-template-columns:1fr}
   .guide-picker {grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.55rem}
   #guide-controls :is(input,select) {padding-inline:.5rem}
-  #guide-table.guide-pair tr {grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem .75rem}
-  #guide-table.guide-pair tr th {grid-column:1/-1}
-  #guide-table.guide-pair #guide-results tr :is(.guide-score,.guide-rank) {display:block;grid-column:auto;grid-row:2;text-align:start;align-self:stretch}
-  .guide-comparison {height:100%;grid-template-rows:1fr auto auto;gap:0}
-  .guide-comparison .guide-place {display:block;font-size:.8rem;font-weight:650;margin-bottom:.2rem}
-  .guide-comparison [data-label]::before {display:inline-block}
-  .guide-comparison [data-label] {display:flex;justify-content:space-between;align-items:baseline;gap:.15rem}
+  #guide-scroll {--board-width:6.45rem;--column-min:96px}
+  #guide-scroll:lang(zh-Hans) {--board-width:5.75rem;--column-min:67px}
+  #guide-table.guide-matrix:lang(zh-Hans) th small {font-size:.7rem}
+  #guide-table.guide-matrix th {font-size:.83rem;padding:.5rem .3rem}
+  #guide-table.guide-matrix th:first-child {padding-inline:.42rem}
+  #guide-table.guide-matrix th small {font-size:.73rem}
+  #guide-table.guide-matrix td {padding:.15rem}
+  #guide-legend {font-size:.76rem}
+  #guide-chips button {font-size:.78rem}
 }
 @media(max-width:550px) {
   #guide-controls input::placeholder {font-size:.8rem}
+  .guide-actions button {font-size:.8rem;padding:.4rem .5rem}
+  #guide-table.guide-matrix .guide-comparison {min-height:51px}
 }
 @media(max-width:400px) {
-  #guide-results tr {grid-template-columns:1fr 1fr;gap:.4rem}
-  #guide-results th {grid-column:1/-1}
-  #guide-table #guide-results tr :is(.guide-score,.guide-rank) {grid-row:2;grid-column:auto;text-align:start;display:flex;gap:.5rem;align-items:center}
-  #guide-table.guide-pair tr {padding:.6rem}
-  .guide-actions button {font-size:.8rem;padding:.4rem .5rem}
+  #guide-table:not(.guide-matrix) #guide-results tr {grid-template-columns:1fr 1fr;gap:.4rem}
+  #guide-table:not(.guide-matrix) #guide-results th {grid-column:1/-1}
+  #guide-table:not(.guide-matrix) #guide-results tr :is(.guide-score,.guide-rank) {grid-row:2;grid-column:auto;text-align:start;display:flex;gap:.5rem;align-items:center}
+  #guide-scroll {--board-width:clamp(5.5rem,26vw,6.45rem)}
+  #guide-scroll:lang(zh-Hans) .guide-comparison strong {font-size:1rem}
+  #guide-scroll:lang(zh-Hans) .guide-comparison {font-size:.81rem}
+  #guide-scroll:lang(zh-Hans) .guide-comparison.guide-best strong::before {right:calc(100% + .18em)}
+  #guide-table.guide-matrix:lang(zh-Hans) thead th {font-size:.79rem}
+  #guide-table.guide-matrix:lang(zh-Hans) th:first-child {padding-inline:.36rem}
+  #guide-legend {padding:.4rem}
+  #guide-chips button {padding:.25rem .45rem;gap:.25rem}
 }

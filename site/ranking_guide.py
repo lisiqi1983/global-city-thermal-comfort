@@ -1,5 +1,6 @@
 """Publish one annual comparison per city from the three existing score tables."""
 import csv
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
@@ -75,6 +76,15 @@ def render_guide(doc, lang, places, translate):
                  *places["provinces"].get(row["province"], {}).values(), *entry["names"].values(),
                  entry.get("local"), *entry.get("seats", {}).values()]
         labels[cid] = [city + " · " + region, " ".join(dict.fromkeys(filter(None, terms))), values]
+
+    # Romanized names such as Suzhou can identify two cities in the same country.
+    occurrences = Counter(label for label, _, _ in labels.values())
+    for cid, item in labels.items():
+        if occurrences[item[0]] > 1:
+            province = cities[cid]["province"]
+            qualifier = place_label(places["provinces"].get(province, {}), lang, province) or cid
+            city, _, region = item[0].rpartition(" · ")
+            item[0] = f"{city}, {qualifier} · {region}"
 
     def tag(name, text, **kwargs):
         item = doc.new_tag(name, **kwargs)
