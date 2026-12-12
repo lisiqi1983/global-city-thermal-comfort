@@ -7,16 +7,48 @@
 <body><a class="skip" href="#method">{{msg:method.skip}}</a>
 <header></header>
 <main class="wrap methodology" id="method"><section class="intro"><h1>{{msg:method.heading}}</h1>
-<p class="lead">{{msg:method.lead}}</p></section>
+<p class="lead">{{msg:guide.intro}}</p>
+<p class="links"><a href="#ranking-guide">{{msg:guide.link}}</a><a href="#period-guide">{{msg:guide.periods}}</a><a href="#annual-methods">{{msg:li.methodTitle}}</a></p></section>
+<section id="ranking-guide" class="section" aria-labelledby="guide-title">
+<h2 id="guide-title">{{msg:guide.title}}</h2>
+<p class="guide-caption">{{msg:guide.scope}}</p>
+<div id="guide-controls" hidden>
+<label>{{msg:guide.search}}<input id="guide-query" type="search" autocomplete="off" placeholder="{{msg:guide.hint}}" aria-controls="guide-city"/></label>
+<label>{{msg:guide.choose}}<select id="guide-city" aria-controls="guide-results"></select></label>
+</div>
+<p id="guide-empty" role="status" hidden>{{msg:guide.empty}}</p>
+<table id="guide-table">
+<caption id="guide-current" aria-live="polite"></caption>
+<thead><tr><th scope="col">{{msg:guide.board}}</th><th scope="col">{{msg:guide.basis}}</th>
+<th scope="col">{{msg:guide.environment}}</th><th scope="col">{{msg:guide.score}}</th><th scope="col">{{msg:guide.rank}}</th></tr></thead>
+<tbody id="guide-results"></tbody></table>
+<p class="guide-caption">{{msg:guide.precision}}</p>
+<div class="guide-notes">
+<div><h3>{{msg:guide.choice}}</h3><p>{{msg:guide.hours}}</p><p>{{msg:guide.opportunity}}</p></div>
+<div><h3>{{msg:guide.combine}}</h3><p>{{msg:guide.formula}}</p><p>{{msg:guide.indicators}}</p></div>
+</div>
+<p class="links"><a href="#annual-methods">{{msg:li.methodTitle}}</a><a href="outdoor.html#method">{{msg:out.windows}} · {{msg:out.how}}</a><a href="outdoor.html?profile=comfort-travel#method">{{msg:out.comfort}} · {{msg:out.how}}</a></p>
+</section>
+<section class="section" id="period-guide">
+<h2>{{msg:guide.periods}}</h2>
+<dl class="guide-more">
+<div><dt><a href="monthly.html">{{msg:nav.monthly}}</a></dt><dd>{{msg:guide.monthly}}</dd></div>
+<div><dt><a href="seasonal.html">{{msg:nav.seasonal}}</a></dt><dd>{{msg:guide.seasonal}}</dd></div>
+<div><dt><a href="night.html">{{msg:nav.night}}</a></dt><dd>{{msg:guide.night}}</dd></div>
+<div><dt><a href="custom/">{{msg:nav.custom}}</a></dt><dd>{{msg:guide.custom}}</dd></div>
+</dl>
+<p class="guide-example">{{msg:guide.example}} <a href="outdoor.html?profile=comfort-travel&amp;month=7#city-530100">{{msg:guide.showExample}}</a></p>
+</section>
 <section class="section"><h2>{{msg:method.eligibility}}</h2><p>{{msg:method.eligibilityText}}</p></section>
 <section class="section" id="outdoor"><h2>{{msg:out.heading}}</h2><p>{{msg:out.lead}}</p>
-<p class="links"><a href="outdoor.html">{{msg:out.open}}</a> <a href="outdoor.html#method">{{msg:out.how}}</a></p></section>
+<p class="links"><a href="outdoor.html">{{msg:out.open}}</a> <a href="outdoor.html?profile=comfort-travel">{{msg:guide.name.comfort_travel}}</a> <a href="outdoor.html?profile=comfort-relocation">{{msg:guide.name.comfort_relocation}}</a></p></section>
 <section class="section" id="annual-methods">
   <div class="section-header">
     <h2>{{msg:li.methodTitle}}</h2>
     <p><a href="./">{{msg:li.originalFull}}</a> · <a href="li-13/">{{msg:li.title}}</a></p>
   </div>
 
+  <p>{{msg:method.lead}}</p>
   <p>{{msg:li.methodUtciNote}}</p>
   <p>{{msg:li.methodDatasetNote}}</p>
 

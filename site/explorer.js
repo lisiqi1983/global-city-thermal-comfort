@@ -175,7 +175,7 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=outdoor1")), file, cityText()]).then(async ([detail, data, labels]) => {
+    Promise.all([import(asset("site/city-detail.js?v=guide1")), file, cityText()]).then(async ([detail, data, labels]) => {
       const pair = await detail.annualPair(id).catch(() => null);
       if (generation !== cityGeneration) return;
       detail.render(body, row, data, labels, pair);

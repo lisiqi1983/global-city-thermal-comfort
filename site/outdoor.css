@@ -5,6 +5,9 @@
 .out-method {max-width:78ch}
 .out-method h3,.out-detail-content h4 {margin-top:1.3rem}
 .out-method p {margin:.5rem 0;line-height:1.6}
+.out-formula {margin:.75rem 0;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:8px;background:#f6f8ef}
+.out-formula summary {font-weight:650;cursor:pointer;color:var(--pine)}
+.out-formula code {line-height:1.7;font-size:.93em;white-space:normal;overflow-wrap:anywhere}
 .out-table {font-variant-numeric:tabular-nums;min-width:580px}
 .out-table th {padding:10px;background:#e8eee4;vertical-align:bottom}
 .out-table td {padding:11px 10px}
@@ -28,4 +31,41 @@
 @media(max-width:550px){[data-page="outdoor"] .scroll-hint {display:block;font-size:.75rem;color:var(--muted);margin:4px 0}}
 @media(max-width:450px) {
   :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#rain,#time)) {grid-column:1/-1}
+}
+#out-mode {margin-top:12px;max-width:100%}
+#out-mode button {line-height:1.25;min-height:36px}
+.comfort-mode .out-table th:last-child {width:17%}
+.comfort-mode .out-table th[data-field="losses"] {width:34%}
+.comfort-mode .out-insight {color:var(--pine);font-weight:660}
+.comfort-mode tr:has(.city-link[aria-expanded="true"]) td {background:#e9f2e7}
+.out-detail-content p {margin:.75rem 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
+.out-distribution dd {font-size:1.14rem;color:var(--pine)}
+.out-detail-content .out-notice {border-inline-start:3px solid #ad7a2b;padding-inline-start:.65rem;color:#795120}
+@media(max-width:700px) {
+  #out-mode {display:grid;grid-template-columns:1fr 1fr}
+  .comfort-mode .out-filters label:has(#query) {grid-column:1/-1}
+  [data-page="outdoor"] .comfort-mode .scroll-hint {display:none}
+  .comfort-mode :is(.out-table,.out-table tbody,.out-details,.out-details td) {display:block;min-width:0;width:100%}
+  .comfort-mode .out-table thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+  .comfort-mode .out-table tr[data-city-id] {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 12px;border-bottom:1px solid var(--rule);padding:12px}
+  .comfort-mode.out-local .out-table tr[data-city-id] {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 4.2rem}
+  .comfort-mode.out-local td[data-field="city"] {grid-area:1 / 1 / 2 / 3}
+  .comfort-mode.out-local td.out-score {grid-area:1 / 3 / 2 / 4;text-align:end}
+  .comfort-mode .out-table tr[data-city-id] td {padding:0;min-width:0;border:none;white-space:normal;background:transparent}
+  .comfort-mode tr:has(.city-link[aria-expanded="true"]) {background:#e9f2e7}
+  .comfort-mode .out-table td:is([data-field="losses"],.out-insight) {grid-column:1/-1}
+  .comfort-mode .out-insight {display:flex;justify-content:space-between;gap:5px;align-items:center}
+  .comfort-mode td:is([data-field="global"],[data-field="localRank"],.out-score,.out-insight)::before {display:block;content:attr(data-label);font-size:.7rem;line-height:1.3;font-weight:500;color:var(--muted);white-space:normal}
+  .comfort-mode td:is([data-field="global"],[data-field="localRank"],.out-score) {max-width:4.2rem;overflow-wrap:anywhere}
+  .comfort-mode.out-local td:is([data-field="global"],[data-field="localRank"]) {grid-row:2;display:flex;align-items:center;gap:6px;max-width:none;white-space:nowrap!important;overflow-wrap:normal}
+  .comfort-mode.out-local td[data-field="global"] {grid-column:1/2}
+  .comfort-mode.out-local td:is([data-field="global"],[data-field="localRank"])::before {overflow-wrap:anywhere}
+  .comfort-mode.out-local td[data-field="localRank"] {grid-column:2/-1;justify-content:end}
+  .comfort-mode .city-link,.comfort-mode .out-detail-content {overflow-wrap:anywhere}
+  .comfort-mode .out-detail-content {padding-inline:3px;white-space:normal}
+  .comfort-mode :is(.out-metrics,.out-three) {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+}
+@media(max-width:450px) {
+  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(#profile) {grid-column:1/-1}
+  :is(html[lang="es"],html[lang="en"]) .comfort-mode .out-filters label:has(#country) {grid-column:1/-1}
 }

@@ -13,9 +13,14 @@
 <section id="results" class="section">
 <div class="sectionhead comparison-heading"><h2>{{msg:rankings.compare}}</h2>
 <details class="resources"><summary>{{msg:common.resources}}</summary><p class="links"><a download href="data/outdoor/annual.csv">{{msg:out.annualCsv}}</a><a download href="data/outdoor/monthly.csv">{{msg:out.monthCsv}}</a></p></details></div>
+<div id="out-mode" class="view-switch" role="group" aria-label="{{msg:out.modeLabel}}">
+<button data-mode="windows" type="button" aria-pressed="true">{{msg:out.windows}}</button>
+<button data-mode="comfort" type="button" aria-pressed="false">{{msg:out.comfort}}</button>
+</div>
 <div class="filters out-filters">
-<label>{{msg:out.profile}}<select id="profile"><option value="travel">{{msg:out.travel}}</option><option value="relocation">{{msg:out.relocation}}</option></select></label>
+<label>{{msg:out.profile}}<select id="profile"><option value="travel">{{msg:out.travelOption}}</option><option value="relocation">{{msg:out.residentOption}}</option></select></label>
 <label data-tour>{{msg:monthly.month}}<select id="month"><option value="0">{{msg:out.allYear}}</option></select></label>
+<label data-comfort-tour hidden>{{msg:out.timing}}<select id="timing"><option value="free">{{msg:out.free}}</option><option value="flex">{{msg:out.flex}}</option></select></label>
 <label data-tour>{{msg:out.rain}}<select id="rain"><option value="shower">{{msg:out.shower}}</option><option value="dry">{{msg:out.dry}}</option><option value="light">{{msg:out.light}}</option></select></label>
 <label data-tour>{{msg:out.clock}}<select id="time"><option value="activity">{{msg:out.activity}}</option><option value="daylight">{{msg:out.daylight}}</option></select></label>
 <label>{{msg:filters.country}}<select id="country"><option value="">{{msg:common.worldwide}}</option></select></label>
@@ -29,11 +34,26 @@
 <div class="pager"><span id="out-page"></span><div><button type="button" disabled id="prev">{{msg:pager.previous}}</button> <button type="button" disabled id="next">{{msg:pager.next}}</button></div></div>
 </section>
 <section class="section out-method" id="method"><h2>{{msg:out.how}}</h2>
+<div id="out-comfort-info" hidden>
+<h3>{{msg:out.dayHeading}}</h3><p>{{msg:out.dayRule}}</p><p>{{msg:out.rainRule}}</p>
+<details class="out-formula"><summary>{{msg:out.formulaTitle}}</summary>
+<p>{{msg:out.formulaDef}}</p>
+<div dir="ltr"><code>x = min(1, max(0, (r − 0.1) / 2.4))</code><br/>
+<code>b(a) = x / (a + (1 − a)x)</code><br/>
+<code>q = (b(0.60) + b(0.32) + b(0.30)) / 3 × (1 + min(1, max(0, (13 − u) / 13)))</code></div>
+<p>{{msg:out.formulaNote}}</p></details>
+<h3>{{msg:out.tripHeading}}</h3><p>{{msg:out.travelRule}}</p><p>{{msg:out.tripRule}}</p>
+<h3>{{msg:out.residentHeading}}</h3><p>{{msg:out.residentRule}}</p><p>{{msg:out.climateRule}}</p>
+<h3>{{msg:out.coverageHeading}}</h3><p>{{msg:out.outlookCoverage}}</p>
+</div>
+<div id="out-window-info">
 <h3>{{msg:out.weatherHeading}}</h3><p>{{msg:out.weatherText}}</p><p>{{msg:out.weatherRules}}</p><p>{{msg:out.weatherHours}}</p>
-<h3>{{msg:out.scoreHeading}}</h3><p>{{msg:out.scoreText}}</p><p>{{msg:out.altitudeText}}</p><p>{{msg:out.airText}}</p>
+<h3>{{msg:out.scoreHeading}}</h3><p>{{msg:out.scoreText}}</p>
+</div>
+<p>{{msg:out.altitudeText}}</p><p>{{msg:out.airText}}</p>
 <p class="links"><a href="https://www.satpm.org/v6-gl-03">{{msg:out.pmSource}}</a><a href="https://www.who.int/publications/i/item/9789240034433">{{msg:out.who}}</a><a href="https://doi.org/10.3389/ijph.2024.1607683">{{msg:out.airStudy}}</a><a href="https://pubmed.ncbi.nlm.nih.gov/34939827/">{{msg:out.altStudy}}</a></p>
-<h3>{{msg:out.coverageHeading}}</h3><p>{{msg:out.coverageText}}</p><p>{{msg:out.coverageRule}}</p><p>{{msg:out.wetText}}</p>
-<p class="links"><a href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md">{{msg:out.fullMethod}}</a><a href="method.html#annual-methods">{{msg:li.methodTitle}}</a></p>
+<div id="out-window-limits"><h3>{{msg:out.coverageHeading}}</h3><p>{{msg:out.coverageText}}</p><p>{{msg:out.coverageRule}}</p><p>{{msg:out.wetText}}</p></div>
+<p class="links"><a id="out-method-file" href="https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md">{{msg:out.fullMethod}}</a><a href="method.html#annual-methods">{{msg:li.methodTitle}}</a></p>
 </section></main>
 <footer><div class="wrap">Siqi Li · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></div></footer>
 </body></html>
