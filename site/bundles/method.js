@@ -246,6 +246,7 @@ const explorerUI = (() => {
     close.onclick = hideCity;
     const body = document.createElement("div");
     body.setAttribute("aria-live","polite");
+    body.setAttribute("aria-busy","true");
     body.textContent = tr("cityLoading");
     const heading = document.createElement("div");
     heading.className = "city-modal-head";
@@ -263,12 +264,14 @@ const explorerUI = (() => {
       if (!response.ok) throw Error("City data unavailable");
       return response.json();
     });
-    Promise.all([import(asset("site/city-detail.js?v=guide1")), file, cityText()]).then(async ([detail, data, labels]) => {
-      const pair = await detail.annualPair(id).catch(() => null);
+    const modulePath = asset(document.documentElement.dataset.cityModule);
+    Promise.all([import(modulePath), file, cityText()]).then(([detail, data, labels]) => {
       if (generation !== cityGeneration) return;
-      detail.render(body, row, data, labels, pair);
+      body.setAttribute("aria-busy","false");
+      detail.render(body, row, data, labels);
     }).catch(() => {
       if (generation !== cityGeneration) return;
+      body.setAttribute("aria-busy","false");
       const retry = document.createElement("button");
       retry.textContent = tr("retry"); retry.type = "button";
       retry.onclick = () => { currentCity = ""; currentRow = null; syncCity(); };

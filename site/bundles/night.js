@@ -84,6 +84,7 @@ function paginate(getRows, makeRow) {
   return render;
 }
 function showError() {
+  field("summary").setAttribute("aria-busy", "false");
   field("summary").textContent = tr("error");
 }
 ;
@@ -127,6 +128,7 @@ function switchRanking(applyRows) {
     }
     if (key !== wanted) {
       body.setAttribute("aria-busy", "true");
+      field("summary").setAttribute("aria-busy", "true");
       body.inert = true;
       if (wanted !== undefined || !body.children.length) field("summary").textContent = tr("loading");
       rankingGraphic.refresh([], 0, 0);
@@ -143,6 +145,7 @@ function switchRanking(applyRows) {
       rows = result;
       current = key;
       applyRows(rows, resetPage);
+      field("summary").setAttribute("aria-busy", "false");
       body.setAttribute("aria-busy", "false");
       body.inert = false;
     } catch (error) {

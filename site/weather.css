@@ -1,0 +1,24 @@
+/* A small sun passing behind a cloud. The status text remains readable without animation. */
+:is(#summary, dialog [aria-live], #custom-controls [role="status"], #custom-environment [role="status"])[aria-busy="true"]::before {
+  content:"";
+  display:inline-block;
+  width:38px;
+  height:24px;
+  margin-inline-end:7px;
+  vertical-align:middle;
+  background:
+    radial-gradient(circle at 22px 13px,#418573 7px,transparent 7.8px),
+    radial-gradient(circle at 14px 17px,#418573 5px,transparent 5.8px),
+    radial-gradient(circle at 29px 17px,#418573 5px,transparent 5.8px),
+    linear-gradient(#418573,#418573) 14px 15px/15px 7px,
+    radial-gradient(circle at 10px 10px,#efac32 6px,#f9dda2 6.5px 8.5px,transparent 9px);
+  background-repeat:no-repeat;
+  animation:weather-passing 2.6s ease-in-out .15s infinite alternate;
+}
+@keyframes weather-passing {
+  from {background-position:2px 0,2px 0,2px 0,16px 15px,0 0}
+  to {background-position:-6px 0,-6px 0,-6px 0,8px 15px,17px 3px}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(#summary, dialog [aria-live], #custom-controls [role="status"], #custom-environment [role="status"])[aria-busy="true"]::before {animation:none}
+}

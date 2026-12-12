@@ -163,7 +163,7 @@ custom.years2006	2006–2010 (first 5 yr)	2006–2010 (primeros 5 años)	2006–
 custom.yearsEarly10	2006–2015 (first 10 yr)	2006–2015 (primeros 10 años)	2006–2015（前 10 年）
 custom.yearsNote	Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.	Los períodos de cinco años reflejan el calentamiento reciente y ciclos cortos como El Niño; 2006–2025 sigue siendo la referencia climática.	五年时段更能看出近期变暖趋势，但也更容易受厄尔尼诺等短期波动影响；2006–2025 年仍为基准气候口径。
 custom.envTitle	Compare rain, air and elevation	Comparar lluvia, aire y altitud	比较降雨、空气和海拔
-custom.envBasis	This comparison uses the years and months selected above and a fixed 13–26°C band from 07:00 to 22:00. Scores count 2-, 3- and 4-hour outings. The temperature sliders and penalty weights control the thermal table below.	Esta comparación usa los años y meses seleccionados arriba y un intervalo fijo de 13–26 °C de 07:00 a 22:00. Cuenta salidas de 2, 3 y 4 horas. Los controles de temperatura y penalización ajustan la tabla térmica de abajo.	此处沿用上方所选年月，按当地 07:00–22:00、固定 13–26°C 统计连续 2、3、4 小时的出门机会。温度滑块和冷热权重用于下方体感榜。
+custom.envBasis	We count 2-, 3- and 4-hour outings at 13–26°C between 07:00 and 22:00 local time. Both tables use your dates. Temperature and penalty settings apply to the thermal ranking below.	Contamos salidas de 2, 3 y 4 horas a 13–26 °C entre las 07:00 y las 22:00. Las fechas se aplican a ambas tablas. La temperatura y las penalizaciones ajustan la tabla térmica inferior.	两榜共用所选年月。此处按当地 07:00–22:00、固定 13–26°C 统计连续 2、3、4 小时的出门机会。温度滑块和冷热权重用于下方体感榜。
 custom.envRain	Account for passing showers	Tener en cuenta los chubascos	计入间歇阵雨
 custom.envAir	Air quality · 20% (PM₂.₅, 2020–2024)	Calidad del aire · 20 % (PM₂.₅, 2020–2024)	空气质量占 20%（2020–2024 年 PM₂.₅）
 custom.envAltitude	Elevation · F for travel, F² with air quality	Altitud · F para viajes y F² al incluir el aire	海拔校正（旅游用 F，计入空气质量时用 F²）
@@ -171,5 +171,7 @@ custom.envCount	{n} of {total} urban areas have sufficient coverage	{n} de {tota
 custom.envRank	Global rank	Puesto mundial	全球名次
 custom.envPrev	Previous environmental results	Página anterior de resultados ambientales	上一页环境评分
 custom.envNext	Next environmental results	Página siguiente de resultados ambientales	下一页环境评分
-custom.envMismatch	Your thermal band is {band}. Outdoor-window records cover 13–26°C. Keep the selected years and months and use that band to compare environmental scores.	El intervalo térmico seleccionado es {band}. Los datos de salidas cubren 13–26 °C. Puedes conservar los años y meses y usar ese intervalo para comparar las puntuaciones ambientales.	当前体感区间为 {band}。已计算的连续出门时段采用 13–26°C；可保留所选年月，改用这一区间比较环境得分。
+custom.envMismatch	Your range is {band}. Switch to 13–26°C to compare outdoor opportunities.	Tu intervalo es {band}. Cambia a 13–26 °C para comparar las oportunidades de salir.	当前体感区间为 {band}。切换到 13–26°C 即可比较出门机会。
+custom.envLoading	Comparing outdoor opportunities…	Comparando las oportunidades de salir…	正在比较各城市的出门机会…
+custom.thermalTable	Thermal comfort ranking	Clasificación de confort térmico	体感舒适榜
 custom.envAlign	Use 13–26°C and keep my dates	Usar 13–26 °C y conservar las fechas	切换至 13–26°C，保留所选年月

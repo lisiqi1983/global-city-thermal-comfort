@@ -48,6 +48,8 @@ const state = {
   page: 1,
   histFiles: new Map(),
   activeHists: null,
+  activeYears: null,
+  ready: false,
   loadSeq: 0,
   poolCache: new Map(),
   params: { ...DEFAULTS },
@@ -181,12 +183,8 @@ async function loadBinaryFile(filename) {
   };
 }
 
-async function ensureYearsLoaded(yearsKey) {
-  const seq = ++state.loadSeq;
+async function ensureYearsLoaded(yearsKey, seq) {
   const files = YEAR_FILES[yearsKey] || YEAR_FILES["2006-2025"];
-  const allCached = files.every(f => state.histFiles.has(f));
-  const status = byId("custom-status");
-  if (status && !allCached) status.textContent = tr("custom.loadingData");
   const promises = files.map(f => {
     if (!state.histFiles.has(f)) {
       state.histFiles.set(f, loadBinaryFile(f).catch(err => {
@@ -199,7 +197,7 @@ async function ensureYearsLoaded(yearsKey) {
   const hists = await Promise.all(promises);
   if (seq !== state.loadSeq) return false;
   state.activeHists = hists;
-  if (status) status.textContent = "";
+  state.activeYears = yearsKey;
   return true;
 }
 
@@ -321,12 +319,30 @@ function applyBaselineRows() {
   state.rows = scored;
 }
 
+function isAnnual13(p = state.params) {
+  return p.unit === "C" && p.low === 13 && p.high === 26 && p.years === DEFAULTS.years &&
+    p.cw === 1 && p.hw === 1 && p.start === 1 && p.end === 12;
+}
+
 function computeCustomRanking() {
   if (isDefaultParams()) {
     applyBaselineRows();
     return;
   }
-  if (!state.activeHists) return;
+  if (isAnnual13()) {
+    const {slope} = state.params;
+    const rows = state.baseCities.map(city => {
+      const [normal, steep, heat, coldHours, neutralHours, hotHours] = annual13[city.city_id];
+      const cold = slope === "steep" ? steep : normal;
+      const score = Math.max(0, 100-cold-heat);
+      return {...city, score, comfort_score:score, cold_loss:cold, heat_loss:heat,
+        cold_fraction:coldHours, neutral_fraction:neutralHours, heat_fraction:hotHours,
+        target_low_c:"13", target_high_c:"26", target_band_label:bandDisplayLabel(),
+        band_slug:`13-26C-${slope}`, cold_slope:slope};
+    });
+    return rankCustomRows(rows);
+  }
+  if (state.activeYears !== state.params.years) throw new Error("Wrong histogram period");
   const { nCities, cityOrder } = state.activeHists[0];
   const { unit, low, high, start, end, slope, cw, hw, years } = state.params;
   const { loC, hiC } = bandBoundsC();
@@ -411,6 +427,10 @@ function computeCustomRanking() {
     };
   }
 
+  rankCustomRows(scored);
+}
+
+function rankCustomRows(scored) {
   scored.sort((a, b) => b.score - a.score || Number(a.city_id) - Number(b.city_id));
   const countryStats = new Map();
   for (let i = 0; i < scored.length; i++) {
@@ -548,6 +568,7 @@ function drawHistogram() {
 
 function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
   if (state.refreshEnvironment) state.refreshEnvironment();
+  if (!state.ready) {saveLocation(!deferUrl); return;}
   const code = byId("country").value;
   const terms = fold(byId("search").value).trim().split(/\s+/u).filter(Boolean);
   const matches = state.rows.filter(r => (!code || r.iso3 === code) && terms.every(t => r.searchText.includes(t)));
@@ -711,7 +732,7 @@ function buildControls() {
 
   const barCaption = add(spectrum, "div", undefined, "custom-band-caption");
   const bandReadout = add(barCaption, "span", "");
-  const statusEl = add(barCaption, "span", tr("custom.loadingData"), "custom-status");
+  const statusEl = add(barCaption, "span", "", "custom-status");
   statusEl.id = "custom-status";
   statusEl.setAttribute("role", "status");
   statusEl.setAttribute("aria-live", "polite");
@@ -770,7 +791,7 @@ function buildControls() {
     btn.onclick = () => {
       state.params.start = s;
       state.params.end = e;
-      onParamsChanged(true);
+      onParamsChanged();
     };
     quickButtons.push([s, e, btn]);
   }
@@ -826,7 +847,7 @@ function buildControls() {
     if (prevYears !== DEFAULTS.years) {
       loadAndApplyYears(DEFAULTS.years);
     } else {
-      onParamsChanged(true);
+      onParamsChanged();
     }
   };
 
@@ -947,11 +968,10 @@ function buildControls() {
       item.btn.setAttribute("aria-pressed", String(id === activePreset));
     }
     resetBtn.hidden = isDefaultParams(p);
-    if (csvBtn) csvBtn.disabled = !state.activeHists;
+    if (csvBtn) csvBtn.disabled = !state.ready;
   }
 
   function applyPreset(id) {
-    if (!state.activeHists && (id !== "standard" || state.params.years !== "2006-2025")) return;
     const u = state.params.unit;
     const years = state.params.years;
     if (id === "standard") {
@@ -966,29 +986,13 @@ function buildControls() {
       state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 59 : 15, high: u === "F" ? 82 : 28, slope: "steep", cw: 1.5, start: 12, end: 2 };
     }
     window.dispatchEvent(new CustomEvent("custom:preset", { detail: id }));
-    onParamsChanged(true);
+    onParamsChanged();
   }
 
   function loadAndApplyYears(yearsKey) {
     state.params.years = yearsKey;
-    syncUI();
-    saveLocation(true);
     window.dispatchEvent(new CustomEvent("custom:years", { detail: yearsKey }));
-    ensureYearsLoaded(yearsKey).then(current => {
-      if (!current) return;
-      computeCustomRanking();
-      state.page = 1;
-      syncUI();
-      drawHistogram();
-      drawTable();
-    }).catch(error => {
-      const status = byId("custom-status");
-      if (status) status.textContent = error.message || tr("custom.dataError");
-      disableCustomControls();
-      byId("error").hidden = false;
-      byId("summary").textContent = tr("error");
-      console.error(error);
-    });
+    onParamsChanged();
   }
 
   yearsSel.onchange = () => loadAndApplyYears(yearsSel.value);
@@ -1005,7 +1009,7 @@ function buildControls() {
       state.params.high = hiC;
     }
     state.params = sanitizeParams(state.params);
-    onParamsChanged(true);
+    onParamsChanged();
   }
 
   btnC.onclick = () => switchUnit("C");
@@ -1049,15 +1053,15 @@ function buildControls() {
 
   startSel.onchange = () => {
     state.params.start = Number(startSel.value);
-    onParamsChanged(true);
+    onParamsChanged();
   };
   endSel.onchange = () => {
     state.params.end = Number(endSel.value);
-    onParamsChanged(true);
+    onParamsChanged();
   };
   slopeSel.onchange = () => {
     state.params.slope = slopeSel.value === "steep" ? "steep" : "standard";
-    onParamsChanged(true);
+    onParamsChanged();
   };
   cwInput.oninput = () => {
     state.params.cw = Number(cwInput.value);
@@ -1076,31 +1080,78 @@ function buildControls() {
   syncUI();
 }
 
+// Invalidate older requests even when the new selection needs no network data.
+async function updateRanking(anchor, drag = false) {
+  const seq = ++state.loadSeq;
+  const years = state.params.years;
+  const status = byId("custom-status");
+  const body = byId("rows");
+  const needsData = !isDefaultParams() && !isAnnual13() && state.activeYears !== years;
+  if (needsData) {
+    state.ready = false;
+    byId("custom-controls")._syncUI();
+    saveLocation(!drag);
+    state.refreshEnvironment();
+    if (status.getAttribute("aria-busy") !== "true") {
+      status.setAttribute("aria-busy", "true");
+      status.textContent = tr("custom.loadingData");
+      clearTimeout(state.graphicTimer);
+      body.replaceChildren();
+      body.setAttribute("aria-busy", "true");
+      byId("summary").textContent = tr("loading");
+      byId("page-label").textContent = "";
+      byId("prev").disabled = byId("next").disabled = true;
+      rankingGraphic.refresh([], 0, 0);
+      delete document.documentElement.dataset.query;
+    }
+    try {
+      if (!await ensureYearsLoaded(years, seq)) return;
+    } catch (error) {
+      if (seq !== state.loadSeq) return;
+      status.setAttribute("aria-busy", "false");
+      body.setAttribute("aria-busy", "false");
+      if (typeof DecompressionStream !== "function") {
+        status.textContent = tr("custom.unsupportedBrowser");
+        byId("summary").textContent = tr("error");
+        return;
+      }
+      status.textContent = tr("custom.dataError") + " ";
+      const retry = add(status, "button", tr("retry"));
+      retry.type = "button";
+      retry.id = "custom-retry";
+      retry.onclick = () => updateRanking(anchor);
+      byId("summary").textContent = tr("error");
+      return;
+    }
+  }
+  computeCustomRanking();
+  state.ready = true;
+  status.replaceChildren();
+  status.setAttribute("aria-busy", "false");
+  body.setAttribute("aria-busy", "false");
+  byId("custom-controls")._syncUI();
+  drawHistogram();
+  drawTable(anchor, drag, drag);
+  delete document.documentElement.dataset.query;
+}
+
 function scheduleDragUpdate() {
-  const root = byId("custom-controls");
-  if (root._syncUI) root._syncUI();
-  if (!state.activeHists || state.rafId) return;
+  state.loadSeq++;
+  state.ready = false;
+  byId("custom-controls")._syncUI();
+  if (state.rafId) return;
   state.rafId = requestAnimationFrame(() => {
     state.rafId = 0;
-    computeCustomRanking();
     state.page = 1;
-    drawHistogram();
-    drawTable(undefined, true, true);
+    updateRanking(undefined, true);
   });
 }
 
-function onParamsChanged(recompute) {
-  const root = byId("custom-controls");
-  if (root._syncUI) root._syncUI();
-  if (!state.activeHists) return;
-  if (recompute) {
-    computeCustomRanking();
-    state.page = 1;
-    drawHistogram();
-    drawTable();
-  } else {
-    drawTable();
-  }
+function onParamsChanged() {
+  cancelAnimationFrame(state.rafId);
+  state.rafId = 0;
+  state.page = 1;
+  updateRanking();
 }
 
 function disableCustomControls() {
@@ -1116,7 +1167,7 @@ function disableCustomControls() {
 }
 
 function downloadCustomCsv() {
-  if (!state.activeHists || !state.rows.length) return;
+  if (!state.ready || !state.rows.length) return;
   const { loC, hiC } = bandBoundsC();
   const p = state.params;
   const cols = [
@@ -1155,6 +1206,10 @@ async function start() {
       origRank: Number(r.rank),
       origScore: score,
       score,
+      comfort_score: score,
+      cold_fraction: Number(r.cold_fraction),
+      neutral_fraction: Number(r.neutral_fraction),
+      heat_fraction: Number(r.heat_fraction),
       cold_loss: Number.isFinite(coldP) ? coldP * 100 / 16425 : 0,
       heat_loss: Number.isFinite(heatP) ? heatP * 100 / 16425 : 0,
       searchText: searchablePlace(r),
@@ -1202,86 +1257,58 @@ async function start() {
   const comparison = document.createElement("details");
   comparison.className = "custom-panel outdoor-comparison";
   comparison.id = "custom-environment";
-  add(comparison, "summary", tr("custom.envTitle"));
-  byId("custom-controls").after(comparison);
-  let moduleReady;
-  comparison.addEventListener("toggle", async () => {
+  const summary = add(comparison, "summary");
+  add(summary, "span", tr("custom.envTitle"));
+  add(summary, "small", "", "env-period");
+  byId("rankings").querySelector(".filters").after(comparison);
+  const heading = document.createElement("h3");
+  heading.className = "thermal-heading";
+  heading.textContent = tr("custom.thermalTable");
+  comparison.after(heading);
+  state.refreshEnvironment = mountOutdoorComparison(comparison, {
+    matchBand: () => {
+      Object.assign(state.params, {unit:"C", low:13, high:26});
+      onParamsChanged();
+      comparison.querySelector("input").focus({preventScroll:true});
+    },
+    cities: state.baseCities,
+    selection: () => ({ ...state.params, country: byId("country").value, query: byId("search").value }),
+  });
+  comparison.addEventListener("toggle", () => {
     if (!comparison.open) {
       const url = new URL(location.href);
       url.searchParams.delete("environment");
       saveState(url);
-      return;
     }
-    try {
-      moduleReady ??= import(new URL(asset("site/outdoor-custom.js"), document.baseURI).href).catch(error => {
-        moduleReady = null;
-        throw error;
-      });
-      const module = await moduleReady;
-      if (!comparison.open) return;
-      if (!state.refreshEnvironment) {
-        state.refreshEnvironment = module.mount(comparison, {
-          tr, asset, locale, cityName, countryName, fold, saveState, bandDisplayLabel,
-          matchBand: () => {
-            Object.assign(state.params, {unit:"C", low:13, high:26});
-            onParamsChanged(true);
-            if (!state.activeHists) state.refreshEnvironment(true);
-            saveLocation(true);
-          },
-          cities: state.baseCities,
-          selection: () => ({ ...state.params, country: byId("country").value, query: byId("search").value }),
-        });
-      }
-      state.refreshEnvironment(true);
-    } catch (error) {
-      let notice = comparison.querySelector("[data-load-error]");
-      if (!notice) {
-        notice = add(comparison, "p", tr("custom.dataError"));
-        notice.dataset.loadError = "";
-      }
-    }
+    state.refreshEnvironment();
   });
-  comparison.open = /^[0-7]$/.test(new URL(location.href).searchParams.get("environment") || "");
-  for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
-
-  const anchor = /^#city-(\d+)$/.exec(location.hash)?.[1];
-
-  const canPreRender = isDefaultParams(state.params);
-  if (canPreRender) {
-    drawTable(anchor);
-    drawHistogram();
-    delete document.documentElement.dataset.query;
-  }
-
-  await ensureYearsLoaded(state.params.years);
-  computeCustomRanking();
-  byId("custom-controls")._syncUI();
-  if (!canPreRender) {
-    drawHistogram();
-    drawTable(anchor);
-    delete document.documentElement.dataset.query;
-  }
-
-  let prevQuery = location.search;
-  window.addEventListener("popstate", () => {
-    if (location.search === prevQuery) return;
-    prevQuery = location.search;
-    loadLocation();
-    comparison.open = /^[0-7]$/.test(new URL(location.href).searchParams.get("environment") || "");
-    byId("custom-controls")._syncUI();
-    ensureYearsLoaded(state.params.years).then(current => {
-      if (!current) return;
-      computeCustomRanking();
-      byId("custom-controls")._syncUI();
-      drawHistogram();
-      drawTable();
+  summary.addEventListener("click", () => {
+    if (!comparison.open) requestAnimationFrame(() => {
+      if (comparison.open && comparison.getBoundingClientRect().top > innerHeight - Math.min(290, innerHeight * .65)) {
+        comparison.scrollIntoView({block:"start", behavior:"instant"});
+      }
     });
   });
+  for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
+  function applyLocation() {
+    comparison.open = /^[0-7]$/.test(new URL(location.href).searchParams.get("environment") || "");
+    return updateRanking(/^#city-(\d+)$/.exec(location.hash)?.[1]);
+  }
+  window.addEventListener("popstate", () => {
+    cancelAnimationFrame(state.rafId);
+    state.rafId = 0;
+    loadLocation();
+    applyLocation();
+  });
+  await applyLocation();
 }
 
 start().catch(error => {
-  const status = byId("custom-status");
-  if (status) status.textContent = error.message || tr("custom.dataError");
+  const status = byId("custom-status") || byId("custom-controls").querySelector('[role="status"]');
+  if (status) {
+    status.setAttribute("aria-busy", "false");
+    status.textContent = tr("custom.dataError");
+  }
   disableCustomControls();
   delete document.documentElement.dataset.query;
   byId("error").hidden = false;

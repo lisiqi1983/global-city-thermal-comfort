@@ -9,7 +9,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from first_rows import render as render_first_rows
-from ranking_guide import render_guide
+from custom_fast import annual_13, build_full_period
+from outdoor_data import build_outdoor_data
+from ranking_guide import city_comparisons, render_guide
 from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_chain, page_label, page_text, render_template, runtime_messages
 
 SITE = Path(__file__).resolve().parent
@@ -68,9 +70,15 @@ def bundles(places):
         sources[page] = bundle("annual" if page == "index" else "li13",
                                ["const annualCsv=" + json_text(read(file)),
                                 "const editionLanguages=" + json_text(editions), script("site")])
-    sources["custom"] = bundle("custom",
-                               ["const annualCsv=" + json_text(read("data/ranking.csv")), script("custom")])
-    sources["outdoor"] = bundle("outdoor", [script("outdoor")])
+    build_full_period()
+    sources["city"] = bundle("city-detail", [
+        "const cityComparison=" + json_text(city_comparisons()), script("city-detail")])
+    sources["custom"] = bundle("custom", [
+        "const annualCsv=" + json_text(read("data/ranking.csv")),
+        "const annual13=" + json_text(annual_13()),
+        script("outdoor-custom"), script("custom")])
+    sources["outdoor"] = bundle("outdoor", [
+        "const outdoorDataVersion=" + json_text(build_outdoor_data()), script("outdoor")])
     for page in DEFAULT_SLICES:
         sources[page] = bundle(page, [script("periods"), script("rank-slice"), script(page)])
     return sources
@@ -180,6 +188,9 @@ def annual_controls(doc, page, lang, translate, messages):
                 years_tag.insert_after(first_text.replace("2006–2025", "", 1))
         doc.h1.string = translate("custom.title")
         controls = doc.new_tag("section", id="custom-controls", attrs={"class":"custom-panel", "aria-label":messages["custom.controlsLabel"]})
+        progress = doc.new_tag("span", attrs={"role":"status", "aria-busy":"true"})
+        progress.string = messages["custom.loadingData"]
+        controls.append(progress)
         doc.select_one("#rankings .filters").insert_before(controls)
         charts = doc.select_one("#charts")
         if charts:
@@ -261,6 +272,7 @@ def build(source, page, lang, places, assets):
                            "data-locale-fallback":" ".join(fallback_chain(lang)[1:])})
     if page != "method":
         doc.html["data-city-catalog"] = f"site/locales/city/{CITY_CATALOG_EDITION}/{lang}.json"
+        doc.html["data-city-module"] = assets["city"]
     title = doc.title.get_text(strip=True)
     description = doc.select_one('meta[name="description"]')["content"]
     doc.header.replace_with(BeautifulSoup(navigation(page,lang,translate,messages,prefix), "html.parser").header)
@@ -287,6 +299,10 @@ def build(source, page, lang, places, assets):
         styles.append("ranking-guide")
         head_script(doc, json_text(render_guide(doc, lang, places, translate)),
                     type="application/json", id="guide-data")
+    if page != "method":
+        styles.append("weather")
+    if page == "outdoor" or page in DEFAULT_SLICES:
+        doc.select_one("#summary")["aria-busy"] = "true"
     style = doc.new_tag("style")
     style.string = "\n".join(read("site/"+name+".css") for name in styles)
     doc.head.append(style)
@@ -296,12 +312,24 @@ def build(source, page, lang, places, assets):
         style.string += '\nhtml[data-query] :is(#summary,#rows){visibility:hidden}'
         keys = ["country","q","page","layout"] + (["low","high","unit","start","end","cw","hw","slope","years"] if page == "custom" else [])
         head_script(doc, f'if ({json.dumps(keys)}.some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";')
-    if page == "custom":
-        hist_url = prefix + "site/custom-data/v1.5.1/utci-monthly-1c.zbin"
-        head_script(doc, 'if (!new URLSearchParams(location.search).get("years")) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href=' + json_text(hist_url) + ';document.head.append(p); }')
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]
         head_script(doc, 'if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href='+json_text(url)+';document.head.append(p); }')
+    if page == "custom":
+        # Only prefetch data for an explicit link to the full-period comparison.
+        base = json_text(prefix + "site/custom-data/outdoor-v1/")
+        head_script(doc, """{
+          const q = new URLSearchParams(location.search);
+          if (/^[0-7]$/.test(q.get("environment")) && q.get("low")==="13" &&
+              q.get("unit")!=="F" && (q.get("high")||"26")==="26" &&
+              (q.get("years")||"2006-2025")==="2006-2025") {
+            for (const name of ["cells.json","opportunities-2006-2025.zbin"]) {
+              const p=document.createElement("link");
+              p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href=""" + base + """+name;
+              document.head.append(p);
+            }
+          }
+        }""")
     if page == "outdoor":
         labels = {key.removeprefix("out.field."): value[lang] for key, value in page_text().items()
                   if key.startswith("out.field.")}

@@ -131,11 +131,65 @@ def check_edges(page, home, months):
         check_row(page, months[month], city_id, "travel")
 
 
+def check_loading(browser, base, months):
+    """A monthly deep link uses just two requests. Delayed replies cannot replace newer results."""
+    url = base + "outdoor.html?profile=comfort-travel&month=5&q=Shenzhen"
+    with browser.new_context() as context:
+        page = context.new_page()
+        requests = []
+        page.on("request", lambda req: requests.append(urlsplit(req.url).path))
+        page.goto(url)
+        check_row(page, months["5"], SHENZHEN, "travel")
+        summary = page.locator("#summary")
+        expect(summary).to_have_attribute("aria-busy", "false")
+        assets = [name.split("/outdoor-data/")[1] for name in requests if "/outdoor-data/" in name]
+        assert sorted(assets) == ["comfort/05.zbin", "common.zbin"], assets
+        assert not any(name.endswith(".csv") for name in requests), requests
+
+        # Hold a request open, switch back to May, then release the stale response.
+        pending = []
+        page.route("**/comfort/06.zbin*", lambda route: pending.append(route))
+        with page.expect_request("**/comfort/06.zbin*"):
+            page.select_option("#month", "6")
+        expect(summary).to_have_attribute("aria-busy", "true")
+        page.select_option("#month", "5")
+        expect(summary).to_have_attribute("aria-busy", "false")
+        with page.expect_event("requestfinished", predicate=lambda req: "comfort/06.zbin" in req.url):
+            pending[0].continue_()
+        page.select_option("#timing", "flex")
+        check_row(page, months["5"], SHENZHEN, "travel_flex")
+        assert sum(name.endswith("comfort/05.zbin") for name in requests) == 1
+
+        # Both primary and fallback unavailable. Retry should fetch again.
+        page.route("**/comfort/07.zbin*", lambda route: route.abort())
+        page.route("**/comfort/monthly.csv", lambda route: route.abort())
+        page.select_option("#month", "7")
+        expect(summary.locator("button")).to_be_visible()
+        expect(summary).to_have_attribute("aria-busy", "false")
+        page.unroute("**/comfort/07.zbin*")
+        summary.locator("button").click()
+        check_row(page, months["7"], SHENZHEN, "travel_flex")
+        page.unroute("**/comfort/monthly.csv")
+        page.route("**/comfort/08.zbin*", lambda route: route.fulfill(body="invalid"))
+        with page.expect_request("**/comfort/monthly.csv"):
+            page.select_option("#month", "8")
+        check_row(page, months["8"], SHENZHEN, "travel_flex")
+
+    with browser.new_context() as context:
+        context.add_init_script("window.DecompressionStream = undefined")
+        page = context.new_page()
+        page.goto(url + "#city-" + SHENZHEN)
+        check_row(page, months["5"], SHENZHEN, "travel")
+        expect(page.locator(".out-three > div")).to_have_count(3)
+
+
 def check(browser, base):
     annual = {row["city_id"]: row for row in read_rows(SOURCE / "annual.csv")}
     months = {}
     for row in read_rows(SOURCE / "monthly.csv"):
         months.setdefault(row["month"], {})[row["city_id"]] = row
+    if urlsplit(base).hostname == "127.0.0.1":
+        check_loading(browser, base, months)
     errors = []
     with browser.new_context(viewport={"width": 390, "height": 844}) as context:
         page = context.new_page()

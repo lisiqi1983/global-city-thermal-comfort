@@ -84,5 +84,6 @@ function paginate(getRows, makeRow) {
   return render;
 }
 function showError() {
+  field("summary").setAttribute("aria-busy", "false");
   field("summary").textContent = tr("error");
 }

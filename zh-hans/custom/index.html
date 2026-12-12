@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-city-catalog="site/locales/city/v1.4.7/zh-Hans.json" data-locale-fallback="en" data-root="../../" dir="ltr" lang="zh-Hans">
+<html data-city-catalog="site/locales/city/v1.4.7/zh-Hans.json" data-city-module="site/bundles/city-detail.js?v=cd343e707a20" data-locale-fallback="en" data-root="../../" dir="ltr" lang="zh-Hans">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -329,6 +329,26 @@ footer {margin-top:26px;background:var(--pine)}
   .comparison-heading .resources .links {position:absolute;min-width:min(260px,74vw)}
 }
 
+/* Leave space for the first results on shorter laptop screens. */
+@media(min-width:981px) and (max-height:900px) {
+  .hero,.intro {padding:18px 26px;margin:12px 0 14px}
+  .hero h1,.intro h1 {font-size:clamp(2rem,3.05vw,2.8rem)}
+  .hero .lead,.intro .lead {margin-top:8px;line-height:1.45;max-width:98ch}
+  .hero .period,.intro .period {margin-bottom:6px}
+  .map-panel img {max-height:200px;object-fit:contain}
+  .hero .annual-methods,.intro .annual-methods,.intro .links,.section .filters {margin-top:8px}
+  .hero .annual-methods a[data-annual-switch] {padding:6px 10px}
+  #rankings,#results {padding:14px 20px}
+  #summary,.view-tools {margin-block:7px}
+}
+@media(max-width:760px) {
+  html[lang="zh-Hans"] .nav .sections-nav {gap:2px;justify-content:space-between}
+  html[lang="zh-Hans"] .sections-nav a {padding-inline:4px}
+}
+@media(max-width:379px) {
+  html[lang="zh-Hans"] .nav .sections-nav {display:grid;grid-template-columns:repeat(3,1fr)}
+}
+
 .annual-methods {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:.9rem 0 0}
 .hero .annual-methods a {color:#f5f8ef;font-weight:650;font-size:.93rem;padding:8px 12px}
 .hero .annual-methods [data-annual-switch] {border:1px solid #c1d9ce;border-radius:6px;text-decoration:none}
@@ -355,7 +375,20 @@ body[data-annual-method="custom"] .intro {
 }
 body[data-annual-method="custom"] .intro .period {margin:0 0 6px}
 body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.85rem,2.9vw,2.55rem)}
-body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;line-height:1.5;max-width:78ch}
+body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;line-height:1.5;max-width:100ch}
+@media(min-width:761px) {
+  body[data-annual-method="custom"] .intro {
+    display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px;
+    padding-block:14px;margin-block:10px 12px;
+  }
+  body[data-annual-method="custom"] .intro .links {grid-area:1 / 2 / 4 / 3;margin:0}
+  body[data-annual-method="custom"] .intro .guide-link {
+    display:inline-block;border:1px solid #ffffff61;border-radius:6px;
+    padding:9px 14px;text-decoration:none;max-width:27ch;
+  }
+  body[data-annual-method="custom"] .intro .guide-link:hover {background:#ffffff16}
+  body[data-annual-method="custom"] .intro .lead {grid-column:1}
+}
 .custom-panel {
   background:#f5f6ee;
   border:1px solid #d9dfd3;
@@ -811,10 +844,12 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   body[data-annual-method="custom"] .intro {margin:10px 0 12px;padding:14px 15px 15px}
   body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.6rem,6.8vw,2.1rem)}
   .custom-panel {padding:11px;gap:9px;margin-bottom:10px}
-  .custom-presets {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .custom-presets::-webkit-scrollbar {display:none}
-  .custom-presets button,.custom-group-label {flex:0 0 auto}
-  .custom-presets button {font-size:.75rem;padding:4px 9px;min-height:29px}
+  .custom-top {position:relative;display:block}
+  .custom-unit {position:absolute;right:0;top:0}
+  .custom-presets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .custom-presets .custom-group-label {grid-column:1/-1;display:flex;align-items:center;min-height:35px;padding-right:84px}
+  .custom-presets button {font-size:.77rem;line-height:1.3;white-space:normal;padding:5px;min-height:36px}
+  .custom-presets button:last-child {grid-column:1/-1}
   .custom-month-selects select,.custom-advanced select {height:38px;font-size:.86rem}
   .custom-mobile-toggle {
     display:inline-flex;
@@ -842,15 +877,125 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
 @media(max-width:440px) {
   .custom-quick-months {flex-wrap:wrap}
 }
-.outdoor-comparison {display:block; margin:0 0 16px}
-.outdoor-comparison summary {font-weight:700; cursor:pointer}
-.outdoor-comparison fieldset {border:0; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.5rem 1rem}
-.outdoor-comparison table {border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums}
-.outdoor-comparison :is(td,th) {padding:.32rem .55rem; text-align:start; border-bottom:1px solid #d9dfd3}
-.outdoor-comparison p {margin:.6rem 0}
-.outdoor-comparison .env-pager {display:flex; align-items:center; gap:.7rem; margin-top:.6rem}
+.outdoor-comparison {
+  display:block;
+  margin:14px 0;
+  padding:0 14px;
+  scroll-margin-top:82px;
+}
+.outdoor-comparison [hidden],.outdoor-comparison:not([open]) + .thermal-heading {display:none!important}
+.outdoor-comparison summary {
+  display:flex;
+  gap:6px 10px;
+  align-items:center;
+  flex-wrap:wrap;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+  min-height:46px;
+  padding:10px 0;
+  color:var(--pine);
+}
+.outdoor-comparison summary::-webkit-details-marker {display:none}
+.outdoor-comparison summary::before {
+  content:"";
+  width:7px;height:7px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(-45deg);
+  margin:0 2px 0 0;
+}
+.outdoor-comparison[open] summary::before {transform:rotate(45deg);margin-bottom:3px}
+.outdoor-comparison[open] summary {border-bottom:1px solid #d9dfd3}
+.env-period {margin-inline-start:auto;color:var(--muted);font-weight:500;font-size:.82rem}
+.outdoor-comparison p {font-size:.9rem;margin:10px 0;line-height:1.5}
+.outdoor-comparison .env-basis {font-size:.85rem;color:var(--muted)}
+.outdoor-comparison > button:not(:disabled) {
+  display:inline-block;background:var(--pine);color:white;
+  border:0;min-height:42px;font-weight:650;border-radius:6px;
+}
+.outdoor-comparison > button:hover:not(:disabled) {background:var(--green)}
+.outdoor-comparison fieldset {
+  border:0;min-width:0;padding:0;margin:10px 0;
+  display:flex;flex-wrap:wrap;gap:6px 8px;
+}
+.outdoor-comparison fieldset label {
+  display:flex;align-items:center;flex-direction:row;gap:8px;
+  padding:6px 10px;min-height:42px;
+  border:1px solid #c6d1c2;border-radius:6px;
+  cursor:pointer;font-size:.85rem;line-height:1.45;
+  font-weight:550;background:#fffef8;
+}
+.outdoor-comparison fieldset:enabled label:has(:checked) {background:#e4f0e5;border-color:#8ba895;color:var(--pine)}
+.outdoor-comparison fieldset:disabled label {color:var(--muted);cursor:default}
+.outdoor-comparison input[type="checkbox"] {
+  flex:0 0 18px;width:18px;height:18px;min-height:18px;
+  accent-color:var(--pine);margin:0;padding:0;cursor:inherit;
+}
+.outdoor-comparison table {border-collapse:collapse;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.outdoor-comparison :is(td,th) {padding:7px 10px;text-align:start;border-bottom:1px solid #d9dfd3}
+.outdoor-comparison :is(td,th):last-child {text-align:end;font-weight:700}
+.outdoor-comparison .env-pager {display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
+.outdoor-comparison .env-pager button {min-width:42px;min-height:40px}
+.thermal-heading {margin:20px 0 4px;font-size:1.2rem;color:var(--pine)}
+@media(min-width:981px) and (max-height:850px) {
+  #custom-controls {gap:8px;padding:10px 14px;margin-bottom:10px}
+  .outdoor-comparison {margin-block:10px}
+  #rankings .sectionhead {margin-bottom:10px}
+  #custom-controls .custom-footer-row {padding-top:7px}
+}
+@media(max-width:760px) {
+  .outdoor-comparison {padding:0 10px}
+  body[data-annual-method="custom"] .intro .lead {font-size:.86rem;line-height:1.45}
+  body[data-annual-method="custom"] .intro .links {margin-top:4px}
+  #custom-controls .custom-mobile-toggle {min-height:36px}
+  .outdoor-comparison summary span {flex:1 1 75%}
+  .env-period {margin:0 0 0 19px}
+  .env-period:empty {display:none}
+  .outdoor-comparison fieldset {display:grid}
+  .outdoor-comparison table {table-layout:fixed}
+  .outdoor-comparison :is(td,th) {white-space:normal;overflow-wrap:anywhere;padding:8px 3px;font-size:.8rem}
+  .outdoor-comparison :is(td,th):first-child {width:21%}
+  .outdoor-comparison :is(td,th):last-child {width:24%}
+}
 
-html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country", "q", "page", "layout", "low", "high", "unit", "start", "end", "cw", "hw", "slope", "years"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script>if (!new URLSearchParams(location.search).get("years")) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../../site/custom-data/v1.5.1/utci-monthly-1c.zbin";document.head.append(p); }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一档，柱高表示这一档有多少个城市地区。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"{n} 个城市地区参评","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"城市夜生活舒适榜","chart.nightHeadline":"夜里出门，哪里最舒服？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区","custom.presets":"预设","custom.presetStandard":"标准 9–26°C","custom.presetLi13":"李博士 13–26°C","custom.presetWarm":"偏暖 13–29.5°C","custom.presetCool":"偏凉 7–23°C","custom.presetWinter":"暖冬 15–28°C（12–2月）","custom.presetStandardF":"标准 48–79°F","custom.presetLi13F":"李博士 55–79°F","custom.presetWarmF":"偏暖 55–85°F","custom.presetCoolF":"偏凉 45–73°F","custom.presetWinterF":"暖冬 59–82°F（12–2月）","custom.unit":"温度单位","custom.comfortBand":"舒适温度区间","custom.lowLimit":"舒适区下限","custom.highLimit":"舒适区上限","custom.monthsLabel":"计分月份","custom.monthFrom":"起始月份","custom.monthTo":"结束月份","custom.allMonths":"全年","custom.quickWinter":"12–2月","custom.quickSpring":"3–5月","custom.quickSummer":"6–8月","custom.quickAutumn":"9–11月","custom.advanced":"扣分曲线与冷热权重","custom.coldSlope":"偏冷扣分曲线","custom.slopeStandard":"标准（−40 °C 为 0 分）","custom.slopeSteep":"更严 · 李博士（−27 °C 为 0 分）","custom.coldWeight":"偏冷权重","custom.heatWeight":"偏热权重","custom.shareLink":"复制链接","custom.copied":"已复制链接","custom.downloadCsv":"下载 CSV","custom.loadingData":"正在加载气象数据…","custom.dataError":"气象数据加载失败。","custom.deltaVsOrig":"较全年 9–26 °C 榜 {delta}（原第 {orig} 名）","custom.deltaSame":"与全年 9–26 °C 榜名次相同（第 {orig} 名）","custom.chartTitle":"自定义户外热舒适榜","custom.chartHeadline":"按你的标准，哪里最舒服？","custom.resetDefaults":"恢复默认 9–26°C","custom.bandReadout":"舒适区 {band} · {period}","custom.controlsLabel":"自定义体感设置","custom.utciToggle":"为什么 UTCI 不等于气温？","custom.deltaKey":"较全年原版","custom.graphicSteep":"李博士冷侧曲线（−27 °C 为 0 分）","custom.mobileOptions":"月份与扣分设置","custom.unsupportedBrowser":"当前浏览器不支持内置 gzip 解压，暂无法运行自定义计算。","custom.years":"分析年份","custom.yearsAll":"2006–2025（20 年）","custom.yearsRecent5":"2021–2025（近 5 年）","custom.yearsRecent10":"2016–2025（近 10 年）","custom.years2016":"2016–2020（5 年）","custom.years2011":"2011–2015（5 年）","custom.years2006":"2006–2010（前 5 年）","custom.yearsEarly10":"2006–2015（前 10 年）","custom.yearsNote":"五年时段更能看出近期变暖趋势，但也更容易受厄尔尼诺等短期波动影响；2006–2025 年仍为基准气候口径。","custom.envTitle":"比较降雨、空气和海拔","custom.envBasis":"此处沿用上方所选年月，按当地 07:00–22:00、固定 13–26°C 统计连续 2、3、4 小时的出门机会。温度滑块和冷热权重用于下方体感榜。","custom.envRain":"计入间歇阵雨","custom.envAir":"空气质量占 20%（2020–2024 年 PM₂.₅）","custom.envAltitude":"海拔校正（旅游用 F，计入空气质量时用 F²）","custom.envCount":"{total} 个参评城区中有 {n} 个满足数据覆盖要求","custom.envRank":"全球名次","custom.envPrev":"上一页环境评分","custom.envNext":"下一页环境评分","custom.envMismatch":"当前体感区间为 {band}。已计算的连续出门时段采用 13–26°C；可保留所选年月，改用这一区间比较环境得分。","custom.envAlign":"切换至 13–26°C，保留所选年月","li.title":"李博士 13°C 体感舒适榜","li.chartHeadline":"13–26°C 免罚区间的户外体感舒适度","li.cityCompare":"全年热舒适与出门机会","li.original":"原版 9–26°C 榜","li.short":"李博士 13°C 榜","li.originalMonths":"下方逐月日间得分采用原版 9–26°C 方法。","custom.tab":"自定义榜","custom.title":"自定义体感舒适榜","custom.utciNote":"UTCI 是综合气温、湿度、风和日晒算出的户外体感温度，不是阴凉处测得的气温。晴天 24 °C 在太阳下，UTCI 可接近 29 °C；13 °C 遇上刮风，会降到 9 °C 左右。","nav.outdoor":"旅游与迁居","out.travel":"旅游户外","out.relocation":"迁居环境偏好","out.field.methodUnavailable":"方法对照暂时无法加载。"}</script><script defer="" src="../../site/bundles/shared.js?v=6c1253bc5808"></script><script defer="" src="../../site/bundles/custom.js?v=67ff48a02e19"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/custom/" rel="canonical"/>
+/* A small sun passing behind a cloud. The status text remains readable without animation. */
+:is(#summary, dialog [aria-live], #custom-controls [role="status"], #custom-environment [role="status"])[aria-busy="true"]::before {
+  content:"";
+  display:inline-block;
+  width:38px;
+  height:24px;
+  margin-inline-end:7px;
+  vertical-align:middle;
+  background:
+    radial-gradient(circle at 22px 13px,#418573 7px,transparent 7.8px),
+    radial-gradient(circle at 14px 17px,#418573 5px,transparent 5.8px),
+    radial-gradient(circle at 29px 17px,#418573 5px,transparent 5.8px),
+    linear-gradient(#418573,#418573) 14px 15px/15px 7px,
+    radial-gradient(circle at 10px 10px,#efac32 6px,#f9dda2 6.5px 8.5px,transparent 9px);
+  background-repeat:no-repeat;
+  animation:weather-passing 2.6s ease-in-out .15s infinite alternate;
+}
+@keyframes weather-passing {
+  from {background-position:2px 0,2px 0,2px 0,16px 15px,0 0}
+  to {background-position:-6px 0,-6px 0,-6px 0,8px 15px,17px 3px}
+}
+@media(prefers-reduced-motion:reduce) {
+  :is(#summary, dialog [aria-live], #custom-controls [role="status"], #custom-environment [role="status"])[aria-busy="true"]::before {animation:none}
+}
+
+html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["country", "q", "page", "layout", "low", "high", "unit", "start", "end", "cw", "hw", "slope", "years"].some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";</script><script>{
+          const q = new URLSearchParams(location.search);
+          if (/^[0-7]$/.test(q.get("environment")) && q.get("low")==="13" &&
+              q.get("unit")!=="F" && (q.get("high")||"26")==="26" &&
+              (q.get("years")||"2006-2025")==="2006-2025") {
+            for (const name of ["cells.json","opportunities-2006-2025.zbin"]) {
+              const p=document.createElement("link");
+              p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href="../../site/custom-data/outdoor-v1/"+name;
+              document.head.append(p);
+            }
+          }
+        }</script><script id="locale-messages" type="application/json">{"illustratedPoster":"全球前 20 名长图（PNG）","annualCard":"全年榜前四名","loading":"正在加载排名…","error":"排名加载失败。请刷新页面或下载 CSV。","worldwide":"全球","empty":"未找到匹配城市，可更换拼写或清除筛选。","page":"第 {n} 页，共 {total} 页","range":"显示第 {first}–{last} 条，共 {total} 个城市地区","seat":"驻地：{name}","bins":"每 10 分一档，柱高表示这一档有多少个城市地区。","bin":"{lo} 分至低于 {hi} 分","lastBin":"90 至 100 分","englishChart":"完整英文图（PNG）","poster":"全球排名长图（PNG）","local":"当地语言版","top":"全球前十","entries":"{n} 个城市地区参评","chartAlt":"排名图 · {name}","full":"查看原图","first":"首页","chartRanges":"按名次区间下载图表","english":"英文","profileTitle":"{city}的全年表现","climateArea":"体感评估区：{area}","rank":"全球第 {n} 名","points":"{n} 分","quarter":"当地连续三个月","formula":"本榜舒适区 {lo}–{hi} °C（UTCI 体感温度）· 偏冷扣分 ×{cold} · 偏热扣分 ×{heat}","brand":"全球城市热舒适度","navLanguage":"切换语言","shareGraphic":"分享图","chart.annualTitle":"全年户外热舒适榜","chart.fullYear":"全年","chart.annualHeadline":"哪里全年户外更舒适？","chart.monthlyTitle":"逐月户外热舒适榜","chart.winterHeadline":"哪里适合避寒？","chart.summerHeadline":"哪里适合避暑？","chart.nightTitle":"城市夜生活舒适榜","chart.nightHeadline":"夜里出门，哪里最舒服？","chart.worldwide":"全球","chart.coldLoss":"低温扣分","chart.heatLoss":"高温扣分","chart.municipality":"直辖市","chart.cities":"城","chart.world":"全球","chart.nightHours":"当地 20:00 至次日 02:00","chart.dayHours":"当地 07:00–22:00","chart.matchesPrefix":"匹配条目","chart.entriesPrefix":"条目","chart.local":"组内","chart.rank":"名次","chart.cityArea":"城市／地区","chart.scoreOutOf100":"得分／100","chart.cold":"偏冷","chart.band":"舒适区","chart.hot":"偏热","chart.worldPrefix":"全球","chart.validHours":"有效小时占比","chart.ties":"按未舍入得分排名，= 表示并列。","chart.selectedBand":"本榜舒适区","chart.noStressBand":"无热应激区间","chart.utci":"（UTCI 体感温度）","chart.data":"数据","chart.art":"制图","chart.monthlyHeadline":"{period}，哪里户外更舒适？","chart.scoringOptions":"时段与评分方案","chart.global":"全球","cityOpen":"查看{city}的热舒适度详情","cityClose":"关闭","cityLoading":"正在加载城市详情…","cityLoadError":"城市详情加载失败。","retry":"重试","match.other":"找到 {n} 个城市地区","counts.other":"{n} 个城市地区","match.one":"找到 {n} 个城市地区","counts.one":"{n} 个城市地区","custom.presets":"预设","custom.presetStandard":"标准 9–26°C","custom.presetLi13":"李博士 13–26°C","custom.presetWarm":"偏暖 13–29.5°C","custom.presetCool":"偏凉 7–23°C","custom.presetWinter":"暖冬 15–28°C（12–2月）","custom.presetStandardF":"标准 48–79°F","custom.presetLi13F":"李博士 55–79°F","custom.presetWarmF":"偏暖 55–85°F","custom.presetCoolF":"偏凉 45–73°F","custom.presetWinterF":"暖冬 59–82°F（12–2月）","custom.unit":"温度单位","custom.comfortBand":"舒适温度区间","custom.lowLimit":"舒适区下限","custom.highLimit":"舒适区上限","custom.monthsLabel":"计分月份","custom.monthFrom":"起始月份","custom.monthTo":"结束月份","custom.allMonths":"全年","custom.quickWinter":"12–2月","custom.quickSpring":"3–5月","custom.quickSummer":"6–8月","custom.quickAutumn":"9–11月","custom.advanced":"扣分曲线与冷热权重","custom.coldSlope":"偏冷扣分曲线","custom.slopeStandard":"标准（−40 °C 为 0 分）","custom.slopeSteep":"更严 · 李博士（−27 °C 为 0 分）","custom.coldWeight":"偏冷权重","custom.heatWeight":"偏热权重","custom.shareLink":"复制链接","custom.copied":"已复制链接","custom.downloadCsv":"下载 CSV","custom.loadingData":"正在加载气象数据…","custom.dataError":"气象数据加载失败。","custom.deltaVsOrig":"较全年 9–26 °C 榜 {delta}（原第 {orig} 名）","custom.deltaSame":"与全年 9–26 °C 榜名次相同（第 {orig} 名）","custom.chartTitle":"自定义户外热舒适榜","custom.chartHeadline":"按你的标准，哪里最舒服？","custom.resetDefaults":"恢复默认 9–26°C","custom.bandReadout":"舒适区 {band} · {period}","custom.controlsLabel":"自定义体感设置","custom.utciToggle":"为什么 UTCI 不等于气温？","custom.deltaKey":"较全年原版","custom.graphicSteep":"李博士冷侧曲线（−27 °C 为 0 分）","custom.mobileOptions":"月份与扣分设置","custom.unsupportedBrowser":"当前浏览器不支持内置 gzip 解压，暂无法运行自定义计算。","custom.years":"分析年份","custom.yearsAll":"2006–2025（20 年）","custom.yearsRecent5":"2021–2025（近 5 年）","custom.yearsRecent10":"2016–2025（近 10 年）","custom.years2016":"2016–2020（5 年）","custom.years2011":"2011–2015（5 年）","custom.years2006":"2006–2010（前 5 年）","custom.yearsEarly10":"2006–2015（前 10 年）","custom.yearsNote":"五年时段更能看出近期变暖趋势，但也更容易受厄尔尼诺等短期波动影响；2006–2025 年仍为基准气候口径。","custom.envTitle":"比较降雨、空气和海拔","custom.envBasis":"两榜共用所选年月。此处按当地 07:00–22:00、固定 13–26°C 统计连续 2、3、4 小时的出门机会。温度滑块和冷热权重用于下方体感榜。","custom.envRain":"计入间歇阵雨","custom.envAir":"空气质量占 20%（2020–2024 年 PM₂.₅）","custom.envAltitude":"海拔校正（旅游用 F，计入空气质量时用 F²）","custom.envCount":"{total} 个参评城区中有 {n} 个满足数据覆盖要求","custom.envRank":"全球名次","custom.envPrev":"上一页环境评分","custom.envNext":"下一页环境评分","custom.envMismatch":"当前体感区间为 {band}。切换到 13–26°C 即可比较出门机会。","custom.envLoading":"正在比较各城市的出门机会…","custom.thermalTable":"体感舒适榜","custom.envAlign":"切换至 13–26°C，保留所选年月","li.title":"李博士 13°C 体感舒适榜","li.chartHeadline":"13–26°C 免罚区间的户外体感舒适度","li.cityCompare":"全年热舒适与出门机会","li.original":"原版 9–26°C 榜","li.short":"李博士 13°C 榜","li.originalMonths":"下方逐月日间得分采用原版 9–26°C 方法。","custom.tab":"自定义榜","custom.title":"自定义体感舒适榜","custom.utciNote":"UTCI 是综合气温、湿度、风和日晒算出的户外体感温度，不是阴凉处测得的气温。晴天 24 °C 在太阳下，UTCI 可接近 29 °C；13 °C 遇上刮风，会降到 9 °C 左右。","nav.outdoor":"旅游与迁居","out.travel":"旅游户外","out.relocation":"迁居环境偏好","out.field.methodUnavailable":"方法对照暂时无法加载。"}</script><script defer="" src="../../site/bundles/shared.js?v=64325319853d"></script><script defer="" src="../../site/bundles/custom.js?v=1e9d31eeb2d8"></script><link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/custom/" rel="canonical"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/custom/" hreflang="en" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/es/custom/" hreflang="es" rel="alternate"/>
 <link href="https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/custom/" hreflang="zh-Hans" rel="alternate"/>
@@ -878,14 +1023,14 @@ html[data-query] :is(#summary,#rows){visibility:hidden}</style><script>if (["cou
 <section class="intro">
 <p class="period"><time id="custom-hero-years">2006–2025</time> <span> / </span> 当地时间 07:00–22:00</p>
 <h1 id="title">自定义体感舒适榜</h1>
-<p class="lead">每个人对冷热的接受度不同。自选舒适温度范围、月份和年份，重新给 689 个城市地区打分，并对照原版全年榜看名次升降。</p>
+<p class="lead">自选舒适温度、年份和月份，看看 689 个城区的名次比原版全年榜升降多少。</p>
 
 <p class="links"><a class="guide-link" href="../method.html#ranking-guide">同城六榜对照</a></p></section>
 <noscript><p>此交互榜单需要启用 JavaScript。 <a href="../../figures/rankings/global/complete.png">查看全球完整排名图</a> 或 <a href="../../data/ranking.csv">下载排名 CSV</a>。</p></noscript>
 <p class="error" hidden="" id="error" role="alert">排名加载失败。 <a href="./">重新加载页面</a> 或 <a href="../../data/ranking.csv">打开已发布的 CSV</a>。</p>
 <section aria-labelledby="rank-title" class="section" id="rankings">
-<div class="sectionhead"><h2 id="rank-title">查找城市排名</h2><div class="sectionhead-actions"><button class="head-action-btn" id="custom-share" type="button">复制链接</button><button class="head-action-btn head-csv-btn" disabled="" id="custom-csv" type="button">下载当前榜单 CSV ↓</button></div></div>
-<section aria-label="自定义体感设置" class="custom-panel" id="custom-controls"></section><div class="filters">
+<div class="sectionhead"><h2 id="rank-title">查找城市排名</h2><div class="sectionhead-actions"><button class="head-action-btn" id="custom-share" type="button">复制链接</button><button class="head-action-btn head-csv-btn" disabled="" id="custom-csv" type="button">下载体感榜 CSV ↓</button></div></div>
+<section aria-label="自定义体感设置" class="custom-panel" id="custom-controls"><span aria-busy="true" role="status">正在加载气象数据…</span></section><div class="filters">
 <label>搜索城市或政府驻地<input autocomplete="off" data-hydrate="" disabled="" id="search" placeholder="基多、昆明、大理…" type="search"/></label>
 <label>国家或地区<select data-hydrate="" disabled="" id="country"><option value="">全球</option></select></label>
 <button class="plain" hidden="" id="reset" type="button">清除筛选</button>

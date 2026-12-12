@@ -110,6 +110,7 @@ def check(browser, base, screenshot_dir=None):
     page.goto(base + "custom/", wait_until="domcontentloaded")
     wait_custom_ready(page)
     page.locator('[data-unit="F"]').click()
+    wait_custom_ready(page)
     expect(page.locator('[data-unit="F"]')).to_have_attribute("aria-pressed", "true")
     f_band = page.locator(".exposure-key small").text_content()
     assert f_band.startswith("48–79 °F UTCI"), f_band
@@ -301,13 +302,15 @@ def check(browser, base, screenshot_dir=None):
     assert js_ids_r10 == list(ref_recent10.city_id[:20]), (js_ids_r10[:5], list(ref_recent10.city_id[:5]))
     print("[en] 2021-2025 & merged 2016-2025 year-block checks passed.", flush=True)
 
-    # Simulated .zbin 404 -> #error shown & controls disabled cleanly
+    # A failed on-demand request can be retried or bypassed with the default preset.
     err_page = browser.new_page()
     err_page.route("**/utci-monthly-1c.zbin", lambda route: route.abort())
-    err_page.goto(base + "custom/", wait_until="domcontentloaded")
-    expect(err_page.locator("#error")).to_be_visible(timeout=30000)
-    expect(err_page.locator("#custom-low")).to_be_disabled()
+    err_page.goto(base + "custom/?low=11", wait_until="domcontentloaded")
+    expect(err_page.locator("#custom-retry")).to_be_visible(timeout=30000)
+    expect(err_page.locator("#custom-low")).to_be_enabled()
     expect(err_page.locator("#custom-csv")).to_be_disabled()
+    err_page.locator('[data-preset="standard"]').click()
+    wait_custom_ready(err_page)
     err_page.close()
 
     page.close()

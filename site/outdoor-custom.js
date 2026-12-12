@@ -1,5 +1,5 @@
 /* Optional 13–26°C outdoor opportunity comparison on the Custom page. */
-export function mount(panel, {tr, asset, locale, cityName, countryName, fold, saveState, bandDisplayLabel, matchBand, cities, selection}) {
+function mountOutdoorComparison(panel, {matchBand, cities, selection}) {
   const cache = new Map();
   const byCity = new Map(cities.map(city => [Number(city.city_id), city]));
   const number = new Intl.NumberFormat(locale, {maximumFractionDigits: 1, minimumFractionDigits: 1});
@@ -14,8 +14,13 @@ export function mount(panel, {tr, asset, locale, cityName, countryName, fold, sa
     parent.append(node);
     return node;
   };
-  panel.querySelector("[data-load-error]")?.remove();
-  el(panel, "p", tr("custom.envBasis"));
+  const note = el(panel, "p");
+  note.setAttribute("role", "status");
+  note.setAttribute("aria-live", "polite");
+  const align = el(panel, "button", tr("custom.envAlign"));
+  align.type = "button";
+  align.className = "env-align";
+  align.onclick = () => { matchBand(); boxes[0].focus({preventScroll:true}); };
   const options = el(panel, "fieldset");
   options.setAttribute("aria-label", tr("custom.envTitle"));
   const flags = new URL(location.href).searchParams.get("environment");
@@ -29,11 +34,7 @@ export function mount(panel, {tr, asset, locale, cityName, countryName, fold, sa
     input.onchange = () => refresh(true);
     return input;
   });
-  const note = el(panel, "p");
-  note.setAttribute("aria-live", "polite");
-  const align = el(panel, "button", tr("custom.envAlign"));
-  align.type = "button";
-  align.onclick = () => { matchBand(); boxes[0].focus(); };
+  el(panel, "p", tr("custom.envBasis")).className = "env-basis";
   const table = el(panel, "table");
   const head = el(el(table, "thead"), "tr");
   for (const key of ["custom.envRank", "chart.cityArea", "chart.scoreOutOf100"]) el(head, "th", tr(key)).scope = "col";
@@ -82,12 +83,13 @@ export function mount(panel, {tr, asset, locale, cityName, countryName, fold, sa
     }
     return cache.get(name);
   }
-  async function readBlock(start, count) {
-    return file(`opportunities-${start}-${start + 4}.zbin`, async response => {
+  async function readBlock(start, end = start+4) {
+    return file(`opportunities-${start}-${end}.zbin`, async response => {
       const raw = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
       const view = new DataView(raw);
+      const count = view.getUint32(8, true);
       if (view.getUint32(0) !== 0x4f555431 || view.getUint16(4, true) !== 1 ||
-          view.getUint16(6, true) !== start || view.getUint32(8, true) !== count ||
+          view.getUint16(6, true) !== start || !count ||
           view.getUint32(12, true) !== 4 || raw.byteLength !== 16 + count * 12 * 8) throw new Error("Invalid outdoor data");
       return view;
     });
@@ -100,8 +102,15 @@ export function mount(panel, {tr, asset, locale, cityName, countryName, fold, sa
     city[key] = next;
   }
   async function refresh(force = false) {
-    if (!panel.open) return;
+    if (!panel.open) {
+      generation++;
+      signature = "";
+      panel.querySelector(".env-period").textContent = "";
+      note.setAttribute("aria-busy", "false");
+      return;
+    }
     const p = selection();
+    panel.querySelector(".env-period").textContent = p.years.replace("-", "–") + " · " + periodText(p.start,p.end);
     const [rain, air, elevation] = boxes.map(input => input.checked);
     const mask = Number(rain) + 2 * Number(air) + 4 * Number(elevation);
     const url = new URL(location.href);
@@ -115,27 +124,33 @@ export function mount(panel, {tr, asset, locale, cityName, countryName, fold, sa
     if (!compatible) {
       generation++;
       signature = "";
+      note.setAttribute("aria-busy", "false");
       table.hidden = controls.hidden = true;
       body.replaceChildren();
       note.textContent = tr("custom.envMismatch", {band: bandDisplayLabel(p)});
       return;
     }
     const key = [p.years, p.start, p.end, mask].join("/");
-    if (key === signature && !force) { display(); return; }
+    if (key === signature && !force) {
+      if (!table.hidden) display();
+      return;
+    }
     signature = key;
     const current = ++generation;
     page = 0;
     ranked = [];
     body.replaceChildren();
     table.hidden = controls.hidden = true;
-    note.textContent = tr("custom.loadingData");
+    note.setAttribute("aria-busy", "true");
+    note.textContent = tr("custom.envLoading");
     try {
-      const meta = await file("cells.json", r => r.json());
-      if (meta.version !== 1 || meta.columns.join(",") !== "city_id,weight,w_f,w_f2_lo,w_air,w_air_f2_lo,missing_pm,missing_f") throw new Error("Invalid outdoor metadata");
       const [first, last] = p.years.split("-").map(Number);
       const starts = [2006, 2011, 2016, 2021].filter(year => year >= first && year + 4 <= last);
-      const blocks = await Promise.all(starts.map(year => readBlock(year, meta.cells.length)));
+      const requests = starts.length === 4 ? [readBlock(first,last)] : starts.map(year => readBlock(year));
+      const [meta, ...blocks] = await Promise.all([file("cells.json", r => r.json()), ...requests]);
       if (current !== generation || !panel.open) return;
+      if (meta.version !== 1 || meta.columns.join(",") !== "city_id,weight,w_f,w_f2_lo,w_air,w_air_f2_lo,missing_pm,missing_f" ||
+          blocks.some(block => block.getUint32(8,true) !== meta.cells.length)) throw new Error("Invalid outdoor metadata");
       const months = Array.from({length: 12}, (_, i) => i).filter(i =>
         (i + 1 - p.start + 12) % 12 <= (p.end - p.start + 12) % 12);
       const totals = new Map();
@@ -166,23 +181,24 @@ export function mount(panel, {tr, asset, locale, cityName, countryName, fold, sa
         .map(([id,r]) => ({city: byCity.get(id), score: r.perfect ? 100 : r.score / r.weight}))
         .sort((a,b) => b.score - a.score || Number(a.city.city_id) - Number(b.city.city_id));
       ranked.forEach((row,i) => { row.rank = i && row.score === ranked[i-1].score ? ranked[i-1].rank : i+1; });
-      note.textContent = tr("custom.envCount", {n: ranked.length, total: totals.size}) + " · " + p.years;
+      note.textContent = tr("custom.envCount", {n: ranked.length, total: totals.size});
       table.hidden = controls.hidden = false;
       display();
     } catch (error) {
-      if (current !== generation) return;
+      if (current !== generation || !panel.open) return;
       signature = "";
       note.replaceChildren(document.createTextNode(tr("custom.dataError") + " "));
       const retry = el(note, "button", tr("retry"));
       retry.type = "button";
       retry.onclick = () => refresh(true);
+    } finally {
+      if (current === generation) note.setAttribute("aria-busy", "false");
     }
   }
   window.addEventListener("popstate", () => {
     const value = new URL(location.href).searchParams.get("environment") ?? "";
     if (!/^[0-7]$/.test(value)) return;
     boxes.forEach((input, i) => { input.checked = Boolean(Number(value) & (1 << i)); });
-    refresh(true);
   });
   return refresh;
 }
