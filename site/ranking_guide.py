@@ -33,6 +33,21 @@ def source(filename):
     return by_id
 
 
+def city_comparisons():
+    """Only the fields needed by the lazy city dialog, sourced from the public tables."""
+    thermal, outdoor = source(PAIR), source(OPPORTUNITY)
+    if thermal.keys() != outdoor.keys():
+        raise ValueError("City comparison tables disagree")
+    heat_fields = ("original_score", "original_rank", "original_country_rank",
+                   "li13_score", "li13_rank", "li13_country_rank")
+    outdoor_fields = ("travel_activity_shower", "rank_travel", "relocation", "rank_relocation")
+    totals = {field: sum(bool(row[field]) for row in outdoor.values())
+              for field in ("rank_travel", "rank_relocation")}
+    rows = {cid: {**{k: row[k] for k in heat_fields}, **{k: outdoor[cid][k] for k in outdoor_fields}}
+            for cid, row in thermal.items()}
+    return {"rows": rows, "totals": totals}
+
+
 def render_guide(doc, lang, places, translate):
     cities = source("cities.csv")
     for _, _, path, *_ in VIEWS:

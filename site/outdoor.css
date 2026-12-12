@@ -27,45 +27,42 @@
 .out-metrics div,.out-three>div {border-inline-start:2px solid #bed0c1;padding-inline-start:.6rem}
 .out-metrics dt,.out-three span,.out-three a {font-size:.78rem;color:var(--muted)}
 .out-metrics dd,.out-three strong {display:block;margin:.1rem 0 0;font-size:.98rem;font-weight:650}
-@media(max-width:650px){.out-table td,.out-table th {padding:8px}.out-table {min-width:510px}.out-loss {min-width:125px}}
-@media(max-width:550px){[data-page="outdoor"] .scroll-hint {display:block;font-size:.75rem;color:var(--muted);margin:4px 0}}
-@media(max-width:450px) {
-  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#rain,#time)) {grid-column:1/-1}
-}
 #out-mode {margin-top:12px;max-width:100%}
 #out-mode button {line-height:1.25;min-height:36px}
-.comfort-mode .out-table th:last-child {width:17%}
-.comfort-mode .out-table th[data-field="losses"] {width:34%}
-.comfort-mode .out-insight {color:var(--pine);font-weight:660}
-.comfort-mode tr:has(.city-link[aria-expanded="true"]) td {background:#e9f2e7}
+.out-table th:last-child {width:17%}
+.out-table th[data-field="losses"] {width:34%}
+.out-insight {color:var(--pine);font-weight:660}
+.out-table tr:has(.city-link[aria-expanded="true"]) {background:#e9f2e7}
 .out-detail-content p {margin:.75rem 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
 .out-distribution dd {font-size:1.14rem;color:var(--pine)}
 .out-detail-content .out-notice {border-inline-start:3px solid #ad7a2b;padding-inline-start:.65rem;color:#795120}
-@media(max-width:700px) {
+@media(min-width:981px) and (max-height:900px) {
+  #out-scenario {max-width:none;font-size:.9rem;margin-top:8px}
+}
+@media(max-width:760px) {
   #out-mode {display:grid;grid-template-columns:1fr 1fr}
-  .comfort-mode .out-filters label:has(#query) {grid-column:1/-1}
-  [data-page="outdoor"] .comfort-mode .scroll-hint {display:none}
-  .comfort-mode :is(.out-table,.out-table tbody,.out-details,.out-details td) {display:block;min-width:0;width:100%}
-  .comfort-mode .out-table thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
-  .comfort-mode .out-table tr[data-city-id] {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 12px;border-bottom:1px solid var(--rule);padding:12px}
-  .comfort-mode.out-local .out-table tr[data-city-id] {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 4.2rem}
-  .comfort-mode.out-local td[data-field="city"] {grid-area:1 / 1 / 2 / 3}
-  .comfort-mode.out-local td.out-score {grid-area:1 / 3 / 2 / 4;text-align:end}
-  .comfort-mode .out-table tr[data-city-id] td {padding:0;min-width:0;border:none;white-space:normal;background:transparent}
-  .comfort-mode tr:has(.city-link[aria-expanded="true"]) {background:#e9f2e7}
-  .comfort-mode .out-table td:is([data-field="losses"],.out-insight) {grid-column:1/-1}
-  .comfort-mode .out-insight {display:flex;justify-content:space-between;gap:5px;align-items:center}
-  .comfort-mode td:is([data-field="global"],[data-field="localRank"],.out-score,.out-insight)::before {display:block;content:attr(data-label);font-size:.7rem;line-height:1.3;font-weight:500;color:var(--muted);white-space:normal}
-  .comfort-mode td:is([data-field="global"],[data-field="localRank"],.out-score) {max-width:4.2rem;overflow-wrap:anywhere}
-  .comfort-mode.out-local td:is([data-field="global"],[data-field="localRank"]) {grid-row:2;display:flex;align-items:center;gap:6px;max-width:none;white-space:nowrap!important;overflow-wrap:normal}
-  .comfort-mode.out-local td[data-field="global"] {grid-column:1/2}
-  .comfort-mode.out-local td:is([data-field="global"],[data-field="localRank"])::before {overflow-wrap:anywhere}
-  .comfort-mode.out-local td[data-field="localRank"] {grid-column:2/-1;justify-content:end}
-  .comfort-mode .city-link,.comfort-mode .out-detail-content {overflow-wrap:anywhere}
-  .comfort-mode .out-detail-content {padding-inline:3px;white-space:normal}
-  .comfort-mode :is(.out-metrics,.out-three) {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .out-filters label:has(#query) {grid-column:1/-1}
+  .out-table,.out-table :is(tbody,.out-details,.out-details td) {display:block;min-width:0;width:100%}
+  .out-table thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+  .out-table tr[data-city-id] {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 12px;border-bottom:1px solid var(--rule);padding:12px}
+  .out-table tr[data-city-id] td {padding:0;min-width:0;border:none;white-space:normal;overflow-wrap:anywhere}
+  .out-table td:is([data-field="losses"],.out-insight) {grid-column:1/-1}
+  .out-insight {display:flex;justify-content:space-between;gap:5px;align-items:center}
+  .out-table td:is([data-field="global"],[data-field="localRank"],.out-score,.out-insight)::before {display:block;content:attr(data-label);font-size:.7rem;line-height:1.3;font-weight:500;color:var(--muted);white-space:normal}
+  .out-table td:is([data-field="global"],.out-score) {max-width:4.2rem}
+  .out-table .out-score {text-align:end}
+  .out-local .out-table tr[data-city-id] {grid-template-columns:minmax(0,1fr) minmax(0,1fr) 4.2rem}
+  .out-local td[data-field="city"] {grid-area:1 / 1 / 2 / 3}
+  .out-local td.out-score {grid-area:1 / 3 / 2 / 4}
+  .out-local .out-table tr[data-city-id] td:is([data-field="global"],[data-field="localRank"]) {grid-row:2;display:flex;align-items:center;gap:6px;max-width:none;white-space:nowrap;overflow-wrap:normal}
+  .out-local td[data-field="global"] {grid-column:1/2}
+  .out-local td:is([data-field="global"],[data-field="localRank"])::before {overflow-wrap:anywhere}
+  .out-local td[data-field="localRank"] {grid-column:2/-1;justify-content:end}
+  .out-table .city-link,.out-detail-content {overflow-wrap:anywhere}
+  .out-table .out-details td {padding:8px}
+  .out-detail-content {padding-inline:3px;white-space:normal}
+  .out-metrics,.out-three {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 }
 @media(max-width:450px) {
-  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(#profile) {grid-column:1/-1}
-  :is(html[lang="es"],html[lang="en"]) .comfort-mode .out-filters label:has(#country) {grid-column:1/-1}
+  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#profile,#rain,#time,#country)) {grid-column:1/-1}
 }

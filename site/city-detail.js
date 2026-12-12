@@ -152,14 +152,6 @@ function languages() {
   };
   return picker;
 }
-let pairData, outdoorData;
-export function annualPair(id) {
-  if (!pairData) pairData = fetch(asset("data/li13/v1/comparison.csv")).then(async response => {
-    if (!response.ok) throw Error("Annual comparison unavailable");
-    return new Map(records(await response.text(), ",").map(row => [row.city_id, row]));
-  }).catch(error => { pairData = undefined; throw error; });
-  return pairData.then(rows => rows.get(String(id)));
-}
 function pairedAnnual(row, data, pair) {
   const block = el("section", null, "annual-pair");
   block.append(el("h3", tr("li.cityCompare")));
@@ -177,22 +169,14 @@ function pairedAnnual(row, data, pair) {
   const outdoor = el("div"), scores = el("dl", null, "city-stats");
   outdoor.append(el("h4", tr("nav.outdoor")), scores);
   methods.append(outdoor);
-  if (!outdoorData) {
-    outdoorData = load("data/outdoor/annual.csv", ",").then(rows => ({
-      rows:new Map(rows.map(entry=>[entry.city_id,entry])),
-      rank_travel:rows.filter(entry=>entry.rank_travel).length,
-      rank_relocation:rows.filter(entry=>entry.rank_relocation).length
-    })).catch(error => {outdoorData=undefined; throw error;});
-  }
-  outdoorData.then(table => {
-    const record = table.rows.get(String(row.city_id));
-    for (const [key, score, rank] of [["out.travel","travel_activity_shower","rank_travel"],
-                                       ["out.relocation","relocation","rank_relocation"]]) {
-      const hasScore = record?.[score] != null && String(record[score]).trim() !== "";
-      scores.append(metric(tr(key), hasScore ? decimal(Number(record[score]), 1) : "—"));
-      if (hasScore && record[rank]) scores.lastChild.append(el("small", label("global") + " " + record[rank] + " / " + table[rank]));
+  for (const [key, score, rank] of [["out.travel","travel_activity_shower","rank_travel"],
+                                    ["out.relocation","relocation","rank_relocation"]]) {
+    const hasScore = pair[score] != null && String(pair[score]).trim() !== "";
+    scores.append(metric(tr(key), hasScore ? decimal(Number(pair[score]), 1) : "—"));
+    if (hasScore && pair[rank]) {
+      scores.lastChild.append(el("small", label("global") + " " + pair[rank] + " / " + cityComparison.totals[rank]));
     }
-  }).catch(() => {scores.replaceWith(el("p",tr("out.field.methodUnavailable"),"city-note"));});
+  }
   const targetMethod = document.body.dataset.annualMethod === "li13" ? "index" : "li13";
   const existing = document.querySelector(`[data-annual-switch="${targetMethod}"]`);
   let other;
@@ -228,7 +212,8 @@ function pairedAnnual(row, data, pair) {
   block.append(links, el("p",tr("li.originalMonths"),"city-note"));
   return block;
 }
-export function render(container,row,data,labels,pair) {
+export function render(container,row,data,labels) {
+  const pair = cityComparison.rows[row.city_id];
   words = labels;
   const meta=[countryName(row),provinceName(row),row.climate_area && row.climate_area!==row.city ? label("area")+" · "+areaName(row) : ""].filter(Boolean);
   const area=el("p",Array.from(new Set(meta)).join(" · "),"city-area");

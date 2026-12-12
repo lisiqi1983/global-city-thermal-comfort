@@ -1,4 +1,4 @@
-/* The three languages read the same CSVs and rank unrounded scores. */
+/* The three languages read the same lossless CSV slices and rank unrounded scores. */
 (() => {
   "use strict";
   loadPlaces();
@@ -13,7 +13,7 @@
   const controls = [profile,month,time,rain,timing,country,query];
   const files = new Map(), windowMethods = $("out-method-file").href;
   const shortMonth = new Intl.DateTimeFormat(locale, {month:"short", timeZone:"UTC"});
-  let meta, annual, pairs, page = 1, version = 0, shown = [], expanded = "", comfort = false;
+  let meta, page = 1, version = 0, shown = [], expanded = "", comfort = false;
   const missing = "—";
   const percentFields = new Set(["above_2000_pct", "air_coverage_pct", "weather_coverage_pct", "altitude_coverage_pct", "fine_air_coverage_pct"]);
   for (let number = 1; number <= 12; number++) {
@@ -129,14 +129,6 @@
     url.hash = "city-" + id;
     target.href = url.href;
   }
-  function loadPair() {
-    if (!pairs) {
-      pairs = load("data/li13/v1/comparison.csv", ",")
-        .then(rows => new Map(rows.map(row => [row.city_id, row])))
-        .catch(error => {pairs = undefined; throw error;});
-    }
-    return pairs;
-  }
   function share(row, key) {
     const value = number(row, key);
     return value === null ? missing : percent(value);
@@ -203,20 +195,20 @@
       links.append(guide);
       area.append(links);
     }
-    loadPair().then(data => {
-      const pair = data.get(entry.id), three = element("div", null, "out-three");
+    if (old.original_score != null && old.li13_score != null) {
+      const three = element("div", null, "out-three");
       for (const [name, key, path] of [["original","original","./"],["li13","li13","li-13/"]]) {
         const group = element("div"), link = element("a", l(name));
         linkCity(link, path, entry.id);
-        group.append(link, element("strong", printRow(pair, key + "_score")));
+        group.append(link, element("strong", printRow(old, key + "_score")));
         three.append(group);
       }
       const combined = element("div");
-      const travel = outlook ? printRow(outlook,"travel") : printRow(old, "travel_activity_shower");
+      const travel = printRow(old, outlook ? "comfort_travel":"travel_activity_shower");
       combined.append(element("span", l(outlook ? "freePair":"composite")),
-        element("strong", travel + " / " + printRow(outlook || old, "relocation")));
+        element("strong", travel + " / " + printRow(old, outlook ? "comfort_relocation":"relocation")));
       three.append(combined); comparison.replaceChildren(three);
-    }).catch(() => {comparison.textContent = l("methodUnavailable");});
+    } else comparison.textContent = l("methodUnavailable");
     if (outlook) {cell.append(area); row.append(cell); return row;}
     if (profile.value === "travel") {
       const alternatives = element("dl", null, "out-metrics");
@@ -271,12 +263,12 @@
       if (comfort) {
         last.textContent = moving ? printRow(entry.period,"hot_nights") : share(entry.period, "trip_2plus");
         if (last.textContent === missing) last.title = l("insufficient");
-        for (const [index, key] of columns.entries()) {
-          row.cells[index].dataset.field = key;
-          row.cells[index].dataset.label = l(key);
-        }
       } else {
         last.textContent = moving ? printRow(entry.annual, "pm25") : printRow(entry.period, "days2_" + time.value + "_" + rain.value);
+      }
+      for (const [index, key] of columns.entries()) {
+        row.cells[index].dataset.field = key;
+        row.cells[index].dataset.label = l(key);
       }
       if (expanded === entry.id) {
         city.setAttribute("aria-controls","out-details-"+entry.id);
@@ -287,19 +279,63 @@
     $("prev").disabled = page <= 1; $("next").disabled = page >= count;
     $("out-page").textContent = shown.length ? tr("page",{n:page,total:count}) : tr("empty");
   }
-  function readPeriods(path) {
-    if (!files.has(path)) {
-      files.set(path, load(path, ",").then(rows => {
-        const grouped = new Map();
-        for (const row of rows) {
-          const key = row.month || "0";
-          if (!grouped.has(key)) grouped.set(key, new Map());
-          grouped.get(key).set(row.city_id, row);
-        }
-        return grouped;
-      }).catch(error => {files.delete(path); throw error;}));
+  function cached(key, read) {
+    if (!files.has(key)) files.set(key, read().catch(error => {files.delete(key); throw error;}));
+    return files.get(key);
+  }
+  // Retain the public CSV format as a fallback for older browsers and stale caches.
+  function csvTable(path, monthKey = "0") {
+    return cached(path, async () => {
+      const grouped = new Map();
+      for (const row of await load(path, ",")) {
+        const key = row.month || "0";
+        if (!grouped.has(key)) grouped.set(key, new Map());
+        grouped.get(key).set(row.city_id, row);
+      }
+      return grouped;
+    }).then(groups => groups.get(monthKey));
+  }
+  async function csvCommon() {
+    const [cities, annual, outlook, pairs] = await Promise.all([
+      csvTable("data/cities.csv"), csvTable("data/outdoor/annual.csv"),
+      csvTable("data/outdoor/comfort/annual.csv").catch(() => null),
+      csvTable("data/li13/v1/comparison.csv").catch(() => null)
+    ]);
+    for (const [id, city] of cities) {
+      const pair = pairs?.get(id), scores = outlook?.get(id);
+      Object.assign(city, annual.get(id), {
+        original_score:pair?.original_score, li13_score:pair?.li13_score,
+        comfort_travel:scores?.travel, comfort_relocation:scores?.relocation
+      });
     }
-    return files.get(path);
+    return cities;
+  }
+  async function unpack(key) {
+    const path = "site/outdoor-data/" + key + ".zbin?v=" + outdoorDataVersion;
+    const response = await fetch(asset(path));
+    if (!response.ok) throw Error("Missing outdoor data");
+    const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+    const [name, fields] = await new Response(stream).json();
+    const ids = fields.city_id, columns = Object.entries(fields);
+    if (name !== key || !ids.length || columns.some(([, values]) => values.length !== ids.length)) {
+      throw Error("Invalid outdoor data");
+    }
+    const table = new Map();
+    ids.forEach((id,i) => {
+      const row = {};
+      for (const [field, values] of columns) row[field] = values[i];
+      table.set(id, row);
+    });
+    return table;
+  }
+  function readTable(key, fallback) {
+    return cached(key, async () => {
+      if (typeof DecompressionStream === "function" && typeof outdoorDataVersion === "string" &&
+          location.protocol !== "file:") {
+        try {return await unpack(key);} catch { /* A CSV download can still succeed. */ }
+      }
+      return fallback();
+    });
   }
   async function update({sync = false, scroll = false} = {}) {
     const seq = ++version, moving = profile.value === "relocation";
@@ -321,26 +357,35 @@
       : (moving ? "moveChoice" : monthly ? "monthChoice" : "annualChoice");
     const note = comfort ? (moving ? "readings":"tripNote") : "lossNote";
     $("out-scenario").textContent = l(choice) + " " + l(note);
-    if (!annual) return;
-    let period = annual, outlook;
+    const monthKey = monthly ? month.value : "0";
+    const key = mode + "/" + (monthly ? monthKey.padStart(2,"0") : "annual");
     try {
-      if (comfort || monthly) {
+      if (!files.has(key) || !meta) {
+        $("summary").setAttribute("aria-busy","true");
         $("summary").textContent = tr("loading"); $("rows").replaceChildren();
         $("prev").disabled = $("next").disabled = true; $("out-page").textContent = "";
-        const [yearData, monthData] = await Promise.all([
-          comfort ? readPeriods(folder + "annual.csv") : null,
-          monthly ? readPeriods(folder + "monthly.csv") : null
-        ]);
-        if (version !== seq) return;
-        outlook = yearData?.get("0");
-        period = monthly ? monthData.get(month.value) : outlook;
-        if (!period || (comfort && !outlook)) throw Error("Missing period");
       }
+      // Load the selected view immediately, even for a direct link to a single month.
+      const [cities, period] = await Promise.all([
+        readTable("common", csvCommon),
+        readTable(key, () => csvTable(folder + (monthly ? "monthly.csv" : "annual.csv"), monthKey))
+      ]);
+      if (version !== seq) return;
+      if (!meta) {
+        meta = cities;
+        setCountryOptions();
+        const region = new URLSearchParams(location.search).get("country");
+        if (region) country.value = region;
+        country.disabled = false;
+        $("results").classList.toggle("out-local", Boolean(country.value));
+      }
+      if (!period || period.size !== meta.size) throw Error("Missing outdoor rows");
       const travelKey = comfort ? (timing.value === "flex" ? "travel_flex" : "travel") : "travel_" + time.value + "_" + rain.value;
       const scoreKey = moving ? "relocation" : travelKey;
       const entries = [...meta.values()].map(city => {
         const row = period.get(city.city_id);
-        return {id:city.city_id, meta:city, annual:annual.get(city.city_id), outlook:outlook?.get(city.city_id),
+        if (!row) throw Error("Missing city");
+        return {id:city.city_id, meta:city, annual:city, outlook:comfort,
                 period:row, scoreKey, score:number(row,scoreKey)};
       });
       rankRows(entries);
@@ -359,15 +404,23 @@
       $("summary").textContent = message.join(" ");
       showPage(scroll); if (sync) writeUrl();
     } catch (error) {
-      if (seq === version) fail();
+      if (seq === version) {
+        files.delete(key);
+        fail();
+      }
+    } finally {
+      if (seq === version) $("summary").setAttribute("aria-busy","false");
     }
   }
   function fail() {
-    $("summary").textContent = tr("error"); $("rows").replaceChildren();
+    const retry = element("button", tr("retry"));
+    retry.type = "button";
+    retry.onclick = () => update({sync:true, scroll:true});
+    $("summary").replaceChildren(document.createTextNode(tr("error") + " "),retry);
+    $("rows").replaceChildren();
     $("out-page").textContent=""; $("prev").disabled = $("next").disabled = true;
   }
   for (const button of modeButtons) {
-    button.disabled = true;
     button.onclick = () => {
       const next = button.dataset.mode === "comfort";
       if (comfort === next) return;
@@ -376,7 +429,6 @@
     };
   }
   for (const input of controls) {
-    input.disabled = true;
     input.addEventListener(input === query ? "input" : "change", () => {
       page = 1; expanded = ""; update({sync:true});
     });
@@ -385,9 +437,6 @@
     expanded=""; page+=delta; showPage(); writeUrl();
   };
   window.addEventListener("popstate",()=>{restore(); update({scroll:true});});
-  Promise.all([load("data/cities.csv",","),load("data/outdoor/annual.csv",",")]).then(([cities, data]) => {
-    meta = new Map(cities.map(row => [row.city_id,row])); annual = new Map(data.map(row => [row.city_id,row]));
-    for (const control of [...controls,...modeButtons]) control.disabled = false;
-    setCountryOptions(); restore(); update({scroll:true});
-  }).catch(fail);
+  country.disabled = true;
+  restore(); update({scroll:true});
 })();

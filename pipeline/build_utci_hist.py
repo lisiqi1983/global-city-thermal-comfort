@@ -307,14 +307,17 @@ def score_from_hists(hists, lower_c, upper_c, *, slope="standard", cold_weight=1
                     bin_w[temp_bin] = bin_w.get(temp_bin, 0.0) + w
                     bin_u_sum[temp_bin] = bin_u_sum.get(temp_bin, 0.0) + w * u
 
-        w_sum = sum(bin_w.values())
+        # Use the browser's ascending bin order, including for total weight.
+        w_sum = 0.0
         cold_h = 0.0
         comfort_h = 0.0
         hot_h = 0.0
         cold_pen = 0.0
         heat_pen = 0.0
 
-        for temp_bin, w in bin_w.items():
+        for temp_bin in sorted(bin_w):
+            w = bin_w[temp_bin]
+            w_sum += w
             a = float(temp_bin)
             b_hi = a + 1.0
             u = bin_u_sum[temp_bin] / w

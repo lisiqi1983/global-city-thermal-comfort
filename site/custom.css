@@ -4,7 +4,20 @@ body[data-annual-method="custom"] .intro {
 }
 body[data-annual-method="custom"] .intro .period {margin:0 0 6px}
 body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.85rem,2.9vw,2.55rem)}
-body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;line-height:1.5;max-width:78ch}
+body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;line-height:1.5;max-width:100ch}
+@media(min-width:761px) {
+  body[data-annual-method="custom"] .intro {
+    display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:20px;
+    padding-block:14px;margin-block:10px 12px;
+  }
+  body[data-annual-method="custom"] .intro .links {grid-area:1 / 2 / 4 / 3;margin:0}
+  body[data-annual-method="custom"] .intro .guide-link {
+    display:inline-block;border:1px solid #ffffff61;border-radius:6px;
+    padding:9px 14px;text-decoration:none;max-width:27ch;
+  }
+  body[data-annual-method="custom"] .intro .guide-link:hover {background:#ffffff16}
+  body[data-annual-method="custom"] .intro .lead {grid-column:1}
+}
 .custom-panel {
   background:#f5f6ee;
   border:1px solid #d9dfd3;
@@ -460,10 +473,12 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
   body[data-annual-method="custom"] .intro {margin:10px 0 12px;padding:14px 15px 15px}
   body[data-annual-method="custom"] .intro h1 {font-size:clamp(1.6rem,6.8vw,2.1rem)}
   .custom-panel {padding:11px;gap:9px;margin-bottom:10px}
-  .custom-presets {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-  .custom-presets::-webkit-scrollbar {display:none}
-  .custom-presets button,.custom-group-label {flex:0 0 auto}
-  .custom-presets button {font-size:.75rem;padding:4px 9px;min-height:29px}
+  .custom-top {position:relative;display:block}
+  .custom-unit {position:absolute;right:0;top:0}
+  .custom-presets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+  .custom-presets .custom-group-label {grid-column:1/-1;display:flex;align-items:center;min-height:35px;padding-right:84px}
+  .custom-presets button {font-size:.77rem;line-height:1.3;white-space:normal;padding:5px;min-height:36px}
+  .custom-presets button:last-child {grid-column:1/-1}
   .custom-month-selects select,.custom-advanced select {height:38px;font-size:.86rem}
   .custom-mobile-toggle {
     display:inline-flex;
@@ -491,10 +506,84 @@ td[data-field="world"] .rank-delta.is-flat {color:var(--muted)}
 @media(max-width:440px) {
   .custom-quick-months {flex-wrap:wrap}
 }
-.outdoor-comparison {display:block; margin:0 0 16px}
-.outdoor-comparison summary {font-weight:700; cursor:pointer}
-.outdoor-comparison fieldset {border:0; padding:0; margin:.6rem 0; display:flex; flex-wrap:wrap; gap:.5rem 1rem}
-.outdoor-comparison table {border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums}
-.outdoor-comparison :is(td,th) {padding:.32rem .55rem; text-align:start; border-bottom:1px solid #d9dfd3}
-.outdoor-comparison p {margin:.6rem 0}
-.outdoor-comparison .env-pager {display:flex; align-items:center; gap:.7rem; margin-top:.6rem}
+.outdoor-comparison {
+  display:block;
+  margin:14px 0;
+  padding:0 14px;
+  scroll-margin-top:82px;
+}
+.outdoor-comparison [hidden],.outdoor-comparison:not([open]) + .thermal-heading {display:none!important}
+.outdoor-comparison summary {
+  display:flex;
+  gap:6px 10px;
+  align-items:center;
+  flex-wrap:wrap;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+  min-height:46px;
+  padding:10px 0;
+  color:var(--pine);
+}
+.outdoor-comparison summary::-webkit-details-marker {display:none}
+.outdoor-comparison summary::before {
+  content:"";
+  width:7px;height:7px;
+  border:solid currentColor;
+  border-width:0 2px 2px 0;
+  transform:rotate(-45deg);
+  margin:0 2px 0 0;
+}
+.outdoor-comparison[open] summary::before {transform:rotate(45deg);margin-bottom:3px}
+.outdoor-comparison[open] summary {border-bottom:1px solid #d9dfd3}
+.env-period {margin-inline-start:auto;color:var(--muted);font-weight:500;font-size:.82rem}
+.outdoor-comparison p {font-size:.9rem;margin:10px 0;line-height:1.5}
+.outdoor-comparison .env-basis {font-size:.85rem;color:var(--muted)}
+.outdoor-comparison > button:not(:disabled) {
+  display:inline-block;background:var(--pine);color:white;
+  border:0;min-height:42px;font-weight:650;border-radius:6px;
+}
+.outdoor-comparison > button:hover:not(:disabled) {background:var(--green)}
+.outdoor-comparison fieldset {
+  border:0;min-width:0;padding:0;margin:10px 0;
+  display:flex;flex-wrap:wrap;gap:6px 8px;
+}
+.outdoor-comparison fieldset label {
+  display:flex;align-items:center;flex-direction:row;gap:8px;
+  padding:6px 10px;min-height:42px;
+  border:1px solid #c6d1c2;border-radius:6px;
+  cursor:pointer;font-size:.85rem;line-height:1.45;
+  font-weight:550;background:#fffef8;
+}
+.outdoor-comparison fieldset:enabled label:has(:checked) {background:#e4f0e5;border-color:#8ba895;color:var(--pine)}
+.outdoor-comparison fieldset:disabled label {color:var(--muted);cursor:default}
+.outdoor-comparison input[type="checkbox"] {
+  flex:0 0 18px;width:18px;height:18px;min-height:18px;
+  accent-color:var(--pine);margin:0;padding:0;cursor:inherit;
+}
+.outdoor-comparison table {border-collapse:collapse;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.outdoor-comparison :is(td,th) {padding:7px 10px;text-align:start;border-bottom:1px solid #d9dfd3}
+.outdoor-comparison :is(td,th):last-child {text-align:end;font-weight:700}
+.outdoor-comparison .env-pager {display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
+.outdoor-comparison .env-pager button {min-width:42px;min-height:40px}
+.thermal-heading {margin:20px 0 4px;font-size:1.2rem;color:var(--pine)}
+@media(min-width:981px) and (max-height:850px) {
+  #custom-controls {gap:8px;padding:10px 14px;margin-bottom:10px}
+  .outdoor-comparison {margin-block:10px}
+  #rankings .sectionhead {margin-bottom:10px}
+  #custom-controls .custom-footer-row {padding-top:7px}
+}
+@media(max-width:760px) {
+  .outdoor-comparison {padding:0 10px}
+  body[data-annual-method="custom"] .intro .lead {font-size:.86rem;line-height:1.45}
+  body[data-annual-method="custom"] .intro .links {margin-top:4px}
+  #custom-controls .custom-mobile-toggle {min-height:36px}
+  .outdoor-comparison summary span {flex:1 1 75%}
+  .env-period {margin:0 0 0 19px}
+  .env-period:empty {display:none}
+  .outdoor-comparison fieldset {display:grid}
+  .outdoor-comparison table {table-layout:fixed}
+  .outdoor-comparison :is(td,th) {white-space:normal;overflow-wrap:anywhere;padding:8px 3px;font-size:.8rem}
+  .outdoor-comparison :is(td,th):first-child {width:21%}
+  .outdoor-comparison :is(td,th):last-child {width:24%}
+}

@@ -1,6 +1,8 @@
 """Compare the trilingual outdoor interface with its CSVs in Chromium."""
 import argparse
 import csv
+import gzip
+import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -23,7 +25,44 @@ def read_rows(path):
         return list(csv.DictReader(stream))
 
 
+def check_slices():
+    """Compare every value in the browser files with the canonical CSVs."""
+    def columns(name):
+        path = ROOT / "site/outdoor-data" / (name + ".zbin")
+        actual, values = json.loads(gzip.decompress(path.read_bytes()))
+        assert actual == name and len(set(values["city_id"])) == len(values["city_id"]) == 689
+        return values
+
+    def compare(values, rows):
+        assert set(values["city_id"]) == set(rows)
+        for key, column in values.items():
+            for city, actual in zip(values["city_id"], column, strict=True):
+                expected = rows[city][key]
+                if key not in ("city_id", "iso3", "country_or_area", "province", "city", "climate_area"):
+                    expected = float(expected) if expected else None
+                assert actual == expected, (key, city, actual, expected)
+
+    source = ROOT / "data"
+    combined = {row["city_id"]: row for row in read_rows(source / "cities.csv")}
+    for row in read_rows(source / "li13/v1/comparison.csv"):
+        for key in ["li13_score", "original_score"]:
+            combined[row["city_id"]][key] = row[key]
+    for mode, folder in [("windows", "outdoor"), ("comfort", "outdoor/comfort")]:
+        annual = {row["city_id"]: row for row in read_rows(source / folder / "annual.csv")}
+        compare(columns(mode + "/annual"), annual)
+        for city, row in annual.items():
+            combined[city].update({("comfort_" if mode == "comfort" else "") + k: v for k, v in row.items()})
+        months = {}
+        for row in read_rows(source / folder / "monthly.csv"):
+            months.setdefault(int(row["month"]), {})[row["city_id"]] = row
+        for month in range(1, 13):
+            compare(columns(f"{mode}/{month:02d}"), months[month])
+    compare(columns("common"), combined)
+
+
 def check(browser, base, source, intercept):
+    if not intercept:
+        check_slices()
     annual = read_rows(source / "annual.csv")
     months = read_rows(source / "monthly.csv")
     city_id = "530300"
@@ -32,6 +71,7 @@ def check(browser, base, source, intercept):
     errors = []
     with browser.new_context() as context:
         if intercept:
+            context.add_init_script("window.DecompressionStream = undefined")
             context.route("**/data/outdoor/*.csv", lambda route: route.fulfill(
                 path=source / urlsplit(route.request.url).path.rsplit("/", 1)[-1], content_type="text/csv;charset=utf-8"))
         page = context.new_page()
@@ -50,6 +90,8 @@ def check(browser, base, source, intercept):
             expect(page.locator("#rows tr[data-city-id]")).to_have_count(1)
             row = page.locator('#rows tr[data-city-id="'+city_id+'"]')
             expect(row.locator("td").first).to_have_text(default["rank_travel"])
+            expect(row.locator("td[data-field][data-label]")).to_have_count(6)
+            expect(page.locator("#summary")).to_have_attribute("aria-busy","false")
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
             page.locator("#month").select_option("7")
             for time in ("activity","daylight"):
