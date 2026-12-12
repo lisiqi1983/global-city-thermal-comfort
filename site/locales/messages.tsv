@@ -147,7 +147,7 @@ custom.chartTitle	Custom outdoor comfort	Confort térmico personalizado	自定�
 custom.chartHeadline	Which cities match your comfort band?	¿Dónde se ajusta el clima a tu gusto?	按你的标准，哪里最舒服？
 custom.resetDefaults	Reset to 9–26°C	Restablecer 9–26°C	恢复默认 9–26°C
 custom.bandReadout	Band: {band} · {period}	Intervalo: {band} · {period}	舒适区 {band} · {period}
-custom.controlsLabel	Custom comfort controls	Controles de confort personalizado	自定义体感设置
+custom.controlsLabel	Ranking settings	Ajustes de la clasificación	排名设置
 custom.utciToggle	Why UTCI differs from air temperature	En qué se diferencia el UTCI del aire	为什么 UTCI 不等于气温？
 custom.deltaKey	vs 9–26 °C yr	vs anual	较全年原版
 custom.graphicSteep	Dr. Li cold curve (−27 °C = 0)	Curva fría Dr. Li (−27 °C = 0)	李博士冷侧曲线（−27 °C 为 0 分）
@@ -162,16 +162,28 @@ custom.years2011	2011–2015 (5 yr)	2011–2015 (5 años)	2011–2015（5 年）
 custom.years2006	2006–2010 (first 5 yr)	2006–2010 (primeros 5 años)	2006–2010（前 5 年）
 custom.yearsEarly10	2006–2015 (first 10 yr)	2006–2015 (primeros 10 años)	2006–2015（前 10 年）
 custom.yearsNote	Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.	Los períodos de cinco años reflejan el calentamiento reciente y ciclos cortos como El Niño; 2006–2025 sigue siendo la referencia climática.	五年时段更能看出近期变暖趋势，但也更容易受厄尔尼诺等短期波动影响；2006–2025 年仍为基准气候口径。
-custom.envTitle	Compare rain, air and elevation	Comparar lluvia, aire y altitud	比较降雨、空气和海拔
-custom.envBasis	We count 2-, 3- and 4-hour outings at 13–26°C between 07:00 and 22:00 local time. Both tables use your dates. Temperature and penalty settings apply to the thermal ranking below.	Contamos salidas de 2, 3 y 4 horas a 13–26 °C entre las 07:00 y las 22:00. Las fechas se aplican a ambas tablas. La temperatura y las penalizaciones ajustan la tabla térmica inferior.	两榜共用所选年月。此处按当地 07:00–22:00、固定 13–26°C 统计连续 2、3、4 小时的出门机会。温度滑块和冷热权重用于下方体感榜。
-custom.envRain	Account for passing showers	Tener en cuenta los chubascos	计入间歇阵雨
-custom.envAir	Air quality · 20% (PM₂.₅, 2020–2024)	Calidad del aire · 20 % (PM₂.₅, 2020–2024)	空气质量占 20%（2020–2024 年 PM₂.₅）
-custom.envAltitude	Elevation · F for travel, F² with air quality	Altitud · F para viajes y F² al incluir el aire	海拔校正（旅游用 F，计入空气质量时用 F²）
-custom.envCount	{n} of {total} urban areas have sufficient coverage	{n} de {total} áreas urbanas tienen cobertura suficiente	{total} 个参评城区中有 {n} 个满足数据覆盖要求
-custom.envRank	Global rank	Puesto mundial	全球名次
-custom.envPrev	Previous environmental results	Página anterior de resultados ambientales	上一页环境评分
-custom.envNext	Next environmental results	Página siguiente de resultados ambientales	下一页环境评分
-custom.envMismatch	Your range is {band}. Switch to 13–26°C to compare outdoor opportunities.	Tu intervalo es {band}. Cambia a 13–26 °C para comparar las oportunidades de salir.	当前体感区间为 {band}。切换到 13–26°C 即可比较出门机会。
-custom.envLoading	Comparing outdoor opportunities…	Comparando las oportunidades de salir…	正在比较各城市的出门机会…
+custom.mode	Ranking method	Método de clasificación	排名方式
+custom.thermalMode	Thermal comfort	Confort térmico	体感舒适
+custom.thermalHint	Temperature · Cold and heat weights	Temperatura y penalizaciones	舒适温度 · 冷热权重
+custom.outdoorMode	Outdoor opportunities	Oportunidades de salir	出门机会
+custom.outdoorHint	Rain · Air quality · Elevation	Lluvia · Aire · Altitud	降雨 · 空气质量 · 海拔
 custom.thermalTable	Thermal comfort ranking	Clasificación de confort térmico	体感舒适榜
-custom.envAlign	Use 13–26°C and keep my dates	Usar 13–26 °C y conservar las fechas	切换至 13–26°C，保留所选年月
+custom.outdoorTitle	Outdoor opportunity ranking	Clasificación de oportunidades de salir	出门机会榜
+custom.outdoorHeadline	Days with time for a comfortable outing	Días con tiempo para una salida agradable	有多少天能舒适地出门
+custom.thermalCSV	Thermal CSV ↓	CSV térmico ↓	下载体感榜 CSV ↓
+custom.outdoorCSV	Outdoor CSV ↓	CSV de salidas ↓	下载出门机会榜 CSV ↓
+custom.dateOptions	Years and months	Años y meses	年份与月份
+custom.base	Base	Base	基础分
+custom.rain	Rain	Lluvia	降雨
+custom.air	Air quality	Aire	空气质量
+custom.altitude	Elevation	Altitud	海拔
+custom.baseOnly	Temperature only	Solo temperatura	仅看体感温度
+custom.envBasis	The base score measures how often 13–26°C UTCI lasts for 2, 3 or 4 hours in a row.	La base mide con qué frecuencia hay 2, 3 o 4 horas seguidas con un UTCI de 13–26 °C.	按体感温度连续 2、3、4 小时保持在 13–26°C 的天数占比评分。
+custom.envMethod	How the score works	Cómo se calcula la puntuación	出门机会分怎么算？
+custom.envFactors	Base is the mean share of days with a qualifying 2-, 3- or 4-hour period. Each selected factor shows its change in points. A dash means it was excluded.	La base es la media de los porcentajes de días con intervalos aptos de 2, 3 y 4 horas. Cada factor muestra el cambio en puntos. Una raya indica que se excluyó.	基础分取连续 2、3、4 小时分别达标的天数百分比的平均值。依次计入所选因素，正负数表示每一步的分数变化，横线表示未计入。
+custom.envFormula	Rain allows brief light showers. With air quality selected, 2020–2024 PM₂.₅ contributes 20% and outings 80%. Elevation multiplies each grid score by F, or F² when air quality is included.	Se admiten chubascos leves y breves. Si incluyes el aire, las PM₂.₅ de 2020–2024 pesan un 20 % y las salidas un 80 %. La altitud multiplica cada celda por F, o por F² si incluyes el aire.	降雨允许短时小雨。勾选空气质量后，出门机会占 80%，2020–2024 年 PM₂.₅ 得分占 20%。勾选海拔后，每个网格的得分乘以 F，同时计入空气质量时乘以 F²。
+custom.envQuestion	How is the base calculated?	¿Cómo se calcula la base?	基础分怎么算？
+custom.envExample	Between 07:00 and 22:00 local time, each duration counts at most once a day. If 90%, 75% and 60% of days qualify, the base score is 75.	Entre las 07:00 y las 22:00, cada duración cuenta como máximo una vez al día. Si el 90 %, el 75 % y el 60 % de los días cumplen cada duración, la base es de 75 puntos.	在当地 07:00–22:00 内，每种时长每天最多计一次。例如，90% 的天能找到 2 小时，75% 能找到 3 小时，60% 能找到 4 小时，基础分就是 75 分。
+custom.envChanges	How do factors affect the score?	¿Cómo influyen los factores?	各因素如何影响得分？
+custom.envCount	{n} of {total} urban areas have sufficient coverage	{n} de {total} áreas urbanas tienen cobertura suficiente	{total} 个参评城区中有 {n} 个满足数据覆盖要求
+custom.envLoading	Calculating outdoor opportunities…	Calculando las oportunidades de salir…	正在计算出门机会…

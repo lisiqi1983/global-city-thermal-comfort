@@ -50,6 +50,8 @@ const state = {
   activeHists: null,
   activeYears: null,
   ready: false,
+  outdoor: false,
+  envMask: 5,
   loadSeq: 0,
   poolCache: new Map(),
   params: { ...DEFAULTS },
@@ -436,7 +438,7 @@ function rankCustomRows(scored) {
   for (let i = 0; i < scored.length; i++) {
     const r = scored[i];
     r.rank = i > 0 && r.score === scored[i - 1].score ? scored[i - 1].rank : i + 1;
-    r.rankDelta = r.origRank - r.rank;
+    if (!r.environment) r.rankDelta = r.origRank - r.rank;
     let cg = countryStats.get(r.iso3);
     if (!cg) {
       cg = { count: 0, rank: 1, lastScore: NaN };
@@ -448,6 +450,12 @@ function rankCustomRows(scored) {
       cg.lastScore = r.score;
     }
     r.localRank = cg.rank;
+  }
+  if (state.outdoor) {
+    for (const row of scored) {
+      row.worldCount = scored.length;
+      row.localCount = countryStats.get(row.iso3).count;
+    }
   }
 
   rankingGraphic.markTies(scored);
@@ -490,6 +498,8 @@ function sanitizeParams(raw) {
 
 function loadLocation() {
   const qs = new URLSearchParams(location.search);
+  state.outdoor = /^[0-7]$/.test(qs.get("environment") ?? "");
+  if (state.outdoor) state.envMask = Number(qs.get("environment"));
   const code = qs.get("country") || "";
   byId("country").value = state.countries.has(code) ? code : "";
   byId("search").value = qs.get("q") || "";
@@ -516,6 +526,7 @@ function saveLocation(immediate = false) {
     const url = new URL(location.href);
     const p = state.params;
     const entries = [
+      ["environment", state.outdoor ? String(state.envMask) : ""],
       ["unit", p.unit !== DEFAULTS.unit ? p.unit : ""],
       ["low", (p.unit !== "C" || p.low !== DEFAULTS.low) ? String(p.low) : ""],
       ["high", (p.unit !== "C" || p.high !== DEFAULTS.high) ? String(p.high) : ""],
@@ -567,7 +578,7 @@ function drawHistogram() {
 }
 
 function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
-  if (state.refreshEnvironment) state.refreshEnvironment();
+  byId("reset").hidden = !byId("country").value && !byId("search").value;
   if (!state.ready) {saveLocation(!deferUrl); return;}
   const code = byId("country").value;
   const terms = fold(byId("search").value).trim().split(/\s+/u).filter(Boolean);
@@ -605,14 +616,18 @@ function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
     track.setAttribute("aria-hidden", "true");
     add(track, "i").style.width = r.score + "%";
     add(score, "b", rankingGraphic.formatScore(r.score));
-    add(row, "td", percent(r.neutral_fraction), "number");
+    if (r.environment) {
+      for (const field of outdoorFields) add(row, "td", outdoorValue(r.environment, field), "number");
+    } else {
+      add(row, "td", percent(r.neutral_fraction), "number");
+    }
   }
   byId("summary").textContent = total
     ? trCount("match", total) + " · " + (code ? state.countries.get(code).name : tr("worldwide"))
     : tr("empty");
   byId("page-label").textContent = total ? tr("page", { n: state.page, total: pages }) : "";
 
-  const groupSize = state.countries.get(code)?.count;
+  const groupSize = visible[0]?.localCount ?? state.countries.get(code)?.count;
   clearTimeout(state.graphicTimer);
   if (deferGraphic && byId("ranking-graphic")?.open) {
     state.graphicTimer = setTimeout(() => rankingGraphic.refresh(visible, offset, total, groupSize), 150);
@@ -620,9 +635,12 @@ function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
     rankingGraphic.refresh(visible, offset, total, groupSize);
   }
 
-  explorerUI.present(visible);
+  explorerUI.present(visible, state.outdoor ? outdoorComposition : undefined);
   const rankingsSection = byId("rankings");
-  rankingsSection.classList.toggle("is-default-band", isDefaultParams());
+  rankingsSection.classList.toggle("is-default-band", !state.outdoor && isDefaultParams());
+  if (state.outdoor && state.rows.length !== state.baseCities.length) {
+    add(byId("summary"), "span", tr("custom.envCount", {n:state.rows.length, total:state.baseCities.length}));
+  }
 
   for (let i = 0; i < visible.length; i++) {
     const r = visible[i];
@@ -642,7 +660,6 @@ function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
 
   byId("prev").disabled = state.page <= 1;
   byId("next").disabled = state.page >= pages;
-  byId("reset").hidden = !code && !byId("search").value;
   saveLocation(!deferUrl);
 }
 
@@ -669,6 +686,54 @@ function buildControls() {
 
   const root = byId("custom-controls");
   root.replaceChildren();
+
+  // One set of results, with only the settings that affect the selected score.
+  const title = byId("rank-title");
+  title.classList.add("sr");
+  const modes = document.createElement("div");
+  title.after(modes);
+  modes.className = "custom-modes";
+  modes.setAttribute("role", "group");
+  modes.setAttribute("aria-label", tr("custom.mode"));
+  const modeButtons = ["thermal", "outdoor"].map(name => {
+    const button = add(modes, "button");
+    button.type = "button";
+    button.dataset.customMode = name;
+    button.setAttribute("aria-controls", "custom-controls rows");
+    add(button, "span", tr("custom." + name + "Mode"));
+    add(button, "small", tr("custom." + name + "Hint"));
+    button.onclick = () => {
+      const outdoor = name === "outdoor";
+      if (state.outdoor === outdoor) return;
+      state.outdoor = outdoor;
+      onParamsChanged();
+    };
+    return button;
+  });
+  const table = document.querySelector("#rankings .ranking-table");
+  const band = table.querySelector('th[data-field="band"]');
+  const exposure = table.querySelector('th[data-field="exposure"]');
+  const thermalHeader = [...exposure.childNodes];
+  const guide = document.querySelector("#method .links a");
+  const thermalLink = guide.href;
+  const explanations = [...document.querySelectorAll("#method article")].slice(0, 2)
+    .flatMap(article => [article.querySelector("h3"), article.querySelector("p")]);
+  const thermalText = explanations.map(item => item.textContent);
+  const outdoorText = ["envQuestion", "envExample", "envChanges", "envFormula"].map(key => tr("custom." + key));
+  const envHeader = document.createElement("div");
+  envHeader.className = "env-impacts";
+  const extra = outdoorFields.map(key => {
+    const text = tr("custom." + key);
+    add(envHeader, "span", text);
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.className = "number";
+    th.dataset.field = key;
+    th.textContent = text;
+    exposure.before(th);
+    return th;
+  });
+  let renderedMode;
 
   const top = add(root, "div", undefined, "custom-top");
   const presets = add(top, "div", undefined, "custom-presets");
@@ -732,7 +797,29 @@ function buildControls() {
 
   const barCaption = add(spectrum, "div", undefined, "custom-band-caption");
   const bandReadout = add(barCaption, "span", "");
-  const statusEl = add(barCaption, "span", "", "custom-status");
+  const environment = add(grid, "div", undefined, "environment-controls");
+  environment.id = "custom-environment";
+  add(environment, "p", tr("custom.envBasis"), "env-basis");
+  const choices = add(environment, "fieldset");
+  add(choices, "legend", tr("custom.outdoorHint"), "sr");
+  const checks = Object.entries(outdoorBits).map(([key, bit]) => {
+    const label = add(choices, "label");
+    const box = add(label, "input");
+    box.type = "checkbox";
+    box.value = String(bit);
+    box.id = "custom-" + key;
+    add(label, "span", tr("custom." + key));
+    box.onchange = () => {
+      state.envMask = box.checked ? state.envMask | bit : state.envMask & ~bit;
+      onParamsChanged();
+    };
+    return box;
+  });
+  const explain = add(environment, "details", undefined, "env-explain");
+  add(explain, "summary", tr("custom.envMethod"));
+  add(explain, "p", tr("custom.envFactors"));
+  add(explain, "p", tr("custom.envFormula"));
+  const statusEl = add(root, "span", "", "custom-status");
   statusEl.id = "custom-status";
   statusEl.setAttribute("role", "status");
   statusEl.setAttribute("aria-live", "polite");
@@ -884,6 +971,21 @@ function buildControls() {
 
   function syncUI() {
     const p = state.params;
+    const outdoor = state.outdoor;
+    if (renderedMode !== outdoor) {
+      renderedMode = outdoor;
+      modeButtons.forEach(btn => btn.setAttribute("aria-pressed", String((btn.dataset.customMode === "outdoor") === outdoor)));
+      byId("rankings").classList.toggle("is-outdoor", outdoor);
+      top.hidden = spectrum.hidden = footer.hidden = band.hidden = outdoor;
+      environment.hidden = !outdoor;
+      extra.forEach(th => {th.hidden = !outdoor;});
+      exposure.replaceChildren(...(outdoor ? [envHeader] : thermalHeader));
+      title.textContent = table.caption.textContent = tr(outdoor ? "custom.outdoorTitle" : "custom.thermalTable");
+      csvBtn.textContent = tr(outdoor ? "custom.outdoorCSV" : "custom.thermalCSV");
+      explanations.forEach((item, index) => {item.textContent = (outdoor ? outdoorText : thermalText)[index];});
+      guide.href = outdoor ? "https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md" : thermalLink;
+    }
+    for (const box of checks) box.checked = Boolean(state.envMask & Number(box.value));
     const b = p.unit === "F" ? F_BOUNDS : C_BOUNDS;
     btnC.setAttribute("aria-pressed", String(p.unit === "C"));
     btnF.setAttribute("aria-pressed", String(p.unit === "F"));
@@ -939,8 +1041,10 @@ function buildControls() {
     if (p.cw !== 1) extraParts.push(`${tr("custom.coldWeight")} ×${p.cw.toLocaleString(locale)}`);
     if (p.hw !== 1) extraParts.push(`${tr("custom.heatWeight")} ×${p.hw.toLocaleString(locale)}`);
     advBadge.textContent = extraParts.length ? `· ${extraParts.join(" · ")}` : "";
-    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: periodDisplay }) + (advBadge.textContent ? " " + advBadge.textContent : "");
-    mobileToggle.textContent = `${tr("custom.mobileOptions")} · ${periodDisplay}${advBadge.textContent ? " " + advBadge.textContent : ""}`;
+    bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: periodDisplay });
+    mobileToggle.textContent = outdoor
+      ? tr("custom.dateOptions") + " · " + periodDisplay
+      : `${tr("custom.mobileOptions")} · ${periodDisplay}`;
     const heroYears = byId("custom-hero-years");
     if (heroYears) heroYears.textContent = p.years.replace("-", "–");
 
@@ -1086,26 +1190,31 @@ async function updateRanking(anchor, drag = false) {
   const years = state.params.years;
   const status = byId("custom-status");
   const body = byId("rows");
-  const needsData = !isDefaultParams() && !isAnnual13() && state.activeYears !== years;
+  const needsData = state.outdoor || (!isDefaultParams() && !isAnnual13() && state.activeYears !== years);
   if (needsData) {
     state.ready = false;
     byId("custom-controls")._syncUI();
     saveLocation(!drag);
-    state.refreshEnvironment();
+    status.textContent = tr(state.outdoor ? "custom.envLoading" : "custom.loadingData");
     if (status.getAttribute("aria-busy") !== "true") {
       status.setAttribute("aria-busy", "true");
-      status.textContent = tr("custom.loadingData");
       clearTimeout(state.graphicTimer);
+      state.rows = [];
+      byId("distribution").hidden = true;
       body.replaceChildren();
       body.setAttribute("aria-busy", "true");
-      byId("summary").textContent = tr("loading");
+      byId("summary").textContent = "";
       byId("page-label").textContent = "";
       byId("prev").disabled = byId("next").disabled = true;
       rankingGraphic.refresh([], 0, 0);
       delete document.documentElement.dataset.query;
     }
     try {
-      if (!await ensureYearsLoaded(years, seq)) return;
+      if (state.outdoor) {
+        const rows = await loadOutdoorRows(state.baseCities, {...state.params}, state.envMask);
+        if (seq !== state.loadSeq) return;
+        rankCustomRows(rows);
+      } else if (!await ensureYearsLoaded(years, seq)) return;
     } catch (error) {
       if (seq !== state.loadSeq) return;
       status.setAttribute("aria-busy", "false");
@@ -1124,8 +1233,9 @@ async function updateRanking(anchor, drag = false) {
       return;
     }
   }
-  computeCustomRanking();
+  if (!state.outdoor) computeCustomRanking();
   state.ready = true;
+  byId("distribution").hidden = false;
   status.replaceChildren();
   status.setAttribute("aria-busy", "false");
   body.setAttribute("aria-busy", "false");
@@ -1170,7 +1280,11 @@ function downloadCustomCsv() {
   if (!state.ready || !state.rows.length) return;
   const { loC, hiC } = bandBoundsC();
   const p = state.params;
-  const cols = [
+  const cols = state.outdoor ? [
+    "rank", "local_rank", "city_id", "city", "country_or_area", "iso3", "province", "climate_area",
+    "outdoor_score", ...outdoorFields, "environment", "low_c", "high_c", "start_month", "end_month", "years",
+    "rain_included", "air_weight", "elevation_exponent",
+  ] : [
     "rank", "delta_vs_original", "city_id", "city", "country_or_area", "iso3", "province", "climate_area",
     "comfort_score", "cold_loss", "heat_loss", "neutral_fraction", "cold_fraction", "heat_fraction",
     "low_c", "high_c", "start_month", "end_month", "cold_weight", "heat_weight", "cold_slope", "years",
@@ -1178,6 +1292,17 @@ function downloadCustomCsv() {
   const quote = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
   const lines = [cols.join(",")];
   for (const r of state.rows) {
+    if (r.environment) {
+      const env = r.environment;
+      lines.push([
+        r.rank, r.localRank, r.city_id, r.city, r.country_or_area, r.iso3, r.province, r.climate_area,
+        r.score.toFixed(6),
+        ...outdoorFields.map(key => key === "base" || (env.mask & outdoorBits[key]) ? env[key].toFixed(6) : ""),
+        env.mask, 13, 26, p.start, p.end, p.years, env.mask & 1, env.mask & 2 ? 0.2 : 0,
+        env.mask & 4 ? (env.mask & 2 ? 2 : 1) : 0,
+      ].map(quote).join(","));
+      continue;
+    }
     lines.push([
       r.rank, r.rankDelta ?? 0, r.city_id, r.city, r.country_or_area, r.iso3, r.province, r.climate_area,
       r.comfort_score.toFixed(4), r.cold_loss.toFixed(4), r.heat_loss.toFixed(4),
@@ -1188,7 +1313,9 @@ function downloadCustomCsv() {
   const url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = `custom-comfort-${p.years}-${p.low}-${p.high}${p.unit}-m${p.start}-${p.end}.csv`;
+  a.download = state.outdoor
+    ? `custom-opportunities-${p.years}-m${p.start}-${p.end}-env${state.envMask}.csv`
+    : `custom-comfort-${p.years}-${p.low}-${p.high}${p.unit}-m${p.start}-${p.end}.csv`;
   a.click();
   window.dispatchEvent(new CustomEvent("custom:csv"));
   setTimeout(() => URL.revokeObjectURL(url), 5000);
@@ -1224,8 +1351,7 @@ async function start() {
     };
   });
 
-  applyBaselineRows();
-  for (const r of state.rows) {
+  for (const r of state.baseCities) {
     if (!state.countries.has(r.iso3)) {
       state.countries.set(r.iso3, { name: countryName(r), count: 0 });
     }
@@ -1254,44 +1380,9 @@ async function start() {
 
   loadLocation();
   buildControls();
-  const comparison = document.createElement("details");
-  comparison.className = "custom-panel outdoor-comparison";
-  comparison.id = "custom-environment";
-  const summary = add(comparison, "summary");
-  add(summary, "span", tr("custom.envTitle"));
-  add(summary, "small", "", "env-period");
-  byId("rankings").querySelector(".filters").after(comparison);
-  const heading = document.createElement("h3");
-  heading.className = "thermal-heading";
-  heading.textContent = tr("custom.thermalTable");
-  comparison.after(heading);
-  state.refreshEnvironment = mountOutdoorComparison(comparison, {
-    matchBand: () => {
-      Object.assign(state.params, {unit:"C", low:13, high:26});
-      onParamsChanged();
-      comparison.querySelector("input").focus({preventScroll:true});
-    },
-    cities: state.baseCities,
-    selection: () => ({ ...state.params, country: byId("country").value, query: byId("search").value }),
-  });
-  comparison.addEventListener("toggle", () => {
-    if (!comparison.open) {
-      const url = new URL(location.href);
-      url.searchParams.delete("environment");
-      saveState(url);
-    }
-    state.refreshEnvironment();
-  });
-  summary.addEventListener("click", () => {
-    if (!comparison.open) requestAnimationFrame(() => {
-      if (comparison.open && comparison.getBoundingClientRect().top > innerHeight - Math.min(290, innerHeight * .65)) {
-        comparison.scrollIntoView({block:"start", behavior:"instant"});
-      }
-    });
-  });
+  // Both methods use the same controls, table, filters and page navigation.
   for (const control of document.querySelectorAll("[data-hydrate]")) control.disabled = false;
   function applyLocation() {
-    comparison.open = /^[0-7]$/.test(new URL(location.href).searchParams.get("environment") || "");
     return updateRanking(/^#city-(\d+)$/.exec(location.hash)?.[1]);
   }
   window.addEventListener("popstate", () => {

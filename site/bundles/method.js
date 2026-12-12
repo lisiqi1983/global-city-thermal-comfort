@@ -256,7 +256,7 @@ const explorerUI = (() => {
     close.focus({preventScroll:true});
     if (!document.querySelector("link[data-city-style]")) {
       const css = document.createElement("link");
-      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=outdoor1");
+      css.rel = "stylesheet"; css.href = asset("site/city-detail.css?v=outdoor2");
       css.dataset.cityStyle = ""; css.onerror = () => css.remove();
       document.head.append(css);
     }
@@ -300,7 +300,7 @@ const explorerUI = (() => {
     cityLinks.set(String(row.city_id),{row,link});
   }
 
-  function present(rows) {
+  function present(rows, composition = exposure) {
     cityLinks = new Map();
     const scoped=!!document.getElementById("country").value;
     body.classList.toggle("is-scoped",scoped);
@@ -341,12 +341,12 @@ const explorerUI = (() => {
         score.append(span("precise-score",decimal(num,digits)));
       }
       fields.score.append(score);
-      tr.append(exposure(row));
+      tr.append(composition(row));
     }
     syncCity();
     if (scoped && sample) {
       const scope=span("scope-note",document.getElementById("country").selectedOptions[0].textContent+
-        " · "+tr("chart.worldwide")+" 689");
+        " · "+tr("chart.worldwide")+" "+(sample.worldCount ?? 689));
       document.getElementById("summary").append(scope);
       rankingGraphic.addPlaceFlag(scope,sample);
     }
