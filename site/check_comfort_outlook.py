@@ -8,11 +8,12 @@ from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import expect, sync_playwright
 
 from build_pages import ROOT
-from check_outdoor_site import Quiet, read_rows
+from check_outdoor_site import Quiet, check_changes, read_rows
 from i18n import LOCALES, page_label
 
 
 SOURCE = ROOT / "data/outdoor/comfort"
+AIR = {row["city_id"]: row["air_score"] for row in read_rows(SOURCE.parent / "annual.csv")}
 SHENZHEN = "440300"
 FILTERS = {"country": ["CHN"], "q": ["Shenzhen"], "layout": ["data"]}
 
@@ -29,16 +30,14 @@ def check_row(page, period, city_id, key):
     if not ref[key]:
         expect(row.locator("td").first).to_have_text("—")
         expect(row.locator(".out-score")).to_have_text("—")
-        expect(row.locator(".out-strip")).to_have_count(0)
+        expect(row.locator(".out-changes")).to_have_count(0)
         return row
     score = float(ref[key])
     rank = 1 + sum(float(r[key]) > score for r in period.values() if r[key])
     expect(row.locator("td").first).to_have_text(str(rank))
-    expect(row.locator(".out-score")).to_have_text(page.evaluate("n => decimal(n, 1)", score))
-    segments = row.locator(".out-strip i")
-    expect(segments).to_have_count(4 if moving else 3)
-    widths = segments.evaluate_all("els => els.map(el => parseFloat(el.style.width))")
-    assert min(widths) >= 0 and abs(sum(widths) + score - 100) < .001, (city_id, score, widths)
+    expect(row.locator(".out-score")).to_have_text(page.evaluate("n => decimal(n, 2)", score))
+    check_changes(row, "thermalBase", float(ref["thermal"]), float(ref[key + "_outdoor"]),
+                  score, float(AIR[city_id]) if moving else None)
     return row
 
 
@@ -46,7 +45,8 @@ def check_filters(page, profile, **options):
     expected = {**FILTERS, "profile": ["comfort-" + profile]}
     expected.update({key: [value] for key, value in options.items()})
     assert parse_qs(urlsplit(page.url).query) == expected, page.url
-    expect(page.locator("#profile")).to_have_value(profile)
+    purpose = "outdoor" if profile == "travel" else "relocation"
+    expect(page.locator('.annual-purposes a[aria-current="page"]')).to_have_attribute("data-annual-switch", purpose)
     expect(page.locator("#country")).to_have_value("CHN")
     expect(page.locator("#query")).to_have_value("Shenzhen")
     expect(page.locator("#rows tr[data-city-id]")).to_have_count(1)
@@ -89,11 +89,19 @@ def check_locale(page, home, lang, other, annual, may):
     assert urlsplit(page.url).fragment == "city-" + SHENZHEN, page.url
     check_filters(page, "travel", month="5", time="flex")
     check_row(page, may, SHENZHEN, "travel_flex")
-    page.locator("#profile").select_option("relocation")
+    relocation = page.locator('a[data-annual-switch="relocation"]')
+    travel = page.locator('a[data-annual-switch="outdoor"]')
+    assert parse_qs(urlsplit(relocation.get_attribute("href")).query) == {**FILTERS, "profile": ["comfort-relocation"]}
+    relocation.click()
     expect(page.locator("#month")).to_be_hidden()
     expect(page.locator("#timing")).to_be_hidden()
     row = check_row(page, annual, SHENZHEN, "relocation")
     check_filters(page, "relocation")
+    travel.click()
+    check_row(page, may, SHENZHEN, "travel_flex")
+    check_filters(page, "travel", month="5", time="flex")
+    relocation.click()
+    check_row(page, annual, SHENZHEN, "relocation")
     row.locator("button").click()
     expect(page.locator(".out-resident")).to_be_visible()
     page.reload()
@@ -104,7 +112,7 @@ def check_locale(page, home, lang, other, annual, may):
     assert page.locator('tr[data-city-id] td').evaluate_all(
         "cells => cells.every(cell => cell.scrollWidth <= cell.clientWidth + 1)")
     page.set_viewport_size({"width": 390, "height": 844})
-    page.locator("#profile").select_option("travel")
+    travel.click()
     windows.click()
     expect(windows).to_have_attribute("aria-pressed", "true")
     expect(page.locator("#time")).to_be_visible()

@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id);
 const pageSize = 20;
 const DEFAULTS = {
   unit: "C",
+  displayUnit: "C",
   low: 9,
   high: 26,
   start: 1,
@@ -22,6 +23,14 @@ const YEAR_FILES = {
   "2006-2010": ["utci-2006-2010.zbin"],
   "2006-2015": ["utci-2006-2010.zbin", "utci-2011-2015.zbin"],
 };
+// Presets describe a physical band. Display units never select a different one.
+const PRESETS = {
+  standard: DEFAULTS,
+  li13: { ...DEFAULTS, low: 13, slope: "steep" },
+  warm: { ...DEFAULTS, low: 13, high: 29.5 },
+  cool: { ...DEFAULTS, low: 7, high: 23 },
+  winter: { ...DEFAULTS, low: 15, high: 28, slope: "steep", cw: 1.5, start: 12, end: 2 },
+};
 const YEAR_OPTIONS = [
   ["2006-2025", "custom.yearsAll"],
   ["2021-2025", "custom.yearsRecent5"],
@@ -34,7 +43,8 @@ const YEAR_OPTIONS = [
 const C_BOUNDS = { minL: 6, maxL: 22, minH: 18, maxH: 30, gap: 3, step: 0.5 };
 const F_BOUNDS = { minL: 43, maxL: 72, minH: 64, maxH: 86, gap: 5, step: 1 };
 const cToF = c => c * 9 / 5 + 32;
-const fToC = f => (f - 32) * 5 / 9;
+// Convert decimal Fahrenheit tenths exactly at the published preset boundaries.
+const fToC = f => (f * 10 - 320) / 18;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 const monthFmt = new Intl.DateTimeFormat(locale, { month: "short", timeZone: "UTC" });
 const longMonthFmt = new Intl.DateTimeFormat(locale, { month: "long", timeZone: "UTC" });
@@ -43,6 +53,7 @@ const monthLong = m => longMonthFmt.format(Date.UTC(2000, m - 1, 15));
 
 const state = {
   rows: [],
+  filteredRows: [],
   baseCities: [],
   countries: new Map(),
   page: 1,
@@ -277,16 +288,37 @@ function bandBoundsC(p = state.params) {
     : { loC: p.low, hiC: p.high };
 }
 
-function fmtBandNum(v) {
-  return Number.isInteger(v) ? String(v) : decimal(v, 1);
+function bandBoundsF(p = state.params) {
+  return p.unit === "F"
+    ? { loF: p.low, hiF: p.high }
+    : { loF: cToF(p.low), hiF: cToF(p.high) };
+}
+
+// Keep short decimal limits from shared links. Round repeating unit conversions for display only.
+function bandDigits(value) {
+  return [0, 1, 2, 3].find(digits => Number(value.toFixed(digits)) === value);
+}
+
+function fmtBandNum(value) {
+  return decimal(value, bandDigits(value) ?? 1);
+}
+
+function setBandSlider(input, value, bounds) {
+  input.min = String(bounds.minL);
+  input.max = String(bounds.maxH);
+  const digits = bandDigits(value);
+  input.step = Number.isInteger(value / bounds.step) ? String(bounds.step)
+    : digits === undefined ? "any" : String(10 ** -digits);
+  input.value = String(value);
 }
 
 function bandDisplayLabel(p = state.params) {
   const { loC, hiC } = bandBoundsC(p);
-  if (p.unit === "F") {
-    return `${p.low}–${p.high} °F UTCI (${decimal(loC, 1)}–${decimal(hiC, 1)} °C)`;
+  if (p.displayUnit === "F") {
+    const { loF, hiF } = bandBoundsF(p);
+    return `${fmtBandNum(loF)}–${fmtBandNum(hiF)} °F UTCI (${decimal(loC, 1)}–${decimal(hiC, 1)} °C)`;
   }
-  return `${fmtBandNum(p.low)}–${fmtBandNum(p.high)} °C UTCI`;
+  return `${fmtBandNum(loC)}–${fmtBandNum(hiC)} °C UTCI`;
 }
 
 function periodText(startM, endM) {
@@ -296,12 +328,13 @@ function periodText(startM, endM) {
 }
 
 function isDefaultParams(p = state.params) {
-  return p.unit === "C" && p.low === 9 && p.high === 26 && p.start === 1 && p.end === 12 &&
+  const { loC, hiC } = bandBoundsC(p);
+  return loC === 9 && hiC === 26 && p.start === 1 && p.end === 12 &&
     p.slope === "standard" && p.cw === 1 && p.hw === 1 && p.years === "2006-2025";
 }
 
 function applyBaselineRows() {
-  const bandLabel = bandDisplayLabel(DEFAULTS);
+  const bandLabel = bandDisplayLabel();
   const scored = state.baseCities.map(r => ({
     ...r,
     rank: r.origRank,
@@ -322,7 +355,8 @@ function applyBaselineRows() {
 }
 
 function isAnnual13(p = state.params) {
-  return p.unit === "C" && p.low === 13 && p.high === 26 && p.years === DEFAULTS.years &&
+  const { loC, hiC } = bandBoundsC(p);
+  return loC === 13 && hiC === 26 && p.years === DEFAULTS.years &&
     p.cw === 1 && p.hw === 1 && p.start === 1 && p.end === 12;
 }
 
@@ -333,13 +367,17 @@ function computeCustomRanking() {
   }
   if (isAnnual13()) {
     const {slope} = state.params;
+    const bandLabel = bandDisplayLabel();
     const rows = state.baseCities.map(city => {
-      const [normal, steep, heat, coldHours, neutralHours, hotHours] = annual13[city.city_id];
-      const cold = slope === "steep" ? steep : normal;
-      const score = Math.max(0, 100-cold-heat);
-      return {...city, score, comfort_score:score, cold_loss:cold, heat_loss:heat,
+      const data = annual13[slope][city.city_id];
+      const published = slope === "steep";
+      const [cold, heat, coldHours, neutralHours, hotHours] = published ? data.slice(1) : data;
+      const score = published ? data[0] : Math.max(0, 100-cold-heat);
+      return {...city, score, comfort_score:score,
+        cold_loss:published ? cold * 100 / 16425 : cold,
+        heat_loss:published ? heat * 100 / 16425 : heat,
         cold_fraction:coldHours, neutral_fraction:neutralHours, heat_fraction:hotHours,
-        target_low_c:"13", target_high_c:"26", target_band_label:bandDisplayLabel(),
+        target_low_c:"13", target_high_c:"26", target_band_label:bandLabel,
         band_slug:`13-26C-${slope}`, cold_slope:slope};
     });
     return rankCustomRows(rows);
@@ -471,14 +509,15 @@ function numParam(qs, key, fallback) {
 
 function sanitizeParams(raw) {
   const unit = raw.unit === "F" ? "F" : "C";
+  const displayUnit = ["C", "F"].includes(raw.displayUnit) ? raw.displayUnit : unit;
   const b = unit === "F" ? F_BOUNDS : C_BOUNDS;
   let low = Number(raw.low);
   let high = Number(raw.high);
-  if (!Number.isFinite(low)) low = unit === "F" ? 48 : 9;
-  if (!Number.isFinite(high)) high = unit === "F" ? 79 : 26;
-  const snap = v => Math.round(v / b.step) * b.step;
-  low = clamp(snap(low), b.minL, b.maxL);
-  high = clamp(snap(high), b.minH, b.maxH);
+  if (!Number.isFinite(low)) low = unit === "F" ? cToF(DEFAULTS.low) : DEFAULTS.low;
+  if (!Number.isFinite(high)) high = unit === "F" ? cToF(DEFAULTS.high) : DEFAULTS.high;
+  // Keep the exact requested limits, including decimals in a shared link.
+  low = clamp(low, b.minL, b.maxL);
+  high = clamp(high, b.minH, b.maxH);
   if (high - low < b.gap) {
     if (high - b.gap >= b.minL) low = high - b.gap;
     else high = low + b.gap;
@@ -493,7 +532,7 @@ function sanitizeParams(raw) {
     return Number.isFinite(n) ? clamp(Math.round(n * 4) / 4, 0.5, 2) : 1;
   };
   const years = Object.hasOwn(YEAR_FILES, raw.years) ? raw.years : DEFAULTS.years;
-  return { unit, low, high, start, end, slope, cw: snapW(raw.cw), hw: snapW(raw.hw), years };
+  return { unit, displayUnit, low, high, start, end, slope, cw: snapW(raw.cw), hw: snapW(raw.hw), years };
 }
 
 function loadLocation() {
@@ -505,12 +544,10 @@ function loadLocation() {
   byId("search").value = qs.get("q") || "";
   state.page = Math.max(1, parseInt(qs.get("page"), 10) || 1);
   const unit = qs.get("unit") === "F" ? "F" : "C";
-  const defLow = unit === "F" ? 48 : 9;
-  const defHigh = unit === "F" ? 79 : 26;
   state.params = sanitizeParams({
-    unit,
-    low: numParam(qs, "low", defLow),
-    high: numParam(qs, "high", defHigh),
+    unit, displayUnit: qs.get("display"),
+    low: numParam(qs, "low", NaN),
+    high: numParam(qs, "high", NaN),
     start: numParam(qs, "start", 1),
     end: numParam(qs, "end", 12),
     slope: qs.get("slope") ?? "standard",
@@ -528,6 +565,7 @@ function saveLocation(immediate = false) {
     const entries = [
       ["environment", state.outdoor ? String(state.envMask) : ""],
       ["unit", p.unit !== DEFAULTS.unit ? p.unit : ""],
+      ["display", p.displayUnit !== p.unit ? p.displayUnit : ""],
       ["low", (p.unit !== "C" || p.low !== DEFAULTS.low) ? String(p.low) : ""],
       ["high", (p.unit !== "C" || p.high !== DEFAULTS.high) ? String(p.high) : ""],
       ["start", p.start !== DEFAULTS.start || p.end !== DEFAULTS.end ? String(p.start) : ""],
@@ -577,13 +615,37 @@ function drawHistogram() {
   reset();
 }
 
+// Country counts describe the eligible population before free-text filtering.
+function updateCountryCounts() {
+  const partial = state.rows.length !== state.baseCities.length;
+  if (!partial && !state.partialCounts) return;
+  const counts = new Map();
+  if (partial) for (const row of state.rows) counts.set(row.iso3, row.localCount);
+  for (const option of byId("country").options) {
+    const g = state.countries.get(option.value);
+    if (!g) continue;
+    const n = partial ? counts.get(option.value) || 0 : g.count;
+    const label = `${g.name} (${n === g.count ? n : n + "/" + g.count})`;
+    if (option.text !== label) option.text = label;
+  }
+  state.partialCounts = partial;
+}
+
 function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
   byId("reset").hidden = !byId("country").value && !byId("search").value;
   if (!state.ready) {saveLocation(!deferUrl); return;}
   const code = byId("country").value;
-  const terms = fold(byId("search").value).trim().split(/\s+/u).filter(Boolean);
-  const matches = state.rows.filter(r => (!code || r.iso3 === code) && terms.every(t => r.searchText.includes(t)));
+  const query = byId("search").value;
+  const matches = state.rows.filter(r => (!code || r.iso3 === code) && matchesSearch(r.searchText, query));
+  state.filteredRows = matches;
   const total = matches.length;
+  updateGuideCity(total === 1 ? matches[0].city_id :
+    anchorCity && matches.some(row => String(row.city_id) === anchorCity) ? anchorCity : null);
+  const filtered = byId("custom-filtered-csv");
+  filtered.hidden = !code && !query.trim();
+  filtered.disabled = !total;
+  filtered.textContent = tr("custom.filteredCSV", {n:total});
+  byId("custom-csv").textContent = tr(state.outdoor ? "custom.outdoorCSV" : "custom.thermalCSV", {n:state.rows.length});
   const pages = Math.max(1, Math.ceil(total / pageSize));
   if (anchorCity) {
     const index = matches.findIndex(row => String(row.city_id) === anchorCity);
@@ -636,6 +698,9 @@ function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
   }
 
   explorerUI.present(visible, state.outdoor ? outdoorComposition : undefined);
+  if (!state.outdoor && !isDefaultParams() && !(isAnnual13() && state.params.slope === "steep")) {
+    add(byId("summary"), "span", " · " + tr("custom.estimate"));
+  }
   const rankingsSection = byId("rankings");
   rankingsSection.classList.toggle("is-default-band", !state.outdoor && isDefaultParams());
   if (state.outdoor && state.rows.length !== state.baseCities.length) {
@@ -665,15 +730,10 @@ function drawTable(anchorCity, deferUrl = false, deferGraphic = false) {
 
 function activePresetId() {
   const p = state.params;
-  const near = (a, b) => Math.abs(a - b) < 1e-6;
-  if (p.start === 1 && p.end === 12 && p.cw === 1 && p.hw === 1) {
-    if (p.slope === "standard" && ((p.unit === "C" && near(p.low, 9) && near(p.high, 26)) || (p.unit === "F" && near(p.low, 48) && near(p.high, 79)))) return "standard";
-    if (p.slope === "steep" && ((p.unit === "C" && near(p.low, 13) && near(p.high, 26)) || (p.unit === "F" && near(p.low, 55) && near(p.high, 79)))) return "li13";
-    if (p.slope === "standard" && ((p.unit === "C" && near(p.low, 13) && near(p.high, 29.5)) || (p.unit === "F" && near(p.low, 55) && near(p.high, 85)))) return "warm";
-    if (p.slope === "standard" && ((p.unit === "C" && near(p.low, 7) && near(p.high, 23)) || (p.unit === "F" && near(p.low, 45) && near(p.high, 73)))) return "cool";
-  }
-  if (p.start === 12 && p.end === 2 && p.slope === "steep" && p.cw === 1.5 && p.hw === 1) {
-    if ((p.unit === "C" && near(p.low, 15) && near(p.high, 28)) || (p.unit === "F" && near(p.low, 59) && near(p.high, 82))) return "winter";
+  const { loC, hiC } = bandBoundsC(p);
+  for (const [id, preset] of Object.entries(PRESETS)) {
+    if (loC === preset.low && hiC === preset.high &&
+        ["start", "end", "cw", "hw", "slope"].every(key => p[key] === preset[key])) return id;
   }
   return "";
 }
@@ -748,12 +808,21 @@ function buildControls() {
     ["winter", "custom.presetWinter", "custom.presetWinterF"],
   ];
   const presetButtons = new Map();
+  // Narrow screens use one native picker in place of five wrapped buttons.
+  const presetPicker = add(top, "select", undefined, "custom-preset-picker");
+  presetPicker.setAttribute("aria-label", tr("custom.presets"));
+  const modified = new Option(tr("custom.modified"), "");
+  modified.disabled = true;
+  presetPicker.add(modified);
+  presetPicker.onchange = () => applyPreset(presetPicker.value);
   for (const [id, msgC, msgF] of presetDefs) {
     const btn = add(presets, "button", tr(msgC));
     btn.type = "button";
     btn.dataset.preset = id;
     btn.onclick = () => applyPreset(id);
-    presetButtons.set(id, { btn, msgC, msgF });
+    const option = new Option(tr(msgC), id);
+    presetPicker.add(option);
+    presetButtons.set(id, { btn, msgC, msgF, option });
   }
 
   const unitBox = add(top, "div", undefined, "custom-unit");
@@ -825,6 +894,9 @@ function buildControls() {
   statusEl.setAttribute("aria-live", "polite");
 
   const mobileToggle = add(root, "button", tr("custom.mobileOptions"), "custom-mobile-toggle");
+  grid.before(mobileToggle);
+  spectrum.id = "custom-temperature";
+  mobileToggle.setAttribute("aria-controls", "custom-temperature custom-dates custom-details");
   mobileToggle.type = "button";
   mobileToggle.setAttribute("aria-expanded", "false");
   mobileToggle.onclick = () => {
@@ -834,6 +906,7 @@ function buildControls() {
   };
 
   const monthsBox = add(grid, "div", undefined, "custom-months");
+  monthsBox.id = "custom-dates";
   const yearsRow = add(monthsBox, "label", undefined, "custom-years-row");
   add(yearsRow, "span", tr("custom.years"));
   const yearsSel = add(yearsRow, "select");
@@ -884,6 +957,7 @@ function buildControls() {
   }
 
   const footer = add(root, "div", undefined, "custom-footer-row");
+  footer.id = "custom-details";
   const adv = add(footer, "details", undefined, "custom-advanced");
   const advSummary = add(adv, "summary");
   add(advSummary, "span", tr("custom.advanced"));
@@ -930,7 +1004,7 @@ function buildControls() {
   resetBtn.id = "custom-reset";
   resetBtn.onclick = () => {
     const prevYears = state.params.years;
-    state.params = { ...DEFAULTS };
+    state.params = { ...DEFAULTS, displayUnit: state.params.displayUnit };
     if (prevYears !== DEFAULTS.years) {
       loadAndApplyYears(DEFAULTS.years);
     } else {
@@ -965,9 +1039,9 @@ function buildControls() {
   }
 
   const csvBtn = byId("custom-csv");
-  if (csvBtn) {
-    csvBtn.onclick = downloadCustomCsv;
-  }
+  const filteredBtn = byId("custom-filtered-csv");
+  csvBtn.onclick = () => downloadCustomCsv(false);
+  filteredBtn.onclick = () => downloadCustomCsv(true);
 
   function syncUI() {
     const p = state.params;
@@ -981,45 +1055,36 @@ function buildControls() {
       extra.forEach(th => {th.hidden = !outdoor;});
       exposure.replaceChildren(...(outdoor ? [envHeader] : thermalHeader));
       title.textContent = table.caption.textContent = tr(outdoor ? "custom.outdoorTitle" : "custom.thermalTable");
-      csvBtn.textContent = tr(outdoor ? "custom.outdoorCSV" : "custom.thermalCSV");
       explanations.forEach((item, index) => {item.textContent = (outdoor ? outdoorText : thermalText)[index];});
       guide.href = outdoor ? "https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md" : thermalLink;
     }
     for (const box of checks) box.checked = Boolean(state.envMask & Number(box.value));
+    // Native slider bounds stay in the units of the input, including old °F links.
+    // Only the visible scale and accessible labels follow the display preference.
     const b = p.unit === "F" ? F_BOUNDS : C_BOUNDS;
-    btnC.setAttribute("aria-pressed", String(p.unit === "C"));
-    btnF.setAttribute("aria-pressed", String(p.unit === "F"));
+    const showF = p.displayUnit === "F";
+    btnC.setAttribute("aria-pressed", String(!showF));
+    btnF.setAttribute("aria-pressed", String(showF));
 
     for (const { btn, msgC, msgF } of presetButtons.values()) {
-      btn.textContent = tr(p.unit === "F" ? msgF : msgC);
+      btn.textContent = tr(showF ? msgF : msgC);
     }
 
-    lowInput.min = String(b.minL);
-    lowInput.max = String(b.maxH);
-    lowInput.step = String(b.step);
-    lowInput.value = String(p.low);
-
-    highInput.min = String(b.minL);
-    highInput.max = String(b.maxH);
-    highInput.step = String(b.step);
-    highInput.value = String(p.high);
+    setBandSlider(lowInput, p.low, b);
+    setBandSlider(highInput, p.high, b);
 
     const lowZ = (state.activeThumb === "low" || p.low >= b.maxL - b.gap) ? "4" : "2";
     lowInput.style.zIndex = lowZ;
     highInput.style.zIndex = lowZ === "4" ? "2" : "4";
 
     const { loC, hiC } = bandBoundsC(p);
-    if (p.unit === "F") {
-      bandPrimary.textContent = `${p.low}–${p.high} °F`;
-      bandAlt.textContent = `(${decimal(loC, 1)}–${decimal(hiC, 1)} °C)`;
-      lowInput.setAttribute("aria-valuetext", `${p.low} °F (${decimal(loC, 1)} °C)`);
-      highInput.setAttribute("aria-valuetext", `${p.high} °F (${decimal(hiC, 1)} °C)`);
-    } else {
-      bandPrimary.textContent = `${fmtBandNum(p.low)}–${fmtBandNum(p.high)} °C`;
-      bandAlt.textContent = `(${Math.round(cToF(loC))}–${Math.round(cToF(hiC))} °F)`;
-      lowInput.setAttribute("aria-valuetext", `${fmtBandNum(p.low)} °C (${Math.round(cToF(loC))} °F)`);
-      highInput.setAttribute("aria-valuetext", `${fmtBandNum(p.high)} °C (${Math.round(cToF(hiC))} °F)`);
-    }
+    const { loF, hiF } = bandBoundsF(p);
+    const [lo, hi, altLo, altHi] = (showF ? [loF, hiF, loC, hiC] : [loC, hiC, loF, hiF]).map(fmtBandNum);
+    const primary = "°" + p.displayUnit, alt = showF ? "°C" : "°F";
+    bandPrimary.textContent = `${lo}–${hi} ${primary}`;
+    bandAlt.textContent = `(${altLo}–${altHi} ${alt})`;
+    lowInput.setAttribute("aria-valuetext", `${lo} ${primary} (${altLo} ${alt})`);
+    highInput.setAttribute("aria-valuetext", `${hi} ${primary} (${altHi} ${alt})`);
 
     const totalSpan = b.maxH - b.minL;
     const leftPct = clamp((p.low - b.minL) / totalSpan * 100, 0, 100);
@@ -1029,22 +1094,24 @@ function buildControls() {
     segBand.style.flexGrow = String(midPct);
     segHot.style.flexGrow = String(rightPct);
 
-    const ticks = p.unit === "F"
-      ? ["43°F", "54°F", "65°F", "75°F", "86°F"]
-      : ["6°C", "12°C", "18°C", "24°C", "30°C"];
-    tickSpans.forEach((el, i) => { el.textContent = ticks[i]; });
+    tickSpans.forEach((el, i) => {
+      const v = b.minL + totalSpan * i / (tickSpans.length - 1);
+      const shown = p.unit === p.displayUnit ? v : showF ? cToF(v) : fToC(v);
+      el.textContent = fmtBandNum(shown) + primary;
+    });
 
     const pText = periodText(p.start, p.end);
     const periodDisplay = p.years !== "2006-2025" ? `${p.years.replace("-", "–")} · ${pText}` : pText;
     const extraParts = [];
-    if (p.slope === "steep") extraParts.push(tr("custom.slopeSteep"));
+    if (p.slope === "steep") extraParts.push(tr("custom.steepShort"));
     if (p.cw !== 1) extraParts.push(`${tr("custom.coldWeight")} ×${p.cw.toLocaleString(locale)}`);
     if (p.hw !== 1) extraParts.push(`${tr("custom.heatWeight")} ×${p.hw.toLocaleString(locale)}`);
     advBadge.textContent = extraParts.length ? `· ${extraParts.join(" · ")}` : "";
     bandReadout.textContent = tr("custom.bandReadout", { band: bandDisplayLabel(p), period: periodDisplay });
-    mobileToggle.textContent = outdoor
-      ? tr("custom.dateOptions") + " · " + periodDisplay
-      : `${tr("custom.mobileOptions")} · ${periodDisplay}`;
+    const period = p.years.replace("-", "–") + " · " + pText;
+    mobileToggle.replaceChildren();
+    add(mobileToggle, "span", tr(outdoor ? "custom.dateOptions" : "custom.mobileOptions"));
+    add(mobileToggle, "small", outdoor ? period : [bandPrimary.textContent, ...extraParts, period].join(" · "));
     const heroYears = byId("custom-hero-years");
     if (heroYears) heroYears.textContent = p.years.replace("-", "–");
 
@@ -1070,25 +1137,21 @@ function buildControls() {
     const activePreset = activePresetId();
     for (const [id, item] of presetButtons) {
       item.btn.setAttribute("aria-pressed", String(id === activePreset));
+      if (item.option.text !== item.btn.textContent) item.option.text = item.btn.textContent;
     }
+    modified.text = tr("custom.modified") + " · " + bandPrimary.textContent;
+    presetPicker.value = activePreset;
     resetBtn.hidden = isDefaultParams(p);
-    if (csvBtn) csvBtn.disabled = !state.ready;
+    csvBtn.disabled = !state.ready;
+    if (!state.ready) {
+      csvBtn.textContent = tr("custom.downloadCsv");
+      filteredBtn.hidden = filteredBtn.disabled = true;
+    }
   }
 
   function applyPreset(id) {
-    const u = state.params.unit;
-    const years = state.params.years;
-    if (id === "standard") {
-      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 48 : 9, high: u === "F" ? 79 : 26 };
-    } else if (id === "li13") {
-      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 55 : 13, high: u === "F" ? 79 : 26, slope: "steep" };
-    } else if (id === "warm") {
-      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 55 : 13, high: u === "F" ? 85 : 29.5 };
-    } else if (id === "cool") {
-      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 45 : 7, high: u === "F" ? 73 : 23 };
-    } else if (id === "winter") {
-      state.params = { ...DEFAULTS, unit: u, years, low: u === "F" ? 59 : 15, high: u === "F" ? 82 : 28, slope: "steep", cw: 1.5, start: 12, end: 2 };
-    }
+    const { displayUnit, years } = state.params;
+    state.params = { ...PRESETS[id], displayUnit, years };
     window.dispatchEvent(new CustomEvent("custom:preset", { detail: id }));
     onParamsChanged();
   }
@@ -1102,18 +1165,16 @@ function buildControls() {
   yearsSel.onchange = () => loadAndApplyYears(yearsSel.value);
 
   function switchUnit(targetUnit) {
-    if (state.params.unit === targetUnit) return;
-    const { loC, hiC } = bandBoundsC(state.params);
-    state.params.unit = targetUnit;
-    if (targetUnit === "F") {
-      state.params.low = cToF(loC);
-      state.params.high = cToF(hiC);
+    if (state.params.displayUnit === targetUnit) return;
+    state.params.displayUnit = targetUnit;
+    syncUI();
+    if (state.ready) {
+      const label = bandDisplayLabel();
+      for (const row of state.rows) row.target_band_label = label;
+      drawTable();
     } else {
-      state.params.low = loC;
-      state.params.high = hiC;
+      saveLocation(true);
     }
-    state.params = sanitizeParams(state.params);
-    onParamsChanged();
   }
 
   btnC.onclick = () => switchUnit("C");
@@ -1200,6 +1261,8 @@ async function updateRanking(anchor, drag = false) {
       status.setAttribute("aria-busy", "true");
       clearTimeout(state.graphicTimer);
       state.rows = [];
+      state.filteredRows = [];
+      updateGuideCity(null);
       byId("distribution").hidden = true;
       body.replaceChildren();
       body.setAttribute("aria-busy", "true");
@@ -1234,6 +1297,7 @@ async function updateRanking(anchor, drag = false) {
     }
   }
   if (!state.outdoor) computeCustomRanking();
+  updateCountryCounts();
   state.ready = true;
   byId("distribution").hidden = false;
   status.replaceChildren();
@@ -1274,10 +1338,12 @@ function disableCustomControls() {
   const csvBtn = byId("custom-csv");
   if (shareBtn) shareBtn.disabled = true;
   if (csvBtn) csvBtn.disabled = true;
+  byId("custom-filtered-csv").disabled = true;
 }
 
-function downloadCustomCsv() {
-  if (!state.ready || !state.rows.length) return;
+function downloadCustomCsv(filtered = false) {
+  const rows = filtered ? state.filteredRows : state.rows;
+  if (!state.ready || !rows.length) return;
   const { loC, hiC } = bandBoundsC();
   const p = state.params;
   const cols = state.outdoor ? [
@@ -1291,7 +1357,7 @@ function downloadCustomCsv() {
   ];
   const quote = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
   const lines = [cols.join(",")];
-  for (const r of state.rows) {
+  for (const r of rows) {
     if (r.environment) {
       const env = r.environment;
       lines.push([
@@ -1305,17 +1371,19 @@ function downloadCustomCsv() {
     }
     lines.push([
       r.rank, r.rankDelta ?? 0, r.city_id, r.city, r.country_or_area, r.iso3, r.province, r.climate_area,
-      r.comfort_score.toFixed(4), r.cold_loss.toFixed(4), r.heat_loss.toFixed(4),
+      r.comfort_score, r.cold_loss.toFixed(6), r.heat_loss.toFixed(6),
       r.neutral_fraction.toFixed(6), r.cold_fraction.toFixed(6), r.heat_fraction.toFixed(6),
-      loC.toFixed(2), hiC.toFixed(2), p.start, p.end, p.cw, p.hw, p.slope, p.years,
+      loC, hiC, p.start, p.end, p.cw, p.hw, p.slope, p.years,
     ].map(quote).join(","));
   }
   const url = URL.createObjectURL(new Blob([lines.join("\n") + "\n"], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
-  a.download = state.outdoor
-    ? `custom-opportunities-${p.years}-m${p.start}-${p.end}-env${state.envMask}.csv`
-    : `custom-comfort-${p.years}-${p.low}-${p.high}${p.unit}-m${p.start}-${p.end}.csv`;
+  const scope = filtered ? "filtered-" + (rows.length === 1 ? rows[0].city_id : byId("country").value || "search") : "all";
+  const method = state.outdoor
+    ? `opportunities-env${state.envMask}`
+    : `comfort-${p.low}-${p.high}${p.unit}-${p.slope}-cw${p.cw}-hw${p.hw}`;
+  a.download = `custom-${method}-${p.years}-m${p.start}-${p.end}-${scope}-${rows.length}.csv`;
   a.click();
   window.dispatchEvent(new CustomEvent("custom:csv"));
   setTimeout(() => URL.revokeObjectURL(url), 5000);
@@ -1375,8 +1443,8 @@ async function start() {
     drawTable();
     byId("search").focus();
   });
-  byId("prev").addEventListener("click", () => { state.page--; drawTable(); });
-  byId("next").addEventListener("click", () => { state.page++; drawTable(); });
+  byId("prev").addEventListener("click", () => { state.page--; drawTable(); focusResults(); });
+  byId("next").addEventListener("click", () => { state.page++; drawTable(); focusResults(); });
 
   loadLocation();
   buildControls();

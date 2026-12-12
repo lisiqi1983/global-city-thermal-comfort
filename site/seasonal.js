@@ -17,8 +17,7 @@ function showSeasons() {
     return row.period === "local_quarter" ? first + "–" + shortMonths[Number(row.end_month) - 1] : first;
   }
   const render = paginate(() => {
-    const q = fold(query.value.trim());
-    return rows.filter(r => (!country.value || r.iso3 === country.value) && r.search.includes(q));
+    return rows.filter(r => (!country.value || r.iso3 === country.value) && matchesSearch(r.search, query.value));
   }, r => {
     const ranks = country.value ? [r.rank, r.countryRank] : [r.rank];
     return fillTableRow([...ranks, cityLabel(r), monthLabel(r), points(r.comfort_score), countryName(r),

@@ -69,7 +69,12 @@ def render_guide(doc, lang, places, translate):
         for _, _, path, rank, score, _ in VIEWS:
             result = source(path)[cid]
             values.append([int(result[rank]), float(result[score])])
-        labels[cid] = [city + " · " + region, row["city"], values]
+        # Keep guide search aligned with ranking search, without importing the city catalog.
+        terms = [row["city"], row["iso3"], row["climate_area"], row["province"], row["country_or_area"],
+                 *places["countries"][row["iso3"]].values(),
+                 *places["provinces"].get(row["province"], {}).values(), *entry["names"].values(),
+                 entry.get("local"), *entry.get("seats", {}).values()]
+        labels[cid] = [city + " · " + region, " ".join(dict.fromkeys(filter(None, terms))), values]
 
     def tag(name, text, **kwargs):
         item = doc.new_tag(name, **kwargs)
@@ -87,7 +92,7 @@ def render_guide(doc, lang, places, translate):
         tr.append(tag("td", translate("guide.rule." + suffix), attrs={"class": "guide-rule"}))
         tr.append(tag("td", translate("guide." + factor), attrs={"class": "guide-factor"}))
         rank, score = labels[EXAMPLE][2][i]
-        for field, text in [("score", format_decimal(score, format="0.0", locale=lang.replace("-", "_"))),
+        for field, text in [("score", format_decimal(score, format="0.00", locale=lang.replace("-", "_"))),
                             ("rank", str(rank))]:
             tr.append(tag("td", text, attrs={"class": "guide-" + field,
                                              "data-label": translate("guide." + field)}))

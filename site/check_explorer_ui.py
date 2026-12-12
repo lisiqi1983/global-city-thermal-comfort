@@ -83,6 +83,15 @@ def check(browser, base):
     page.locator("#end").select_option("2")
     expect(row.locator(".place-meta")).to_contain_text("Dec–Feb")
     check_width(page)
+    # These scores round to 100 even at six decimals. The tooltip and the
+    # compact row must agree on enough digits to distinguish them from ties.
+    for month, city in ((2, "Mogadishu"), (11, "Lubumbashi")):
+        page.goto(base+f"night.html?view=month&month={month}&q={city}", timeout=90000)
+        expect(rows).to_have_count(1, timeout=90000)
+        score = row.locator('[data-field="score"]')
+        precise = score.locator(".precise-score").text_content()
+        assert 99.999999 < float(precise) < 100
+        assert precise in score.get_attribute("title")
     assert not errors, errors
     print("Verified chart rows, fractions, rankings, flags, compact/scoped views, language and data-table state.")
 

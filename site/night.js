@@ -41,8 +41,7 @@ function showNights() {
   query.value = qs.get("q") || "";
   let roster, inputs, active, filtered = [], columns;
   const render = paginate(() => {
-    const q = fold(query.value.trim());
-    filtered = active.filter(r => (!country.value || r.iso3 === country.value) && r.search.includes(q));
+    filtered = active.filter(r => (!country.value || r.iso3 === country.value) && matchesSearch(r.search, query.value));
     field("download").disabled = !filtered.length;
     return filtered;
   }, r => {

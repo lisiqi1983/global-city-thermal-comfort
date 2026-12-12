@@ -18,6 +18,9 @@
 .city-dialog dd {margin:.12rem 0 0;font-weight:720;line-height:1.2}
 .city-dialog .city-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:.7rem 0 1rem}
 .city-dialog .city-stats dd {color:var(--green);font-size:clamp(1rem,3.5vw,1.38rem)}
+.city-score-precision {margin-top:.6rem;color:var(--muted);font-size:.8rem}
+.city-score-precision summary {color:var(--green);font-weight:650;cursor:pointer;width:fit-content}
+.city-score-precision p {margin:.35rem 0;line-height:1.45}
 .city-dialog .city-band-label {font-size:.8rem;font-weight:600;margin:.4rem 0}
 .city-dialog .city-key {display:flex;gap:.3rem 1rem;flex-wrap:wrap;margin:.4rem 0 0}
 .city-dialog .city-key>span {font-size:.78rem}

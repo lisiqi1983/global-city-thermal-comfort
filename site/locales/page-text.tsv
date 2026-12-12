@@ -1,11 +1,11 @@
 key	en	es	zh-Hans
-guide.link	Compare six rankings	Comparar seis clasificaciones	同城六榜对照
-guide.title	One city, six annual rankings	Una ciudad, seis clasificaciones anuales	同一座城市，六种全年排名
+guide.link	Compare six rankings	Comparar seis clasificaciones	六榜对照
+guide.title	Six annual rankings side by side	Comparación de seis clasificaciones anuales	六种全年排名对照
 guide.intro	How does it feel outside? Can you find time for a walk? What changes if you live there year-round? Choose a city to see how each question changes its rank.	¿Cómo se siente el tiempo al aire libre? ¿Hay tiempo para pasear? ¿Qué cambia al vivir allí todo el año? Elige una ciudad y compara su puesto según la pregunta.	一整天在户外体感如何？每天能找到几小时适合散步的时间吗？如果长期居住，还得考虑什么？选一座城市，看看不同问题会怎样改变它的名次。
 guide.periods	Compare seasons, months and nights	Comparar estaciones, meses y noches	按月份、季节、夜间或个人偏好选榜
-guide.scope	All six compare the same 689 urban areas worldwide, using local hours from 07:00 to 22:00 in 2006–2025. Select a ranking to open the city’s results.	Las seis comparan las mismas 689 zonas urbanas del mundo entre las 07:00 y las 22:00, hora local, de 2006 a 2025. Abre una clasificación para ver la ciudad elegida.	六榜均比较全球 689 个城市地区，天气取 2006—2025 年当地 07:00–22:00。点击榜名可直接查看该城在对应榜单的详情。
+guide.scope	The six rankings cover the same 689 urban areas, from 07:00 to 22:00 local time in 2006–2025. Choose one city or compare two.	Las seis clasificaciones cubren las mismas 689 zonas urbanas de 07:00 a 22:00, hora local, de 2006 a 2025. Elige una ciudad o compara dos.	六榜均覆盖全球 689 个城区，采用 2006—2025 年当地 07:00–22:00 的天气数据。选一座城市查看六榜名次，也可再选一座作比较。
 guide.search	Find a city	Buscar una ciudad	搜索城市
-guide.hint	Name or city ID	Nombre o identificador	城市名、英文名或编号
+guide.hint	Name or ID	Nombre o ID	城市名或编号
 guide.choose	City and assessed area	Ciudad y zona evaluada	城市与评估城区
 guide.empty	No matches. Try another spelling or clear the search.	Sin resultados. Prueba otro nombre o borra la búsqueda.	没有匹配的城市，请换个名称或清空搜索框。
 guide.board	Ranking	Clasificación	榜单
@@ -28,7 +28,7 @@ guide.rule.travel	Count days with 2, 3 or 4 consecutive hours at 13–26°C UTCI
 guide.rule.comfort_travel	Dr. Li’s thermal score for all 15 hours. Count rain during the four consecutive hours with the lowest average rain penalty each day.	Se aplica la escala del Dr. Li a las 15 horas. Cada día se eligen las cuatro horas seguidas con menor penalización media por lluvia.	按李博士版算整天 15 小时的冷热。每天可自由择时，雨损取连续四小时均值的最低值。
 guide.rule.relocation	The same 2, 3 and 4-hour tests with brief light showers allowed, fixed for the whole year.	Se aplican las mismas pruebas de 2, 3 y 4 horas durante todo el año, con chubascos leves y breves.	沿用连续 2、3、4 小时的出门机会算法，全年固定允许间歇弱雨。
 guide.rule.comfort_relocation	Apply Dr. Li’s scale and count rain throughout all 15 hours, including times when daily commitments are hard to move.	Se aplica la escala del Dr. Li y se cuenta la lluvia de las 15 horas, incluso cuando es difícil cambiar de horario.	按李博士版算冷热。通勤、上学等日程难以调整，雨损按全部 15 小时平均。
-guide.precision	Scores run from 0 to 100, shown here to one decimal. Rankings use full precision. A score of 90 has different meanings across methods. Compare cities within one ranking.	Las puntuaciones van de 0 a 100 y se muestran aquí con un decimal. El orden usa la precisión completa. El significado de 90 puntos depende del método. Compara ciudades dentro de cada clasificación.	得分为百分制，此表显示一位小数，排名按未舍入分数计算。各榜的 90 分含义不同，比较城市时请在同一榜内看。
+guide.precision	Scores out of 100 are shown to two decimal places. Ranks use unrounded scores. A 90 means different things across methods, so compare cities within each ranking.	Los puntos sobre 100 se muestran con dos decimales. El orden se calcula antes de redondear. Como 90 puntos tienen distinto significado según el método, compara ciudades dentro de cada clasificación.	得分为百分制，显示两位小数，按未舍入得分排名。各榜的 90 分含义不同，请在同一榜内比较城市。
 guide.choice	What changes when it rains?	¿Cómo influye la lluvia?	下雨时，两种算法有什么区别？
 guide.hours	UTCI combines temperature, humidity, wind and radiation. The first two rankings use that hourly measure alone. In whole-day scores, rain costs more as UTCI drops below 13°C. Travellers can also limit shifts to two hours either way.	El UTCI combina temperatura, humedad, viento y radiación. Las dos primeras clasificaciones solo usan ese índice horario. En el día completo la lluvia resta más al bajar de 13 °C. Al viajar se pueden limitar los cambios de horario a dos horas antes o después.	体感温度 UTCI 已综合气温、湿度、风和辐射。前两榜只看逐小时体感。全时段榜另扣雨损，低于 13°C 后越冷雨损越大。旅游还可改选原计划前后最多挪两小时。
 guide.opportunity	An outing needs suitable temperature and rain in the same hours. Average the percentages of complete days passing the 2, 3 and 4-hour tests. A four-hour outing passes all three.	Para salir, temperatura y lluvia deben cumplir los requisitos a la vez. Se promedian los porcentajes de días completos que superan las pruebas de 2, 3 y 4 horas. Una salida de cuatro horas supera las tres.	出门机会要求同一时段的体感与降雨同时达标。分别计算完整日中能找到连续 2、3、4 小时的天数占比，再取三者平均。有四小时合适，三项都算达标。
@@ -99,7 +99,7 @@ out.field.coldRain	Rainy hours with UTCI below 13 °C	Horas de lluvia con UTCI i
 out.field.spell	Days in persistent wet spells	Días en rachas de lluvia persistente	连续阴雨过程中的天数
 out.fullMethod	Full equations and reconstruction guide	Fórmulas completas y guía de reproducción	完整公式与复算说明
 out.coverageRule	A weather score requires at least 90% complete days after population weighting, with at least one complete day in every inhabited weather cell. Elevations above 5,100 m fall outside the model. For missing elevation or insufficient weather coverage, the CSV also supplies conservative relocation bounds.	La puntuación meteorológica requiere al menos un 90 % de días completos tras ponderar por población y al menos un día completo en cada celda meteorológica habitada. Las altitudes superiores a 5.100 m quedan fuera del modelo. Si falta altitud o la cobertura meteorológica es insuficiente, el CSV también ofrece límites conservadores para residencia.	天气得分要求各有人居住的气象网格都至少有一个完整日，且人口加权后的完整日覆盖率达到 90%。海拔超过 5,100 米超出模型范围。海拔缺失或天气覆盖不足时，CSV 也提供保守的迁居分区间。
-out.field.losses	Points deducted	Puntos descontados	分项扣分
+out.field.losses	Score breakdown	Desglose de puntos	得分构成
 out.field.thermal	Thermal window	Tramo templado	体感时段
 out.field.rain	Rain	Lluvia	降雨
 out.field.pollution	Air	Aire	空气
@@ -109,7 +109,7 @@ out.field.original	Original thermal comfort	Confort térmico original	原版体�
 out.field.li13	Dr. Li’s 13 °C	13 °C del Dr. Li	李博士 13°C
 out.field.composite	Travel / relocation	Viajes / residencia	旅游／迁居
 out.field.localRank	Country rank	Puesto en el país	国内名次
-out.field.lossNote	Deductions add up to the gap from 100. Travel uses temperature, rain and elevation; relocation also includes air quality.	Los descuentos suman la diferencia hasta 100. Para viajar se tienen en cuenta temperatura, lluvia y altitud; para residencia se añade la calidad del aire.	分项扣分之和等于总分距满分 100 的差值。旅游考虑冷热、降雨和海拔，迁居另计空气。
+out.field.lossNote	Add the changes to the base score to get the total. Travel includes rain and elevation. Relocation also includes air quality.	Suma los cambios a la base para obtener el total. Viajes incluye lluvia y altitud. Residencia añade la calidad del aire.	基础分加上各项变化得到总分。旅游计入降雨和海拔，迁居另计空气质量。
 out.field.annual	Annual baseline	Referencia anual	全年默认口径
 out.field.countryCount	{region}: {ranked} of {total} ranked.	{region}: {ranked} de {total} con puesto.	{region}：{total} 个参评地区中有 {ranked} 个可排名。
 out.field.variants	Travel score by rain preference	Puntos de viaje según la tolerancia a la lluvia	不同降雨偏好下的旅游分
@@ -119,7 +119,7 @@ out.field.methodUnavailable	Method comparison unavailable.	La comparación entre
 nav.outdoor	Travel & relocation	Viajes y residencia	旅游与迁居
 out.title	Outdoor travel and relocation rankings · Global City Thermal Comfort	Clasificaciones para viajar y elegir dónde vivir · Global City Thermal Comfort	旅游户外与迁居环境偏好榜 · 全球城市户外热舒适度
 out.description	Compare opportunities for outdoor activities and whole-day comfort for travel and relocation.	Compara las oportunidades para salir y el confort a lo largo del día al viajar o mudarte.	比较出门机会和全时段舒适度，了解各城的旅游和常住环境。
-out.heading	Where to spend time outdoors or settle	Dónde disfrutar del aire libre o vivir	旅游户外榜与迁居环境偏好榜
+out.heading	Travel and relocation rankings	Clasificaciones de viajes y residencia	旅游与迁居榜
 out.lead	Choose a month for a trip or compare cities for a move from a lower elevation. See how often you can plan an outing, or rate all 15 hours of the day and explore rain, air quality and hot nights.	Elige un mes para viajar o compara ciudades para mudarte desde una altitud menor. Consulta con qué frecuencia puedes salir o evalúa las 15 horas de actividad, la lluvia, el aire y las noches cálidas.	旅行可以选月份，迁居可以比较全年环境。想知道多少天适合出门，看「出门机会」。想了解一整天的体感、雨天能否调整行程，或常住时夜里能否凉下来，看「全时段舒适度」。
 out.open	Explore the rankings	Consultar las clasificaciones	查看旅游与迁居榜
 out.profile	Ranking	Clasificación	榜单
@@ -170,8 +170,8 @@ out.field.bounds	Relocation score bounds	Límites de la puntuación de residenci
 out.field.annualChoice	Days are annual averages over 2006–2025.	Los días son promedios anuales del periodo 2006–2025.	天数为 2006—2025 年平均每年的天数。
 out.field.monthChoice	Days are the average for the selected calendar month over 2006–2025.	Los días son el promedio de ese mes del calendario durante 2006–2025.	天数为 2006—2025 年所选月份平均每月的天数。
 out.field.moveChoice	Whole year · 07:00–22:00 · occasional light rain · PM₂.₅ in 2020–2024	Todo el año · 07:00–22:00 · lluvia débil intermitente · PM₂.₅ de 2020 a 2024	全年 · 当地 07:00–22:00 · 允许间歇弱雨 · 2020—2024 年 PM₂.₅
-out.field.scope	{ranked} of {total} participating urban areas ranked for this selection.	Con esta selección se clasifican {ranked} de las {total} áreas urbanas participantes.	当前口径共有 {total} 个参评城市地区，其中 {ranked} 个可排名。
-out.field.tie	Scores are displayed to one decimal; ranks use the unrounded values.	Las puntuaciones se muestran con un decimal y los puestos se calculan antes de redondear.	得分显示一位小数，名次按未舍入数值计算。
+out.field.scope	{ranked} of {total} urban areas ranked	{ranked} de {total} zonas urbanas clasificadas	{ranked} / {total} 个城区参评
+out.field.tie	Scores are shown to two decimal places. Ranks use unrounded scores.	Las puntuaciones se muestran con dos decimales. Los puestos se calculan antes de redondear.	得分显示两位小数，名次按未舍入得分计算。
 out.field.matched	Search matches: {count}.	Coincidencias de búsqueda: {count}.	搜索匹配 {count} 个。
 out.field.seat	Assessment area: {area}	Zona evaluada: {area}	评估城区：{area}
 annual.description	Explore outdoor thermal comfort in 689 million-plus urban areas across 128 countries and areas, using hourly climate data from 2006 to 2025.	Explora el confort térmico al aire libre en 689 áreas urbanas de 128 países y territorios con datos horarios de 2006 a 2025.	用 2006–2025 年逐小时气象数据，比较 128 个国家和地区的 689 个城市地区的户外热舒适度。
@@ -196,12 +196,12 @@ common.stop	.	.	。
 annual.error	Could not load the ranking.	No se pudo cargar la clasificación.	排名加载失败。
 common.reload	Reload the page	Volver a cargar la página	重新加载页面
 annual.openCsv	open the published CSV	abrir el CSV publicado	打开已发布的 CSV
-annual.explore	Explore the rankings	Explorar la clasificación	查找城市排名
-annual.fullCsv	Download full CSV ↓	Descargar el CSV completo ↓	下载完整 CSV ↓
-annual.findCity	Find a city or government seat	Buscar una ciudad o sede administrativa	搜索城市或政府驻地
+annual.explore	Explore the rankings	Explorar ciudades	查找城市排名
+annual.fullCsv	Full CSV ↓	CSV completo ↓	全榜 CSV ↓
+annual.findCity	City or seat of government	Buscar ciudad o sede	搜索城市或政府驻地
 filters.country	Country or area	País o territorio	国家或地区
 rankings.countryRank	Country or area rank	Puesto en el país o territorio	国家或地区内排名
-chart.show	Chart this page of results	Ver gráfico de esta página de resultados	查看本页榜图
+chart.show	This page’s chart	Gráfico de esta página	查看本页榜图
 chart.download	Download chart (PNG)	Descargar el gráfico (PNG)	下载本页榜图（PNG）
 nav.night	Nightlife	Vida nocturna	夜生活榜
 nav.custom	Custom	Personalizado	自定义榜
@@ -223,13 +223,13 @@ night.start	Start month	Mes inicial	起始月份
 night.end	End month	Mes final	结束月份
 night.rangeExplanation	December to February includes December, January and February in every city.	Si eliges de diciembre a febrero, se comparan diciembre, enero y febrero en todas las ciudades.	选 12 月到 2 月，所有城市都比较 12 月、1 月和 2 月这三个月。
 night.export	Download matching rows (CSV)	Descargar los resultados filtrados (CSV)	下载当前筛选结果（CSV）
-night.interpret	How the nightlife rankings work	Cómo se calcula la clasificación de vida nocturna	夜生活榜怎么算
+night.interpret	How it works	Cómo se calcula	夜生活榜怎么算
 night.assignDate	Each 20:00–02:00 window counts toward the local date of the evening it starts, so 00:00–02:00 on 1 January is counted under 31 December of the previous year. Clock changes can alter a night’s actual length, and scores pool all valid hours across the twenty years.	Cada tramo de 20:00 a 02:00 se asigna a la fecha local de la noche en que empieza, por lo que de 00:00 a 02:00 del 1 de enero cuenta en el 31 de diciembre del año anterior. Los cambios de hora pueden modificar la duración real de la noche, y la puntuación reúne las horas válidas de los veinte años.	每晚按开始时的当地日期计算。比如，1 月 1 日零点到凌晨 2 点算在上一年的 12 月 31 日晚。遇到夏令时等时钟调整，一晚可能变长或变短。得分按二十年里实际有效的时长计算。
 night.chooseSeason	To find each city’s cold and warm seasons, we look for the three consecutive months with the lowest or highest average nighttime air temperature. For a trip, you can compare the same calendar months in every city.	Para encontrar la época fría y la cálida de cada ciudad, buscamos los tres meses consecutivos con la temperatura media nocturna más baja o más alta. Para planear un viaje puedes comparar los mismos meses en todas las ciudades.	我们用夜里的平均气温，找出每座城市最冷和最热的连续三个月。计划旅行时，可以选同样的月份来比较不同城市。
 night.scope	This comparison measures outdoor heat and cold. Venue opening hours, entertainment, safety and sleep conditions are outside its scope.	La comparación mide la exposición al frío y al calor al aire libre. Los horarios de apertura, la oferta de ocio, la seguridad y las condiciones para dormir quedan fuera del estudio.	本榜评价户外冷热。场所营业时间、娱乐选择、治安和睡眠环境属于其他问题。
 night.method	Scoring and reproduction details (English)	Cálculo y reproducción (en inglés)	详细算法与复算（英文）
 night.credit	Global City Thermal Comfort contributors · Ranking data v1.4.0 ·	Colaboradores de Global City Thermal Comfort · Datos de la clasificación v1.4.0 ·	全球城市户外热舒适度项目贡献者 · 排名数据 v1.4.0 ·
-common.worldwide	Worldwide	Todo el mundo	全球
+common.worldwide	Worldwide	Global	全球
 filters.clear	Clear filters	Borrar filtros	清除筛选
 rankings.loading	Loading rankings…	Cargando la clasificación…	正在加载排名…
 annual.caption	City comfort scores and shares of valid hours without thermal stress	Puntuaciones y porcentaje de horas válidas sin estrés térmico	城市综合得分与有效时段中的无热应激小时占比
@@ -275,7 +275,7 @@ monthly.download	Download all 12 rankings (CSV)	Descargar las doce clasificacion
 monthly.citation	Cite this edition · v1.2.0	Citar esta edición · v1.2.0	引用此版本 · v1.2.0
 rankings.compare	Compare cities	Comparar ciudades	比较城市
 monthly.month	Calendar month	Mes del año	月份
-filters.searchLabel	City, seat or country	Ciudad, sede administrativa o país	城市、政府驻地或国家
+filters.searchLabel	City, seat or country	Ciudad, sede o país	城市、政府驻地或国家
 rankings.climateArea	City / climate area	Ciudad / zona evaluada	城市 / 体感评估区
 rankings.coldHours	Cold hours	Horas de frío (%)	偏冷小时占比
 rankings.hotHours	Hot hours	Horas de calor (%)	偏热小时占比
@@ -346,11 +346,11 @@ method.interpretText	The analysis uses ERA5 weather from Copernicus/ECMWF and ra
 method.reproduce	Technical method and reproduction (English)	Método técnico y reproducción (inglés)	详细技术方法与复算（英文）
 method.sources	Source credits and licences (English)	Fuentes y licencias (inglés)	数据来源与许可（英文）
 annual.download	Download charts	Descargar gráficos	下载榜图
-annual.mapHeading	Map of ranked urban areas	Mapa de las áreas urbanas de la clasificación	参评城市地区分布
+annual.mapHeading	About this ranking and map	Sobre la clasificación y el mapa	榜单简介与城市分布
 annual.mapCaption	Ranked urban areas	Áreas urbanas de la clasificación	参评城市地区
 annual.mapAlt	World map of the ranked urban areas. Each dot marks a location calculated from the area’s weighted weather-grid cells.	Mapa mundial de las áreas urbanas de la clasificación. Cada punto indica la ubicación calculada a partir de las celdas meteorológicas de esa área y sus respectivos pesos.	全球参评城市地区分布图。每个圆点的位置由该地区的气象网格按权重计算得出。
-view.visual	Visual ranking	Clasificación gráfica	图形榜单
-view.table	Data table	Tabla de datos	完整数据
+view.visual	Visual	Gráfica	图形榜单
+view.table	Data table	Datos	完整数据
 view.validHours	Share of valid hours	Porcentaje de horas válidas	有效时段占比
 view.cold	Cold	Frío	偏冷
 view.band	Comfort band	Confort	舒适区
@@ -381,7 +381,7 @@ li.description	Annual daytime outdoor comfort ranking across 689 urban areas usi
 li.band	13–26°C UTCI	13–26°C UTCI	13–26°C UTCI
 li.perfect	A score of 100 means every valid daytime hour (07:00–22:00) falls within 13–26°C UTCI.	Una puntuación de 100 indica que todas las horas diurnas válidas (07:00–22:00) permanecen entre 13–26°C UTCI.	100 分代表全年所有有效日间小时（07:00–22:00）均处于 13–26°C UTCI 免罚区间。
 li.metrics	The comfort-hour share counts valid daytime hours at 13–26°C UTCI. The score also reflects how far the remaining hours fall outside that band.	El porcentaje de confort cuenta las horas diurnas válidas con un UTCI de 13–26°C. La puntuación también refleja cuánto se alejan de esa franja las demás horas.	舒适小时占比统计 UTCI 处于 13–26°C 的有效日间时段。总分还计入其余时段偏离这一区间的程度。
-li.csv	Full 13°C ranking CSV	CSV completo del ranking 13°C	本榜完整 CSV
+li.csv	Full CSV ↓	CSV completo ↓	全榜 CSV ↓
 li.pairedCsv	Paired annual comparison CSV	CSV comparativo anual de ambos rankings	双榜年度对照 CSV
 li.card	Download the global top ten (PNG)	Descargar los diez primeros puestos del mundo (PNG)	下载全球前十图（PNG）
 li.originalFull	Original 9–26°C Annual Daytime Outdoor Comfort Ranking	Ranking Anual Diurno Original de Confort Exterior (9–26°C)	原版 9–26°C 全年日间体感舒适度榜
@@ -427,13 +427,25 @@ li.rem32	Identical level-1 heat penalty under both methods	Idéntica penalizaci�
 li.credit	13°C scores and charts · v1.5.0 ·	Puntuaciones y gráficos de 13°C · v1.5.0 ·	13°C 榜得分与图表 · v1.5.0 ·
 li.bandHours	Hours at 13–26°C (%)	Horas entre 13 y 26°C (%)	13–26°C 小时占比
 custom.tab	Custom	Personalizado	自定义榜
-annual.customLink	Custom band & years →	Franja y años a medida →	自定义区间与年份 →
+annual.customLink	Custom band & years →	Franja y años →	自定义区间与年份 →
 custom.title	Custom comfort ranking	Clasificación personalizada de confort	自定义舒适榜
 custom.description	Compare thermal comfort or outdoor opportunities in 689 urban areas. Select years and months, set a comfort band or include rain, air quality and elevation.	Compara el confort térmico o las oportunidades de salir en 689 áreas urbanas. Elige años y meses, ajusta la temperatura o incluye lluvia, aire y altitud.	按所选年月比较 689 个城区的体感舒适度或出门机会。可自选温度区间，也可在出门机会榜计入降雨、空气质量和海拔。
 custom.lead	Rank 689 urban areas by how each hour feels or how often you can plan an outing.	Compara 689 áreas urbanas según el confort de cada hora o las oportunidades de salir.	比较 689 个城区的逐小时体感，或看看哪些地方更容易找到适合出门的连续时段。
 custom.bandHours	Hours in chosen band	Horas en tu intervalo (%)	自选舒适区占比
-custom.csv	Download thermal CSV ↓	Descargar CSV térmico ↓	下载体感榜 CSV ↓
+custom.csv	Full CSV ↓	CSV completo ↓	全榜 CSV ↓
 custom.utciNote	UTCI reflects how it feels outdoors with sun, wind and humidity, not shade air temperature. Full sun can push a 24 °C (75 °F) afternoon to around 29 °C (85 °F), while wind can drop a 13 °C (55 °F) morning to 9 °C (48 °F).	El UTCI mide cómo se siente el tiempo al aire libre con sol, viento y humedad, no la temperatura a la sombra. Al sol, una tarde de 24 °C puede acercarse a 29 °C UTCI; con viento, una mañana de 13 °C puede bajar a 9 °C.	UTCI 是综合气温、湿度、风和日晒算出的户外体感温度，不是阴凉处测得的气温。晴天 24 °C 在太阳下，UTCI 可接近 29 °C；13 °C 遇上刮风，会降到 9 °C 左右。
 custom.perfect	An hour inside your chosen UTCI comfort band earns 100 points; a city reaches 100 when every valid daytime hour (07:00–22:00) in the selected months stays within it.	Cada hora dentro de tu intervalo de confort UTCI recibe 100 puntos; una ciudad llega a 100 si todas las horas diurnas válidas (07:00–22:00) de los meses elegidos quedan dentro.	一个小时的 UTCI 落在你设定的舒适区内，就得 100 分。所选月份里当地 07:00–22:00 的有效时段全都在舒适区内，城市就能得满分。
-custom.metrics	The comfort-hour share counts valid daytime hours inside your chosen band. The score also accounts for how cold or hot the remaining hours get, reaching zero per hour at −40 °C (or −27 °C on Dr. Li’s curve) and 46 °C, calculated from 2006–2025 monthly 1 °C UTCI distributions.	El porcentaje cuenta las horas diurnas válidas dentro de tu intervalo. La puntuación también mide cuánto frío o calor hace fuera de él y llega a 0 por hora en −40 °C (o −27 °C con la curva del Dr. Li) y en 46 °C, a partir de distribuciones mensuales UTCI de 1 °C (2006–2025).	舒适区占比只数落在自选范围里的有效日间小时。综合分还看其余时间有多冷、多热：超出后按偏离程度扣分，降到 −40 °C（李博士曲线为 −27 °C）或升到 46 °C 时单小时扣至 0 分。所有结果由 2006–2025 年逐月 1 °C UTCI 分布算出。
+custom.metrics	The comfort share counts daytime hours in your band. The score also reflects the intensity of cold and heat. The original and Dr. Li’s presets use the published scores for the full 2006–2025 period. Other thermal settings use estimates from monthly UTCI distributions in 1°C bins.	El porcentaje de confort cuenta las horas en tu intervalo. Los puntos también reflejan la intensidad del frío y del calor. Para todo el período 2006–2025, los perfiles original y del Dr. Li usan las puntuaciones publicadas. Las demás combinaciones térmicas se estiman a partir de distribuciones mensuales de UTCI en intervalos de 1 °C.	舒适区占比统计体感在所选范围内的日间小时，得分还考虑其余时间有多冷、多热。2006—2025 年全年、默认权重的原版和李博士版直接采用正式榜得分。其他体感设置按逐月 UTCI 分布，以 1°C 为一档估算。
 custom.credit	Custom rankings · Thermal comfort and outdoor opportunities ·	Clasificaciones personalizadas · Confort térmico y oportunidades de salir ·	自定义榜单 · 体感舒适与出门机会 ·
+guide.add	Add a second city	Añadir otra ciudad	加入第二座城市
+guide.second	Compare with	Comparar con	对比城市
+guide.remove	Remove comparison	Quitar comparación	移除对比
+guide.select	Choose a city	Elige una ciudad	请选择城市
+guide.pairHint	Select a city’s rank to see its results in that ranking.	Selecciona un puesto para ver los resultados de esa ciudad en la clasificación.	点击城市的名次，查看它在对应榜单中的详情。
+out.field.windowBase	Base	Base	基础分
+out.field.thermalBase	Thermal	Térmico	热分
+out.more	Ranking details	Detalles del cálculo	评分说明
+annual.purpose	Choose a ranking	Elige una clasificación	选择用途
+annual.thermal	Thermal comfort	Confort térmico	体感舒适
+annual.travel	Travel	Viajes	旅游
+annual.move	Relocation	Residencia	迁居

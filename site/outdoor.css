@@ -1,6 +1,9 @@
-.intro .annual-methods a {border:1px solid #b8cec1;border-radius:6px;padding:6px 11px;color:#f5f8ef;font-weight:650;text-decoration:none}
-.intro .annual-methods a[aria-current] {background:#f5f8ef;color:#173a31}
 .intro .links a {color:#f1cf88}
+.out-status {display:flex;align-items:center;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin:8px 0}
+.out-status #summary {margin:0}
+.out-explainer summary {min-height:32px;line-height:32px;font-size:.84rem}
+.out-explainer[open] {width:100%}
+.out-explainer .explain {max-width:94ch;line-height:1.6;margin:4px 0 10px}
 .out-filters [hidden] {display:none}
 .out-method {max-width:78ch}
 .out-method h3,.out-detail-content h4 {margin-top:1.3rem}
@@ -13,13 +16,13 @@
 .out-table td {padding:11px 10px}
 .out-table td small {font-weight:400}
 .out-table .out-score {font-size:1.17rem;font-weight:720}
-.out-loss {min-width:150px}
-.out-strip {height:7px;display:flex;overflow:hidden;background:#e1e8df;border-radius:3px}
-.out-strip i,.out-key i {background:var(--loss)}
-.out-key {display:flex;gap:2px 8px;flex-wrap:wrap;margin-top:4px;color:#3b5448;font-size:.73rem}
-.out-key span {white-space:nowrap}
-.out-key i {display:inline-block;width:.55em;height:.55em;margin-inline-end:.3em}
-.part-thermal {--loss:#94714d}.part-rain {--loss:#528ba4}.part-pollution {--loss:#926481}.part-height {--loss:#426951}
+.out-changes {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0;min-width:244px;text-align:center}
+.out-changes>div {background:#eef1e9;color:var(--ink);border-radius:6px;padding:4px 1px}
+.out-changes dt {font-size:.72rem;font-weight:500;line-height:1.3;white-space:normal;overflow-wrap:anywhere}
+.out-changes dd {margin:1px 0 0;font-size:.85rem;font-weight:650;line-height:1.35;white-space:nowrap}
+.out-changes .out-gain {background:#e4f1e6;color:#165d42}
+.out-changes .out-loss {background:#f9e9dd;color:#933e20}
+.out-changes .out-flat {color:var(--muted);background:#f5f6f1}
 .out-table .out-details td {background:#f8faf3;color:var(--ink);font-weight:400}
 .out-detail-content {max-width:52rem;padding:6px 12px 14px}
 .out-detail-content h3 {font-size:1.1rem}
@@ -27,7 +30,7 @@
 .out-metrics div,.out-three>div {border-inline-start:2px solid #bed0c1;padding-inline-start:.6rem}
 .out-metrics dt,.out-three span,.out-three a {font-size:.78rem;color:var(--muted)}
 .out-metrics dd,.out-three strong {display:block;margin:.1rem 0 0;font-size:.98rem;font-weight:650}
-#out-mode {margin-top:12px;max-width:100%}
+#out-mode {max-width:100%}
 #out-mode button {line-height:1.25;min-height:36px}
 .out-table th:last-child {width:17%}
 .out-table th[data-field="losses"] {width:34%}
@@ -36,12 +39,22 @@
 .out-detail-content p {margin:.75rem 0;font-size:.84rem;line-height:1.55;color:var(--muted)}
 .out-distribution dd {font-size:1.14rem;color:var(--pine)}
 .out-detail-content .out-notice {border-inline-start:3px solid #ad7a2b;padding-inline-start:.65rem;color:#795120}
-@media(min-width:981px) and (max-height:900px) {
-  #out-scenario {max-width:none;font-size:.9rem;margin-top:8px}
+@media(min-width:761px) and (max-width:1170px) {
+  #results .out-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #results .out-filters:has([data-tour]:not([hidden]) #rain) {grid-template-columns:repeat(3,minmax(0,1fr))}
+  #results .out-filters:has([data-tour]:not([hidden]) #rain) label:has(#query) {grid-column:span 2}
 }
 @media(max-width:760px) {
+  .intro {padding:13px 14px;margin:10px 0}
+  .intro h1 {font-size:clamp(1.55rem,6vw,2rem)}
+  .intro .links {margin-top:6px}
+  .intro .links a {font-size:.8rem}
   #out-mode {display:grid;grid-template-columns:1fr 1fr}
-  .out-filters label:has(#query) {grid-column:1/-1}
+  #results .out-filters label:has(#query) {grid-column:auto}
+  #results .out-filters:has([data-tour]:not([hidden]) #rain) label:has(#query) {grid-column:1/-1}
+  .out-status {margin:5px 0}
+  .out-explainer summary {font-size:.78rem}
+  .out-changes {min-width:0}
   .out-table,.out-table :is(tbody,.out-details,.out-details td) {display:block;min-width:0;width:100%}
   .out-table thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
   .out-table tr[data-city-id] {display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 12px;border-bottom:1px solid var(--rule);padding:12px}
@@ -64,5 +77,6 @@
   .out-metrics,.out-three {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
 }
 @media(max-width:450px) {
-  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#profile,#rain,#time,#country)) {grid-column:1/-1}
+  :is(html[lang="es"],html[lang="en"]) .out-filters label:has(:is(#rain,#time)) {grid-column:1/-1}
+  .out-changes dd {font-size:.79rem}
 }

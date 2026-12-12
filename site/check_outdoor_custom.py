@@ -65,6 +65,7 @@ def export_outdoor(page, mask, years="2006-2025", start=1, end=12):
     with page.expect_download() as event:
         page.locator("#custom-csv").click()
     records = rows_from(event.value.path())
+    assert f"env{mask}-{years}-m{start}-{end}-all-{len(records)}.csv" in event.value.suggested_filename
     assert records and len({r["city_id"] for r in records}) == len(records)
     for row in records:
         assert (int(row["environment"]), row["years"], int(row["start_month"]), int(row["end_month"])) == (
@@ -160,8 +161,10 @@ def check_mobile(page, home, annual, july):
     check_impacts(page, travel)
     page.locator("#next").click()
     check_order(page, travel[20:40])
+    expect(page.locator(ROWS).first).to_be_in_viewport()
     page.locator("#prev").click()
     check_order(page, travel[:20])
+    expect(page.locator(ROWS).first).to_be_in_viewport()
     boxes = page.locator(BOXES)
     boxes.nth(1).check()
     wait_results(page)
@@ -175,9 +178,14 @@ def check_mobile(page, home, annual, july):
     kunming = next(r for r in moving if r["city_id"] == "530100")
     expect(page.locator('#rows td[data-field="local"]')).to_contain_text(kunming["local_rank"])
     assert export_outdoor(page, 7) == moving
+    with page.expect_download() as event:
+        page.locator("#custom-filtered-csv").click()
+    assert rows_from(event.value.path()) == [kunming]
+    assert event.value.suggested_filename.endswith("filtered-530100-1.csv")
     check_detail_and_graphic(page)
     page.locator("#reset").click()
     check_order(page, moving[:20])
+    expect(page.locator("#custom-filtered-csv")).to_be_hidden()
 
     # Each transition changes one flag. In particular, 0 still requests an
     # outing-opportunity ranking distinct from the thermal-only view.
@@ -200,6 +208,12 @@ def check_mobile(page, home, annual, july):
     page.locator("#custom-start").select_option("7")
     page.locator("#custom-end").select_option("7")
     assert len(check_official(page, 5, july, start=7, end=7)) == 688
+    iran = page.locator('#country option[value="IRN"]')
+    expect(iran).to_contain_text("(6/7)")
+    page.locator("#country").select_option("IRN")
+    wait_results(page, 6)
+    expect(page.locator("#summary")).to_contain_text("6/7")
+    page.locator("#reset").click()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
     assert page.locator("#custom-environment").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     assert not any("/utci-" in p and p.endswith(".zbin") for p in requests), requests
@@ -209,6 +223,7 @@ def check_mobile(page, home, annual, july):
     expect(page.locator("#custom-start")).to_have_value("7")
     expect(page.locator("#custom-end")).to_have_value("7")
     expect(page.locator("#rows .env-impacts")).to_have_count(0)
+    expect(iran).to_contain_text("(7)")
 
 
 def check(browser, base):

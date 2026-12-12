@@ -50,6 +50,41 @@ function searchablePlace(row) {
   }
   return searchById.get(row.city_id);
 }
+// Every ranking uses the same case- and accent-insensitive, all-terms search.
+let lastQuery, searchTerms;
+function matchesSearch(index, query) {
+  if (lastQuery !== query) {
+    lastQuery = query;
+    searchTerms = fold(query.trim()).split(/\s+/u).filter(Boolean);
+  }
+  return searchTerms.every(term => index.includes(term));
+}
+function updateGuideCity(cityId) {
+  // Update only the page entry point. Each city dialog supplies its own ID.
+  const link = document.querySelector(".intro .guide-link, .hero .guide-link");
+  if (!link) return;
+  const target = new URL(link.href);
+  target.search = "";
+  if (cityId) target.searchParams.set("city", cityId);
+  else target.searchParams.set("choose", "1");
+  target.hash = "ranking-guide";
+  link.href = target.href;
+  if (cityId && places?.cities[cityId]) {
+    const city = localized(places.cities[cityId].names);
+    link.title = tr("guideFor", {city});
+    link.setAttribute("aria-label", link.title);
+  } else {
+    link.removeAttribute("title");
+    link.removeAttribute("aria-label");
+  }
+}
+function focusResults() {
+  const table = document.getElementById("rows")?.closest("table");
+  if (!table) return;
+  table.tabIndex = -1;
+  table.focus({preventScroll:true});
+  table.scrollIntoView({block:"start", inline:"nearest", behavior:"instant"});
+}
 function updateLanguageLinks() {
   for (const link of document.querySelectorAll("[data-language],[data-annual-switch],[data-preserve-filter]")) {
     const target = new URL(link.href);
@@ -65,13 +100,25 @@ function updateLanguageLinks() {
       continue;
     }
     target.search = location.search;
+    if (link.dataset.annualSwitch === "thermal") {
+      target.hash = "rankings";
+      link.href = target.href;
+      continue;
+    }
     if (link.hasAttribute("data-annual-switch") && !link.hasAttribute("aria-current")) {
       target.searchParams.delete("page");
-      if (link.dataset.annualSwitch !== "outdoor") {
+      const mode = target.searchParams.get("profile");
+      const wholeDay = mode === "comfort-travel" || mode === "comfort-relocation";
+      if (link.dataset.annualSwitch !== "outdoor" || !wholeDay) {
         for (const k of ["profile", "month", "time", "rain"]) target.searchParams.delete(k);
       }
+      if (link.dataset.annualSwitch === "relocation") {
+        target.searchParams.set("profile", wholeDay ? "comfort-relocation" : "relocation");
+      } else if (link.dataset.annualSwitch === "outdoor" && wholeDay) {
+        target.searchParams.set("profile", "comfort-travel");
+      }
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
+        for (const k of ["unit", "display", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;
@@ -82,6 +129,7 @@ function saveState(url) {
   history.replaceState(null, "", url);
   updateLanguageLinks();
 }
+updateGuideCity(null);
 updateLanguageLinks();
 window.addEventListener("hashchange", updateLanguageLinks);
 window.addEventListener("pageshow", updateLanguageLinks);

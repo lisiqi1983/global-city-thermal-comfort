@@ -211,8 +211,7 @@ footer {margin-top:26px;background:var(--pine)}
   .hero .lead,.intro .lead {margin-top:8px;line-height:1.45;max-width:98ch}
   .hero .period,.intro .period {margin-bottom:6px}
   .map-panel img {max-height:200px;object-fit:contain}
-  .hero .annual-methods,.intro .annual-methods,.intro .links,.section .filters {margin-top:8px}
-  .hero .annual-methods a[data-annual-switch] {padding:6px 10px}
+  .intro .links,.section .filters {margin-top:8px}
   #rankings,#results {padding:14px 20px}
   #summary,.view-tools {margin-block:7px}
 }
@@ -222,4 +221,45 @@ footer {margin-top:26px;background:var(--pine)}
 }
 @media(max-width:379px) {
   html[lang="zh-Hans"] .nav .sections-nav {display:grid;grid-template-columns:repeat(3,1fr)}
+}
+
+/* Give the results room without collapsing search, the current scope or the view switch. */
+@media(min-width:761px) {
+  :is(.hero~#rankings,#results:has(.ranking-table)) {
+    display:grid;grid-template-columns:minmax(15rem,31%) minmax(0,1fr);align-items:center;column-gap:20px;padding:14px 20px;
+  }
+  :is(.hero~#rankings,#results:has(.ranking-table))>:where(:not(#summary,.view-tools)) {grid-column:1/-1}
+  :is(.hero~#rankings,#results:has(.ranking-table)) .view-tools {margin-block:9px}
+  :is(.hero~#rankings,#results:has(.ranking-table)) .view-tools:has(#ranking-graphic[open]) {grid-column:1/-1}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro {padding:16px 24px;margin:12px 0}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro h1 {font-size:clamp(1.8rem,2.75vw,2.52rem)}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro :is(.lead,.links) {margin-top:8px;line-height:1.45}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro .period {margin-bottom:5px}
+}
+@media(min-width:920px) {
+  .hero~#rankings>.sectionhead {grid-column:1;display:grid;justify-content:start;gap:6px;margin:0}
+  .hero~#rankings>.filters {grid-column:2;margin:0;grid-template-columns:1fr 1fr}
+  .hero~#rankings>.filters:has(#reset:not([hidden])) {grid-template-columns:1fr 1fr auto}
+  .hero~#rankings h2 {font-size:clamp(1.38rem,2vw,1.8rem)}
+}
+@media(max-width:760px) {
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro {margin:8px 0 10px;padding:12px 14px}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro h1 {font-size:clamp(1.35rem,5.7vw,2rem);line-height:1.18}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro .period {margin-bottom:4px}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro :is(.lead,.links) {margin-top:6px;font-size:.85rem}
+  :is([data-page="monthly"],[data-page="seasonal"],[data-page="night"]) .intro .links a {font-size:.8rem}
+  :is(.hero~#rankings,#results:has(.ranking-table)) .sectionhead h2 {font-size:1.22rem}
+  #results:has(.ranking-table) #summary {margin-top:5px}
+  #results:has(.ranking-table) .view-tools {margin-block:4px 6px}
+  #results:has(.ranking-table) .filters {margin-top:4px}
+  #results:has(.ranking-table) .comparison-heading {margin-bottom:4px}
+  [data-page="seasonal"] #formula {margin-top:4px;font-size:.79rem}
+}
+@media(max-width:560px) {
+  :is(html[lang="en"],html[lang="es"]) .nav .sections-nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  :is(html[lang="en"],html[lang="es"]) .sections-nav a {padding-inline:2px}
+}
+@media(max-width:365px) {
+  html[lang="en"] .nav .brand {font-size:.83rem}
+  html[lang="es"] .sections-nav a {font-size:.77rem}
 }
