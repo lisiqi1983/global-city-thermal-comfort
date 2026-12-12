@@ -2,6 +2,8 @@
 
 [Annual results](annual.csv) contain one row per assessed urban area. [Calendar-month results](monthly.csv) contain one row per area and calendar month. Join `city_id` to [the city register](../cities.csv) for the place name, country or area, local time zone and assessed footprint. On the Kunming row the footprint is Chenggong. The weather period is 2006–2025. The main air exposure period is 2020–2024. See the [method and scientific references](../../OUTDOOR_METHODS.md).
 
+These tables describe the default **outing opportunity** rankings. The optional [whole-day comfort tables](comfort/README.md) use different scoring rules and separate coverage checks. Both sets share the same city IDs and environmental weights.
+
 ## Read the columns
 
 | Field | Definition |

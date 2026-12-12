@@ -1,0 +1,164 @@
+"""Verify comfort scores, travel outlooks and relocation details in Chromium."""
+import argparse
+from functools import partial
+from http.server import ThreadingHTTPServer
+from threading import Thread
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+from build_pages import ROOT
+from check_outdoor_site import Quiet, read_rows
+from i18n import LOCALES, page_label
+
+
+SOURCE = ROOT / "data/outdoor/comfort"
+SHENZHEN = "440300"
+FILTERS = {"country": ["CHN"], "q": ["Shenzhen"], "layout": ["data"]}
+
+
+def check_row(page, period, city_id, key):
+    """Recompute the global competition rank before filtering or rounding."""
+    ref = period[city_id]
+    row = page.locator(f'#rows tr[data-city-id="{city_id}"]')
+    moving = key == "relocation"
+    value = ref["hot_nights" if moving else "trip_2plus"]
+    formatter = "n => decimal(n, 1)" if moving else "n => percent(n)"
+    insight = page.evaluate(formatter, float(value)) if value else "—"
+    expect(row.locator(".out-insight")).to_have_text(insight)
+    if not ref[key]:
+        expect(row.locator("td").first).to_have_text("—")
+        expect(row.locator(".out-score")).to_have_text("—")
+        expect(row.locator(".out-strip")).to_have_count(0)
+        return row
+    score = float(ref[key])
+    rank = 1 + sum(float(r[key]) > score for r in period.values() if r[key])
+    expect(row.locator("td").first).to_have_text(str(rank))
+    expect(row.locator(".out-score")).to_have_text(page.evaluate("n => decimal(n, 1)", score))
+    segments = row.locator(".out-strip i")
+    expect(segments).to_have_count(4 if moving else 3)
+    widths = segments.evaluate_all("els => els.map(el => parseFloat(el.style.width))")
+    assert min(widths) >= 0 and abs(sum(widths) + score - 100) < .001, (city_id, score, widths)
+    return row
+
+
+def check_filters(page, profile, **options):
+    expected = {**FILTERS, "profile": ["comfort-" + profile]}
+    expected.update({key: [value] for key, value in options.items()})
+    assert parse_qs(urlsplit(page.url).query) == expected, page.url
+    expect(page.locator("#profile")).to_have_value(profile)
+    expect(page.locator("#country")).to_have_value("CHN")
+    expect(page.locator("#query")).to_have_value("Shenzhen")
+    expect(page.locator("#rows tr[data-city-id]")).to_have_count(1)
+    expect(page.locator("#rain")).to_be_hidden()
+    expect(page.locator("#time")).to_be_hidden()
+    for period in ("annual", "monthly"):
+        expect(page.locator(f'#results a[download][href$="/data/outdoor/comfort/{period}.csv"]')).to_have_count(1)
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), page.url
+
+
+def check_locale(page, home, lang, other, annual, may):
+    page.goto(home + "outdoor.html?country=CHN&q=Shenzhen&layout=data")
+    expect(page.locator("html")).to_have_attribute("lang", lang)
+    expect(page.locator(".sections-nav a")).to_have_count(6)
+    expect(page.locator("#rows tr[data-city-id]")).to_have_count(1)
+    windows = page.locator('#out-mode button[data-mode="windows"]')
+    comfort = page.locator('#out-mode button[data-mode="comfort"]')
+    expect(windows).to_have_attribute("aria-pressed", "true")
+    expect(comfort).to_have_text(page_label("out.comfort", lang))
+    comfort.click()
+    expect(comfort).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#out-comfort-info")).to_be_visible()
+    expect(page.locator("#out-window-info")).to_be_hidden()
+    expect(page.locator("#timing")).to_have_value("free")
+    check_row(page, annual, SHENZHEN, "travel")
+    check_filters(page, "travel")
+    page.locator("#month").select_option("5")
+    check_row(page, may, SHENZHEN, "travel")
+    page.locator("#timing").select_option("flex")
+    row = check_row(page, may, SHENZHEN, "travel_flex")
+    check_filters(page, "travel", month="5", time="flex")
+    row.locator("button").click()
+    expect(page.locator(".out-trip")).to_be_visible()
+    page.locator(".language-menu summary").click()
+    page.locator(f'[data-language="{other}"]').click()
+    expect(page.locator("html")).to_have_attribute("lang", other)
+    expect(page.locator(".out-trip")).to_be_visible()
+    expect(page.locator("#month")).to_have_value("5")
+    expect(page.locator("#timing")).to_have_value("flex")
+    assert urlsplit(page.url).fragment == "city-" + SHENZHEN, page.url
+    check_filters(page, "travel", month="5", time="flex")
+    check_row(page, may, SHENZHEN, "travel_flex")
+    page.locator("#profile").select_option("relocation")
+    expect(page.locator("#month")).to_be_hidden()
+    expect(page.locator("#timing")).to_be_hidden()
+    row = check_row(page, annual, SHENZHEN, "relocation")
+    check_filters(page, "relocation")
+    row.locator("button").click()
+    expect(page.locator(".out-resident")).to_be_visible()
+    page.reload()
+    expect(page.locator(".out-resident")).to_be_visible()
+    check_row(page, annual, SHENZHEN, "relocation")
+    page.set_viewport_size({"width": 320, "height": 740})
+    check_filters(page, "relocation")
+    assert page.locator('tr[data-city-id] td').evaluate_all(
+        "cells => cells.every(cell => cell.scrollWidth <= cell.clientWidth + 1)")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.locator("#profile").select_option("travel")
+    windows.click()
+    expect(windows).to_have_attribute("aria-pressed", "true")
+    expect(page.locator("#time")).to_be_visible()
+    expect(page.locator("#rain")).to_be_visible()
+    expect(page.locator("#timing")).to_be_hidden()
+    expect(page.locator("#out-window-info")).to_be_visible()
+    expect(page.locator("#out-comfort-info")).to_be_hidden()
+    expect(page.locator("#rows .out-score")).to_have_count(1)
+    expect(page.locator('#results a[download][href*="/comfort/"]')).to_have_count(0)
+    assert "comfort-" not in page.url and "time=flex" not in page.url, page.url
+
+
+def check_edges(page, home, months):
+    # Two valid zeros must share a rank. Independent coverage gates exclude
+    # both indicators in Ahwaz but only the trip estimate in Astana.
+    for month, city_id in [("1", "150700"), ("1", "7486"), ("7", "4627"), ("3", "1705")]:
+        ref = months[month][city_id]
+        if month == "1":
+            assert float(ref["travel"]) == 0, ref
+        else:
+            assert not ref["trip_2plus"] and bool(ref["travel"]) == (month == "3"), ref
+        page.goto(home + f"outdoor.html?profile=comfort-travel&month={month}#city-{city_id}")
+        expect(page.locator(f"#out-details-{city_id}")).to_be_visible()
+        check_row(page, months[month], city_id, "travel")
+
+
+def check(browser, base):
+    annual = {row["city_id"]: row for row in read_rows(SOURCE / "annual.csv")}
+    months = {}
+    for row in read_rows(SOURCE / "monthly.csv"):
+        months.setdefault(row["month"], {})[row["city_id"]] = row
+    errors = []
+    with browser.new_context(viewport={"width": 390, "height": 844}) as context:
+        page = context.new_page()
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        languages = list(LOCALES)
+        for lang, other in zip(languages, languages[1:] + languages[:1]):
+            home = base + LOCALES[lang]["path"]
+            check_locale(page, home, lang, other, annual, months["5"])
+            check_edges(page, home, months)
+        assert not errors, errors
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--channel", help="Optional installed Chromium channel, e.g. msedge")
+    parser.add_argument("--url", help="Optional deployed site root")
+    args = parser.parse_args()
+    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(ROOT))) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as runtime, runtime.chromium.launch(channel=args.channel) as browser:
+                url = (args.url or f"http://127.0.0.1:{server.server_port}").rstrip("/") + "/"
+                check(browser, url)
+        finally:
+            server.shutdown()
+    print("Verified comfort modes, language switches, scores, ranks, details and missing data.")

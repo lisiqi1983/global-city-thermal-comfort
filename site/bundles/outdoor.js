@@ -9,7 +9,11 @@
   const pageMonths = new Intl.DateTimeFormat(locale, {month:"long", timeZone:"UTC"});
   const month = $("month"), profile = $("profile"), rain = $("rain"), time = $("time");
   const country = $("country"), query = $("query");
-  let meta, annual, months, pairs, page = 1, version = 0, shown = [], expanded = "";
+  const timing = $("timing"), modeButtons = [...$("out-mode").querySelectorAll("button")];
+  const controls = [profile,month,time,rain,timing,country,query];
+  const files = new Map(), windowMethods = $("out-method-file").href;
+  const shortMonth = new Intl.DateTimeFormat(locale, {month:"short", timeZone:"UTC"});
+  let meta, annual, pairs, page = 1, version = 0, shown = [], expanded = "", comfort = false;
   const missing = "—";
   const percentFields = new Set(["above_2000_pct", "air_coverage_pct", "weather_coverage_pct", "altitude_coverage_pct", "fine_air_coverage_pct"]);
   for (let number = 1; number <= 12; number++) {
@@ -37,6 +41,9 @@
   }
   function restore() {
     const qs = new URLSearchParams(location.search);
+    comfort = ["comfort-travel","comfort-relocation"].includes(qs.get("profile"));
+    if (comfort) qs.set("profile",qs.get("profile").slice(8));
+    timing.value = comfort && qs.get("time") === "flex" ? "flex" : "free";
     for (const [name, control, fallback] of [["profile",profile,"travel"],["month",month,"0"],
              ["rain",rain,"shower"],["time",time,"activity"],["country",country,""]]) {
       const value = qs.get(name);
@@ -48,8 +55,10 @@
   }
   function writeUrl() {
     const url = new URL(location.href), move = profile.value === "relocation";
-    for (const [key, val] of [["profile",move ? "relocation":""],["month",!move && month.value !== "0" ? month.value:""],
-      ["rain",!move && rain.value !== "shower" ? rain.value:""],["time",!move && time.value !== "activity" ? time.value:""],
+    const mode = comfort ? "comfort-" + profile.value : move ? "relocation":"";
+    const clock = comfort ? (timing.value === "flex" ? "flex":"") : (time.value !== "activity" ? time.value:"");
+    for (const [key, val] of [["profile",mode],["month",!move && month.value !== "0" ? month.value:""],
+      ["rain",!comfort && !move && rain.value !== "shower" ? rain.value:""],["time",move ? "" : clock],
       ["country",country.value],["q",query.value.trim()],["page",page > 1 ? String(page):""]]) {
       if (val) url.searchParams.set(key, val); else url.searchParams.delete(key);
     }
@@ -65,8 +74,8 @@
   function losses(entry) {
     const moving = profile.value === "relocation", w = moving ? 0.8 : 1;
     const clock = moving ? "activity" : time.value, wet = moving ? "shower" : rain.value;
-    const t = number(entry.period, "outdoor_thermal_" + clock);
-    const out = number(entry.period, "outdoor_" + clock + "_" + wet);
+    const t = number(entry.period, comfort ? "thermal" : "outdoor_thermal_" + clock);
+    const out = number(entry.period, comfort ? entry.scoreKey + "_outdoor" : "outdoor_" + clock + "_" + wet);
     const air = number(entry.annual, "air_score");
     if (entry.score === null || out === null || t === null || (moving && air === null)) return null;
     const loss = {thermal:w*(100-t), rain:w*(t-out)};
@@ -85,7 +94,8 @@
       part.style.width = value + "%";
       strip.append(part);
       const legend = element("span", null, "part-" + name);
-      legend.append(element("i"), document.createTextNode(l(name) + " " + decimal(value, 1)));
+      const label = comfort && name === "thermal" ? "stress" : name;
+      legend.append(element("i"), document.createTextNode(l(label) + " " + decimal(value, 1)));
       key.append(legend);
     }
     wrapper.append(strip, key);
@@ -127,6 +137,44 @@
     }
     return pairs;
   }
+  function share(row, key) {
+    const value = number(row, key);
+    return value === null ? missing : percent(value);
+  }
+  function comfortDetails(area, entry) {
+    const p = entry.period, moving = profile.value === "relocation";
+    const report = element("div", null, moving ? "out-resident" : "out-trip");
+    const metrics = element("dl", null, "out-metrics");
+    const add = (key, value) => addValue(metrics, l(key), value);
+    if (moving) {
+      const first = number(p, "tough_start");
+      const name = offset => shortMonth.format(Date.UTC(2000, first - 1 + offset, 15));
+      add("season", first === null ? missing : name(0) + " – " + name(2));
+      add("quarter", printRow(p, "tough_outdoor"));
+      add("nights", printRow(p, "hot_nights"));
+    } else {
+      const days = element("dl", null, "out-metrics out-distribution");
+      for (let i = 0; i <= 3; i++) addValue(days, l("days" + i), share(p, "trip_" + i));
+      report.append(element("h4", l("distribution")), days, element("p", l("fixedTrip")));
+      for (const [label,key] of [["threeHours","3h"],["lightRain","light"],["sun","sun"],["snow","precip"]]) {
+        add(label, share(p,"trip_2plus_" + key));
+      }
+      add("starts", p.trip_starts + " / " + p.trip_target);
+    }
+    report.append(element("h4", l(moving ? "seasonTitle":"alternatives")), metrics);
+    if (number(p, moving ? "tough_start":"trip_2plus") === null || entry.score === null) {
+      report.append(element("p", l("insufficient"), "out-notice"));
+    }
+    const selected = element("dl", null, "out-metrics");
+    addValue(selected, l("thermalScore"), printRow(p,"thermal"));
+    addValue(selected, l("outdoor"), printRow(p,entry.scoreKey + "_outdoor"));
+    for (const [label, key] of [["humidity","rh_below30"],["hot","hot_hours"],["cold","cold_hours"]]) {
+      addValue(selected, l(label), share(p,key));
+    }
+    addValue(selected, l("dates"), p.valid_days + " / " + p.target_days);
+    report.append(element("h4", l("conditions")), selected);
+    area.append(report);
+  }
   function cityDetails(entry, span) {
     const row = element("tr", null, "out-details"), cell = element("td");
     row.id = "out-details-" + entry.id; cell.colSpan = span;
@@ -134,12 +182,15 @@
     area.append(element("h3", l("details") + " · " + cityName(entry.meta)));
     const metrics = element("dl", null, "out-metrics");
     const old = entry.annual;
-    for (const [label, field, digits] of [["outdoor","outdoor",1],["air","air_score",1],["pm","pm25",1],
+    const outlook = entry.outlook;
+    if (outlook) comfortDetails(area, entry);
+    else addValue(metrics, l("outdoor"), printRow(old, "outdoor"));
+    for (const [label, field, digits] of [["air","air_score",1],["pm","pm25",1],
       ["elevation","elevation_m",0],["above","above_2000_pct",1],["airCoverage","air_coverage_pct",1],
       ["fineCoverage","fine_air_coverage_pct",1],["altCoverage","altitude_coverage_pct",1]]) {
       addValue(metrics, l(label), printRow(old, field, digits));
     }
-    if (number(old, "relocation") === null) addValue(metrics, l("bounds"), bounds(old));
+    if (!outlook && number(old, "relocation") === null) addValue(metrics, l("bounds"), bounds(old));
     area.append(element("h4", l("annual")), metrics);
     const comparison = element("div");
     area.append(element("h4", l("compare")), comparison);
@@ -152,10 +203,12 @@
         three.append(group);
       }
       const combined = element("div");
-      combined.append(element("span", l("composite")),
-        element("strong", printRow(old, "travel_activity_shower") + " / " + printRow(old, "relocation")));
+      const travel = outlook ? printRow(outlook,"travel") : printRow(old, "travel_activity_shower");
+      combined.append(element("span", l(outlook ? "freePair":"composite")),
+        element("strong", travel + " / " + printRow(outlook || old, "relocation")));
       three.append(combined); comparison.replaceChildren(three);
     }).catch(() => {comparison.textContent = l("methodUnavailable");});
+    if (outlook) {cell.append(area); row.append(cell); return row;}
     if (profile.value === "travel") {
       const alternatives = element("dl", null, "out-metrics");
       for (const choice of rain.options) {
@@ -173,10 +226,11 @@
   }
   function showPage(scroll = false) {
     const moving = profile.value === "relocation", scoped = Boolean(country.value);
-    const columns = ["global", ...(scoped ? ["localRank"]:[]), "city", moving ? "relocation":"travel", "losses", moving ? "pm":"days"];
+    const insight = comfort ? (moving ? "nights":"twoPlus") : (moving ? "pm":"days");
+    const columns = ["global", ...(scoped ? ["localRank"]:[]), "city", moving ? "relocation":"travel", "losses", insight];
     const header = $("out-head");
     header.replaceChildren(...columns.map(key => {
-      const th = element("th", l(key)); th.scope = "col"; return th;
+      const th = element("th", l(key)); th.scope = "col"; th.dataset.field = key; return th;
     }));
     const body = $("rows"); body.replaceChildren();
     const count = Math.max(1, Math.ceil(shown.length / size));
@@ -199,12 +253,22 @@
       };
       const score = row.insertCell(); score.className = "out-score";
       score.textContent = display(entry.score);
-      if (moving && entry.score === null && bounds(entry.annual) !== missing) {
+      if (!comfort && moving && entry.score === null && bounds(entry.annual) !== missing) {
         score.append(element("small", l("ranges") + " " + bounds(entry.annual)));
       }
       row.insertCell().append(breakdown(entry));
-      const raw = moving ? printRow(entry.annual, "pm25") : printRow(entry.period, "days2_" + time.value + "_" + rain.value);
-      row.insertCell().textContent = raw;
+      const last = row.insertCell();
+      last.className = "out-insight";
+      if (comfort) {
+        last.textContent = moving ? printRow(entry.period,"hot_nights") : share(entry.period, "trip_2plus");
+        if (last.textContent === missing) last.title = l("insufficient");
+        for (const [index, key] of columns.entries()) {
+          row.cells[index].dataset.field = key;
+          row.cells[index].dataset.label = l(key);
+        }
+      } else {
+        last.textContent = moving ? printRow(entry.annual, "pm25") : printRow(entry.period, "days2_" + time.value + "_" + rain.value);
+      }
       if (expanded === entry.id) {
         city.setAttribute("aria-controls","out-details-"+entry.id);
         body.append(cityDetails(entry,columns.length));
@@ -214,33 +278,61 @@
     $("prev").disabled = page <= 1; $("next").disabled = page >= count;
     $("out-page").textContent = shown.length ? tr("page",{n:page,total:count}) : tr("empty");
   }
+  function readPeriods(path) {
+    if (!files.has(path)) {
+      files.set(path, load(path, ",").then(rows => {
+        const grouped = new Map();
+        for (const row of rows) {
+          const key = row.month || "0";
+          if (!grouped.has(key)) grouped.set(key, new Map());
+          grouped.get(key).set(row.city_id, row);
+        }
+        return grouped;
+      }).catch(error => {files.delete(path); throw error;}));
+    }
+    return files.get(path);
+  }
   async function update({sync = false, scroll = false} = {}) {
     const seq = ++version, moving = profile.value === "relocation";
-    for (const label of document.querySelectorAll("[data-tour]")) label.hidden = moving;
     const monthly = !moving && month.value !== "0";
-    $("out-scenario").textContent = l(moving ? "moveChoice" : monthly ? "monthChoice" : "annualChoice") + " " + l("lossNote");
+    const folder = comfort ? "data/outdoor/comfort/" : "data/outdoor/";
+    const mode = comfort ? "comfort" : "windows";
+    for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    for (const label of document.querySelectorAll("[data-tour]")) label.hidden = moving || (comfort && !label.contains(month));
+    timing.closest("label").hidden = moving || !comfort;
+    $("results").classList.toggle("comfort-mode", comfort);
+    $("results").classList.toggle("out-local", Boolean(country.value));
+    $("out-comfort-info").hidden = !comfort;
+    $("out-window-info").hidden = $("out-window-limits").hidden = comfort;
+    $("out-method-file").href = comfort ? asset("OUTDOOR_METHODS.md#whole-day-comfort") : windowMethods;
+    const resources = document.querySelectorAll("#results .resources a[download]");
+    resources[0].href = asset(folder + "annual.csv");
+    resources[1].href = asset(folder + "monthly.csv");
+    const choice = comfort ? (moving ? "routineChoice" : timing.value === "flex" ? "flexChoice" : "freeChoice")
+      : (moving ? "moveChoice" : monthly ? "monthChoice" : "annualChoice");
+    const note = comfort ? (moving ? "readings":"tripNote") : "lossNote";
+    $("out-scenario").textContent = l(choice) + " " + l(note);
     if (!annual) return;
-    let period = annual;
+    let period = annual, outlook;
     try {
-      if (monthly) {
-        if (!months) months = load("data/outdoor/monthly.csv", ",").then(rows => {
-          const grouped = new Map();
-          for (const row of rows) {
-            if (!grouped.has(row.month)) grouped.set(row.month, new Map());
-            grouped.get(row.month).set(row.city_id, row);
-          }
-          return grouped;
-        }).catch(error => {months = undefined; throw error;});
+      if (comfort || monthly) {
         $("summary").textContent = tr("loading"); $("rows").replaceChildren();
-        const byMonth = await months;
+        $("prev").disabled = $("next").disabled = true; $("out-page").textContent = "";
+        const [yearData, monthData] = await Promise.all([
+          comfort ? readPeriods(folder + "annual.csv") : null,
+          monthly ? readPeriods(folder + "monthly.csv") : null
+        ]);
         if (version !== seq) return;
-        period = byMonth.get(month.value);
-        if (!period) throw Error("Missing month");
+        outlook = yearData?.get("0");
+        period = monthly ? monthData.get(month.value) : outlook;
+        if (!period || (comfort && !outlook)) throw Error("Missing period");
       }
-      const scoreKey = moving ? "relocation" : "travel_" + time.value + "_" + rain.value;
+      const travelKey = comfort ? (timing.value === "flex" ? "travel_flex" : "travel") : "travel_" + time.value + "_" + rain.value;
+      const scoreKey = moving ? "relocation" : travelKey;
       const entries = [...meta.values()].map(city => {
         const row = period.get(city.city_id);
-        return {id:city.city_id, meta:city, annual:annual.get(city.city_id), period:row, score:number(row,scoreKey)};
+        return {id:city.city_id, meta:city, annual:annual.get(city.city_id), outlook:outlook?.get(city.city_id),
+                period:row, scoreKey, score:number(row,scoreKey)};
       });
       rankRows(entries);
       const scoped = country.value ? entries.filter(x=>x.meta.iso3 === country.value) : entries;
@@ -265,7 +357,16 @@
     $("summary").textContent = tr("error"); $("rows").replaceChildren();
     $("out-page").textContent=""; $("prev").disabled = $("next").disabled = true;
   }
-  for (const input of [profile,month,time,rain,country,query]) {
+  for (const button of modeButtons) {
+    button.disabled = true;
+    button.onclick = () => {
+      const next = button.dataset.mode === "comfort";
+      if (comfort === next) return;
+      comfort = next; page = 1;
+      update({sync:true});
+    };
+  }
+  for (const input of controls) {
     input.disabled = true;
     input.addEventListener(input === query ? "input" : "change", () => {
       page = 1; expanded = ""; update({sync:true});
@@ -277,7 +378,7 @@
   window.addEventListener("popstate",()=>{restore(); update({scroll:true});});
   Promise.all([load("data/cities.csv",","),load("data/outdoor/annual.csv",",")]).then(([cities, data]) => {
     meta = new Map(cities.map(row => [row.city_id,row])); annual = new Map(data.map(row => [row.city_id,row]));
-    for (const control of [profile,month,time,rain,country,query]) control.disabled = false;
+    for (const control of [...controls,...modeButtons]) control.disabled = false;
     setCountryOptions(); restore(); update({scroll:true});
   }).catch(fail);
 })();

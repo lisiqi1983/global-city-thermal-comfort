@@ -2,6 +2,8 @@
 
 The travel ranking asks how often someone can plan a comfortable outing in the scored urban area. The annual relocation ranking describes an environmental preference for a person moving from lower elevation. Its three inputs are outdoor opportunities, fine-particle exposure and elevation. Housing, healthcare, employment and other aspects of relocation fall outside its scope. [Explore the rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/outdoor.html) · [Data and rebuild instructions](data/outdoor/README.md)
 
+The default view counts opportunities for an outing. The optional [whole-day comfort](#whole-day-comfort) view scores the entire activity day and reports how often three-day trips included mild, nearly dry hours.
+
 ## What counts as a day outdoors?
 
 At each weather grid point, look for continuous periods of 2, 3 and 4 hours on each local date. Every hour in the outing must have a Universal Thermal Climate Index (UTCI) between 13 and 26°C inclusive, the comfort band of Dr. Li’s thermal ranking. A day with only a two-hour opportunity earns one third of a point. A four-hour opportunity earns a full point. Pool the days in the calendar month or entire reference period before taking the percentage. If the fractions of complete days with each duration are P₂, P₃ and P₄, the outdoor score O is 100 × (P₂ + P₃ + P₄) / 3. The separate two-hour day count gives the number of observed qualifying days per typical year or calendar month.
@@ -58,3 +60,47 @@ Across the cities, the median absolute difference between resident-weighted PM�
 The sensitivity to rain can be much larger. Cali, Colombia moves from 505th when outings must stay dry to 93rd when light rain throughout an outing is acceptable, using the same 07:00–22:00 clock in both comparisons. The default passing-shower setting is intermediate. The travel table lets readers compare all three using the city and dates that interest them. [Annual scores for every scenario](data/outdoor/annual.csv) · [Upstream file URLs and SHA-256 checksums](data/outdoor/source_manifest.csv)
 
 Clock choice also matters. Under the passing-shower rule, Malang, Indonesia ranks 48th for 07:00–22:00 outings and 642nd when all outing hours must fall in daylight. A visitor planning evening activities can use the former, while the latter is more relevant to a daytime visit. A leading score for a coastal city such as Lima describes comfortable outing windows. Even the daylight setting can count overcast hours; a preference for clear skies would require a separate measure.
+
+## Whole-day comfort
+
+[Annual results](data/outdoor/comfort/annual.csv) · [Calendar-month results](data/outdoor/comfort/monthly.csv) · [Field definitions, coverage and rebuild instructions](data/outdoor/comfort/README.md)
+
+How comfortable is the rest of the day if you find four good hours for a walk? This view keeps the [Dr. Li thermal penalty](METHODS.md#dr-lis-13c-annual-ranking) for **every hour from 07:00 to 22:00 local time**. Travel and relocation differ in how much rain people can avoid. Both use the same 689 urban areas and local dates from 2006 through 2025 as the default view.
+
+### Rain and timing
+
+For each hour, subtract the water equivalent of snowfall from total precipitation at each weather grid point, floor at zero and take the population-weighted mean across the urban area. This gives one regional liquid rain rate `r` in mm/h. At each grid point, use its own UTCI `u` in °C to calculate the extra cost of cold rain. Here `clip` limits a value to the stated interval.
+
+```text
+x = clip((r − 0.1) / 2.4, 0, 1)
+b(x) = mean of x / (a + (1 − a)x) for a = 0.60, 0.32, 0.30
+q = b(x) × (1 + clip((13 − u) / 13, 0, 1))
+```
+
+Rain up to and including 0.1 mm/h has zero cost. At 2.5 mm/h or more the cost reaches one penalty unit at 13°C or warmer, 1.5 units at 6.5°C and two units at 0°C or colder. Warming above 13°C leaves the rain cost unchanged. The thermal term already accounts for heat.
+
+| Schedule | Daily rain cost, in penalty units |
+| --- | --- |
+| Travel | Average `q` in each of the 12 four-hour windows starting on the hour from 07:00 through 18:00. Take the lowest mean. |
+| Travel with limited flexibility | For each of the 12 equally likely planned starts, take the lowest mean within two hours either way, keeping the outing inside the activity day. Average these 12 minima. |
+| Relocation | Average `q` over all 15 hours to represent everyday exposure. |
+
+Four consecutive hours at or below the rain threshold remove the day's travel rain cost under unrestricted timing. Those hours may still be hot or cold. Persistent rain costs more when few windows offer relief. A day of steady 2.5 mm/h rain at 20°C UTCI would cost 33⅓ points under all three schedules. There is no additional charge for a missed outing or a run of wet days.
+
+### From hours to a ranking
+
+At each weather grid point, let `H` be 100 minus 100/3 times the mean Dr. Li thermal penalty over the selected period. Let `R` be the mean daily rain cost for the chosen schedule. Compute `O = clip(H − (100/3) × R, 0, 100)` once per grid point and period. All hourly and daily penalties enter the averages in full. The period is the full 20 years or one calendar month pooled across those years.
+
+For every inhabited 1 km cell, use the outdoor score of its weather grid point and the cell's own air score `A` and elevation factor `F` defined above. The travel score is `O × F`. The annual relocation score is `(0.8 × O + 0.2 × A) × F²`. Average the resulting scores using resident population weights. The air term uses 2020–2024 exposure throughout.
+
+### Planning a three-day trip
+
+For this separate statistic, a day must have **the same four consecutive hours** meeting both conditions. Each hour must have 13–26°C UTCI inclusive and at most 0.1 mm/h of regional liquid rain. Count how many days qualify in each real three-day stretch at a fixed weather grid point. The outing time can change from day to day. Report the population-weighted fraction of starts with at least two qualifying days. This preserves the tendency of wet or hot days to cluster. The result describes past weather and carries no points.
+
+For example, June in Shanghai scores 85.57 for thermal comfort and 83.91 for travel before elevation. About 57.6% of historical June starts offered two qualifying days out of three. In Shenzhen the corresponding figures are 64.42, 62.36 and 0.8%. High UTCI can rule out an outing even when rain is easy to avoid. The trip statistic alone cannot identify the cause.
+
+### Evidence and limits
+
+Research on [human activity in Chinese cities](https://nhess.copernicus.org/articles/23/317/2023/nhess-23-317-2023.html) found that responses to rain intensity and duration varied by region. A [controlled running experiment at 5°C](https://pubmed.ncbi.nlm.nih.gov/31694361/) found greater cold strain in rain. Exploratory fits to hourly pedestrian counts in Melbourne, Seattle and Dublin gave the three curve parameters 0.60, 0.32 and 0.30 respectively. The formula weights each city equally. Foot traffic also reflects travel needs, shelter and local habits. The rain thresholds, cold multiplier, four-hour outing and scheduling assumptions express preferences for this ranking. Their numerical values have no universal physiological interpretation.
+
+Regional hourly means can smooth a local downpour and spread a short shower across hours. The travel calculation assumes advance knowledge of the day's rain. Snow enters a separate trip comparison. [Low humidity, hot nights, thermal extremes and the most difficult three months](data/outdoor/comfort/README.md#other-diagnostics) help interpret the result without adding another penalty.

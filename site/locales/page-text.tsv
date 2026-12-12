@@ -1,4 +1,54 @@
 key	en	es	zh-Hans
+out.formulaTitle	How many points does an hour of rain cost?	¿Cuánto resta una hora de lluvia?	逐小时雨损公式
+out.formulaDef	Here r is regional liquid rain in mm/h, u is local UTCI in °C and q is the hourly rain penalty in units.	La variable r indica la lluvia líquida de la zona en mm/h, u es el UTCI local en °C y q es la penalización por lluvia en unidades por hora.	r 为城区液态雨量（毫米/小时），u 为本地体感温度 UTCI（°C），q 为这个小时的雨损单位数。
+out.formulaNote	Average q for the chosen schedule, then multiply by 100/3 to get the point loss before the score floor and environmental adjustments. Rain timing and cold sensitivity are modelling choices. A regional average can smooth out local showers.	Se promedia q según el horario elegido y se multiplica por 100/3 antes de aplicar el límite inferior y los ajustes ambientales. El horario y la sensibilidad al frío son supuestos del modelo. La media de la zona puede suavizar los chubascos locales.	按所选行程规则汇总 q，再乘 100/3，得到限幅及环境校正前的雨损分。择时范围和冷雨倍数是本榜设定，城区均值可能平滑局地阵雨。
+out.modeLabel	How to measure comfort	Cómo evaluar el confort	评分口径
+out.windows	Time for outings	Tiempo para salir	出门机会
+out.comfort	Whole-day comfort	Confort a lo largo del día	全时段舒适度
+out.timing	Trip schedule	Horario del viaje	行程安排
+out.free	Any start time	Hora libre	自由择时
+out.flex	Shift by ±2 h	Margen de ±2 h	前后可挪 2 小时
+out.dayHeading	How comfortable is the day as a whole?	¿Qué tal se está al aire libre a lo largo del día?	整天在户外感觉如何
+out.dayRule	For 2006–2025, start with Dr. Li’s thermal score for all available hours from 07:00 to 22:00 local time. UTCI from 13 to 26°C carries no penalty. At 0 or 32°C the penalty is one unit. One unit sustained throughout the period costs 33⅓ points. Subtract the average rain loss, then limit each grid cell’s outdoor score to 0–100 for the selected month or year.	Se parte de la puntuación térmica del Dr. Li para todas las horas disponibles de 07:00 a 22:00, hora local, en 2006–2025. Un UTCI de 13 a 26 °C no resta puntos. A 0 o 32 °C se pierde una unidad, equivalente a 33⅓ puntos si se mantiene todo el periodo. Se descuenta el efecto medio de la lluvia y se limita la puntuación exterior de cada celda a 0–100 para el mes elegido o el año completo.	取 2006—2025 年当地 07:00–22:00 所有有效小时，沿用李博士热舒适算法。体感温度 UTCI 在 13–26°C 不扣分，0°C 和 32°C 各扣 1 个单位。整个统计期平均扣 1 个单位相当于扣 33⅓ 分。减去平均雨损后，才将每个网格的月度或全年户外分限制在 0–100 分。
+out.rainRule	We use hourly liquid rainfall averaged over the populated area. The penalty rises from zero at 0.1 mm/h or less to one unit at 2.5 mm/h, with a larger increase for the first few tenths. Below 13°C UTCI the multiplier rises linearly to 2 at 0°C and stays there. Snow has no separate penalty.	Usamos la lluvia líquida horaria media de la zona poblada. Hasta 0,1 mm/h no hay penalización. Luego aumenta más deprisa en las primeras décimas y alcanza una unidad a 2,5 mm/h. Por debajo de 13 °C de UTCI el multiplicador sube de forma lineal hasta 2 a 0 °C y se mantiene ahí. La nieve no tiene penalización propia.	按人口加权计算城区每小时平均液态雨量。每小时不超过 0.1 毫米免扣，随后先快后慢，达到 2.5 毫米封顶 1 个单位。体感从 13°C 降至 0°C，冷雨倍数从 1 线性升至 2，再冷仍为 2。降雪不单独扣分。
+out.tripHeading	Can a three-day trip fit two long outings?	¿Caben dos salidas largas en un viaje de tres días?	玩三天，能不能安排两次长活动
+out.travelRule	Travel score = outdoor score × F. With a free schedule, use the lowest average rain penalty over four consecutive hours each day. With a two-hour margin, find the best shift for each of the 12 planned start times, then average the 12 results. Both schedules keep all 15 hours of thermal exposure.	Viaje = puntuación exterior × F. Con horario libre se toma la menor penalización media por lluvia en cuatro horas seguidas cada día. Con margen de dos horas se busca el mejor ajuste para cada una de las 12 horas de inicio posibles y se promedian los resultados. En ambos casos cuentan las 15 horas de exposición térmica.	旅游分 = 户外分 × F。自由择时时，每天取连续四小时平均雨损的最低值。允许前后挪两小时时，分别从 12 个原定起点寻找可调整范围内的最小雨损，再对 12 个结果取平均。两种安排都保留全部 15 小时的冷热影响。
+out.tripRule	Separately, count days with four consecutive hours at 13–26°C UTCI and no more than 0.1 mm of rain in each hour. Start times can vary freely each day. We count three consecutive days in the same cell by their starting month, even across years. The overlapping trips describe past weather, not a forecast.	Por separado, se cuentan los días con cuatro horas seguidas de UTCI entre 13 y 26 °C y hasta 0,1 mm de lluvia en cada hora. La hora de salida es libre cada día. Los tres días seguidos en una misma celda se asignan al mes de inicio, aunque cambie el año. Los viajes se solapan y describen el tiempo pasado, sin valor de pronóstico.	另看连续三天留在同一网格时，有几天能找到连续四小时，每小时同时满足 UTCI 13–26°C 且雨量不超过 0.1 毫米。每天都可自由选时。行程按起始月归类，可跨月、跨年，相邻起点可重叠。历史频率不代表未来预报。
+out.residentHeading	What is daily life like year-round?	¿Cómo es el día a día durante todo el año?	常住一年，日常出门和夜间降温如何
+out.residentRule	For relocation we average rain losses across all 15 hours. The score is (0.8 × outdoor score + 0.2 × air score A) × F². Both rankings average local scores by population. The toughest season is the lowest three-month average of monthly outdoor scores, weighted by complete days. It can span December and January.	Para la mudanza se promedia la penalización por lluvia de las 15 horas. La puntuación es (0,8 × puntuación exterior + 0,2 × calidad del aire A) × F². Ambas clasificaciones ponderan los resultados locales por población. El trimestre más difícil es el de menor puntuación exterior mensual media, ponderada por días completos. Puede incluir diciembre y enero.	迁居采用全部 15 小时的平均雨损。迁居分 =（0.8 × 户外分 + 0.2 × 空气分 A）× F²。两个榜单都先算当地得分，再按人口汇总。最难熬的季节取按完整天数加权、月度户外分最低的连续三个月，可跨年。
+out.climateRule	On a hot night, outdoor air temperature stays at or above 25°C at every local whole hour from 22:00 through 06:00. Low humidity is the share of activity hours with relative humidity below 30%. Trip frequencies, hot nights, low humidity and seasonal extremes are reported separately and do not change the score.	En una noche cálida la temperatura exterior alcanza al menos 25 °C en todas las horas en punto de 22:00 a 06:00, hora local. La baja humedad mide la proporción de horas de actividad con humedad relativa inferior al 30 %. La frecuencia de salidas, las noches cálidas, la baja humedad y los extremos estacionales no cambian la puntuación.	热夜指当地 22 时至次日 6 时每个整点的室外气温都不低于 25°C，按入夜日归档。低湿看活动时段相对湿度低于 30% 的时间占比。三日行程、热夜、低湿和季节极值只供参考，不额外计分。
+out.outlookCoverage	Results describe the populated area sampled for each city. In mainland China this is the urban area around the local government seat. Scores require at least 90% complete days and trip frequencies require at least 90% complete starts, assessed separately. A dash means insufficient data. Only trips ending by 31 December 2025 count.	Se evalúa la zona poblada estudiada en cada ciudad. En China continental es la zona urbana de la sede del gobierno local. Se exige por separado un 90 % de días completos para puntuar y un 90 % de inicios completos para estimar las frecuencias. Una raya indica datos insuficientes. Solo cuentan viajes que terminan hasta el 31 de diciembre de 2025.	结果代表所选人口城区，中国内地采用政府驻地城区。得分要求完整日占比至少 90%，行程频率另要求完整三日起点占比至少 90%。横线表示资料不足。只纳入能在 2025 年 12 月 31 日前（含当天）结束的行程。
+out.field.stress	Heat & cold	Frío y calor	冷热
+out.field.nights	Hot nights per year	Noches cálidas al año	年均热夜
+out.field.twoPlus	4-hour outing on 2+ of 3 days	Salida de 4 h en 2 o 3 días de 3	三日内至少两天适合出门四小时
+out.field.season	Toughest three months	Trimestre más difícil	最难熬的三个月
+out.field.quarter	Seasonal outdoor score	Puntos al aire libre en ese trimestre	该季户外分
+out.field.seasonTitle	Seasonal lows and hot nights	Temporada más difícil y noches cálidas	季节低谷与热夜
+out.field.distribution	Days with a suitable four-hour outing in a three-day stay	Días con cuatro horas aptas para salir en una estancia de tres días	三天行程里，有几天适合连续出门四小时
+out.field.fixedTrip	The trip figures always allow free scheduling. Each day needs four hours in a row with UTCI of 13–26°C and rain ≤ 0.1 mm each hour.	Las cifras del viaje siempre permiten elegir la hora libremente. Cada día requiere cuatro horas seguidas con UTCI de 13 a 26 °C y lluvia ≤ 0,1 mm cada hora.	行程统计始终允许自由择时。每天须有连续四小时，逐小时体感均为 13–26°C 且雨量 ≤ 0.1 毫米。
+out.field.days0	No days	Ningún día	零天
+out.field.days1	One day	Un día	一天
+out.field.days2	Two days	Dos días	两天
+out.field.days3	All three days	Los tres días	三天
+out.field.alternatives	At least two days, changing one condition at a time	Al menos dos días al cambiar una sola condición	只改一项条件，三日至少两天达标的频率
+out.field.threeHours	Only 3 hours needed	Bastan 3 horas	缩短至三小时
+out.field.lightRain	Rain ≤ 0.2 mm per hour	Lluvia ≤ 0,2 mm por hora	每小时雨量 ≤ 0.2 毫米
+out.field.sun	Sun above the horizon at each hour’s midpoint	Sol sobre el horizonte a mitad de cada hora	各小时中点太阳均在地平线上方
+out.field.snow	Include snow water in the 0.1 mm limit	Incluir el agua de nieve en el límite de 0,1 mm	0.1 毫米限值包含雪水当量
+out.field.starts	Valid / possible trip starts	Inicios válidos / posibles	有效起点数 / 可用起点数
+out.field.conditions	Activity hours in the selected period	Horas de actividad del periodo elegido	所选时段的日间条件
+out.field.thermalScore	Thermal score before rain	Confort térmico sin lluvia	扣雨前热分
+out.field.humidity	Relative humidity < 30%	Humedad relativa < 30 %	相对湿度低于 30%
+out.field.hot	UTCI > 32°C	UTCI > 32 °C	体感高于 32°C
+out.field.cold	UTCI < 0°C	UTCI < 0 °C	体感低于 0°C
+out.field.dates	Complete / total days	Días completos / totales	完整天数 / 总天数
+out.field.insufficient	A dash means too few complete records for this indicator.	Una raya indica que faltan registros completos para este indicador.	横线表示该指标的完整记录不足。
+out.field.freePair	Free schedule / relocation	Horario libre / mudanza	自由择时旅游分／迁居分
+out.field.freeChoice	All 15 hours count for heat and cold. For rain, choose the best four consecutive hours each day.	Cuentan las 15 horas de frío y calor. Para la lluvia se eligen las mejores cuatro horas seguidas del día.	冷热看整天 15 小时，雨损取每天最轻的连续四小时。
+out.field.flexChoice	All 15 hours count for heat and cold. Each four-hour outing may shift by up to two hours to avoid rain.	Cuentan las 15 horas de frío y calor. Cada salida de cuatro horas puede adelantarse o retrasarse hasta dos horas para evitar la lluvia.	冷热看整天 15 小时，四小时活动最多可前后挪两小时避雨。
+out.field.routineChoice	Daily conditions across all 15 hours count for 80% and long-term air quality for 20%, then elevation adjusts the result.	El día completo de 15 horas pesa un 80 % y la calidad del aire a largo plazo un 20 %. Después se aplica el ajuste por altitud.	日常户外分按 15 小时全算，占 80%，长期空气分占 20%，合成后再做海拔校正。
+out.field.tripNote	The last column always allows free scheduling. It counts mild, nearly dry outings and adds no points. Select a city for details.	La última columna siempre permite horario libre. Cuenta salidas templadas y casi secas, sin sumar puntos. Elige una ciudad para ver los detalles.	末列始终按自由择时统计体感舒适、几乎无雨的出门机会，不另计分。点城市名可查看详情。
+out.field.readings	The last column adds context only. Select a city for details.	La última columna es informativa. Elige una ciudad para ver los detalles.	末列只供参考，点城市名可展开详情。
 out.field.altCoverage	Population with a usable elevation factor	Población con un factor de altitud disponible	海拔系数可用的人口占比
 out.field.fineCoverage	Population covered by the 0.01° air grid	Población cubierta por la malla de aire de 0,01°	0.01° 空气数据覆盖的人口占比
 out.field.rainReadings	Rain in the selected period · default activity hours and rain rule	Lluvia en el periodo elegido · horario y regla de lluvia predeterminados	所选时段的降雨 · 采用默认活动时间与降雨规则
@@ -26,13 +76,15 @@ out.field.ranges	Score range	Intervalo de puntuación	分数范围
 out.field.methodUnavailable	Method comparison unavailable.	La comparación entre métodos no está disponible.	方法对照暂时无法加载。
 nav.outdoor	Travel & relocation	Viajes y residencia	旅游与迁居
 out.title	Outdoor travel and relocation rankings · Global City Thermal Comfort	Clasificaciones para viajar y elegir dónde vivir · Global City Thermal Comfort	旅游户外与迁居环境偏好榜 · 全球城市户外热舒适度
-out.description	Compare the time available for a comfortable outing and explore how long-term air quality and elevation affect a city’s score.	Compara las oportunidades para salir al aire libre y consulta cómo influyen la calidad del aire a largo plazo y la altitud en la puntuación de cada ciudad.	比较各城有多少时间适合出门，查看长期空气质量和居住海拔怎样影响迁居得分。
+out.description	Compare opportunities for outdoor activities and whole-day comfort for travel and relocation.	Compara las oportunidades para salir y el confort a lo largo del día al viajar o mudarte.	比较出门机会和全时段舒适度，了解各城的旅游和常住环境。
 out.heading	Where to spend time outdoors or settle	Dónde disfrutar del aire libre o vivir	旅游户外榜与迁居环境偏好榜
-out.lead	For a trip, choose a month and see how often the weather allows two to four comfortable hours outside. For a move from lower elevations, compare those opportunities with long-term PM₂.₅ exposure and residential elevation.	Para viajar, elige un mes y consulta con qué frecuencia el tiempo permite pasar de dos a cuatro horas a gusto al aire libre. Para mudarte desde una zona de menor altitud, compara esas oportunidades junto con la exposición prolongada a PM₂.₅ y la altitud a la que vive la población.	计划旅行，可以选月份，看当地有多少天适合连续出门两到四小时。考虑从低海拔地区迁居，还可以比较各城的长期 PM₂.₅ 暴露和居民实际居住海拔。
+out.lead	Choose a month for a trip or compare cities for a move from a lower elevation. See how often you can plan an outing, or rate all 15 hours of the day and explore rain, air quality and hot nights.	Elige un mes para viajar o compara ciudades para mudarte desde una altitud menor. Consulta con qué frecuencia puedes salir o evalúa las 15 horas de actividad, la lluvia, el aire y las noches cálidas.	旅行可以选月份，迁居可以比较全年环境。想知道多少天适合出门，看「出门机会」。想了解一整天的体感、雨天能否调整行程，或常住时夜里能否凉下来，看「全时段舒适度」。
 out.open	Explore the rankings	Consultar las clasificaciones	查看旅游与迁居榜
 out.profile	Ranking	Clasificación	榜单
 out.travel	Outdoor travel	Viajes al aire libre	旅游户外
 out.relocation	Relocation preferences	Preferencias de residencia	迁居环境偏好
+out.travelOption	Outdoor travel	Viajes	旅游户外
+out.residentOption	Relocation	Residencia	迁居环境偏好
 out.allYear	Whole year	Todo el año	全年
 out.rain	Rain during an outing	Lluvia durante la salida	出门时可接受的降雨
 out.shower	Occasional light rain	Lluvia débil intermitente	允许间歇弱雨
