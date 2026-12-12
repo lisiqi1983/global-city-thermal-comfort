@@ -1,0 +1,48 @@
+.methodology .section#ranking-guide,.methodology .section#period-guide {max-width:1080px}
+#ranking-guide,#period-guide {scroll-margin-top:10px}
+.guide-caption {font-size:.9rem;line-height:1.6;color:var(--muted);margin-top:.65rem}
+#guide-controls:not([hidden]) {display:grid;grid-template-columns:1fr 1.6fr;gap:.65rem 1.25rem;align-items:end;margin-top:1rem}
+#guide-controls label {display:grid;gap:.25rem;min-width:0;font-size:.8rem;font-weight:650}
+#guide-controls :is(input,select) {min-width:0;border-radius:6px;font-weight:450}
+#guide-table {margin-top:1.2rem;table-layout:fixed;font-size:.9rem;max-width:none}
+#ranking-guide .guide-caption,#period-guide .guide-example {max-width:none;margin:.65rem 0}
+#ranking-guide .guide-notes p {margin:.5rem 0 0}
+#guide-current {background:var(--pine);color:white;padding:.7rem .9rem;text-align:left;font-size:1.05rem;font-weight:650;border-radius:8px 8px 0 0}
+#guide-table thead {background:#e5eee3}
+#guide-table th:first-child {width:22%}
+#guide-table th:nth-child(3) {width:19%}
+#guide-table th:nth-child(n+4) {width:10%;text-align:end}
+#guide-table :is(th,td) {padding:10px 13px;overflow-wrap:anywhere}
+#guide-results th {font-size:.94rem;border-bottom:1px solid var(--rule)}
+#guide-results tr:nth-child(2n+1) {background:#f7f8ef}
+#guide-results tr:nth-child(2n+3)>* {border-top:1px solid #b3cabb}
+#guide-results tr:is(:hover,:focus-within) {background:#e7f0e4}
+#guide-results .guide-rank,#guide-results .guide-score {font-variant-numeric:tabular-nums;text-align:end;font-size:1.1rem;white-space:nowrap}
+#guide-results .guide-rank {color:var(--pine);font-weight:750}
+.guide-open {text-decoration-thickness:1px;text-underline-offset:.2em}
+.guide-factor {font-size:.83rem;color:var(--muted);text-wrap:balance}
+.guide-notes {display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;margin-top:1.5rem}
+.guide-notes h3 {font-size:1.03rem}
+.guide-notes p,.guide-more,.guide-example {font-size:.93rem;line-height:1.65}
+.guide-notes p {margin-top:.5rem}
+.guide-more>div {display:grid;grid-template-columns:minmax(8.5rem,18%) 1fr;gap:.3rem 1rem;border-bottom:1px solid var(--rule);padding:.75rem 0}
+.guide-more dt,.guide-example a {font-weight:680}
+.guide-more dd {margin:0}
+.guide-example,#guide-empty:not([hidden]) {margin-top:1rem;background:var(--pale);border-inline-start:3px solid var(--green);padding:.9rem 1rem}
+@media(max-width:760px) {
+  #guide-table:not([hidden]),#guide-current,#guide-results {display:block;width:100%}
+  #guide-table thead {position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+  #guide-results tr {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:.35rem .75rem;align-items:center;padding:.85rem;border-bottom:1px solid var(--rule)}
+  #guide-table #guide-results tr :is(th,td) {width:auto;text-align:start;padding:0;border:0}
+  #guide-table #guide-results tr :is(.guide-score,.guide-rank) {text-align:end;font-size:1rem;grid-row:1}
+  .guide-score {grid-column:2}
+  .guide-rank {grid-column:3}
+  #guide-results [data-label]::before {display:block;content:attr(data-label);color:var(--muted);font-size:.69rem;line-height:1.2;white-space:normal;font-weight:500;max-width:4.6rem}
+  .guide-rule,.guide-factor {grid-column:1/-1}
+  #guide-controls:not([hidden]),.guide-notes,.guide-more>div {grid-template-columns:1fr}
+}
+@media(max-width:400px) {
+  #guide-results tr {grid-template-columns:1fr 1fr;gap:.4rem}
+  #guide-results th {grid-column:1/-1}
+  #guide-table #guide-results tr :is(.guide-score,.guide-rank) {grid-row:2;grid-column:auto;text-align:start;display:flex;gap:.5rem;align-items:center}
+}

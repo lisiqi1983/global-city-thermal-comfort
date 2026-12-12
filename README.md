@@ -4,6 +4,10 @@ Live rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comf
 
 Quito leads the original 9–26°C annual ranking with **99.73 out of 100**, followed by Bogotá (98.69) and Lima (98.44). The study covers 689 urban areas in **128 countries and areas**. It uses hourly weather from **2006 through 2025**, between **07:00 and 22:00 local time**.
 
+**[Compare six rankings for the same city](https://lisiqi1983.github.io/global-city-thermal-comfort/method.html#ranking-guide)** · [Español](https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html#ranking-guide) · [简体中文](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html#ranking-guide)
+
+The guide pairs the two thermal scales with two ways to rate travel and relocation. Outing opportunities count days with usable stretches of weather. Whole-day comfort counts every valid activity hour for heat and cold. Both include rain and elevation for travel and add long-term air quality for relocation. The guide also explains when to choose the monthly, seasonal, night and custom rankings.
+
 **Dr. Li’s 13°C Outdoor Comfort Ranking** is a second annual daytime view of the same hours and cities. It gives full points at 13–26°C UTCI and the same hourly score at 0°C and 32°C. Quito, Bogotá and Lima keep the first three places. Four cities enter the top ten. Kunming moves from 12th to 15th worldwide and Qujing from 17th to 36th. Open a city on either annual page to see both scores and both sets of ranks.
 
 [English](https://lisiqi1983.github.io/global-city-thermal-comfort/li-13/) · [Español](https://lisiqi1983.github.io/global-city-thermal-comfort/es/li-13/) · [简体中文](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/li-13/) · [Compare the methods](https://lisiqi1983.github.io/global-city-thermal-comfort/method.html#annual-methods) · [13°C ranking CSV](data/li13/v1/ranking.csv) · [Side-by-side results for all cities](data/li13/v1/comparison.csv)

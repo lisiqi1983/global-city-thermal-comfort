@@ -194,6 +194,15 @@
     area.append(element("h4", l("annual")), metrics);
     const comparison = element("div");
     area.append(element("h4", l("compare")), comparison);
+    const guide = document.querySelector(".guide-link")?.cloneNode(true);
+    if (guide) {
+      const target = new URL(guide.href);
+      target.searchParams.set("city", entry.id);
+      guide.href = target.href;
+      const links = element("p",null,"links");
+      links.append(guide);
+      area.append(links);
+    }
     loadPair().then(data => {
       const pair = data.get(entry.id), three = element("div", null, "out-three");
       for (const [name, key, path] of [["original","original","./"],["li13","li13","li-13/"]]) {
@@ -304,7 +313,7 @@
     $("results").classList.toggle("out-local", Boolean(country.value));
     $("out-comfort-info").hidden = !comfort;
     $("out-window-info").hidden = $("out-window-limits").hidden = comfort;
-    $("out-method-file").href = comfort ? asset("OUTDOOR_METHODS.md#whole-day-comfort") : windowMethods;
+    $("out-method-file").href = comfort ? windowMethods + "#whole-day-comfort" : windowMethods;
     const resources = document.querySelectorAll("#results .resources a[download]");
     resources[0].href = asset(folder + "annual.csv");
     resources[1].href = asset(folder + "monthly.csv");

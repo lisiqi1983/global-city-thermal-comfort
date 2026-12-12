@@ -9,6 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from first_rows import render as render_first_rows
+from ranking_guide import render_guide
 from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_chain, page_label, page_text, render_template, runtime_messages
 
 SITE = Path(__file__).resolve().parent
@@ -59,7 +60,7 @@ def bundles(places):
     analytics = ["const analyticsConfig=" + json_text(json.loads(read("site/analytics-config.json"))), script("analytics")]
     sources = {"shared":bundle("shared", ["const webPlaces=" + json_text(places), script("language"),
                                           script("ranking-graphic"), script("explorer"), script("records"), *analytics]),
-               "method":bundle("method", [script("language"), script("explorer"), *analytics])}
+               "method":bundle("method", [script("language"), script("explorer"), script("ranking-guide"), *analytics])}
     with (ROOT / "figures/localization/editions.tsv").open(encoding="utf-8", newline="") as fp:
         editions = {r["iso3"]:r["language"] for r in csv.DictReader(fp, delimiter="\t")}
     # The annual chart, search, country ranks and histogram hydrate with a single deferred resource.
@@ -243,6 +244,19 @@ def build(source, page, lang, places, assets):
     doc = BeautifulSoup(render_template(source, lang), "html.parser")
     if annual_like:
         annual_controls(doc, page, lang, translate, messages)
+    if page != "method":
+        local = "../" if page in ("li13", "custom") else ""
+        guide = doc.new_tag("a", href=local + "method.html#ranking-guide", attrs={"class":"guide-link"})
+        guide.string = translate("guide.link")
+        if page in ANNUAL_FILES:
+            sublinks = doc.select_one(".hero-sublinks")
+            sublinks.insert(0, guide)
+        else:
+            links = doc.select_one(".intro .links")
+            if links is None:
+                links = doc.new_tag("p", attrs={"class":"links"})
+                doc.select_one(".intro").append(links)
+            links.append(guide)
     doc.html.attrs.update({"lang":lang, "dir":config["dir"], "data-root":prefix or "./",
                            "data-locale-fallback":" ".join(fallback_chain(lang)[1:])})
     if page != "method":
@@ -269,6 +283,10 @@ def build(source, page, lang, places, assets):
         styles.append("custom")
     if page == "outdoor":
         styles.append("outdoor")
+    if page == "method":
+        styles.append("ranking-guide")
+        head_script(doc, json_text(render_guide(doc, lang, places, translate)),
+                    type="application/json", id="guide-data")
     style = doc.new_tag("style")
     style.string = "\n".join(read("site/"+name+".css") for name in styles)
     doc.head.append(style)

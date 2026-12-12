@@ -218,6 +218,13 @@ function pairedAnnual(row, data, pair) {
   const links = el("div", null, "links");
   other.dataset.compareThermal = ""; env.dataset.compareOutdoor = "";
   links.append(other,env);
+  const guide = document.querySelector(".guide-link")?.cloneNode(true);
+  if (guide) {
+    const comparison = new URL(guide.href);
+    comparison.searchParams.set("city",row.city_id);
+    guide.href = comparison.href;
+    links.append(guide);
+  }
   block.append(links, el("p",tr("li.originalMonths"),"city-note"));
   return block;
 }
