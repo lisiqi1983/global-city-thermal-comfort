@@ -12,27 +12,35 @@
 <section id="ranking-guide" class="section" aria-labelledby="guide-title">
 <h2 id="guide-title">{{msg:guide.title}}</h2>
 <p class="guide-caption">{{msg:guide.scope}}</p>
-<div id="guide-controls" hidden data-select="{{msg:guide.select}}" data-hint="{{msg:guide.pairHint}}">
-<div class="guide-picker">
-<label>{{msg:guide.search}}<input id="guide-query" type="search" autocomplete="off" placeholder="{{msg:guide.hint}}" aria-controls="guide-city"/></label>
+<div id="guide-controls" hidden data-select="{{msg:guide.select}}">
+<div id="guide-selection" hidden>
+<div class="guide-selection-head"><strong id="guide-count" aria-live="polite" data-label="{{msg:guide.selected}}"></strong>
+<button id="guide-reset" type="button" hidden>{{msg:guide.reset}}</button></div>
+<div id="guide-chips" role="group" aria-label="{{msg:guide.selected}}" data-remove="{{msg:guide.remove}}"></div>
+</div>
+<div class="guide-picker" id="guide-picker">
+<label><span id="guide-search" data-label="{{msg:guide.search}}" data-more="{{msg:guide.second}}">{{msg:guide.search}}</span>
+<input id="guide-query" type="search" autocomplete="off" placeholder="{{msg:guide.hint}}" aria-controls="guide-city"/></label>
 <label>{{msg:guide.choose}}<select id="guide-city" aria-controls="guide-results"></select></label>
 </div>
-<p id="guide-empty" role="status" hidden>{{msg:guide.empty}}</p>
-<div class="guide-picker" role="group" aria-label="{{msg:guide.second}}" id="guide-second" hidden>
-<label>{{msg:guide.second}}<input id="guide-query2" type="search" autocomplete="off" placeholder="{{msg:guide.hint}}" aria-controls="guide-city2"/></label>
-<label>{{msg:guide.choose}}<select id="guide-city2" aria-controls="guide-results"></select></label>
-</div>
-<p id="guide-empty2" role="status" hidden>{{msg:guide.empty}}</p>
-<div class="guide-actions"><button id="guide-add" type="button" aria-controls="guide-second">{{msg:guide.add}}</button>
-<button id="guide-remove" type="button" aria-controls="guide-second" hidden>{{msg:guide.remove}}</button>
+<p id="guide-empty" role="status" data-empty="{{msg:guide.empty}}" data-duplicate="{{msg:guide.duplicate}}" hidden></p>
+<div class="guide-actions">
+<button id="guide-add" type="button" data-start="{{msg:guide.add}}" data-commit="{{msg:guide.commit}}" aria-controls="guide-picker guide-results">{{msg:guide.add}}</button>
+<button id="guide-cancel" type="button" hidden>{{msg:guide.cancel}}</button>
 <button id="guide-copy" type="button" aria-live="polite"></button>
 <input id="guide-url" type="text" readonly hidden/></div>
 </div>
+<div id="guide-legend" data-best="{{msg:guide.best}}" hidden><span>{{msg:guide.pairHint}}</span>
+<div class="guide-direction" hidden><button id="guide-prev" type="button" aria-controls="guide-scroll" aria-label="{{msg:guide.prev}}">←</button>
+<button id="guide-next" type="button" aria-controls="guide-scroll" aria-label="{{msg:guide.next}}">→</button></div></div>
+<div id="guide-scroll" role="region" aria-labelledby="guide-title">
 <table id="guide-table">
 <caption id="guide-current" aria-live="polite"></caption>
 <thead><tr><th scope="col">{{msg:guide.board}}</th><th scope="col">{{msg:guide.basis}}</th>
 <th scope="col">{{msg:guide.environment}}</th><th scope="col">{{msg:guide.score}}</th><th scope="col">{{msg:guide.rank}}</th></tr></thead>
 <tbody id="guide-results"></tbody></table>
+</div>
+<details id="guide-rules" hidden><summary>{{msg:guide.rules}}</summary><dl class="guide-more"></dl></details>
 <p class="guide-caption">{{msg:guide.precision}}</p>
 <div class="guide-notes">
 <div><h3>{{msg:guide.choice}}</h3><p>{{msg:guide.hours}}</p><p>{{msg:guide.opportunity}}</p></div>

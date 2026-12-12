@@ -1,9 +1,9 @@
 key	en	es	zh-Hans
 guide.link	Compare six rankings	Comparar seis clasificaciones	六榜对照
 guide.title	Six annual rankings side by side	Comparación de seis clasificaciones anuales	六种全年排名对照
-guide.intro	How does it feel outside? Can you find time for a walk? What changes if you live there year-round? Choose a city to see how each question changes its rank.	¿Cómo se siente el tiempo al aire libre? ¿Hay tiempo para pasear? ¿Qué cambia al vivir allí todo el año? Elige una ciudad y compara su puesto según la pregunta.	一整天在户外体感如何？每天能找到几小时适合散步的时间吗？如果长期居住，还得考虑什么？选一座城市，看看不同问题会怎样改变它的名次。
+guide.intro	How does it feel outside? Can you find time for a walk? Compare cities across six rankings for thermal comfort, travel and relocation.	¿Qué sensación térmica hace al aire libre? ¿Hay tiempo para pasear? Compara ciudades en seis clasificaciones de confort térmico, viajes y residencia.	一整天在户外体感如何？每天能找到几小时适合散步的时间吗？选几座城市，比较它们在体感舒适、旅游和迁居六个榜单中的表现。
 guide.periods	Compare seasons, months and nights	Comparar estaciones, meses y noches	按月份、季节、夜间或个人偏好选榜
-guide.scope	The six rankings cover the same 689 urban areas, from 07:00 to 22:00 local time in 2006–2025. Choose one city or compare two.	Las seis clasificaciones cubren las mismas 689 zonas urbanas de 07:00 a 22:00, hora local, de 2006 a 2025. Elige una ciudad o compara dos.	六榜均覆盖全球 689 个城区，采用 2006—2025 年当地 07:00–22:00 的天气数据。选一座城市查看六榜名次，也可再选一座作比较。
+guide.scope	Compare any of 689 urban areas across six rankings. All use local weather from 07:00 to 22:00 in 2006–2025.	Compara entre sí las 689 zonas urbanas en seis clasificaciones. Todas usan datos de 07:00 a 22:00, hora local, de 2006 a 2025.	从全球 689 个城区中选择城市并排对照。六榜均采用 2006—2025 年当地 07:00–22:00 的天气数据。
 guide.search	Find a city	Buscar una ciudad	搜索城市
 guide.hint	Name or ID	Nombre o ID	城市名或编号
 guide.choose	City and assessed area	Ciudad y zona evaluada	城市与评估城区
@@ -437,11 +437,11 @@ custom.utciNote	UTCI reflects how it feels outdoors with sun, wind and humidity,
 custom.perfect	An hour inside your chosen UTCI comfort band earns 100 points; a city reaches 100 when every valid daytime hour (07:00–22:00) in the selected months stays within it.	Cada hora dentro de tu intervalo de confort UTCI recibe 100 puntos; una ciudad llega a 100 si todas las horas diurnas válidas (07:00–22:00) de los meses elegidos quedan dentro.	一个小时的 UTCI 落在你设定的舒适区内，就得 100 分。所选月份里当地 07:00–22:00 的有效时段全都在舒适区内，城市就能得满分。
 custom.metrics	The comfort share counts daytime hours in your band. The score also reflects the intensity of cold and heat. The original and Dr. Li’s presets use the published scores for the full 2006–2025 period. Other thermal settings use estimates from monthly UTCI distributions in 1°C bins.	El porcentaje de confort cuenta las horas en tu intervalo. Los puntos también reflejan la intensidad del frío y del calor. Para todo el período 2006–2025, los perfiles original y del Dr. Li usan las puntuaciones publicadas. Las demás combinaciones térmicas se estiman a partir de distribuciones mensuales de UTCI en intervalos de 1 °C.	舒适区占比统计体感在所选范围内的日间小时，得分还考虑其余时间有多冷、多热。2006—2025 年全年、默认权重的原版和李博士版直接采用正式榜得分。其他体感设置按逐月 UTCI 分布，以 1°C 为一档估算。
 custom.credit	Custom rankings · Thermal comfort and outdoor opportunities ·	Clasificaciones personalizadas · Confort térmico y oportunidades de salir ·	自定义榜单 · 体感舒适与出门机会 ·
-guide.add	Add a second city	Añadir otra ciudad	加入第二座城市
-guide.second	Compare with	Comparar con	对比城市
-guide.remove	Remove comparison	Quitar comparación	移除对比
+guide.add	Add cities	Añadir ciudades	添加城市
+guide.second	Find another city	Buscar otra ciudad	搜索其他城市
+guide.remove	Remove	Quitar	移除
 guide.select	Choose a city	Elige una ciudad	请选择城市
-guide.pairHint	Select a city’s rank to see its results in that ranking.	Selecciona un puesto para ver los resultados de esa ciudad en la clasificación.	点击城市的名次，查看它在对应榜单中的详情。
+guide.pairHint	★ Best global rank among selected cities in each row. Select a rank to view details.	★ Mejor puesto mundial de las ciudades elegidas en cada fila. Pulsa un puesto para ver los detalles.	★ 表示该榜中所选城市的最佳全球名次。点击名次查看详情。
 out.field.windowBase	Base	Base	基础分
 out.field.thermalBase	Thermal	Térmico	热分
 out.more	Ranking details	Detalles del cálculo	评分说明
@@ -449,3 +449,12 @@ annual.purpose	Choose a ranking	Elige una clasificación	选择用途
 annual.thermal	Thermal comfort	Confort térmico	体感舒适
 annual.travel	Travel	Viajes	旅游
 annual.move	Relocation	Residencia	迁居
+guide.commit	Add to comparison	Añadir a la comparación	加入对照
+guide.cancel	Done	Listo	完成
+guide.reset	Keep first city only	Dejar solo la primera	只保留首城
+guide.selected	Cities selected	Ciudades elegidas	已选城市
+guide.duplicate	Already selected. Try another city.	Ya está en la comparación. Busca otra ciudad.	已经加入对照，请搜索其他城市。
+guide.prev	Show previous cities	Ver ciudades anteriores	查看左侧城市
+guide.next	Show more cities	Ver más ciudades	查看右侧城市
+guide.rules	How each ranking works	Cómo se calcula cada clasificación	查看六榜评分规则
+guide.best	Best rank among selected cities	Mejor puesto entre las ciudades elegidas	所选城市中名次最高
