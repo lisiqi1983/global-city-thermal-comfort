@@ -196,3 +196,8 @@ custom.steepShort	Dr. Li’s curve	Curva del Dr. Li	李博士曲线
 custom.estimate	Estimate from 1°C bins	Estimación por intervalos de 1 °C	按 1°C 分档估算
 scoreHow	How are ties decided?	¿Cómo se decide un empate?	同分为什么名次不同？
 guideFor	Compare {city} across all six rankings	Comparar {city} en las seis clasificaciones	对照{city}的六榜名次
+compare.pick	Include {city} in the six-ranking comparison	Incluir {city} en la comparación de las seis clasificaciones	勾选{city}加入六榜对照
+compare.remove	Remove {city}	Quitar {city}	移除{city}
+compare.selected.one	{n} selected	{n} elegida	已选 {n} 城
+compare.selected.other	{n} selected	{n} elegidas	已选 {n} 城
+compare.show	Review selected cities	Ver ciudades elegidas	查看已选城市

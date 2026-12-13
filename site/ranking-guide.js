@@ -26,17 +26,14 @@
   const first = () => selected.values().next().value;
   let adding = false, copiedTimer;
 
+  // Follow edits back to the rankings only when this link opened the checked
+  // cities. A standalone example or someone else's comparison stays independent.
+  const checked = readComparison(cities);
+  const editingChecked = (params.has("cities") || params.has("city")) && checked.size > 0 &&
+    [...checked].join(",") === [...selected].join(",");
   function save() {
-    const target = new URL(location.href);
-    for (const key of ["city","city2","cities","choose"]) target.searchParams.delete(key);
-    if (selected.size > 2) target.searchParams.set("cities", [...selected].join(","));
-    else if (selected.size) {
-      const [a,b] = selected;
-      target.searchParams.set("city", a);
-      if (b) target.searchParams.set("city2", b);
-    } else target.searchParams.set("choose", "1");
-    target.hash = "ranking-guide";
-    saveState(target);
+    if (editingChecked) storeComparison(selected);
+    saveState(guideDestination(location.href, [...selected]));
   }
 
   function element(tag, text) {

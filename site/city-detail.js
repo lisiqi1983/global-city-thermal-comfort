@@ -233,16 +233,7 @@ function pairedAnnual(row, data, pair) {
     trip.href = url.href;
     links.append(trip);
   }
-  const guide = document.querySelector(".guide-link")?.cloneNode(true);
-  if (guide) {
-    const comparison = new URL(guide.href);
-    comparison.searchParams.delete("choose");
-    comparison.searchParams.set("city",row.city_id);
-    guide.href = comparison.href;
-    guide.title = tr("guideFor", {city:cityName(row)});
-    guide.setAttribute("aria-label",guide.title);
-    links.append(guide);
-  }
+  links.append(compareRows.cityLink(row));
   block.append(links, el("p",tr("li.originalMonths"),"city-note"));
   return block;
 }

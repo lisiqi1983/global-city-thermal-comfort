@@ -248,6 +248,7 @@ const explorerUI = (() => {
         fields[key].append(span("visual-value",(tied?"=":"")+rank));
       }
       cityLink(fields.city,row);
+      compareRows.attach(fields.city, row);
       const meta=span("place-meta");
       const labels=scoped?[]:[countryName(row)];
       const province=provinceName(row);

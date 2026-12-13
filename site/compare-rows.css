@@ -1,0 +1,56 @@
+/* Keep the checkbox and the city link as separate, non-overlapping targets. */
+#rows td[data-field="city"]:has(> .compare-pick) {
+  position:relative;
+  padding-inline-start:42px;
+}
+#rows .compare-pick {
+  position:absolute;
+  inset-inline-start:0;
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:min(100%,44px);
+  cursor:pointer;
+}
+#rows .compare-check {
+  width:18px;
+  height:18px;
+  min-height:0;
+  margin:0;
+  padding:0;
+  accent-color:var(--green);
+  cursor:inherit;
+}
+#rows .compare-pick:hover .compare-check {box-shadow:0 0 0 4px #14654f18}
+#rows .compare-check:focus-visible {outline:2px solid var(--green);outline-offset:3px}
+#rows tr.is-picked {background:#e1f0e5}
+#rows tr.is-picked:is(:hover,:focus-within) {background:#d8ebde}
+
+/* On small tablets the country rank and the four impact columns also need room. */
+@media (min-width:761px) and (max-width:920px) {
+  :is([data-layout="visual"],[data-page="outdoor"]) table:has(.compare-pick) :is(td,th) {
+    padding-inline:6px;
+  }
+  :is([data-layout="visual"],[data-page="outdoor"]) #rows td[data-field="city"] {
+    overflow-wrap:anywhere;
+  }
+  .out-table #rows td[data-field="city"] {min-width:9.75rem}
+  [data-layout="visual"] #rankings.is-outdoor .ranking-table [data-field="exposure"] {
+    min-width:264px;
+    padding-inline:6px;
+  }
+  [data-layout="visual"] .ranking-table th[data-field="score"] {white-space:normal}
+}
+
+@media (max-width:760px) {
+  :is([data-layout="visual"],[data-page="outdoor"]) #rows td[data-field="city"]:has(> .compare-pick) {
+    padding-inline-start:30px;
+    min-height:36px;
+  }
+  :is([data-layout="visual"],[data-page="outdoor"]) #rows .compare-pick {
+    inset-inline-start:-6px;
+    width:34px;
+  }
+}

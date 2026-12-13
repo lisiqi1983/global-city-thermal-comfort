@@ -61,7 +61,7 @@ def bundles(places):
     script = lambda name: read("site/" + name + ".js")
     analytics = ["const analyticsConfig=" + json_text(json.loads(read("site/analytics-config.json"))), script("analytics")]
     sources = {"shared":bundle("shared", ["const webPlaces=" + json_text(places), script("language"),
-                                          script("ranking-graphic"), script("explorer"), script("records"), *analytics]),
+                                          script("compare-rows"), script("ranking-graphic"), script("explorer"), script("records"), *analytics]),
                "method":bundle("method", [script("language"), script("explorer"), script("ranking-guide"), *analytics])}
     with (ROOT / "figures/localization/editions.tsv").open(encoding="utf-8", newline="") as fp:
         editions = {r["iso3"]:r["language"] for r in csv.DictReader(fp, delimiter="\t")}
@@ -328,7 +328,9 @@ def build(source, page, lang, places, assets):
         head_script(doc, json_text(render_guide(doc, lang, places, translate)),
                     type="application/json", id="guide-data")
     if page != "method":
-        styles.append("weather")
+        styles.extend(["weather", "compare-rows", "compare-bar"])
+        bar = render_template(read("site/templates/compare-bar.html"), lang)
+        doc.body.append(BeautifulSoup(bar, "html.parser").aside)
     if page == "outdoor" or page in DEFAULT_SLICES:
         doc.select_one("#summary")["aria-busy"] = "true"
     style = doc.new_tag("style")

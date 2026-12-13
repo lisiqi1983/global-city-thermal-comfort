@@ -59,24 +59,31 @@ function matchesSearch(index, query) {
   }
   return searchTerms.every(term => index.includes(term));
 }
-function updateGuideCity(cityId) {
-  // Update only the page entry point. Each city dialog supplies its own ID.
-  const link = document.querySelector(".intro .guide-link, .hero .guide-link");
-  if (!link) return;
-  const target = new URL(link.href);
-  target.search = "";
-  if (cityId) target.searchParams.set("city", cityId);
-  else target.searchParams.set("choose", "1");
+// Selections are local to the tab and common to all languages and ranking pages.
+const selectionKey = "compare-cities-v1:" + projectRoot.pathname;
+function readComparison(roster) {
+  try {
+    const ids = JSON.parse(sessionStorage.getItem(selectionKey) || "[]");
+    if (Array.isArray(ids)) return new Set(ids.filter(id => typeof id === "string" && Object.hasOwn(roster,id)));
+  } catch { /* Storage may be unavailable. The page still works in memory. */ }
+  return new Set();
+}
+function storeComparison(ids) {
+  try {
+    if (ids.size) sessionStorage.setItem(selectionKey, JSON.stringify([...ids]));
+    else sessionStorage.removeItem(selectionKey);
+  } catch { /* The comparison link contains the selection even without storage. */ }
+}
+function guideDestination(base, ids) {
+  const target = new URL(base);
+  for (const key of ["city","city2","cities","choose"]) target.searchParams.delete(key);
+  if (ids.length > 2) target.searchParams.set("cities", ids.join(","));
+  else if (ids.length) {
+    target.searchParams.set("city", ids[0]);
+    if (ids[1]) target.searchParams.set("city2", ids[1]);
+  } else target.searchParams.set("choose", "1");
   target.hash = "ranking-guide";
-  link.href = target.href;
-  if (cityId && places?.cities[cityId]) {
-    const city = localized(places.cities[cityId].names);
-    link.title = tr("guideFor", {city});
-    link.setAttribute("aria-label", link.title);
-  } else {
-    link.removeAttribute("title");
-    link.removeAttribute("aria-label");
-  }
+  return target;
 }
 function focusResults() {
   const table = document.getElementById("rows")?.closest("table");
@@ -129,7 +136,6 @@ function saveState(url) {
   history.replaceState(null, "", url);
   updateLanguageLinks();
 }
-updateGuideCity(null);
 updateLanguageLinks();
 window.addEventListener("hashchange", updateLanguageLinks);
 window.addEventListener("pageshow", updateLanguageLinks);
