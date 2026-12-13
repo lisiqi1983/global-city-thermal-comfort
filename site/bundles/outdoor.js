@@ -190,16 +190,9 @@ const outdoorDataVersion="c17a10473b86"
     area.append(element("h4", l("annual")), metrics);
     const comparison = element("div");
     area.append(element("h4", l("compare")), comparison);
-    const guide = document.querySelector(".guide-link")?.cloneNode(true);
-    if (guide) {
-      const target = new URL(guide.href);
-      target.searchParams.delete("choose");
-      target.searchParams.set("city", entry.id);
-      guide.href = target.href;
-      const links = element("p",null,"links");
-      links.append(guide);
-      area.append(links);
-    }
+    const links = element("p",null,"links");
+    links.append(compareRows.cityLink(entry.meta));
+    area.append(links);
     if (old.original_score != null && old.li13_score != null) {
       const three = element("div", null, "out-three");
       for (const [name, key, path] of [["original","original","./"],["li13","li13","li-13/"]]) {
@@ -252,6 +245,7 @@ const outdoorDataVersion="c17a10473b86"
       const info = [countryName(entry.meta)];
       if (entry.meta.climate_area !== entry.meta.city) info.push(l("seat", {area:areaName(entry.meta)}));
       place.append(city, element("small", info.join(" · ")));
+      compareRows.attach(place, entry.meta);
       city.type = "button";
       city.setAttribute("aria-expanded", String(expanded === entry.id));
       city.onclick = () => {
