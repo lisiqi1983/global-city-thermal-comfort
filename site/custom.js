@@ -393,6 +393,26 @@ function isAnnual13(p = state.params) {
     p.cw === 1 && p.hw === 1 && p.start === 1 && p.end === 12;
 }
 
+// The published and gentler 13°C curves are optional. Share a pending
+// request during quick switches, and allow a failed download to be retried.
+let annual13, annual13Request;
+function loadAnnual13() {
+  annual13Request ??= fetch(asset(document.documentElement.dataset.annual13))
+    .then(response => {
+      if (!response.ok) throw new Error("Unable to load 13°C data");
+      return response.json();
+    }).then(data => {
+      if (!state.baseCities.every(({city_id:id}) => data.steep?.[id]?.length === 6 &&
+          data.standard?.[id]?.length === 5 && data.steep[id].every(Number.isFinite) &&
+          data.standard[id].every(Number.isFinite))) throw new Error("Incomplete 13°C data");
+      annual13 = data;
+    }).catch(error => {
+      annual13Request = null;
+      throw error;
+    });
+  return annual13Request;
+}
+
 function computeCustomRanking() {
   if (isDefaultParams()) {
     applyBaselineRows();
@@ -1368,7 +1388,7 @@ async function updateRanking(anchor, drag = false) {
   const years = state.params.years;
   const status = byId("custom-status");
   const body = byId("rows");
-  const needsData = state.outdoor || (!isDefaultParams() && !isAnnual13() && state.activeYears !== years);
+  const needsData = state.outdoor || (isAnnual13() ? !annual13 : !isDefaultParams() && state.activeYears !== years);
   if (needsData) {
     state.ready = false;
     byId("custom-controls")._syncUI();
@@ -1396,12 +1416,15 @@ async function updateRanking(anchor, drag = false) {
         const label = outdoorBandLabel(state.params, state.duration);
         for (const row of rows) row.target_band_label = label;
         rankCustomRows(rows);
+      } else if (isAnnual13()) {
+        await loadAnnual13();
+        if (seq !== state.loadSeq) return;
       } else if (!await ensureYearsLoaded(years, seq)) return;
     } catch (error) {
       if (seq !== state.loadSeq) return;
       status.setAttribute("aria-busy", "false");
       body.setAttribute("aria-busy", "false");
-      if (typeof DecompressionStream !== "function") {
+      if (typeof DecompressionStream !== "function" && (state.outdoor || !isAnnual13())) {
         status.textContent = tr("custom.unsupportedBrowser");
         byId("summary").textContent = tr("error");
         return;

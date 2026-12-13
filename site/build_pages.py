@@ -9,7 +9,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from first_rows import render as render_first_rows
-from custom_fast import annual_13, build_full_period
+from custom_fast import annual_13, build_full_period, build_outing_year
 from outdoor_data import build_outdoor_data
 from ranking_guide import city_comparisons, render_guide
 from i18n import CITY_CATALOG_EDITION, LOCALES, build_city_catalogs, fallback_chain, page_label, page_text, render_template, runtime_messages
@@ -71,11 +71,14 @@ def bundles(places):
                                ["const annualCsv=" + json_text(read(file)),
                                 "const editionLanguages=" + json_text(editions), script("site")])
     build_full_period()
+    build_outing_year()
+    curves = json_text(annual_13()) + "\n"
+    (SITE / "custom-data/annual13.json").write_text(curves, encoding="utf-8", newline="\n")
+    sources["annual13"] = "site/custom-data/annual13.json?v=" + hashlib.sha256(curves.encode()).hexdigest()[:12]
     sources["city"] = bundle("city-detail", [
         "const cityComparison=" + json_text(city_comparisons()), script("city-detail")])
     sources["custom"] = bundle("custom", [
         "const annualCsv=" + json_text(read("data/ranking.csv")),
-        "const annual13=" + json_text(annual_13()),
         script("outdoor-custom"), script("custom")])
     sources["outdoor"] = bundle("outdoor", [
         "const outdoorDataVersion=" + json_text(build_outdoor_data()), script("outdoor")])
@@ -333,6 +336,10 @@ def build(source, page, lang, places, assets):
         doc.body.append(BeautifulSoup(bar, "html.parser").aside)
     if page == "outdoor" or page in DEFAULT_SLICES:
         doc.select_one("#summary")["aria-busy"] = "true"
+    if page == "custom":
+        # Start the selected counts while the rest of the document is in flight.
+        doc.html["data-annual13"] = assets["annual13"]
+        head_script(doc, read("site/custom-preload.js"))
     style = doc.new_tag("style")
     style.string = "\n".join(read("site/"+name+".css") for name in styles)
     doc.head.append(style)
@@ -345,34 +352,24 @@ def build(source, page, lang, places, assets):
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]
         head_script(doc, 'if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href='+json_text(url)+';document.head.append(p); }')
-    if page == "custom":
-        # Preload only unambiguous links. Legacy or off-grid inputs are resolved in custom.js.
-        base = json_text(prefix + "site/custom-data/outdoor-v1/")
-        head_script(doc, """{
-          const q = new URLSearchParams(location.search);
-          if (/^[0-7]$/.test(q.get("environment"))) {
-            const names = ["cells.json"];
-            const lo = Number(q.get("low") ?? (q.has("high") ? 9 : 13)), hi = Number(q.get("high") ?? 26);
-            if (q.get("unit") !== "F" && lo >= 6 && lo <= 22 && hi >= 18 && hi <= 30 &&
-                hi-lo >= 3 && Number.isInteger(lo*2) && Number.isInteger(hi*2)) {
-              if (lo !== 13 || hi !== 26 || /^[234]$/.test(q.get("duration"))) {
-                names.push("windows/calendar.zbin", "windows/"+Math.floor(lo)+"-"+Math.floor(hi)+".zbin");
-              } else if ((q.get("years")||"2006-2025")==="2006-2025") names.push("opportunities-2006-2025.zbin");
-            }
-            for (const name of names) {
-              const p=document.createElement("link");
-              p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href=""" + base + """+name;
-              document.head.append(p);
-            }
-          }
-        }""")
     if page == "outdoor":
         labels = {key.removeprefix("out.field."): value[lang] for key, value in page_text().items()
                   if key.startswith("out.field.")}
         head_script(doc, json_text(labels), type="application/json", id="outdoor-labels")
     head_script(doc, json_text(messages), type="application/json", id="locale-messages")
-    for name in (["method"] if page=="method" else ["shared",page]):
-        doc.head.append(doc.new_tag("script", src=prefix+assets[name], defer=""))
+    if page == "custom":
+        # The Custom calculator needs both scripts before it can show a shared
+        # selection. Ship them in this response, after the DOM they reference.
+        for name in ("shared", "custom"):
+            code = read(assets[name].split("?")[0])
+            if re.search(r"</script|<!--", code, re.I):
+                raise ValueError(f"Unsafe inline script content in {name}")
+            tag = doc.new_tag("script")
+            tag.string = code
+            doc.body.append(tag)
+    else:
+        for name in (["method"] if page=="method" else ["shared",page]):
+            doc.head.append(doc.new_tag("script", src=prefix+assets[name], defer=""))
     doc.head.append(BeautifulSoup(metadata(page, lang, title, description,messages), "html.parser"))
     return re.sub(r"\n{3,}", "\n\n", str(doc)).strip() + "\n"
 
