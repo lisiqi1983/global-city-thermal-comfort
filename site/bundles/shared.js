@@ -127,7 +127,7 @@ function updateLanguageLinks() {
         target.searchParams.set("profile", "comfort-travel");
       }
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "display", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
+        for (const k of ["unit", "display", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment", "duration"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;
@@ -616,7 +616,8 @@ const rankingGraphic = (() => {
       label(edge,fy+39,ruleText,18,colors.ink,450);
       label(edge,fy+63,credit,17,colors.muted);
     }
-    label(end,compact?fy+63:fy+139,tr("chart.data")+" v"+editions[kind]+"  /  "+tr("chart.art")+" "+panel.dataset.artEdition,
+    const dataEdition = outdoor ? "1.7.0" : editions[kind];
+    label(end,compact?fy+63:fy+139,tr("chart.data")+" v"+dataEdition+"  /  "+tr("chart.art")+" "+panel.dataset.artEdition,
       compact?17:21,colors.muted,500,"right");
     canvas.setAttribute("aria-label",info.title+" · "+info.period+" · "+sample+" · "+listing+(outdoor?" · "+band:""));
   }

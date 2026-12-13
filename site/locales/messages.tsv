@@ -164,9 +164,9 @@ custom.yearsEarly10	2006–2015 (first 10 yr)	2006–2015 (primeros 10 años)	20
 custom.yearsNote	Five-year spans reflect recent warming and short-term cycles such as El Niño; 2006–2025 remains the main climate baseline.	Los períodos de cinco años reflejan el calentamiento reciente y ciclos cortos como El Niño; 2006–2025 sigue siendo la referencia climática.	五年时段更能看出近期变暖趋势，但也更容易受厄尔尼诺等短期波动影响；2006–2025 年仍为基准气候口径。
 custom.mode	Ranking method	Método de clasificación	排名方式
 custom.thermalMode	Thermal comfort	Confort térmico	体感舒适
-custom.thermalHint	Temperature · Cold and heat weights	Temperatura y penalizaciones	舒适温度 · 冷热权重
+custom.thermalHint	Hourly comfort	Confort por hora	逐小时冷热感受
 custom.outdoorMode	Outdoor opportunities	Oportunidades de salir	出门机会
-custom.outdoorHint	Rain · Air quality · Elevation	Lluvia · Aire · Altitud	降雨 · 空气质量 · 海拔
+custom.outdoorHint	Travel · Relocation	Viajes · Mudanza	旅游 · 迁居
 custom.thermalTable	Thermal comfort ranking	Clasificación de confort térmico	体感舒适榜
 custom.outdoorTitle	Outdoor opportunity ranking	Clasificación de oportunidades de salir	出门机会榜
 custom.outdoorHeadline	Days with time for a comfortable outing	Días con tiempo para una salida agradable	有多少天能舒适地出门
@@ -178,12 +178,30 @@ custom.rain	Rain	Lluvia	降雨
 custom.air	Air quality	Aire	空气质量
 custom.altitude	Elevation	Altitud	海拔
 custom.baseOnly	Temperature only	Solo temperatura	仅看体感温度
-custom.envBasis	The base score measures how often 13–26°C UTCI lasts for 2, 3 or 4 hours in a row.	La base mide con qué frecuencia hay 2, 3 o 4 horas seguidas con un UTCI de 13–26 °C.	按体感温度连续 2、3、4 小时保持在 13–26°C 的天数占比评分。
-custom.envMethod	How the score works	Cómo se calcula la puntuación	出门机会分怎么算？
-custom.envFactors	Base is the mean share of days with a qualifying 2-, 3- or 4-hour period. Each selected factor shows its change in points. A dash means it was excluded.	La base es la media de los porcentajes de días con intervalos aptos de 2, 3 y 4 horas. Cada factor muestra el cambio en puntos. Una raya indica que se excluyó.	基础分取连续 2、3、4 小时分别达标的天数百分比的平均值。依次计入所选因素，正负数表示每一步的分数变化，横线表示未计入。
-custom.envFormula	Rain allows brief light showers. With air quality selected, 2020–2024 PM₂.₅ contributes 20% and outings 80%. Elevation multiplies each grid score by F, or F² when air quality is included.	Se admiten chubascos leves y breves. Si incluyes el aire, las PM₂.₅ de 2020–2024 pesan un 20 % y las salidas un 80 %. La altitud multiplica cada celda por F, o por F² si incluyes el aire.	降雨允许短时小雨。勾选空气质量后，出门机会占 80%，2020–2024 年 PM₂.₅ 得分占 20%。勾选海拔后，每个网格的得分乘以 F，同时计入空气质量时乘以 F²。
+custom.envBasis	Each hour of your outing must fall within your chosen UTCI range. Cold and heat weights apply only to the hourly ranking.	Cada hora de la salida debe estar dentro del intervalo UTCI elegido. Los pesos del frío y del calor solo se usan en la clasificación por horas.	出门时段内每小时的体感温度都要在所选范围内。冷热扣分曲线和权重只用于逐小时体感榜。
+custom.examples	Preference presets	Preferencias	偏好示例
+custom.thermalEvidence	9–26°C is the UTCI no thermal stress category. Dr. Li’s 13°C lower limit and both point scales are project choices.	9–26 °C es la categoría UTCI sin estrés térmico. El límite de 13 °C del Dr. Li y las dos escalas de puntos son decisiones del proyecto.	UTCI 将 9–26°C 归为无热应激区间。李博士版把下限调至 13°C。这个调整和两套扣分曲线都是本站设计。
+custom.utciSource	UTCI categories	Categorías UTCI	UTCI 分级依据
+custom.studyRain	Tourists’ rain preferences in Athens	Encuesta sobre lluvia en Atenas	雅典游客降雨偏好调查
+custom.studyMethod	Methods and sources	Método y fuentes	完整算法与文献
+custom.afterRain	Rain-adjusted outings	Salidas con ajuste por lluvia	计入降雨后的机会分
+custom.blend	80% × {base} + 20% × air	80 % × {base} + 20 % × aire	80% × {base} + 20% × 空气分
+custom.profile	Start with	Partir de	选择场景
+custom.travel	Travel	Viaje	旅游
+custom.move	Relocation	Mudanza	迁居
+custom.duration	Time outdoors	Duración	连续出门时间
+custom.meanHours	Mean of 2, 3 and 4 h	Media de 2, 3 y 4 h	综合 · 2、3、4 小时等权
+custom.hours	{n} hours	{n} horas	{n} 小时
+custom.rounded	Outing limits use the nearest available 0.5 °C steps.	Los límites para las salidas se ajustan al intervalo disponible más cercano de 0,5 °C.	出门温区按 0.5°C 一档，已调整到最接近的可选范围。
+custom.restore	Restore {profile} settings	Restablecer {profile}	恢复{profile}参考榜
+custom.reference	Reference ranking	Clasificación de referencia	参考榜单
+custom.personal	My preferences	Mis preferencias	我的偏好
+custom.envEvidence	13–26°C, the outing durations, rain limits, 80/20 split and elevation adjustment are project choices. Relocation describes environmental preferences only.	El intervalo 13–26 °C, las duraciones, los límites de lluvia, el reparto 80/20 y el ajuste por altitud son decisiones del proyecto. La mudanza solo refleja preferencias ambientales.	13–26°C、各时长等权、阵雨阈值、80/20 权重和海拔系数都是本站的参考设定。迁居只评价气候和环境偏好。
+custom.envMethod	How the score works	Cómo se calcula	计算方法与依据
+custom.envFactors	The base score is the percentage of days with a suitable period. The combined option averages the percentages for 2, 3 and 4 hours. Each factor shows its change in points.	La base es el porcentaje de días con al menos una salida posible. La opción combinada promedia los porcentajes para 2, 3 y 4 horas. Cada factor muestra cuánto cambia la puntuación.	基础分是能找到达标时段的天数百分比。综合选项取 2、3、4 小时三种占比的平均值。各因素显示计入后分数的变化。
+custom.envFormula	Rain allows brief showers. Every hour must have less than 0.5 mm, at least half must have less than 0.1 mm and no two wet hours may be consecutive. Air uses 2020–2024 PM₂.₅ for all weather periods. Elevation multiplies each grid score by F for travel, or F² with air included, following the relocation profile.	Con lluvia, cada hora debe tener menos de 0,5 mm y al menos la mitad, menos de 0,1 mm. No puede haber dos horas húmedas seguidas. El aire usa PM₂.₅ de 2020–2024 para todos los períodos. La altitud multiplica cada celda por F para viajes y por F² si incluyes el aire, como en el perfil de mudanza.	勾选降雨后允许短时阵雨。每小时雨量须小于 0.5 毫米，至少一半小时小于 0.1 毫米，且不能连续两小时达到 0.1 毫米。空气质量固定采用 2020–2024 年的 PM₂.₅。海拔先在各网格乘以系数 F，再按人口汇总。计入空气质量后沿用迁居设定，海拔影响加重为 F²。
 custom.envQuestion	How is the base calculated?	¿Cómo se calcula la base?	基础分怎么算？
-custom.envExample	Between 07:00 and 22:00 local time, each duration counts at most once a day. If 90%, 75% and 60% of days qualify, the base score is 75.	Entre las 07:00 y las 22:00, cada duración cuenta como máximo una vez al día. Si el 90 %, el 75 % y el 60 % de los días cumplen cada duración, la base es de 75 puntos.	在当地 07:00–22:00 内，每种时长每天最多计一次。例如，90% 的天能找到 2 小时，75% 能找到 3 小时，60% 能找到 4 小时，基础分就是 75 分。
+custom.envExample	From 07:00 to 22:00 local time, count each duration at most once per day. If 90%, 75% and 60% of days qualify, the mean scores 75 and the four-hour option scores 60.	De 07:00 a 22:00 locales, cada duración cuenta una vez al día como máximo. Si cumplen el 90 %, el 75 % y el 60 % de los días, la media da 75 puntos y la opción de cuatro horas da 60.	在当地 07:00–22:00 内，每种时长每天最多计一次。如果 2、3、4 小时分别有 90%、75%、60% 的天数达标，综合得 75 分，单选 4 小时得 60 分。
 custom.envChanges	How do factors affect the score?	¿Cómo influyen los factores?	各因素如何影响得分？
 custom.envCount	{n} of {total} urban areas have sufficient coverage	{n} de {total} áreas urbanas tienen cobertura suficiente	{total} 个参评城区中有 {n} 个满足数据覆盖要求
 custom.envLoading	Calculating outdoor opportunities…	Calculando las oportunidades de salir…	正在计算出门机会…

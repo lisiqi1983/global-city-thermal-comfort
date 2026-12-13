@@ -127,10 +127,9 @@ def window_counts(utci, rain, valid, sun, wet_duration, cold9_duration, cold13_d
     return out
 
 
-def local_counts(utci, rain, valid, point, zone):
-    ix, frac, sin_dec, cos_dec, hour_angle = local_slots(zone)
-    latitude, longitude = np.deg2rad(point)
-    sun = (np.sin(latitude) * sin_dec + np.cos(latitude) * cos_dec * np.cos(hour_angle + longitude)) > 0
+def local_weather(utci, rain, valid, zone):
+    """Shared civil-hour overlap rule for reference and custom outing windows."""
+    ix, frac, *_ = local_slots(zone)
     def exposure(raw):
         first = raw[ix]
         if frac is None:
@@ -138,8 +137,16 @@ def local_counts(utci, rain, valid, point, zone):
         # A zero overlap must not propagate NaN from an unrelated second bin.
         return np.where(frac == 0, first, (1-frac)*first + frac*raw[ix+1])
     v = valid[ix] if frac is None else valid[ix] & ((frac == 0) | valid[ix+1])
+    return exposure(utci), exposure(rain), v, exposure
+
+
+def local_counts(utci, rain, valid, point, zone):
+    ix, _, sin_dec, cos_dec, hour_angle = local_slots(zone)
+    latitude, longitude = np.deg2rad(point)
+    sun = (np.sin(latitude) * sin_dec + np.cos(latitude) * cos_dec * np.cos(hour_angle + longitude)) > 0
+    u, r, v, exposure = local_weather(utci, rain, valid, zone)
     wet = rain >= 0.1 - EPS
-    return window_counts(exposure(utci), exposure(rain), v, sun.reshape(ix.shape),
+    return window_counts(u, r, v, sun.reshape(ix.shape),
                          exposure(wet).sum(axis=1), exposure(valid & wet & (utci < 9)).sum(axis=1),
                          exposure(valid & wet & (utci < 13)).sum(axis=1))
 

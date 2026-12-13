@@ -452,11 +452,40 @@ body[data-annual-method="custom"] .intro .lead {margin-top:8px;font-size:.93rem;
 .custom-mobile-toggle small {color:#435f54;font-size:.83rem;font-weight:500;line-height:1.4;text-align:start}
 .custom-mobile-toggle::after {content:"＋";margin-left:auto;font-size:1rem}
 .custom-panel.mobile-expanded .custom-mobile-toggle::after {content:"−"}
-.custom-panel:not(.mobile-expanded) :is(.custom-spectrum,.custom-months,.custom-footer-row),
+.custom-panel:not(.mobile-expanded) :is(.custom-months,.custom-footer-row),
 #rankings:not(.is-outdoor) .custom-panel:not(.mobile-expanded) .custom-grid {display:none}
-#rankings.is-outdoor .custom-mobile-toggle {padding-top:0;border:0}
-#rankings.is-outdoor .custom-panel:not(.mobile-expanded) .custom-grid {grid-template-columns:1fr}
-#rankings.is-outdoor .custom-panel:not(.mobile-expanded) .environment-controls {gap:8px}
+#rankings.is-outdoor .custom-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+#rankings.is-outdoor .custom-months {grid-column:1/-1;border-inline-start:none;padding-inline-start:0}
+#rankings.is-outdoor .custom-mobile-toggle {padding:0;border:0}
+#rankings.is-outdoor .custom-top {border-bottom:1px solid #d5ddd0;padding-bottom:9px}
+#rankings.is-outdoor .outing-profiles {display:flex}
+.preference-label {border-inline-start:1px solid #bbcbb9;padding-inline-start:11px;margin-inline-start:5px}
+.outing-duration {margin-top:5px}
+.outing-duration select {width:100%;min-width:0}
+.outing-summary {display:flex;align-items:center;justify-content:space-between;gap:3px 10px;flex-wrap:wrap;font-size:.83rem;color:var(--pine)}
+.outing-summary .custom-reset-btn {margin:0;padding:2px 0}
+.outing-note {font-size:.78rem;color:var(--muted)}
+.outing-formula {font-size:.82rem;color:#445f54;font-variant-numeric:tabular-nums}
+#rankings.is-outdoor .environment-controls {gap:9px}
+@media(min-width:861px) {
+  #rankings.is-outdoor .environment-controls {border-inline-start:1px solid #d5ddd0;padding-inline-start:22px}
+  #rankings.is-outdoor .custom-months {grid-template-columns:1fr 1fr;align-items:end;gap:9px 24px;padding-bottom:12px;border-bottom:1px solid #d5ddd0}
+  #rankings.is-outdoor .custom-years-row select {height:40px}
+  #rankings.is-outdoor .custom-month-strip {align-self:center}
+  #rankings.is-outdoor .custom-quick-months {grid-column:2}
+}
+@media(max-width:860px) {
+  #rankings.is-outdoor .custom-grid {grid-template-columns:minmax(0,1fr)}
+  .outing-profiles .custom-group-label {display:none}
+  .outing-profiles button {min-height:36px;padding-inline:8px}
+}
+@media(max-width:400px) {
+  #rankings.is-outdoor .custom-unit button {padding-inline:7px}
+  .outing-profiles button {font-size:.76rem;padding-inline:5px}
+}
+@media(max-width:375px) {
+  .custom-years-row {grid-template-columns:minmax(0,1fr);gap:3px}
+}
 #custom-filtered-csv[hidden] {display:none}
 #custom-filtered-csv:not(:disabled) {background:var(--pine);color:white}
 #custom-filtered-csv:not(:disabled):hover {background:var(--green)}

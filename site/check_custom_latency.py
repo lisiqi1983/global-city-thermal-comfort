@@ -255,6 +255,42 @@ def check_shared_link(page, home):
     expect(page.locator(ROWS)).to_have_attribute("data-city-id", "310000")
 
 
+def check_personal_link(page, home):
+    requests = []
+    page.on("request", lambda req: requests.append(urlsplit(req.url).path.split("/")[-1]))
+    page.goto(home + "custom/?environment=7&low=22&high=30")
+    ready(page)
+    assert sorted(s for s in requests if s.endswith(".zbin")) == ["22-30.zbin", "calendar.zbin"], requests
+    pending = pause(page, "21-30.zbin")
+    page.locator("#custom-low").fill("21")
+    pending_years(page)
+    page.locator("#custom-low").fill("22")
+    ready(page)
+    route = pending.pop()
+    if not route.request.failure:
+        route.continue_()
+        response = route.request.response()
+        if response is not None:
+            response.finished()
+    page.locator("#custom-duration").select_option("4")
+    ready(page)
+    assert requests.count("22-30.zbin") == requests.count("calendar.zbin") == 1
+    export_outdoor(page, 7, band=(22, 30), duration=4)
+    page.locator("#custom-reference").click()
+    ready(page)
+    page.locator(THERMAL).click()
+    ready(page)
+    page.locator("#custom-hw").evaluate("""el => {
+        el.value = '1.5'
+        el.dispatchEvent(new Event('input'))
+    }""")
+    ready(page)
+    page.locator(OUTDOOR).click()
+    ready(page)
+    expect(page.locator("#custom-low")).to_have_value("13")
+    expect(page.locator("#custom-high")).to_have_value("26")
+
+
 def check(browser, base):
     errors = []
     page = browser.new_page()
@@ -263,6 +299,7 @@ def check(browser, base):
     check_export_scope(page, base)
     check_switch(page, base)
     check_shared_link(page, base + "zh-hans/")
+    check_personal_link(page, base)
     page.close()
     for lang, config in LOCALES.items():
         width = 390 if lang == "zh-Hans" else 320

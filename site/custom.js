@@ -63,6 +63,11 @@ const state = {
   ready: false,
   outdoor: false,
   envMask: 5,
+  duration: 0,
+  thermalBand: null,
+  outingBand: null,
+  rounded: false,
+  dragTimer: 0,
   loadSeq: 0,
   poolCache: new Map(),
   params: { ...DEFAULTS },
@@ -286,6 +291,34 @@ function bandBoundsC(p = state.params) {
   return p.unit === "F"
     ? { loC: fToC(p.low), hiC: fToC(p.high) }
     : { loC: p.low, hiC: p.high };
+}
+
+function savedBand() {
+  const {unit, low, high} = state.params;
+  return {unit, low, high};
+}
+
+// Keep custom links and thermal settings intact. Outing thresholds have a
+// half-degree grid in Celsius, even when the readout is in Fahrenheit.
+function setOutingBand(source) {
+  const {loC, hiC} = bandBoundsC(source);
+  const high = clamp(Math.round(hiC*2)/2, C_BOUNDS.minH, C_BOUNDS.maxH);
+  const low = clamp(Math.round(loC*2)/2, C_BOUNDS.minL, Math.min(high-3, C_BOUNDS.maxL));
+  state.rounded = low !== loC || high !== hiC;
+  Object.assign(state.params, {unit:"C", low, high});
+}
+
+function switchCustomMode(outdoor) {
+  if (outdoor) {
+    state.thermalBand = savedBand();
+    const {loC, hiC} = bandBoundsC();
+    setOutingBand(state.outingBand || (loC === 9 && hiC === 26 ? PRESETS.li13 : state.params));
+  } else {
+    state.outingBand = savedBand();
+    Object.assign(state.params, state.thermalBand);
+  }
+  state.outdoor = outdoor;
+  onParamsChanged();
 }
 
 function bandBoundsF(p = state.params) {
@@ -538,7 +571,9 @@ function sanitizeParams(raw) {
 function loadLocation() {
   const qs = new URLSearchParams(location.search);
   state.outdoor = /^[0-7]$/.test(qs.get("environment") ?? "");
-  if (state.outdoor) state.envMask = Number(qs.get("environment"));
+  state.envMask = state.outdoor ? Number(qs.get("environment")) : 5;
+  state.duration = state.outdoor && /^[234]$/.test(qs.get("duration") ?? "") ? Number(qs.get("duration")) : 0;
+  state.thermalBand = state.outingBand = null;
   const code = qs.get("country") || "";
   byId("country").value = state.countries.has(code) ? code : "";
   byId("search").value = qs.get("q") || "";
@@ -555,6 +590,12 @@ function loadLocation() {
     hw: numParam(qs, "hw", 1),
     years: qs.get("years") ?? DEFAULTS.years,
   });
+  if (state.outdoor) {
+    state.thermalBand = savedBand();
+    setOutingBand(qs.has("low") || qs.has("high") ? state.params : PRESETS.li13);
+  } else if (qs.has("low") || qs.has("high")) {
+    state.outingBand = savedBand();
+  }
 }
 
 function saveLocation(immediate = false) {
@@ -564,9 +605,10 @@ function saveLocation(immediate = false) {
     const p = state.params;
     const entries = [
       ["environment", state.outdoor ? String(state.envMask) : ""],
+      ["duration", state.outdoor && state.duration ? String(state.duration) : ""],
       ["unit", p.unit !== DEFAULTS.unit ? p.unit : ""],
       ["display", p.displayUnit !== p.unit ? p.displayUnit : ""],
-      ["low", (p.unit !== "C" || p.low !== DEFAULTS.low) ? String(p.low) : ""],
+      ["low", (p.unit !== "C" || p.low !== (state.outdoor ? 13 : DEFAULTS.low) || (state.outdoor && p.high !== 26)) ? String(p.low) : ""],
       ["high", (p.unit !== "C" || p.high !== DEFAULTS.high) ? String(p.high) : ""],
       ["start", p.start !== DEFAULTS.start || p.end !== DEFAULTS.end ? String(p.start) : ""],
       ["end", p.start !== DEFAULTS.start || p.end !== DEFAULTS.end ? String(p.end) : ""],
@@ -765,8 +807,7 @@ function buildControls() {
     button.onclick = () => {
       const outdoor = name === "outdoor";
       if (state.outdoor === outdoor) return;
-      state.outdoor = outdoor;
-      onParamsChanged();
+      switchCustomMode(outdoor);
     };
     return button;
   });
@@ -799,7 +840,7 @@ function buildControls() {
   const presets = add(top, "div", undefined, "custom-presets");
   presets.setAttribute("role", "group");
   presets.setAttribute("aria-label", tr("custom.presets"));
-  add(presets, "span", tr("custom.presets"), "custom-group-label");
+  add(presets, "span", tr("custom.reference"), "custom-group-label");
   const presetDefs = [
     ["standard", "custom.presetStandard", "custom.presetStandardF"],
     ["li13", "custom.presetLi13", "custom.presetLi13F"],
@@ -814,17 +855,36 @@ function buildControls() {
   const modified = new Option(tr("custom.modified"), "");
   modified.disabled = true;
   presetPicker.add(modified);
+  const bases = add(presetPicker, "optgroup");
+  bases.label = tr("custom.reference");
+  const preferences = add(presetPicker, "optgroup");
+  preferences.label = tr("custom.examples");
   presetPicker.onchange = () => applyPreset(presetPicker.value);
   for (const [id, msgC, msgF] of presetDefs) {
+    if (id === "warm") add(presets, "span", tr("custom.examples"), "custom-group-label preference-label");
     const btn = add(presets, "button", tr(msgC));
     btn.type = "button";
     btn.dataset.preset = id;
     btn.onclick = () => applyPreset(id);
     const option = new Option(tr(msgC), id);
-    presetPicker.add(option);
+    (id === "standard" || id === "li13" ? bases : preferences).append(option);
     presetButtons.set(id, { btn, msgC, msgF, option });
   }
 
+  const profiles = add(top, "div", undefined, "custom-presets outing-profiles");
+  profiles.setAttribute("role", "group");
+  profiles.setAttribute("aria-label", tr("custom.profile"));
+  add(profiles, "span", tr("custom.profile"), "custom-group-label");
+  const profileButtons = [5, 7].map(mask => {
+    const button = add(profiles, "button", tr(mask === 5 ? "custom.travel" : "custom.move"));
+    button.type = "button";
+    button.dataset.outdoorProfile = String(mask);
+    button.onclick = () => {
+      state.envMask = mask;
+      onParamsChanged();
+    };
+    return button;
+  });
   const unitBox = add(top, "div", undefined, "custom-unit");
   unitBox.setAttribute("role", "group");
   unitBox.setAttribute("aria-label", tr("custom.unit"));
@@ -866,9 +926,30 @@ function buildControls() {
 
   const barCaption = add(spectrum, "div", undefined, "custom-band-caption");
   const bandReadout = add(barCaption, "span", "");
+  const durationLabel = add(spectrum, "label", tr("custom.duration"), "custom-years-row outing-duration");
+  const duration = add(durationLabel, "select");
+  duration.id = "custom-duration";
+  duration.add(new Option(tr("custom.meanHours"), "0"));
+  for (const n of [2, 3, 4]) duration.add(new Option(tr("custom.hours", {n}), String(n)));
+  duration.onchange = () => {
+    state.duration = Number(duration.value);
+    onParamsChanged();
+  };
+  const rounding = add(spectrum, "small", tr("custom.rounded"), "outing-note");
   const environment = add(grid, "div", undefined, "environment-controls");
   environment.id = "custom-environment";
-  add(environment, "p", tr("custom.envBasis"), "env-basis");
+  const statusLine = add(environment, "div", undefined, "outing-summary");
+  const current = add(statusLine, "strong");
+  const reference = add(statusLine, "button", "", "custom-reset-btn");
+  reference.type = "button";
+  reference.id = "custom-reference";
+  reference.onclick = () => {
+    state.envMask = state.envMask & 2 ? 7 : 5;
+    state.duration = 0;
+    setOutingBand(PRESETS.li13);
+    Object.assign(state.params, {start:1, end:12, years:DEFAULTS.years});
+    onParamsChanged();
+  };
   const choices = add(environment, "fieldset");
   add(choices, "legend", tr("custom.outdoorHint"), "sr");
   const checks = Object.entries(outdoorBits).map(([key, bit]) => {
@@ -884,10 +965,17 @@ function buildControls() {
     };
     return box;
   });
+  const formula = add(environment, "div", undefined, "outing-formula");
   const explain = add(environment, "details", undefined, "env-explain");
   add(explain, "summary", tr("custom.envMethod"));
+  add(explain, "p", tr("custom.envBasis"));
   add(explain, "p", tr("custom.envFactors"));
   add(explain, "p", tr("custom.envFormula"));
+  add(explain, "p", tr("custom.envEvidence"));
+  const citations = add(explain, "p");
+  add(citations, "a", tr("custom.studyRain")).href = "https://doi.org/10.3390/atmos13020282";
+  citations.append(" · ");
+  add(citations, "a", tr("custom.studyMethod")).href = "https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md";
   const statusEl = add(root, "span", "", "custom-status");
   statusEl.id = "custom-status";
   statusEl.setAttribute("role", "status");
@@ -997,6 +1085,8 @@ function buildControls() {
   const utciDetails = add(footer, "details", undefined, "custom-utci-details");
   add(utciDetails, "summary", tr("custom.utciToggle"));
   add(utciDetails, "p", tr("custom.utciNote"));
+  const evidence = add(utciDetails, "p", tr("custom.thermalEvidence") + " ");
+  add(evidence, "a", tr("custom.utciSource")).href = "https://utci.org/resources/utci_poster.pdf";
   add(utciDetails, "p", tr("custom.yearsNote"));
 
   const resetBtn = add(footer, "button", tr("custom.resetDefaults"), "custom-reset-btn");
@@ -1005,6 +1095,7 @@ function buildControls() {
   resetBtn.onclick = () => {
     const prevYears = state.params.years;
     state.params = { ...DEFAULTS, displayUnit: state.params.displayUnit };
+    state.outingBand = null;
     if (prevYears !== DEFAULTS.years) {
       loadAndApplyYears(DEFAULTS.years);
     } else {
@@ -1050,13 +1141,30 @@ function buildControls() {
       renderedMode = outdoor;
       modeButtons.forEach(btn => btn.setAttribute("aria-pressed", String((btn.dataset.customMode === "outdoor") === outdoor)));
       byId("rankings").classList.toggle("is-outdoor", outdoor);
-      top.hidden = spectrum.hidden = footer.hidden = band.hidden = outdoor;
-      environment.hidden = !outdoor;
+      presets.hidden = presetPicker.hidden = footer.hidden = band.hidden = barCaption.hidden = outdoor;
+      environment.hidden = profiles.hidden = durationLabel.hidden = !outdoor;
+      mobileToggle.setAttribute("aria-controls", outdoor ? "custom-dates" : "custom-temperature custom-dates custom-details");
+      if (outdoor) grid.prepend(monthsBox);
+      else grid.append(monthsBox);
       extra.forEach(th => {th.hidden = !outdoor;});
       exposure.replaceChildren(...(outdoor ? [envHeader] : thermalHeader));
       title.textContent = table.caption.textContent = tr(outdoor ? "custom.outdoorTitle" : "custom.thermalTable");
       explanations.forEach((item, index) => {item.textContent = (outdoor ? outdoorText : thermalText)[index];});
       guide.href = outdoor ? "https://github.com/lisiqi1983/global-city-thermal-comfort/blob/main/OUTDOOR_METHODS.md" : thermalLink;
+    }
+    rounding.hidden = !outdoor || !state.rounded;
+    if (outdoor) {
+      const published = (state.envMask === 5 || state.envMask === 7) && p.low === 13 && p.high === 26 &&
+        !state.duration && p.start === 1 && p.end === 12 && p.years === DEFAULTS.years;
+      profileButtons.forEach(btn => btn.setAttribute("aria-pressed", String(Number(btn.dataset.outdoorProfile) === state.envMask)));
+      duration.value = String(state.duration);
+      current.textContent = tr(published ? "custom.reference" : "custom.personal");
+      reference.hidden = published;
+      reference.textContent = tr("custom.restore", {profile:tr(state.envMask & 2 ? "custom.move" : "custom.travel")});
+      const air = state.envMask & 2, elevation = state.envMask & 4;
+      const base = tr(state.envMask & 1 ? "custom.afterRain" : "custom.base");
+      const blend = air ? tr("custom.blend", {base}) : base;
+      formula.textContent = !elevation ? blend : air ? `(${blend}) × F²` : `${blend} × F`;
     }
     for (const box of checks) box.checked = Boolean(state.envMask & Number(box.value));
     // Native slider bounds stay in the units of the input, including old °F links.
@@ -1111,7 +1219,9 @@ function buildControls() {
     const period = p.years.replace("-", "–") + " · " + pText;
     mobileToggle.replaceChildren();
     add(mobileToggle, "span", tr(outdoor ? "custom.dateOptions" : "custom.mobileOptions"));
-    add(mobileToggle, "small", outdoor ? period : [bandPrimary.textContent, ...extraParts, period].join(" · "));
+    const thermalReference = isDefaultParams() || (isAnnual13() && p.slope === "steep");
+    const category = tr(thermalReference ? "custom.reference" : "custom.personal");
+    add(mobileToggle, "small", outdoor ? period : [category, bandPrimary.textContent, ...extraParts, period].join(" · "));
     const heroYears = byId("custom-hero-years");
     if (heroYears) heroYears.textContent = p.years.replace("-", "–");
 
@@ -1152,6 +1262,7 @@ function buildControls() {
   function applyPreset(id) {
     const { displayUnit, years } = state.params;
     state.params = { ...PRESETS[id], displayUnit, years };
+    state.outingBand = savedBand();
     window.dispatchEvent(new CustomEvent("custom:preset", { detail: id }));
     onParamsChanged();
   }
@@ -1169,7 +1280,7 @@ function buildControls() {
     state.params.displayUnit = targetUnit;
     syncUI();
     if (state.ready) {
-      const label = bandDisplayLabel();
+      const label = state.outdoor ? outdoorBandLabel(state.params, state.duration) : bandDisplayLabel();
       for (const row of state.rows) row.target_band_label = label;
       drawTable();
     } else {
@@ -1195,6 +1306,7 @@ function buildControls() {
     state.params = sanitizeParams(state.params);
     lowInput.value = String(state.params.low);
     highInput.value = String(state.params.high);
+    if (!state.outdoor) state.outingBand = savedBand();
     scheduleDragUpdate();
   };
   highInput.oninput = () => {
@@ -1209,9 +1321,14 @@ function buildControls() {
     state.params = sanitizeParams(state.params);
     lowInput.value = String(state.params.low);
     highInput.value = String(state.params.high);
+    if (!state.outdoor) state.outingBand = savedBand();
     scheduleDragUpdate();
   };
   lowInput.onchange = highInput.onchange = () => {
+    if (state.outdoor && state.dragTimer) {
+      onParamsChanged();
+      return;
+    }
     saveLocation(true);
     if (byId("ranking-graphic")?.open) drawTable(undefined, false, false);
   };
@@ -1274,8 +1391,10 @@ async function updateRanking(anchor, drag = false) {
     }
     try {
       if (state.outdoor) {
-        const rows = await loadOutdoorRows(state.baseCities, {...state.params}, state.envMask);
+        const rows = await loadOutdoorRows(state.baseCities, {...state.params}, state.envMask, state.duration);
         if (seq !== state.loadSeq) return;
+        const label = outdoorBandLabel(state.params, state.duration);
+        for (const row of rows) row.target_band_label = label;
         rankCustomRows(rows);
       } else if (!await ensureYearsLoaded(years, seq)) return;
     } catch (error) {
@@ -1312,7 +1431,13 @@ async function updateRanking(anchor, drag = false) {
 function scheduleDragUpdate() {
   state.loadSeq++;
   state.ready = false;
+  if (state.outdoor) state.rounded = false;
   byId("custom-controls")._syncUI();
+  if (state.outdoor) {
+    clearTimeout(state.dragTimer);
+    state.dragTimer = setTimeout(onParamsChanged, 160);
+    return;
+  }
   if (state.rafId) return;
   state.rafId = requestAnimationFrame(() => {
     state.rafId = 0;
@@ -1322,6 +1447,8 @@ function scheduleDragUpdate() {
 }
 
 function onParamsChanged() {
+  clearTimeout(state.dragTimer);
+  state.dragTimer = 0;
   cancelAnimationFrame(state.rafId);
   state.rafId = 0;
   state.page = 1;
@@ -1349,7 +1476,7 @@ function downloadCustomCsv(filtered = false) {
   const cols = state.outdoor ? [
     "rank", "local_rank", "city_id", "city", "country_or_area", "iso3", "province", "climate_area",
     "outdoor_score", ...outdoorFields, "environment", "low_c", "high_c", "start_month", "end_month", "years",
-    "rain_included", "air_weight", "elevation_exponent",
+    "rain_included", "air_weight", "elevation_exponent", "duration_hours",
   ] : [
     "rank", "delta_vs_original", "city_id", "city", "country_or_area", "iso3", "province", "climate_area",
     "comfort_score", "cold_loss", "heat_loss", "neutral_fraction", "cold_fraction", "heat_fraction",
@@ -1364,8 +1491,9 @@ function downloadCustomCsv(filtered = false) {
         r.rank, r.localRank, r.city_id, r.city, r.country_or_area, r.iso3, r.province, r.climate_area,
         r.score.toFixed(6),
         ...outdoorFields.map(key => key === "base" || (env.mask & outdoorBits[key]) ? env[key].toFixed(6) : ""),
-        env.mask, 13, 26, p.start, p.end, p.years, env.mask & 1, env.mask & 2 ? 0.2 : 0,
+        env.mask, loC, hiC, p.start, p.end, p.years, env.mask & 1, env.mask & 2 ? 0.2 : 0,
         env.mask & 4 ? (env.mask & 2 ? 2 : 1) : 0,
+        state.duration || "mean",
       ].map(quote).join(","));
       continue;
     }
@@ -1381,7 +1509,7 @@ function downloadCustomCsv(filtered = false) {
   a.href = url;
   const scope = filtered ? "filtered-" + (rows.length === 1 ? rows[0].city_id : byId("country").value || "search") : "all";
   const method = state.outdoor
-    ? `opportunities-env${state.envMask}`
+    ? `opportunities-${loC}-${hiC}C-${state.duration || "mean"}-env${state.envMask}`
     : `comfort-${p.low}-${p.high}${p.unit}-${p.slope}-cw${p.cw}-hw${p.hw}`;
   a.download = `custom-${method}-${p.years}-m${p.start}-${p.end}-${scope}-${rows.length}.csv`;
   a.click();
@@ -1454,6 +1582,8 @@ async function start() {
     return updateRanking(/^#city-(\d+)$/.exec(location.hash)?.[1]);
   }
   window.addEventListener("popstate", () => {
+    clearTimeout(state.dragTimer);
+    state.dragTimer = 0;
     cancelAnimationFrame(state.rafId);
     state.rafId = 0;
     loadLocation();
