@@ -34,22 +34,68 @@ const loadOutdoorRows = (() => {
     }
     return cache.get(name);
   }
+  // Small annual bands and larger month tiles share a bounded, recency-ordered cache.
+  const annualFiles = new Set();
+  function remember(keys, name, limit) {
+    keys.delete(name);
+    keys.add(name);
+    if (keys.size > limit) {
+      const oldest = keys.values().next().value;
+      keys.delete(oldest);
+      cache.delete(oldest);
+    }
+  }
+  async function unpack(response) {
+    return new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  }
+  function yearFile(name, magic, a, b, columns, Type) {
+    return file(name, async response => {
+      const raw = await unpack(response);
+      const view = new DataView(raw);
+      const count = view.getUint32(8, true);
+      if (String.fromCharCode(...new Uint8Array(raw, 0, 4)) !== magic ||
+          view.getUint16(4, true) !== a || view.getUint16(6, true) !== b ||
+          !count || view.getUint32(12, true) !== columns ||
+          raw.byteLength !== 16 + count * columns * Type.BYTES_PER_ELEMENT) {
+        throw new Error("Invalid annual outing data");
+      }
+      return {count, values:new Type(raw, 16)};
+    });
+  }
+  // Whole-period links need only six exact counts per grid. Retain all three
+  // durations and both rain rules so subsequent changes cost no extra fetch.
+  async function fullYear(lo, hi, duration) {
+    const name = `annual/${2*lo}-${2*hi}.zbin`;
+    remember(annualFiles, name, 12);
+    const [grid, band] = await Promise.all([
+      yearFile("annual/grid.zbin", "GRD1", 1, 7305, 9, Float64Array),
+      yearFile(name, "ANN1", 2*lo, 2*hi, 6, Uint16Array),
+    ]);
+    const {count, values} = band;
+    if (grid.count !== count) throw new Error("Mismatched outing grids");
+    grid.cells ??= Array.from({length:count}, (_, i) =>
+      Array.from({length:8}, (_, col) => grid.values[col*count+i]));
+    const result = new Uint16Array(count * 4);
+    const first = duration ? duration-2 : 0;
+    const last = duration ? first : 2;
+    for (let i=0, j=0; i<count; i++, j+=4) {
+      result[j] = 7305;
+      result[j+1] = grid.values[8*count+i];
+      for (let d=first; d<=last; d++) {
+        result[j+2] += values[d*count+i];
+        result[j+3] += values[(d+3)*count+i];
+      }
+    }
+    return {cells:grid.cells, blocks:[{values:result}], stride:1, months:[0]};
+  }
   // Lower and upper thresholds come in pairs (whole and half degrees).
   // A tile contains the four five-year blocks, all durations and both rain rules.
   function windows(lo, hi) {
     const calendar = !lo;
     const name = "windows/" + (calendar ? "calendar" : lo + "-" + hi) + ".zbin";
-    if (!calendar) {
-      tiles.delete(name);
-      tiles.add(name);
-      if (tiles.size > 4) {
-        const oldest = tiles.values().next().value;
-        tiles.delete(oldest);
-        cache.delete(oldest);
-      }
-    }
+    if (!calendar) remember(tiles, name, 4);
     return file(name, async response => {
-      const raw = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      const raw = await unpack(response);
       const view = new DataView(raw);
       const count = view.getUint32(8, true), size = count * 48;
       const width = hi === 30 ? 1 : 2;
@@ -95,7 +141,7 @@ const loadOutdoorRows = (() => {
   }
   async function readBlock(start, end = start+4) {
     return file(`opportunities-${start}-${end}.zbin`, async response => {
-      const raw = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      const raw = await unpack(response);
       const view = new DataView(raw);
       const count = view.getUint32(8, true);
       if (view.getUint32(0) !== 0x4f555431 || view.getUint16(4, true) !== 1 ||
@@ -112,12 +158,12 @@ const loadOutdoorRows = (() => {
     city[key] = next;
   }
 
-  return async function load(cities, p, mask, duration) {
-    const rain = mask & 1, air = mask & 2, elevation = mask & 4;
-    const byCity = new Map(cities.map(city => [Number(city.city_id), city]));
+  async function periodData(p, loC, hiC, duration) {
+    if (p.years === "2006-2025" && p.start === 1 && p.end === 12) {
+      return fullYear(loC, hiC, duration);
+    }
     const [first, last] = p.years.split("-").map(Number);
     const starts = [2006, 2011, 2016, 2021].filter(year => year >= first && year + 4 <= last);
-    const {loC, hiC} = bandBoundsC(p);
     const reference = loC === 13 && hiC === 26 && !duration;
     const requests = !reference ? [personalBlock(loC, hiC, duration, starts)] :
       starts.length === 4 ? [readBlock(first,last)] : starts.map(year => readBlock(year));
@@ -126,12 +172,20 @@ const loadOutdoorRows = (() => {
         blocks.some(block => block.count !== meta.cells.length)) throw new Error("Invalid outdoor metadata");
     const months = Array.from({length: 12}, (_, i) => i).filter(i =>
       (i + 1 - p.start + 12) % 12 <= (p.end - p.start + 12) % 12);
+    return {cells:meta.cells, blocks, stride:12, months};
+  }
+
+  return async function load(cities, p, mask, duration) {
+    const rain = mask & 1, air = mask & 2, elevation = mask & 4;
+    const {loC, hiC} = bandBoundsC(p);
+    const {cells, blocks, stride, months} = await periodData(p, loC, hiC, duration);
+    const byCity = new Map(cities.map(city => [Number(city.city_id), city]));
     const totals = new Map();
-    meta.cells.forEach(([id, w, wF, wF2, wA, wAF2, noPM, noF], i) => {
+    cells.forEach(([id, w, wF, wF2, wA, wAF2, noPM, noF], i) => {
       let days = 0, complete = 0, hits = 0, thermalHits = 0;
       for (const {values} of blocks) {
         for (const month of months) {
-          const off = (i * 12 + month) * 4;
+          const off = (i * stride + month) * 4;
           days += values[off];
           complete += values[off+1];
           thermalHits += values[off+2];

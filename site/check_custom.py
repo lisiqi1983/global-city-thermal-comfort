@@ -131,6 +131,7 @@ def check(browser, base, screenshot_dir=None):
         page.set_viewport_size({"width": 1280, "height": 900})
         # Check every published Li-13 rank, score, loss and hour share in both display units.
         page.locator('[data-preset="li13"]').click()
+        wait_custom_ready(page)
         assert ranking_snapshot(page) == li13_expected
         assert page.locator("#rows tr").evaluate_all("ns => ns.map(n => n.dataset.cityId)") == li13_top20
         assert page.locator(".rank-delta").count() == 20
@@ -145,6 +146,7 @@ def check(browser, base, screenshot_dir=None):
         picker.select_option("standard")
         assert page.evaluate("() => state.rows.every(r => r.rankDelta === 0)")
         picker.select_option("li13")
+        wait_custom_ready(page)
         assert ranking_snapshot(page) == li13_expected
         check_display_unit(page, "C", li13_expected)
         check_width(page)
@@ -163,6 +165,7 @@ def check(browser, base, screenshot_dir=None):
     expect(page.locator('[data-unit="F"]')).to_have_attribute("aria-pressed", "true")
     assert ranking_snapshot(page) == baseline
     page.locator('[data-preset="li13"]').click()
+    wait_custom_ready(page)
     assert ranking_snapshot(page) == li13_expected
 
     page.goto(base + "custom/?unit=F&low=55.4&high=78.8&slope=steep", wait_until="domcontentloaded")
