@@ -4,11 +4,11 @@ Siqi Li started Global City Thermal Comfort. Residents, translators, journalists
 
 ## Choose a first contribution
 
-| Open task | A contribution we can verify |
+| Join the [research discussion (#29)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/29) | A few possible starting points |
 | --- | --- |
-| [Verify a local city name or government seat (#1)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/1) | Comment with the city ID, the wording used locally, a public source and the affected chart. For mainland China, distinguish the qualifying jurisdiction from its government seat. |
-| [Reproduce Lima's February and June results (#2)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/2) | Sum the valid hours and the hours without thermal stress for each calendar month across twenty years. Show how you obtain 52.1% for February and 94.4% for June. |
-| [Compare the score with the share of hours without thermal stress (#3)](https://github.com/lisiqi1983/global-city-thermal-comfort/issues/3) | Compare all 689 positions. Lisbon ranks 9th by the published score and 17th by hours in the band. Share a reproducible comparison and illustrate what the two measures tell readers. |
+| Ask a question | What would you like to learn about a place before visiting it or moving there? |
+| Challenge a ranking | Where might a city's score give the wrong impression about everyday life outdoors? |
+| Suggest a study | What could residents, visitors and researchers discover together that weather records alone can't tell us? |
 
 A comment on an issue is enough to get started. For a code, data or chart change, fork the repository and open a pull request. Maintainers review proposed changes before merging them. A different activity window or new stress thresholds require recalculation from the [hourly weather archives](METHODS.md#rebuild-from-hourly-archives).
 
