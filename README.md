@@ -4,9 +4,11 @@ Live rankings in [English](https://lisiqi1983.github.io/global-city-thermal-comf
 
 Quito leads the original 9–26°C annual ranking with **99.73 out of 100**, followed by Bogotá (98.69) and Lima (98.44). The study covers 689 urban areas in **128 countries and areas**. It uses hourly weather from **2006 through 2025**, between **07:00 and 22:00 local time**.
 
-**[Compare six rankings for the same city](https://lisiqi1983.github.io/global-city-thermal-comfort/method.html#ranking-guide)** · [Español](https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html#ranking-guide) · [简体中文](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html#ranking-guide)
+**[Compare up to ten cities across six annual rankings](https://lisiqi1983.github.io/global-city-thermal-comfort/method.html#ranking-guide)** · [Español](https://lisiqi1983.github.io/global-city-thermal-comfort/es/method.html#ranking-guide) · [简体中文](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/method.html#ranking-guide)
 
 The guide pairs the two thermal scales with two ways to rate travel and relocation. Outing opportunities count days with usable stretches of weather. Whole-day comfort counts every valid activity hour for heat and cold. Both include rain and elevation for travel and add long-term air quality for relocation. The guide also explains when to choose the monthly, seasonal, night and custom rankings.
+
+**Custom rankings.** Start with the original or Dr. Li’s hourly comfort scale, or choose an outing profile for travel or relocation. Set your own UTCI range, weather period and months. For outings, choose 2, 3 or 4 consecutive hours or give all three durations equal weight. The table identifies personal settings and lets you restore the reference ranking. [Try Singapore at 22–30°C](https://lisiqi1983.github.io/global-city-thermal-comfort/custom/?environment=7&low=22&high=30&q=Singapore) · [Español](https://lisiqi1983.github.io/global-city-thermal-comfort/es/custom/?environment=7&low=22&high=30&q=Singapur) · [简体中文](https://lisiqi1983.github.io/global-city-thermal-comfort/zh-hans/custom/?environment=7&low=22&high=30&q=Singapore) · [Methods](OUTDOOR_METHODS.md#reference-rankings-and-personal-preferences) · [Release notes](https://github.com/lisiqi1983/global-city-thermal-comfort/releases/tag/v1.7.0)
 
 **Dr. Li’s 13°C Outdoor Comfort Ranking** is a second annual daytime view of the same hours and cities. It gives full points at 13–26°C UTCI and the same hourly score at 0°C and 32°C. Quito, Bogotá and Lima keep the first three places. Four cities enter the top ten. Kunming moves from 12th to 15th worldwide and Qujing from 17th to 36th. Open a city on either annual page to see both scores and both sets of ranks.
 
@@ -93,7 +95,7 @@ The check compares all 689 ranks, scores, exposure fractions and coverage values
 
 ## Credit and reuse
 
-Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.5.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.5.0) and the version used. Credit the upstream providers for the inputs you use.
+Suggested citation: **Global City Thermal Comfort contributors (2026). Global City Thermal Comfort: 689 urban areas, 2006–2025, version 1.7.0.** Include the [versioned repository link](https://github.com/lisiqi1983/global-city-thermal-comfort/tree/v1.7.0) and the version used. Credit the upstream providers for the inputs you use.
 
 Original software is available under the [MIT License](LICENSE). Original documentation, rankings and derived statistics are available under [CC BY 4.0](LICENSE-DATA.md) to the extent of the contributors' rights. The [source register](SOURCES.md) identifies third-party inputs, changes and attribution terms.
 

@@ -340,19 +340,26 @@ def build(source, page, lang, places, assets):
         render_first_rows(doc, ROOT / ANNUAL_FILES.get(page, "data/ranking.csv"), lang, places, messages)
         # Never present worldwide default rows as a filtered, paged or data-table result.
         style.string += '\nhtml[data-query] :is(#summary,#rows){visibility:hidden}'
-        keys = ["country","q","page","layout"] + (["environment","low","high","unit","display","start","end","cw","hw","slope","years"] if page == "custom" else [])
+        keys = ["country","q","page","layout"] + (["environment","duration","low","high","unit","display","start","end","cw","hw","slope","years"] if page == "custom" else [])
         head_script(doc, f'if ({json.dumps(keys)}.some(k=>new URLSearchParams(location.search).get(k))) document.documentElement.dataset.query="1";')
     if page in DEFAULT_SLICES:
         url = prefix + "site/rank-data/v1.4.4/" + DEFAULT_SLICES[page]
         head_script(doc, 'if (!location.search) { const p=document.createElement("link");p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href='+json_text(url)+';document.head.append(p); }')
     if page == "custom":
-        # Only preload data for an explicit link to full-period outdoor opportunities.
+        # Preload only unambiguous links. Legacy or off-grid inputs are resolved in custom.js.
         base = json_text(prefix + "site/custom-data/outdoor-v1/")
         head_script(doc, """{
           const q = new URLSearchParams(location.search);
-          if (/^[0-7]$/.test(q.get("environment")) &&
-              (q.get("years")||"2006-2025")==="2006-2025") {
-            for (const name of ["cells.json","opportunities-2006-2025.zbin"]) {
+          if (/^[0-7]$/.test(q.get("environment"))) {
+            const names = ["cells.json"];
+            const lo = Number(q.get("low") ?? (q.has("high") ? 9 : 13)), hi = Number(q.get("high") ?? 26);
+            if (q.get("unit") !== "F" && lo >= 6 && lo <= 22 && hi >= 18 && hi <= 30 &&
+                hi-lo >= 3 && Number.isInteger(lo*2) && Number.isInteger(hi*2)) {
+              if (lo !== 13 || hi !== 26 || /^[234]$/.test(q.get("duration"))) {
+                names.push("windows/calendar.zbin", "windows/"+Math.floor(lo)+"-"+Math.floor(hi)+".zbin");
+              } else if ((q.get("years")||"2006-2025")==="2006-2025") names.push("opportunities-2006-2025.zbin");
+            }
+            for (const name of names) {
               const p=document.createElement("link");
               p.rel="preload";p.as="fetch";p.crossOrigin="anonymous";p.href=""" + base + """+name;
               document.head.append(p);

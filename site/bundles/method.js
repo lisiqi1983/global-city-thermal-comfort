@@ -125,7 +125,7 @@ function updateLanguageLinks() {
         target.searchParams.set("profile", "comfort-travel");
       }
       if (link.dataset.annualSwitch !== "custom") {
-        for (const k of ["unit", "display", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment"]) target.searchParams.delete(k);
+        for (const k of ["unit", "display", "low", "high", "start", "end", "slope", "cw", "hw", "years", "environment", "duration"]) target.searchParams.delete(k);
       }
     }
     target.hash = location.hash;

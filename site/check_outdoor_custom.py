@@ -61,7 +61,7 @@ def check_order(page, records):
     assert actual == [r["city_id"] for r in records], (page.url, actual)
 
 
-def export_outdoor(page, mask, years="2006-2025", start=1, end=12):
+def export_outdoor(page, mask, years="2006-2025", start=1, end=12, *, band=(13, 26), duration=0):
     with page.expect_download() as event:
         page.locator("#custom-csv").click()
     records = rows_from(event.value.path())
@@ -70,7 +70,8 @@ def export_outdoor(page, mask, years="2006-2025", start=1, end=12):
     for row in records:
         assert (int(row["environment"]), row["years"], int(row["start_month"]), int(row["end_month"])) == (
             mask, years, start, end)
-        assert (float(row["low_c"]), float(row["high_c"])) == (13, 26)
+        assert (float(row["low_c"]), float(row["high_c"])) == band
+        assert row["duration_hours"] == (str(duration) if duration else "mean")
         assert int(row["rain_included"]) == (mask & 1)
         assert float(row["air_weight"]) == (0.2 if mask & 2 else 0)
         assert int(row["elevation_exponent"]) == ((2 if mask & 2 else 1) if mask & 4 else 0)
@@ -114,13 +115,15 @@ def check_impacts(page, records):
             assert numbers and abs(float(numbers[-1].replace(",", ".")) - float(raw)) <= .005001, (cid, key, raw, text)
 
 
-def check_detail_and_graphic(page):
+def check_detail_and_graphic(page, band=None):
     """The table, full-data view, city dialog and export must show the same method."""
     parts = page.locator("#rows .env-impacts > div > span").all_text_contents()
     assert len(parts) == 4
     page.locator('#rows .city-link').click()
     dialog = page.locator("dialog[open]")
     expect(dialog.locator(".city-context .city-environment dd")).to_have_text(parts)
+    if band:
+        expect(dialog.locator(".city-context .city-band-label")).to_contain_text(band)
     expect(dialog.locator(".city-context .exposure-bar")).to_have_count(0)
     assert dialog.evaluate("el => el.scrollWidth <= el.clientWidth + 1")
     page.keyboard.press("Escape")
@@ -226,6 +229,104 @@ def check_mobile(page, home, annual, july):
     expect(iran).to_contain_text("(7)")
 
 
+def check_personal_outings(page, base, annual):
+    """Reproduce the Singapore link and compare the custom scores to hourly calculations."""
+    page.goto(base + "zh-hans/custom/?low=22&high=30&slope=steep&environment=7&q=新加坡")
+    wait_results(page, 1)
+    expect(page.locator("#custom-temperature")).to_be_visible()
+    for key in ("low", "high"):
+        expect(page.locator("#custom-" + key)).to_be_visible()
+    picker = page.locator("#custom-duration")
+
+    def read(mask, duration=0, **dates):
+        wait_results(page, 1)
+        check_mode(page, mask)
+        expect(page.locator(ROWS)).to_have_attribute("data-city-id", "165")
+        expect(page.locator("#custom-low")).to_have_value("22")
+        expect(page.locator("#custom-high")).to_have_value("30")
+        expect(picker).to_have_value(str(duration))
+        query = parse_qs(urlsplit(page.url).query)
+        assert query.get("duration") == ([str(duration)] if duration else None), page.url
+        records = export_outdoor(page, mask, band=(22, 30), duration=duration, **dates)
+        assert len(records) == 689
+        check_impacts(page, records)
+        return {row["city_id"]: row for row in records}
+
+    # Independent window enumeration over four Singapore cells and 7,305 local days.
+    moving = read(7)
+    assert moving["165"]["rank"] == "81"
+    assert abs(float(moving["165"]["outdoor_score"]) - 76.362880867479) < 1e-6
+    check_detail_and_graphic(page, "22–30")
+    travel = page.locator('[data-outdoor-profile="5"]')
+    relocation = page.locator('[data-outdoor-profile="7"]')
+    travel.click()
+    mean = read(5)
+    assert mean["165"]["rank"] == "97"
+    assert abs(float(mean["165"]["outdoor_score"]) - 72.115736845176) < 1e-6
+    assert abs(float(mean["165"]["base"]) - 89.462664815094) < 1e-6
+    outings = []
+    for hours, score in [(2, 86.435838889447), (3, 74.839160863527), (4, 55.072210782553)]:
+        picker.select_option(str(hours))
+        by_city = read(5, hours)
+        assert abs(float(by_city["165"]["outdoor_score"]) - score) < 1e-6
+        outings.append(by_city)
+    for city, row in mean.items():
+        for field in ("base", "outdoor_score"):
+            values = [float(index[city][field]) for index in outings]
+            assert values[0] >= values[1] >= values[2], (city, field, values)
+            assert abs(float(row[field]) - sum(values) / 3) <= 1.1e-6, (city, field)
+    page.reload()
+    assert read(5, 4) == outings[-1]
+    page.locator("#custom-rain").uncheck()
+    for cid, row in read(4, 4).items():
+        wet = outings[-1][cid]
+        assert row["base"] == wet["base"] and float(wet["rain"]) <= 0, cid
+        assert float(wet["outdoor_score"]) <= float(row["outdoor_score"]), cid
+
+    # Profile shortcuts leave the user's band, duration, dates and city untouched.
+    if not page.locator("#custom-start").is_visible():
+        page.locator(".custom-mobile-toggle").click()
+    page.locator("#custom-years").select_option("2021-2025")
+    page.locator("#custom-start").select_option("12")
+    page.locator("#custom-end").select_option("2")
+    winter = dict(years="2021-2025", start=12, end=2)
+    for button, mask in [(relocation, 7), (travel, 5), (relocation, 7)]:
+        button.click()
+        read(mask, 4, **winter)
+    page.locator("#custom-reference").click()
+    wait_results(page, 1)
+    expect(picker).to_have_value("0")
+    page.locator("#reset").click()
+    check_official(page, 7, annual)
+
+    # 9°C is the default in thermal mode only. It must survive a shared outing URL.
+    page.locator("#custom-low").fill("9")
+    wait_results(page)
+    page.wait_for_function("new URLSearchParams(location.search).get('low') === '9'")
+    cool = export_outdoor(page, 7, band=(9, 26))
+    page.reload()
+    wait_results(page)
+    expect(page.locator("#custom-low")).to_have_value("9")
+    assert export_outdoor(page, 7, band=(9, 26)) == cool
+
+    page.set_viewport_size({"width": 320, "height": 844})
+    page.goto(base + "es/custom/?low=22&high=30&environment=5&duration=4")
+    wait_results(page)
+    check_mode(page, 5)
+    expect(picker).to_have_value("4")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    for selector in ("#custom-controls", "#custom-environment"):
+        assert page.locator(selector).evaluate("el => el.scrollWidth <= el.clientWidth + 1"), selector
+
+    # Offsets of 45 minutes, two half-degree limits and a wrap-around month selection.
+    page.goto(base + "custom/?environment=7&low=12.5&high=27.5&start=12&end=2&years=2021-2025")
+    wait_results(page)
+    rows = export_outdoor(page, 7, "2021-2025", 12, 2, band=(12.5, 27.5))
+    kathmandu = next(r for r in rows if r["city_id"] == "1712")
+    assert kathmandu["rank"] == "83"
+    assert abs(float(kathmandu["outdoor_score"]) - 90.623538319929) < 1e-6
+
+
 def check(browser, base):
     annual = rows_from(ROOT / "data/outdoor/annual.csv")
     july = [r for r in rows_from(ROOT / "data/outdoor/monthly.csv") if r["month"] == "7"]
@@ -254,6 +355,7 @@ def check(browser, base):
     wait_results(page)
     check_mode(page, 7)
     assert export_outdoor(page, 7, "2021-2025", 12, 2) == winter
+    check_personal_outings(page, base, annual)
     page.close()
     assert not errors, errors
 

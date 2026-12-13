@@ -59,3 +59,17 @@ To regenerate these summaries from the upstream sources, run [outdoor_windows.py
 ```sh
 python pipeline/outdoor_scores.py --write --weather work/weather.parquet --environment work/environment.parquet
 ```
+
+## Custom outing counts
+
+After generating the hourly weather archive, grid weights, environment weights and monthly reference history, run from the repository root
+
+```sh
+python pipeline/build_custom_windows.py work/weather_by_year_month.parquet --workers 3
+python -m unittest discover -s pipeline -p 'test_*windows.py'
+python site/check_outdoor_custom.py --channel chrome
+```
+
+The builder uses the same local hours and validity mask as the reference pipeline. It computes each candidate window's minimum and maximum UTCI and checks its own rain sequence. For each day, duration and rain rule, a suffix minimum over lower thresholds gives the smallest acceptable upper threshold. A cumulative count across upper thresholds then yields all band totals. This preserves adjacency and counts a day at most once per duration. No interpolation of scores is involved. Before writing, the builder checks the 13–26°C counts and complete days against all four five-year blocks of the reference history. Use `--temp-dir` on a volume with room for the hourly inputs and the intermediate count array. For split archives, pass `--split-archive-root` as in `outdoor_windows.py`. Optional `--inputs` reuses the same unpacked weather arrays. Optional `--hourly` reuses already validated UTCI with invalid intervals masked as NaN, in batches of 16 sorted grids named `world-0000.npy`, `world-0016.npy` and so on, with `mainland` for the second archive.
+
+The reference mean at 13–26°C keeps the original small files. Other requests use `site/custom-data/outdoor-v1/windows/`. Each gzip file starts with a 16-byte little-endian header `<4sHHII` containing WIN1, the lower and upper integer degrees, row count and 48 periods. Periods run from January to December in each successive five-year block starting in 2006. Grid order matches `cells.json`. Calendar data contain 48 day counts followed by complete days for each grid. Each band file holds whole and half-degree thresholds within its integer pair, ending at the grid limits. Axes are lower, upper, rain rule (thermal only or passing showers), duration (2, 3, 4), grid, period. One byte holds up to 155 qualifying days. Decode with cumulative sums modulo 256 on the first four axes. The browser loads one band file and the common calendar and weights, then reuses the counts for changes of duration, dates or environmental factors.

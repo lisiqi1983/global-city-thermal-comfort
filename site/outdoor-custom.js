@@ -1,7 +1,11 @@
-/* The fixed 13–26°C opportunity method feeds the same table as thermal comfort.
+/* The reference and personal opportunity methods share one table and scoring rule.
    Mask bits: passing showers, PM2.5 and elevation. Zero is still an opportunity score. */
 const outdoorFields = ["base", "rain", "air", "altitude"];
 const outdoorBits = {rain:1, air:2, altitude:4};
+
+function outdoorBandLabel(p, duration) {
+  return bandDisplayLabel(p) + " · " + (duration ? tr("custom.hours", {n:duration}) : tr("custom.meanHours"));
+}
 
 function outdoorLabel(mask) {
   const factors = Object.keys(outdoorBits).filter(key => mask & outdoorBits[key]);
@@ -16,14 +20,78 @@ function outdoorValue(env, key) {
 
 const loadOutdoorRows = (() => {
   const cache = new Map();
+  const tiles = new Set();
   function file(name, decode) {
     if (!cache.has(name)) {
-      cache.set(name, fetch(asset("site/custom-data/outdoor-v1/" + name)).then(response => {
+      const request = fetch(asset("site/custom-data/outdoor-v1/" + name)).then(response => {
         if (!response.ok) throw new Error(String(response.status));
         return decode(response);
-      }).catch(error => { cache.delete(name); throw error; }));
+      }).catch(error => {
+        if (cache.get(name) === request) cache.delete(name);
+        throw error;
+      });
+      cache.set(name, request);
     }
     return cache.get(name);
+  }
+  // Lower and upper thresholds come in pairs (whole and half degrees).
+  // A tile contains the four five-year blocks, all durations and both rain rules.
+  function windows(lo, hi) {
+    const calendar = !lo;
+    const name = "windows/" + (calendar ? "calendar" : lo + "-" + hi) + ".zbin";
+    if (!calendar) {
+      tiles.delete(name);
+      tiles.add(name);
+      if (tiles.size > 4) {
+        const oldest = tiles.values().next().value;
+        tiles.delete(oldest);
+        cache.delete(oldest);
+      }
+    }
+    return file(name, async response => {
+      const raw = await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      const view = new DataView(raw);
+      const count = view.getUint32(8, true), size = count * 48;
+      const width = hi === 30 ? 1 : 2;
+      const length = calendar ? size + 48 : size * 6 * width * (lo === 22 ? 1 : 2);
+      if (view.getUint32(0) !== 0x57494e31 || view.getUint16(4,true) !== lo || view.getUint16(6,true) !== hi ||
+          !count || view.getUint32(12,true) !== 48 || raw.byteLength !== 16 + length) throw new Error("Invalid outing tile");
+      const data = new Uint8Array(raw, 16);
+      if (!calendar) {
+        // Invert byte differences in-place once. Keep at most four decoded tiles.
+        for (const [steps, stride] of [[3, size], [2, 3*size], [width, 6*size], [lo === 22 ? 1 : 2, width*6*size]]) {
+          for (let start = 0; start < length; start += steps * stride) {
+            for (let k = start + stride; k < start + steps * stride; k++) data[k] += data[k-stride];
+          }
+        }
+      }
+      return {count, data, width};
+    });
+  }
+
+  async function personalBlock(loC, hiC, duration, starts) {
+    const lo = Math.floor(loC), hi = Math.floor(hiC);
+    const [calendar, tile] = await Promise.all([windows(0,0), windows(lo,hi)]);
+    const {count, data, width} = tile;
+    if (calendar.count !== count) throw new Error("Mismatched outing calendar");
+    const size = count * 48;
+    const offset = ((loC-lo)*2*width + (hiC-hi)*2) * 6 * size;
+    const base = offset + (duration ? duration-2 : 0) * size;
+    const wet = base + 3 * size;
+    const result = new Uint16Array(count * 12 * 4);
+    for (const start of starts) {
+      const period = (start - 2006) / 5 * 12;
+      for (let i=0, j=0; i<count; i++) {
+        for (let m=0; m<12; m++, j+=4) {
+          const k = i*48 + period + m;
+          result[j] += calendar.data[period+m];
+          result[j+1] += calendar.data[48+k];
+          result[j+2] += duration ? data[base+k] : data[base+k] + data[base+k+size] + data[base+k+2*size];
+          result[j+3] += duration ? data[wet+k] : data[wet+k] + data[wet+k+size] + data[wet+k+2*size];
+        }
+      }
+    }
+    return {count, values:result};
   }
   async function readBlock(start, end = start+4) {
     return file(`opportunities-${start}-${end}.zbin`, async response => {
@@ -33,7 +101,7 @@ const loadOutdoorRows = (() => {
       if (view.getUint32(0) !== 0x4f555431 || view.getUint16(4, true) !== 1 ||
           view.getUint16(6, true) !== start || !count ||
           view.getUint32(12, true) !== 4 || raw.byteLength !== 16 + count * 12 * 8) throw new Error("Invalid outdoor data");
-      return view;
+      return {count, values:new Uint16Array(raw, 16)};
     });
   }
   // Match the compensated group sums used for the downloadable rankings, including exact ties.
@@ -44,27 +112,30 @@ const loadOutdoorRows = (() => {
     city[key] = next;
   }
 
-  return async function load(cities, p, mask) {
+  return async function load(cities, p, mask, duration) {
     const rain = mask & 1, air = mask & 2, elevation = mask & 4;
     const byCity = new Map(cities.map(city => [Number(city.city_id), city]));
     const [first, last] = p.years.split("-").map(Number);
     const starts = [2006, 2011, 2016, 2021].filter(year => year >= first && year + 4 <= last);
-    const requests = starts.length === 4 ? [readBlock(first,last)] : starts.map(year => readBlock(year));
+    const {loC, hiC} = bandBoundsC(p);
+    const reference = loC === 13 && hiC === 26 && !duration;
+    const requests = !reference ? [personalBlock(loC, hiC, duration, starts)] :
+      starts.length === 4 ? [readBlock(first,last)] : starts.map(year => readBlock(year));
     const [meta, ...blocks] = await Promise.all([file("cells.json", r => r.json()), ...requests]);
     if (meta.version !== 1 || meta.columns.join(",") !== "city_id,weight,w_f,w_f2_lo,w_air,w_air_f2_lo,missing_pm,missing_f" ||
-        blocks.some(block => block.getUint32(8,true) !== meta.cells.length)) throw new Error("Invalid outdoor metadata");
+        blocks.some(block => block.count !== meta.cells.length)) throw new Error("Invalid outdoor metadata");
     const months = Array.from({length: 12}, (_, i) => i).filter(i =>
       (i + 1 - p.start + 12) % 12 <= (p.end - p.start + 12) % 12);
     const totals = new Map();
     meta.cells.forEach(([id, w, wF, wF2, wA, wAF2, noPM, noF], i) => {
       let days = 0, complete = 0, hits = 0, thermalHits = 0;
-      for (const block of blocks) {
+      for (const {values} of blocks) {
         for (const month of months) {
-          const off = 16 + (i * 12 + month) * 8;
-          days += block.getUint16(off, true);
-          complete += block.getUint16(off + 2, true);
-          thermalHits += block.getUint16(off + 4, true);
-          if (rain) hits += block.getUint16(off + 6, true);
+          const off = (i * 12 + month) * 4;
+          days += values[off];
+          complete += values[off+1];
+          thermalHits += values[off+2];
+          if (rain) hits += values[off+3];
         }
       }
       if (!rain) hits = thermalHits;
@@ -75,19 +146,22 @@ const loadOutdoorRows = (() => {
       const city = totals.get(id);
       accumulate(city, "weight", w);
       city.valid &&= complete > 0 && (!air || noPM === 0) && (!elevation || noF === 0);
-      city.perfect &&= hits === 3 * complete && (!elevation || wF === w) && !air;
+      const total = (duration ? 1 : 3) * complete;
+      if (hits > thermalHits || thermalHits > total || complete > days) throw new Error("Invalid outing counts");
+      city.perfect &&= hits === total && (!elevation || wF === w) && !air;
       accumulate(city, "coverage", 100 * w * complete / days);
       if (!complete) return;
-      const outdoor = 100 * hits / (3 * complete);
+      const outdoor = 100 * hits / total;
       const points = air ? 0.8 * outdoor * (elevation ? wF2 : w) + 0.2 * (elevation ? wAF2 : wA)
                          : outdoor * (elevation ? wF : w);
       // Attribute each change once, preserving the original grid-level score.
-      accumulate(city, "base", w * (100 * thermalHits / (3 * complete)));
+      accumulate(city, "base", w * (100 * thermalHits / total));
       accumulate(city, "wet", w * outdoor);
       accumulate(city, "blended", air ? 0.8 * outdoor * w + 0.2 * wA : outdoor * w);
       accumulate(city, "score", points);
     });
     const rows = [];
+    const band = outdoorBandLabel(p, duration);
     for (const [id, result] of totals) {
       if (!result.valid || result.coverage / result.weight < 90) continue;
       const {weight, wet, blended} = result;
@@ -100,8 +174,8 @@ const loadOutdoorRows = (() => {
       };
       rows.push({...byCity.get(id), score, comfort_score:score, environment,
         start_month:p.start, end_month:p.end, years:p.years,
-        target_low_c:13, target_high_c:26, target_band_label:"13–26 °C UTCI",
-        band_slug:"opportunities-" + mask + "-" + p.years});
+        target_low_c:loC, target_high_c:hiC, target_band_label:band,
+        band_slug:`opportunities-${loC}-${hiC}C-${duration || "mean"}-${mask}-${p.years}`});
     }
     return rows;
   };
